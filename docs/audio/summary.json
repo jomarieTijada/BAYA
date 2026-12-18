@@ -1,0 +1,231 @@
+{
+  "recordings": 87,
+  "duration_seconds": 219.68885416666666,
+  "original_bytes": 4493715,
+  "integrated": 69,
+  "matched_original_bytes": 3458330,
+  "deployed_audio_bytes": 1534044,
+  "matched_reduction_percent": 55.642058450176826,
+  "archive_to_deployed_reduction_percent": 65.8624545615376,
+  "formats": {
+    "aac": 87
+  },
+  "sample_rates": {
+    "48000": 87
+  },
+  "channels": {
+    "2": 87
+  },
+  "quality": {
+    "REQUIRES LISTENING REVIEW": 64,
+    "ACCEPTABLE": 23
+  },
+  "unreadable": 0,
+  "benchmarks": [
+    {
+      "codec": "libopus",
+      "kbps": 24,
+      "files": 87,
+      "bytes": 610783,
+      "reduction_percent": 86.40806103635856
+    },
+    {
+      "codec": "libopus",
+      "kbps": 32,
+      "files": 87,
+      "bytes": 785774,
+      "reduction_percent": 82.51393334913317
+    },
+    {
+      "codec": "libopus",
+      "kbps": 40,
+      "files": 87,
+      "bytes": 959144,
+      "reduction_percent": 78.65587826553309
+    },
+    {
+      "codec": "aac",
+      "kbps": 48,
+      "files": 87,
+      "bytes": 1500605,
+      "reduction_percent": 66.6065827494623
+    },
+    {
+      "codec": "aac",
+      "kbps": 64,
+      "files": 87,
+      "bytes": 1989470,
+      "reduction_percent": 55.727721940532504
+    }
+  ],
+  "naming_notes": [
+    "Vowel and KATINIG folder capitalization differs from a/e/i/o/u; source names retained.",
+    "DaRa/DeRe/DiRi/DoRo/DuRu and DR are combined D/R names; only approved combined base Da/Ra is integrated.",
+    "No word, narration or feedback labels found."
+  ],
+  "withheld_sources": [
+    "e/DeRe.m4a",
+    "i/DiRi.m4a",
+    "KATINIG/B.m4a",
+    "KATINIG/DR.m4a",
+    "KATINIG/G.m4a",
+    "KATINIG/H.m4a",
+    "KATINIG/K.m4a",
+    "KATINIG/L.m4a",
+    "KATINIG/M.m4a",
+    "KATINIG/N.m4a",
+    "KATINIG/Ng.m4a",
+    "KATINIG/P.m4a",
+    "KATINIG/S.m4a",
+    "KATINIG/T.m4a",
+    "KATINIG/W.m4a",
+    "KATINIG/Y.m4a",
+    "o/DoRo.m4a",
+    "u/DuRu.m4a"
+  ],
+  "exact_duplicates": 0,
+  "browser_runs": {
+    "chrome": {
+      "version": "Chrome/158.0.8127.36",
+      "cache_bytes": 98390699,
+      "tests": [
+        {
+          "test": "offline preparation",
+          "status": "PASS"
+        },
+        {
+          "test": "all 69 browser decode and playback",
+          "status": "PASS"
+        },
+        {
+          "test": "five codec candidates browser playback",
+          "status": "PASS"
+        },
+        {
+          "test": "all 69 offline decode and playback",
+          "status": "PASS"
+        },
+        {
+          "test": "offline lesson control BA",
+          "status": "PASS"
+        },
+        {
+          "test": "offline upper kudlit KE",
+          "status": "PASS"
+        },
+        {
+          "test": "offline lower kudlit KU",
+          "status": "PASS"
+        },
+        {
+          "test": "rapid repeated selection",
+          "status": "PASS"
+        },
+        {
+          "test": "keyboard playback offline",
+          "status": "PASS"
+        },
+        {
+          "test": "offline app reload and replay",
+          "status": "PASS"
+        },
+        {
+          "test": "offline valid playback network independence",
+          "status": "PASS"
+        },
+        {
+          "test": "missing offline recording recoverable error",
+          "status": "PASS"
+        },
+        {
+          "test": "corrupt recording recoverable error",
+          "status": "PASS"
+        },
+        {
+          "test": "recording retry after restoration",
+          "status": "PASS"
+        },
+        {
+          "test": "Tagalog labels and offline playback",
+          "status": "PASS"
+        },
+        {
+          "test": "cache integrity",
+          "status": "PASS"
+        }
+      ],
+      "offline_decode_and_timeline_ms_median": 89.43000000715256
+    },
+    "edge": {
+      "version": "Edg/157.0.4341.60",
+      "cache_bytes": 98390699,
+      "tests": [
+        {
+          "test": "offline preparation",
+          "status": "PASS"
+        },
+        {
+          "test": "all 69 browser decode and playback",
+          "status": "PASS"
+        },
+        {
+          "test": "five codec candidates browser playback",
+          "status": "PASS"
+        },
+        {
+          "test": "all 69 offline decode and playback",
+          "status": "PASS"
+        },
+        {
+          "test": "offline lesson control BA",
+          "status": "PASS"
+        },
+        {
+          "test": "offline upper kudlit KE",
+          "status": "PASS"
+        },
+        {
+          "test": "offline lower kudlit KU",
+          "status": "PASS"
+        },
+        {
+          "test": "rapid repeated selection",
+          "status": "PASS"
+        },
+        {
+          "test": "keyboard playback offline",
+          "status": "PASS"
+        },
+        {
+          "test": "offline app reload and replay",
+          "status": "PASS"
+        },
+        {
+          "test": "offline valid playback network independence",
+          "status": "PASS"
+        },
+        {
+          "test": "missing offline recording recoverable error",
+          "status": "PASS"
+        },
+        {
+          "test": "corrupt recording recoverable error",
+          "status": "PASS"
+        },
+        {
+          "test": "recording retry after restoration",
+          "status": "PASS"
+        },
+        {
+          "test": "Tagalog labels and offline playback",
+          "status": "PASS"
+        },
+        {
+          "test": "cache integrity",
+          "status": "PASS"
+        }
+      ],
+      "offline_decode_and_timeline_ms_median": 89.85500001907349
+    }
+  }
+}

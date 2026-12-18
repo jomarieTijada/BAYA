@@ -1,0 +1,1529 @@
+{
+  "browser": "edge",
+  "started": "2026-11-20T03:03:07.487Z",
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-audio-browser-V9zGGH",
+  "tests": [
+    {
+      "test": "offline preparation",
+      "status": "PASS",
+      "ready": true,
+      "version": "baya-pwa-c11e64957bcf2585",
+      "missing": []
+    },
+    {
+      "test": "all 69 browser decode and playback",
+      "status": "PASS",
+      "rows": [
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a",
+          "duration": 2.837,
+          "channels": 1,
+          "timeline": 0.011209,
+          "loadAndPlayMs": 348.71499997377396,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-dara.6cfec1708504f24da4215f6107a816f4.m4a",
+          "duration": 4.181,
+          "channels": 1,
+          "timeline": 0.014814,
+          "loadAndPlayMs": 92.06000000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ga.2f59bd3488ac4e404bca33d1f1bea4f9.m4a",
+          "duration": 2.048,
+          "channels": 1,
+          "timeline": 0.015093,
+          "loadAndPlayMs": 91.21999996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ha.d9703d5a03cfbdfe48e51626567321cc.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.017514,
+          "loadAndPlayMs": 90.33499997854233,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ka.614c93d58b304852780e53edd1089af9.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.00915,
+          "loadAndPlayMs": 92.67500001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-la.15041118c559d7ae9c8189643bfe0970.m4a",
+          "duration": 1.685,
+          "channels": 1,
+          "timeline": 0.017075,
+          "loadAndPlayMs": 75.87999999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ma.9eba47e179e8c4f98b2776956e62a5c9.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.01392,
+          "loadAndPlayMs": 76.0100000500679,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-na.2ac435d43d4fb6903407f22288e2ed13.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.017263,
+          "loadAndPlayMs": 93.1149999499321,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-nga.3a798532804343e3542ee2f40c63432f.m4a",
+          "duration": 2.24,
+          "channels": 1,
+          "timeline": 0.005441,
+          "loadAndPlayMs": 77.37000000476837,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-pa.b8063458b3c8420da6ae70f4277f6247.m4a",
+          "duration": 1.728,
+          "channels": 1,
+          "timeline": 0.02011,
+          "loadAndPlayMs": 93.87000000476837,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-sa.127f733d364b0cf5adc2bbd5a372203a.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.003759,
+          "loadAndPlayMs": 92.93500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ta.131c7dc1fd13d0fadd356bfd5bd29f73.m4a",
+          "duration": 1.941,
+          "channels": 1,
+          "timeline": 0.012726,
+          "loadAndPlayMs": 88.14999997615814,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-wa.114f5e5625aad49a58c69ae3b08b4996.m4a",
+          "duration": 1.813,
+          "channels": 1,
+          "timeline": 0.012737,
+          "loadAndPlayMs": 90.9650000333786,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ya.3e1257bb9c97241a4b81cd0ae169e178.m4a",
+          "duration": 1.856,
+          "channels": 1,
+          "timeline": 0.014537,
+          "loadAndPlayMs": 89.93500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-be.61579fe343f3edc7b01e031b9f219df5.m4a",
+          "duration": 3.072,
+          "channels": 1,
+          "timeline": 0.016806,
+          "loadAndPlayMs": 91.66500002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ge.d90269852fcce80b2661fc0f5e183539.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.008784,
+          "loadAndPlayMs": 92.94999998807907,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-he.be9bd127d3d7ad0daa0ef11ef17c219d.m4a",
+          "duration": 2.752,
+          "channels": 1,
+          "timeline": 0.00981,
+          "loadAndPlayMs": 90.5100000500679,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ke.dba3599f04d2efc3ced72ada5dd6584e.m4a",
+          "duration": 4.096,
+          "channels": 1,
+          "timeline": 0.012651,
+          "loadAndPlayMs": 92.39999997615814,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-le.3ae8a766cc2aebc749c42f1d5e90b88e.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.015553,
+          "loadAndPlayMs": 92.22500002384186,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-me.0ee72001e032813c9c6cb33a4160390a.m4a",
+          "duration": 3.264,
+          "channels": 1,
+          "timeline": 0.018124,
+          "loadAndPlayMs": 92.0799999833107,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ne.ab0bc5ac12d534959f559f1bd53364db.m4a",
+          "duration": 3.498,
+          "channels": 1,
+          "timeline": 0.0106,
+          "loadAndPlayMs": 91.75,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-nge.8f1653738f247a9ed75c6cce1c253083.m4a",
+          "duration": 2.944,
+          "channels": 1,
+          "timeline": 0.01217,
+          "loadAndPlayMs": 89.31000000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-pe.077089466c2890214c66f35b12c25f42.m4a",
+          "duration": 3.456,
+          "channels": 1,
+          "timeline": 0.015403,
+          "loadAndPlayMs": 92.66500002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-se.4c2c035b2f56d77005244a8f52d7307b.m4a",
+          "duration": 2.944,
+          "channels": 1,
+          "timeline": 0.017255,
+          "loadAndPlayMs": 91.31000000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-te.20dcc57d0777b81938f71172df0c645f.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.018212,
+          "loadAndPlayMs": 91.80000001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-we.addc90664c23f8e61be529e4b293db09.m4a",
+          "duration": 2.474,
+          "channels": 1,
+          "timeline": 0.011246,
+          "loadAndPlayMs": 92.47499996423721,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ye.1c118b3c6dbe23ee480df2601452a4cd.m4a",
+          "duration": 3.541,
+          "channels": 1,
+          "timeline": 0.013705,
+          "loadAndPlayMs": 91.9549999833107,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-bi.dcf6af9bd8c2ed52d994b78ffb5c4095.m4a",
+          "duration": 2.88,
+          "channels": 1,
+          "timeline": 0.015667,
+          "loadAndPlayMs": 91.4099999666214,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-gi.4c8680997ed2c4e7e5ee1d7b71dd375d.m4a",
+          "duration": 2.645,
+          "channels": 1,
+          "timeline": 0.018542,
+          "loadAndPlayMs": 92.2849999666214,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-hi.f4053420b9254c7da2808d438621c709.m4a",
+          "duration": 2.602,
+          "channels": 1,
+          "timeline": 0.011764,
+          "loadAndPlayMs": 92.81999999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ki.69931060a93348f609f7fe4650d457ca.m4a",
+          "duration": 3.029,
+          "channels": 1,
+          "timeline": 0.014176,
+          "loadAndPlayMs": 90.375,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-li.5fe60919bc12d750ea2b146ca5a99c12.m4a",
+          "duration": 2.432,
+          "channels": 1,
+          "timeline": 0.0147,
+          "loadAndPlayMs": 91.23500001430511,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-mi.4c66eef87628506c8dd9826147205d84.m4a",
+          "duration": 2.368,
+          "channels": 1,
+          "timeline": 0.013878,
+          "loadAndPlayMs": 77.46000003814697,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ngi.9711cc57e8a9f3bd1a2f0a4665245801.m4a",
+          "duration": 2.261,
+          "channels": 1,
+          "timeline": 0.013102,
+          "loadAndPlayMs": 78.50499999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ni.21d0aca76cb26ac74ecdfe40e560d6c9.m4a",
+          "duration": 1.984,
+          "channels": 1,
+          "timeline": 0.014376,
+          "loadAndPlayMs": 91.875,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-pi.adad31c4aca9c7c296f04afb00ca5686.m4a",
+          "duration": 2.048,
+          "channels": 1,
+          "timeline": 0.015606,
+          "loadAndPlayMs": 90.41499996185303,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-si.7c93a8393109b01e8f86348fd6fb4439.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.015218,
+          "loadAndPlayMs": 77.43500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ti.b2b80c580c82752e34fc73947ad5c264.m4a",
+          "duration": 2.197,
+          "channels": 1,
+          "timeline": 0.018628,
+          "loadAndPlayMs": 93.01999998092651,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-wi.574b2997c61d1477ab578e8db45fc6b9.m4a",
+          "duration": 2.24,
+          "channels": 1,
+          "timeline": 0.018759,
+          "loadAndPlayMs": 90.74499994516373,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-yi.611e4132dfadaecd84bb2bdc6942632c.m4a",
+          "duration": 2.645,
+          "channels": 1,
+          "timeline": 0.010797,
+          "loadAndPlayMs": 91.42999994754791,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-bo.81d05bccb2d0d70e2090cd7505c76639.m4a",
+          "duration": 2.901,
+          "channels": 1,
+          "timeline": 0.014399,
+          "loadAndPlayMs": 91.72000002861023,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-go.5b8922fd1fed5b50a541a72938913879.m4a",
+          "duration": 2.325,
+          "channels": 1,
+          "timeline": 0.010442,
+          "loadAndPlayMs": 75.62999999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ho.df0847063fb714fc6c9f767fee420dff.m4a",
+          "duration": 2.282,
+          "channels": 1,
+          "timeline": 0.010954,
+          "loadAndPlayMs": 91.30500000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ko.35042c8ad05de834334ce8600fa57309.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.010978,
+          "loadAndPlayMs": 77.85000002384186,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-lo.1037641fb6d90310e34480822bd8838f.m4a",
+          "duration": 2.346,
+          "channels": 1,
+          "timeline": 0.009967,
+          "loadAndPlayMs": 78.55500000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-mo.a445acd7d9799617432062e7d969d3e0.m4a",
+          "duration": 1.856,
+          "channels": 1,
+          "timeline": 0.011307,
+          "loadAndPlayMs": 92.18000000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ngo.3b30317f5d4946fbb3a362e41f89e167.m4a",
+          "duration": 2.09,
+          "channels": 1,
+          "timeline": 0.012551,
+          "loadAndPlayMs": 90.55500000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-no.bc770c04323f05d0fef2ce44e134a809.m4a",
+          "duration": 2.09,
+          "channels": 1,
+          "timeline": 0.015899,
+          "loadAndPlayMs": 91.51999998092651,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-po.05f1eb2c4d7e221c4c8bbefa2f8bd37f.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.010236,
+          "loadAndPlayMs": 93.54000002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-so.10ea185cb7a46baabfc26dd39cb0fd0b.m4a",
+          "duration": 1.941,
+          "channels": 1,
+          "timeline": 0.016441,
+          "loadAndPlayMs": 75.93500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-to.1d66e4cad95b9938e00c2db1aac3c64d.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.013303,
+          "loadAndPlayMs": 75.93500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-wo.3aab0601641d90d140c76cea539dab66.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.019322,
+          "loadAndPlayMs": 75.87000000476837,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-yo.6bafd9879299a2d5f0613dafcb08bb8e.m4a",
+          "duration": 1.898,
+          "channels": 1,
+          "timeline": 0.014471,
+          "loadAndPlayMs": 74.38499999046326,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-bu.fe20bb2056aa9a73cf9cddd6e6dd0518.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.011986,
+          "loadAndPlayMs": 76.63999998569489,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-gu.ab383b94ce5541a52b98c5cc4a55dedf.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.018435,
+          "loadAndPlayMs": 76.34999996423721,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-hu.126c225e1828e5b03e66a5d76d085053.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.020086,
+          "loadAndPlayMs": 90.84999996423721,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-ku.abae23b434bf282552f7a31853d4c466.m4a",
+          "duration": 2.474,
+          "channels": 1,
+          "timeline": 0.010051,
+          "loadAndPlayMs": 90.99000000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-lu.7bff0f9317097d4065a08402d3d6f21f.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.010789,
+          "loadAndPlayMs": 90.30000001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-mu.1017a9e76dfb1f636d7ba6928502c878.m4a",
+          "duration": 1.898,
+          "channels": 1,
+          "timeline": 0.013771,
+          "loadAndPlayMs": 91.04000002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-ngu.fd2975a6bdbab230f1797b124861780a.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.018272,
+          "loadAndPlayMs": 93.89999997615814,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-nu.a125fc48c7004a0a486cf9af8b90cd21.m4a",
+          "duration": 1.877,
+          "channels": 1,
+          "timeline": 0.012441,
+          "loadAndPlayMs": 93.36500000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-pu.9d3d8ef08f1fc2ce49481b047493dbd6.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.014187,
+          "loadAndPlayMs": 92.75,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-su.ce9bd724ecaafa525dbcdbaa17a06467.m4a",
+          "duration": 1.685,
+          "channels": 1,
+          "timeline": 0.018637,
+          "loadAndPlayMs": 92.33000004291534,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-tu.67604cacd824874abe757e5d9aff736a.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.015023,
+          "loadAndPlayMs": 76.0450000166893,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-wu.7821c53335206c14532252fc8613a76c.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.013889,
+          "loadAndPlayMs": 78.68999999761581,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-yu.0d9677d0246aa73c61f56a8f3a581802.m4a",
+          "duration": 1.984,
+          "channels": 1,
+          "timeline": 0.015885,
+          "loadAndPlayMs": 92.56999999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-a.9220d41962d998aa3714d38c801c0c7a.m4a",
+          "duration": 2.666,
+          "channels": 1,
+          "timeline": 0.018362,
+          "loadAndPlayMs": 92.14000004529953,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-eoi.570ff96c40f8e8aeba61a39f8f76f6d8.m4a",
+          "duration": 3.797,
+          "channels": 1,
+          "timeline": 0.011736,
+          "loadAndPlayMs": 92.55500000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-oou.855948b904c6694addde23056afce8f9.m4a",
+          "duration": 6.25,
+          "channels": 1,
+          "timeline": 0.015516,
+          "loadAndPlayMs": 93.11000001430511,
+          "mime": "audio/mp4"
+        }
+      ]
+    },
+    {
+      "test": "five codec candidates browser playback",
+      "status": "PASS",
+      "rows": [
+        {
+          "url": "/__benchmark/baya-a-ba-aac48.m4a",
+          "duration": 2.837,
+          "channels": 1,
+          "timeline": 0.014043,
+          "loadAndPlayMs": 102.94499999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-a-ba-aac64.m4a",
+          "duration": 2.837,
+          "channels": 1,
+          "timeline": 0.018336,
+          "loadAndPlayMs": 93.66499996185303,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-a-ba-libopus24.webm",
+          "duration": 2.8368333333333333,
+          "channels": 1,
+          "timeline": 0.011914,
+          "loadAndPlayMs": 92.85500001907349,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-a-ba-libopus32.webm",
+          "duration": 2.8368333333333333,
+          "channels": 1,
+          "timeline": 0.014605,
+          "loadAndPlayMs": 91.89499998092651,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-a-ba-libopus40.webm",
+          "duration": 2.8368333333333333,
+          "channels": 1,
+          "timeline": 0.017088,
+          "loadAndPlayMs": 91.87000000476837,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-e-be-aac48.m4a",
+          "duration": 3.072,
+          "channels": 1,
+          "timeline": 0.019615,
+          "loadAndPlayMs": 90.49000000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-e-be-aac64.m4a",
+          "duration": 3.072,
+          "channels": 1,
+          "timeline": 0.010342,
+          "loadAndPlayMs": 91.75,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-e-be-libopus24.webm",
+          "duration": 3.0715,
+          "channels": 1,
+          "timeline": 0.011546,
+          "loadAndPlayMs": 90.56499999761581,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-e-be-libopus32.webm",
+          "duration": 3.0715,
+          "channels": 1,
+          "timeline": 0.011523,
+          "loadAndPlayMs": 89.41000002622604,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-e-be-libopus40.webm",
+          "duration": 3.0715,
+          "channels": 1,
+          "timeline": 0.01179,
+          "loadAndPlayMs": 89.85000002384186,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-i-bi-aac48.m4a",
+          "duration": 2.88,
+          "channels": 1,
+          "timeline": 0.013002,
+          "loadAndPlayMs": 90.69499999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-i-bi-aac64.m4a",
+          "duration": 2.88,
+          "channels": 1,
+          "timeline": 0.017068,
+          "loadAndPlayMs": 91.79999995231628,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-i-bi-libopus24.webm",
+          "duration": 2.8795,
+          "channels": 1,
+          "timeline": 0.019518,
+          "loadAndPlayMs": 92.06499999761581,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-i-bi-libopus32.webm",
+          "duration": 2.8795,
+          "channels": 1,
+          "timeline": 0.009582,
+          "loadAndPlayMs": 91.25499999523163,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-i-bi-libopus40.webm",
+          "duration": 2.8795,
+          "channels": 1,
+          "timeline": 0.013055,
+          "loadAndPlayMs": 91.64499998092651,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-katinig-b-aac48.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.015341,
+          "loadAndPlayMs": 91.25,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-katinig-b-aac64.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.004845,
+          "loadAndPlayMs": 89.04000002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-katinig-b-libopus24.webm",
+          "duration": 3.0075,
+          "channels": 1,
+          "timeline": 0.015879,
+          "loadAndPlayMs": 90.63499999046326,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-katinig-b-libopus32.webm",
+          "duration": 3.0075,
+          "channels": 1,
+          "timeline": 0.017071,
+          "loadAndPlayMs": 90.42499995231628,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-katinig-b-libopus40.webm",
+          "duration": 3.0075,
+          "channels": 1,
+          "timeline": 0.018576,
+          "loadAndPlayMs": 90.39999997615814,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-o-bo-aac48.m4a",
+          "duration": 2.901,
+          "channels": 1,
+          "timeline": 0.010012,
+          "loadAndPlayMs": 92.2849999666214,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-o-bo-aac64.m4a",
+          "duration": 2.901,
+          "channels": 1,
+          "timeline": 0.014515,
+          "loadAndPlayMs": 94.04000002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-o-bo-libopus24.webm",
+          "duration": 2.9008333333333334,
+          "channels": 1,
+          "timeline": 0.016527,
+          "loadAndPlayMs": 91.41000002622604,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-o-bo-libopus32.webm",
+          "duration": 2.9008333333333334,
+          "channels": 1,
+          "timeline": 0.019906,
+          "loadAndPlayMs": 91.35500001907349,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-o-bo-libopus40.webm",
+          "duration": 2.9008333333333334,
+          "channels": 1,
+          "timeline": 0.019573,
+          "loadAndPlayMs": 89.19999998807907,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-u-bu-aac48.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.009909,
+          "loadAndPlayMs": 91.09499996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-u-bu-aac64.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.010488,
+          "loadAndPlayMs": 90.23000001907349,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-u-bu-libopus24.webm",
+          "duration": 2.5168333333333335,
+          "channels": 1,
+          "timeline": 0.013483,
+          "loadAndPlayMs": 92.49500000476837,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-u-bu-libopus32.webm",
+          "duration": 2.5168333333333335,
+          "channels": 1,
+          "timeline": 0.015135,
+          "loadAndPlayMs": 90.97500002384186,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-u-bu-libopus40.webm",
+          "duration": 2.5168333333333335,
+          "channels": 1,
+          "timeline": 0.018482,
+          "loadAndPlayMs": 91.34999996423721,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-eoi-aac48.m4a",
+          "duration": 3.797,
+          "channels": 1,
+          "timeline": 0.018412,
+          "loadAndPlayMs": 91.06999999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-eoi-aac64.m4a",
+          "duration": 3.797,
+          "channels": 1,
+          "timeline": 0.009746,
+          "loadAndPlayMs": 90.88499999046326,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-eoi-libopus24.webm",
+          "duration": 3.7968333333333333,
+          "channels": 1,
+          "timeline": 0.014436,
+          "loadAndPlayMs": 82.67500001192093,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-eoi-libopus32.webm",
+          "duration": 3.7968333333333333,
+          "channels": 1,
+          "timeline": 0.008832,
+          "loadAndPlayMs": 85.51499998569489,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-eoi-libopus40.webm",
+          "duration": 3.7968333333333333,
+          "channels": 1,
+          "timeline": 0.011497,
+          "loadAndPlayMs": 92.29999995231628,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-oou-aac48.m4a",
+          "duration": 6.25,
+          "channels": 1,
+          "timeline": 0.013452,
+          "loadAndPlayMs": 90.12999999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-oou-aac64.m4a",
+          "duration": 6.25,
+          "channels": 1,
+          "timeline": 0.015151,
+          "loadAndPlayMs": 91.40500003099442,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-oou-libopus24.webm",
+          "duration": 6.250166666666667,
+          "channels": 1,
+          "timeline": 0.016631,
+          "loadAndPlayMs": 90.74500000476837,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-oou-libopus32.webm",
+          "duration": 6.250166666666667,
+          "channels": 1,
+          "timeline": 0.019896,
+          "loadAndPlayMs": 92.76499998569489,
+          "mime": "audio/webm"
+        },
+        {
+          "url": "/__benchmark/baya-vowel-oou-libopus40.webm",
+          "duration": 6.250166666666667,
+          "channels": 1,
+          "timeline": 0.012305,
+          "loadAndPlayMs": 91.83499997854233,
+          "mime": "audio/webm"
+        }
+      ]
+    },
+    {
+      "test": "all 69 offline decode and playback",
+      "status": "PASS",
+      "rows": [
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a",
+          "duration": 2.837,
+          "channels": 1,
+          "timeline": 0.013479,
+          "loadAndPlayMs": 87.73000001907349,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-dara.6cfec1708504f24da4215f6107a816f4.m4a",
+          "duration": 4.181,
+          "channels": 1,
+          "timeline": 0.013932,
+          "loadAndPlayMs": 89.95000004768372,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ga.2f59bd3488ac4e404bca33d1f1bea4f9.m4a",
+          "duration": 2.048,
+          "channels": 1,
+          "timeline": 0.010293,
+          "loadAndPlayMs": 75.81999999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ha.d9703d5a03cfbdfe48e51626567321cc.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.016078,
+          "loadAndPlayMs": 75.4549999833107,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ka.614c93d58b304852780e53edd1089af9.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.017351,
+          "loadAndPlayMs": 92.22000002861023,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-la.15041118c559d7ae9c8189643bfe0970.m4a",
+          "duration": 1.685,
+          "channels": 1,
+          "timeline": 0.015114,
+          "loadAndPlayMs": 75.91000002622604,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ma.9eba47e179e8c4f98b2776956e62a5c9.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.01183,
+          "loadAndPlayMs": 76.1599999666214,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-na.2ac435d43d4fb6903407f22288e2ed13.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.012244,
+          "loadAndPlayMs": 91.1700000166893,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-nga.3a798532804343e3542ee2f40c63432f.m4a",
+          "duration": 2.24,
+          "channels": 1,
+          "timeline": 0.014421,
+          "loadAndPlayMs": 91.59499996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-pa.b8063458b3c8420da6ae70f4277f6247.m4a",
+          "duration": 1.728,
+          "channels": 1,
+          "timeline": 0.01743,
+          "loadAndPlayMs": 92.29499995708466,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-sa.127f733d364b0cf5adc2bbd5a372203a.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.015055,
+          "loadAndPlayMs": 75.69499999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ta.131c7dc1fd13d0fadd356bfd5bd29f73.m4a",
+          "duration": 1.941,
+          "channels": 1,
+          "timeline": 0.011101,
+          "loadAndPlayMs": 75.35500001907349,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-wa.114f5e5625aad49a58c69ae3b08b4996.m4a",
+          "duration": 1.813,
+          "channels": 1,
+          "timeline": 0.019645,
+          "loadAndPlayMs": 89.85500001907349,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-a-ya.3e1257bb9c97241a4b81cd0ae169e178.m4a",
+          "duration": 1.856,
+          "channels": 1,
+          "timeline": 0.012433,
+          "loadAndPlayMs": 92.21999996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-be.61579fe343f3edc7b01e031b9f219df5.m4a",
+          "duration": 3.072,
+          "channels": 1,
+          "timeline": 0.010747,
+          "loadAndPlayMs": 76.23499995470047,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ge.d90269852fcce80b2661fc0f5e183539.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.011361,
+          "loadAndPlayMs": 91.66000002622604,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-he.be9bd127d3d7ad0daa0ef11ef17c219d.m4a",
+          "duration": 2.752,
+          "channels": 1,
+          "timeline": 0.013691,
+          "loadAndPlayMs": 91.73500001430511,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ke.dba3599f04d2efc3ced72ada5dd6584e.m4a",
+          "duration": 4.096,
+          "channels": 1,
+          "timeline": 0.01516,
+          "loadAndPlayMs": 90.87000000476837,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-le.3ae8a766cc2aebc749c42f1d5e90b88e.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.019559,
+          "loadAndPlayMs": 92.18500000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-me.0ee72001e032813c9c6cb33a4160390a.m4a",
+          "duration": 3.264,
+          "channels": 1,
+          "timeline": 0.009802,
+          "loadAndPlayMs": 91.33999997377396,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ne.ab0bc5ac12d534959f559f1bd53364db.m4a",
+          "duration": 3.498,
+          "channels": 1,
+          "timeline": 0.011553,
+          "loadAndPlayMs": 91.375,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-nge.8f1653738f247a9ed75c6cce1c253083.m4a",
+          "duration": 2.944,
+          "channels": 1,
+          "timeline": 0.012248,
+          "loadAndPlayMs": 89.9650000333786,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-pe.077089466c2890214c66f35b12c25f42.m4a",
+          "duration": 3.456,
+          "channels": 1,
+          "timeline": 0.013076,
+          "loadAndPlayMs": 90.36500000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-se.4c2c035b2f56d77005244a8f52d7307b.m4a",
+          "duration": 2.944,
+          "channels": 1,
+          "timeline": 0.016328,
+          "loadAndPlayMs": 91.16500002145767,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-te.20dcc57d0777b81938f71172df0c645f.m4a",
+          "duration": 3.008,
+          "channels": 1,
+          "timeline": 0.016203,
+          "loadAndPlayMs": 90.86000001430511,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-we.addc90664c23f8e61be529e4b293db09.m4a",
+          "duration": 2.474,
+          "channels": 1,
+          "timeline": 0.014953,
+          "loadAndPlayMs": 76.92500001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-e-ye.1c118b3c6dbe23ee480df2601452a4cd.m4a",
+          "duration": 3.541,
+          "channels": 1,
+          "timeline": 0.016307,
+          "loadAndPlayMs": 90.88499999046326,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-bi.dcf6af9bd8c2ed52d994b78ffb5c4095.m4a",
+          "duration": 2.88,
+          "channels": 1,
+          "timeline": 0.017697,
+          "loadAndPlayMs": 90.88999998569489,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-gi.4c8680997ed2c4e7e5ee1d7b71dd375d.m4a",
+          "duration": 2.645,
+          "channels": 1,
+          "timeline": 0.005461,
+          "loadAndPlayMs": 77.21499997377396,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-hi.f4053420b9254c7da2808d438621c709.m4a",
+          "duration": 2.602,
+          "channels": 1,
+          "timeline": 0.012779,
+          "loadAndPlayMs": 76.36000001430511,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ki.69931060a93348f609f7fe4650d457ca.m4a",
+          "duration": 3.029,
+          "channels": 1,
+          "timeline": 0.013169,
+          "loadAndPlayMs": 91.44499999284744,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-li.5fe60919bc12d750ea2b146ca5a99c12.m4a",
+          "duration": 2.432,
+          "channels": 1,
+          "timeline": 0.015071,
+          "loadAndPlayMs": 91.46999996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-mi.4c66eef87628506c8dd9826147205d84.m4a",
+          "duration": 2.368,
+          "channels": 1,
+          "timeline": 0.016288,
+          "loadAndPlayMs": 90.76500004529953,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ngi.9711cc57e8a9f3bd1a2f0a4665245801.m4a",
+          "duration": 2.261,
+          "channels": 1,
+          "timeline": 0.01579,
+          "loadAndPlayMs": 77.49500000476837,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ni.21d0aca76cb26ac74ecdfe40e560d6c9.m4a",
+          "duration": 1.984,
+          "channels": 1,
+          "timeline": 0.014107,
+          "loadAndPlayMs": 89.53500002622604,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-pi.adad31c4aca9c7c296f04afb00ca5686.m4a",
+          "duration": 2.048,
+          "channels": 1,
+          "timeline": 0.015365,
+          "loadAndPlayMs": 90.62999999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-si.7c93a8393109b01e8f86348fd6fb4439.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.014143,
+          "loadAndPlayMs": 76.72500002384186,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-ti.b2b80c580c82752e34fc73947ad5c264.m4a",
+          "duration": 2.197,
+          "channels": 1,
+          "timeline": 0.013576,
+          "loadAndPlayMs": 90.21999996900558,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-wi.574b2997c61d1477ab578e8db45fc6b9.m4a",
+          "duration": 2.24,
+          "channels": 1,
+          "timeline": 0.012005,
+          "loadAndPlayMs": 76.36500000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-i-yi.611e4132dfadaecd84bb2bdc6942632c.m4a",
+          "duration": 2.645,
+          "channels": 1,
+          "timeline": 0.01216,
+          "loadAndPlayMs": 91.36500000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-bo.81d05bccb2d0d70e2090cd7505c76639.m4a",
+          "duration": 2.901,
+          "channels": 1,
+          "timeline": 0.012371,
+          "loadAndPlayMs": 89.70000004768372,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-go.5b8922fd1fed5b50a541a72938913879.m4a",
+          "duration": 2.325,
+          "channels": 1,
+          "timeline": 0.01343,
+          "loadAndPlayMs": 90.40499997138977,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ho.df0847063fb714fc6c9f767fee420dff.m4a",
+          "duration": 2.282,
+          "channels": 1,
+          "timeline": 0.012103,
+          "loadAndPlayMs": 76.50499999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ko.35042c8ad05de834334ce8600fa57309.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.011885,
+          "loadAndPlayMs": 90.66000002622604,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-lo.1037641fb6d90310e34480822bd8838f.m4a",
+          "duration": 2.346,
+          "channels": 1,
+          "timeline": 0.011153,
+          "loadAndPlayMs": 77.06000000238419,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-mo.a445acd7d9799617432062e7d969d3e0.m4a",
+          "duration": 1.856,
+          "channels": 1,
+          "timeline": 0.020103,
+          "loadAndPlayMs": 90.25499999523163,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-ngo.3b30317f5d4946fbb3a362e41f89e167.m4a",
+          "duration": 2.09,
+          "channels": 1,
+          "timeline": 0.018841,
+          "loadAndPlayMs": 76.50999999046326,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-no.bc770c04323f05d0fef2ce44e134a809.m4a",
+          "duration": 2.09,
+          "channels": 1,
+          "timeline": 0.015921,
+          "loadAndPlayMs": 76.68999999761581,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-po.05f1eb2c4d7e221c4c8bbefa2f8bd37f.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.015976,
+          "loadAndPlayMs": 90.90500003099442,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-so.10ea185cb7a46baabfc26dd39cb0fd0b.m4a",
+          "duration": 1.941,
+          "channels": 1,
+          "timeline": 0.014442,
+          "loadAndPlayMs": 76.26999998092651,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-to.1d66e4cad95b9938e00c2db1aac3c64d.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.013131,
+          "loadAndPlayMs": 89.82499998807907,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-wo.3aab0601641d90d140c76cea539dab66.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.014829,
+          "loadAndPlayMs": 89.53000003099442,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-o-yo.6bafd9879299a2d5f0613dafcb08bb8e.m4a",
+          "duration": 1.898,
+          "channels": 1,
+          "timeline": 0.013035,
+          "loadAndPlayMs": 89.4200000166893,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-bu.fe20bb2056aa9a73cf9cddd6e6dd0518.m4a",
+          "duration": 2.517,
+          "channels": 1,
+          "timeline": 0.011004,
+          "loadAndPlayMs": 75.93000000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-gu.ab383b94ce5541a52b98c5cc4a55dedf.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.010252,
+          "loadAndPlayMs": 90.35999995470047,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-hu.126c225e1828e5b03e66a5d76d085053.m4a",
+          "duration": 2.005,
+          "channels": 1,
+          "timeline": 0.017692,
+          "loadAndPlayMs": 75.4200000166893,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-ku.abae23b434bf282552f7a31853d4c466.m4a",
+          "duration": 2.474,
+          "channels": 1,
+          "timeline": 0.013804,
+          "loadAndPlayMs": 75.40500003099442,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-lu.7bff0f9317097d4065a08402d3d6f21f.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.010114,
+          "loadAndPlayMs": 75.71000003814697,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-mu.1017a9e76dfb1f636d7ba6928502c878.m4a",
+          "duration": 1.898,
+          "channels": 1,
+          "timeline": 0.017262,
+          "loadAndPlayMs": 76.61500000953674,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-ngu.fd2975a6bdbab230f1797b124861780a.m4a",
+          "duration": 1.962,
+          "channels": 1,
+          "timeline": 0.016978,
+          "loadAndPlayMs": 90.76999998092651,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-nu.a125fc48c7004a0a486cf9af8b90cd21.m4a",
+          "duration": 1.877,
+          "channels": 1,
+          "timeline": 0.015084,
+          "loadAndPlayMs": 75.80000001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-pu.9d3d8ef08f1fc2ce49481b047493dbd6.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.010573,
+          "loadAndPlayMs": 75.05500000715256,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-su.ce9bd724ecaafa525dbcdbaa17a06467.m4a",
+          "duration": 1.685,
+          "channels": 1,
+          "timeline": 0.016615,
+          "loadAndPlayMs": 75.875,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-tu.67604cacd824874abe757e5d9aff736a.m4a",
+          "duration": 1.92,
+          "channels": 1,
+          "timeline": 0.013706,
+          "loadAndPlayMs": 76.55000001192093,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-wu.7821c53335206c14532252fc8613a76c.m4a",
+          "duration": 1.77,
+          "channels": 1,
+          "timeline": 0.0099,
+          "loadAndPlayMs": 75.6599999666214,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-u-yu.0d9677d0246aa73c61f56a8f3a581802.m4a",
+          "duration": 1.984,
+          "channels": 1,
+          "timeline": 0.01945,
+          "loadAndPlayMs": 90.47999995946884,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-a.9220d41962d998aa3714d38c801c0c7a.m4a",
+          "duration": 2.666,
+          "channels": 1,
+          "timeline": 0.009906,
+          "loadAndPlayMs": 89.85999995470047,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-eoi.570ff96c40f8e8aeba61a39f8f76f6d8.m4a",
+          "duration": 3.797,
+          "channels": 1,
+          "timeline": 0.011868,
+          "loadAndPlayMs": 91.56499999761581,
+          "mime": "audio/mp4"
+        },
+        {
+          "url": "/assets/assets/audio/baya/baya-vowel-oou.855948b904c6694addde23056afce8f9.m4a",
+          "duration": 6.25,
+          "channels": 1,
+          "timeline": 0.013463,
+          "loadAndPlayMs": 91.1700000166893,
+          "mime": "audio/mp4"
+        }
+      ]
+    },
+    {
+      "test": "offline lesson control BA",
+      "status": "PASS",
+      "source": "http://127.0.0.1:5067/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a"
+    },
+    {
+      "test": "offline upper kudlit KE",
+      "status": "PASS",
+      "source": "http://127.0.0.1:5067/assets/assets/audio/baya/baya-e-ke.dba3599f04d2efc3ced72ada5dd6584e.m4a"
+    },
+    {
+      "test": "offline lower kudlit KU",
+      "status": "PASS",
+      "source": "http://127.0.0.1:5067/assets/assets/audio/baya/baya-u-ku.abae23b434bf282552f7a31853d4c466.m4a"
+    },
+    {
+      "test": "rapid repeated selection",
+      "status": "PASS",
+      "activePlayers": 1
+    },
+    {
+      "test": "keyboard playback offline",
+      "status": "PASS",
+      "source": "http://127.0.0.1:5067/assets/assets/audio/baya/baya-vowel-a.9220d41962d998aa3714d38c801c0c7a.m4a"
+    },
+    {
+      "test": "offline app reload and replay",
+      "status": "PASS",
+      "online": false
+    },
+    {
+      "test": "offline valid playback network independence",
+      "status": "PASS",
+      "blockedServerRequests": [
+        "/sw.js",
+        "/sw.js",
+        "/sw.js",
+        "/sw.js",
+        "/sw.js"
+      ]
+    },
+    {
+      "test": "missing offline recording recoverable error",
+      "status": "PASS"
+    },
+    {
+      "test": "corrupt recording recoverable error",
+      "status": "PASS"
+    },
+    {
+      "test": "recording retry after restoration",
+      "status": "PASS"
+    },
+    {
+      "test": "Tagalog labels and offline playback",
+      "status": "PASS",
+      "label": "Pakinggan si BAYA sa pagbigkas ng E / I",
+      "source": "http://127.0.0.1:5067/assets/assets/audio/baya/baya-vowel-eoi.570ff96c40f8e8aeba61a39f8f76f6d8.m4a"
+    },
+    {
+      "test": "cache integrity",
+      "status": "PASS",
+      "entries": 255
+    }
+  ],
+  "cacheBytes": 98390699,
+  "audioBytes": 1534044,
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Edg/157.0.4341.60",
+    "revision": "@fbcb2989a6c61b72a4919fe1028e58e70131cd46",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "jsVersion": "15.7.11.7"
+  }
+}

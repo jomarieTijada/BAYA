@@ -1,0 +1,1 @@
+after-wasm 0 {"usable":2758,"ready":5347,"cache":88295561,"failures":[]}

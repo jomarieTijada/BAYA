@@ -1,0 +1,72 @@
+﻿original,optimized,intended,duration,setting,mapping_confidence,reviewer_status,notes
+a/Ba.m4a,apps/mobile/assets/audio/baya/baya-a-ba.m4a,Ba,2.837,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/DaRa.m4a,apps/mobile/assets/audio/baya/baya-a-dara.m4a,Da / Ra,4.181,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/Ga.m4a,apps/mobile/assets/audio/baya/baya-a-ga.m4a,Ga,2.048,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/Ha.m4a,apps/mobile/assets/audio/baya/baya-a-ha.m4a,Ha,1.962,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Ka.m4a,apps/mobile/assets/audio/baya/baya-a-ka.m4a,Ka,2.517,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/La.m4a,apps/mobile/assets/audio/baya/baya-a-la.m4a,La,1.685,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Ma.m4a,apps/mobile/assets/audio/baya/baya-a-ma.m4a,Ma,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Na.m4a,apps/mobile/assets/audio/baya/baya-a-na.m4a,Na,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/Nga.m4a,apps/mobile/assets/audio/baya/baya-a-nga.m4a,Nga,2.24,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/Pa.m4a,apps/mobile/assets/audio/baya/baya-a-pa.m4a,Pa,1.728,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Sa.m4a,apps/mobile/assets/audio/baya/baya-a-sa.m4a,Sa,1.77,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Ta.m4a,apps/mobile/assets/audio/baya/baya-a-ta.m4a,Ta,1.941,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+a/Wa.m4a,apps/mobile/assets/audio/baya/baya-a-wa.m4a,Wa,1.813,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+a/Ya.m4a,apps/mobile/assets/audio/baya/baya-a-ya.m4a,Ya,1.856,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+e/Be.m4a,apps/mobile/assets/audio/baya/baya-e-be.m4a,Be,3.072,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/DeRe.m4a,apps/mobile/assets/audio/baya/baya-e-dere.m4a,De / Re,4.48,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Ge.m4a,apps/mobile/assets/audio/baya/baya-e-ge.m4a,Ge,2.517,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/He.m4a,apps/mobile/assets/audio/baya/baya-e-he.m4a,He,2.752,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Ke.m4a,apps/mobile/assets/audio/baya/baya-e-ke.m4a,Ke,4.096,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Le.m4a,apps/mobile/assets/audio/baya/baya-e-le.m4a,Le,3.008,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Me.m4a,apps/mobile/assets/audio/baya/baya-e-me.m4a,Me,3.264,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Ne.m4a,apps/mobile/assets/audio/baya/baya-e-ne.m4a,Ne,3.498,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Nge.m4a,apps/mobile/assets/audio/baya/baya-e-nge.m4a,Nge,2.944,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Pe.m4a,apps/mobile/assets/audio/baya/baya-e-pe.m4a,Pe,3.456,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Se.m4a,apps/mobile/assets/audio/baya/baya-e-se.m4a,Se,2.944,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Te.m4a,apps/mobile/assets/audio/baya/baya-e-te.m4a,Te,3.008,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/We.m4a,apps/mobile/assets/audio/baya/baya-e-we.m4a,We,2.474,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+e/Ye.m4a,apps/mobile/assets/audio/baya/baya-e-ye.m4a,Ye,3.541,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Bi.m4a,apps/mobile/assets/audio/baya/baya-i-bi.m4a,Bi,2.88,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/DiRi.m4a,apps/mobile/assets/audio/baya/baya-i-diri.m4a,Di / Ri,4.138,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Gi.m4a,apps/mobile/assets/audio/baya/baya-i-gi.m4a,Gi,2.645,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Hi.m4a,apps/mobile/assets/audio/baya/baya-i-hi.m4a,Hi,2.602,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Ki.m4a,apps/mobile/assets/audio/baya/baya-i-ki.m4a,Ki,3.029,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Li.m4a,apps/mobile/assets/audio/baya/baya-i-li.m4a,Li,2.432,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Mi.m4a,apps/mobile/assets/audio/baya/baya-i-mi.m4a,Mi,2.368,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Ngi.m4a,apps/mobile/assets/audio/baya/baya-i-ngi.m4a,Ngi,2.261,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Ni.m4a,apps/mobile/assets/audio/baya/baya-i-ni.m4a,Ni,1.984,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+i/Pi.m4a,apps/mobile/assets/audio/baya/baya-i-pi.m4a,Pi,2.048,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+i/Si.m4a,apps/mobile/assets/audio/baya/baya-i-si.m4a,Si,2.005,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+i/Ti.m4a,apps/mobile/assets/audio/baya/baya-i-ti.m4a,Ti,2.197,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+i/Wi.m4a,apps/mobile/assets/audio/baya/baya-i-wi.m4a,Wi,2.24,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+i/Yi.m4a,apps/mobile/assets/audio/baya/baya-i-yi.m4a,Yi,2.645,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Bo.m4a,apps/mobile/assets/audio/baya/baya-o-bo.m4a,Bo,2.901,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Go.m4a,apps/mobile/assets/audio/baya/baya-o-go.m4a,Go,2.325,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Ho.m4a,apps/mobile/assets/audio/baya/baya-o-ho.m4a,Ho,2.282,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Ko.m4a,apps/mobile/assets/audio/baya/baya-o-ko.m4a,Ko,2.517,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Lo.m4a,apps/mobile/assets/audio/baya/baya-o-lo.m4a,Lo,2.346,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Mo.m4a,apps/mobile/assets/audio/baya/baya-o-mo.m4a,Mo,1.856,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+o/Ngo.m4a,apps/mobile/assets/audio/baya/baya-o-ngo.m4a,Ngo,2.09,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/No.m4a,apps/mobile/assets/audio/baya/baya-o-no.m4a,No,2.09,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/Po.m4a,apps/mobile/assets/audio/baya/baya-o-po.m4a,Po,1.962,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+o/So.m4a,apps/mobile/assets/audio/baya/baya-o-so.m4a,So,1.941,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+o/To.m4a,apps/mobile/assets/audio/baya/baya-o-to.m4a,To,2.005,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+o/Wo.m4a,apps/mobile/assets/audio/baya/baya-o-wo.m4a,Wo,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+o/Yo.m4a,apps/mobile/assets/audio/baya/baya-o-yo.m4a,Yo,1.898,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+u/Bu.m4a,apps/mobile/assets/audio/baya/baya-u-bu.m4a,Bu,2.517,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Gu.m4a,apps/mobile/assets/audio/baya/baya-u-gu.m4a,Gu,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Hu.m4a,apps/mobile/assets/audio/baya/baya-u-hu.m4a,Hu,2.005,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Ku.m4a,apps/mobile/assets/audio/baya/baya-u-ku.m4a,Ku,2.474,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Lu.m4a,apps/mobile/assets/audio/baya/baya-u-lu.m4a,Lu,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Mu.m4a,apps/mobile/assets/audio/baya/baya-u-mu.m4a,Mu,1.898,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+u/Ngu.m4a,apps/mobile/assets/audio/baya/baya-u-ngu.m4a,Ngu,1.962,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Nu.m4a,apps/mobile/assets/audio/baya/baya-u-nu.m4a,Nu,1.877,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Pu.m4a,apps/mobile/assets/audio/baya/baya-u-pu.m4a,Pu,1.77,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Su.m4a,apps/mobile/assets/audio/baya/baya-u-su.m4a,Su,1.685,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+u/Tu.m4a,apps/mobile/assets/audio/baya/baya-u-tu.m4a,Tu,1.92,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+u/Wu.m4a,apps/mobile/assets/audio/baya/baya-u-wu.m4a,Wu,1.77,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+u/Yu.m4a,apps/mobile/assets/audio/baya/baya-u-yu.m4a,Yu,1.984,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,
+Vowel/a.m4a,apps/mobile/assets/audio/baya/baya-vowel-a.m4a,A,2.666,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+Vowel/EoI.m4a,apps/mobile/assets/audio/baya/baya-vowel-eoi.m4a,E / I,3.797,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained
+Vowel/OoU.m4a,apps/mobile/assets/audio/baya/baya-vowel-oou.m4a,O / U,6.25,aac64-mono-48k-peak-limited-gain-v2-no-trim,VERIFIED,PENDING,long silence/pause; boundaries retained

@@ -1,0 +1,76 @@
+asset,output,original_bytes,optimized_bytes,saved_bytes,validation
+apps/mobile/assets/branding/baya/expressions/wave/frame-000.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-000.webp,338960,218362,120598,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-001.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-001.webp,338441,219352,119089,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-002.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-002.webp,338713,219424,119289,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-003.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-003.webp,337655,219556,118099,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-004.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-004.webp,337969,219838,118131,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-005.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-005.webp,343495,220670,122825,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-006.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-006.webp,341604,221986,119618,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-007.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-007.webp,343546,223294,120252,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-008.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-008.webp,345265,226102,119163,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-009.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-009.webp,344307,225848,118459,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-010.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-010.webp,344585,223868,120717,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-011.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-011.webp,341736,222032,119704,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-012.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-012.webp,342774,222520,120254,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-013.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-013.webp,343967,224686,119281,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-014.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-014.webp,343845,222530,121315,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-015.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-015.webp,342845,224450,118395,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-016.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-016.webp,340433,219138,121295,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-017.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-017.webp,333737,214854,118883,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-018.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-018.webp,334820,214626,120194,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-019.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-019.webp,330313,213634,116679,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-020.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-020.webp,337756,220530,117226,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-021.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-021.webp,338710,219260,119450,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-022.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-022.webp,339108,219124,119984,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-023.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-023.webp,339597,220100,119497,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/expressions/wave/frame-024.png,apps/mobile/assets/branding/baya-web/expressions/wave/frame-024.webp,338782,216806,121976,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-000.png,apps/mobile/assets/branding/baya-web/idle/frame-000.webp,338033,218958,119075,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-001.png,apps/mobile/assets/branding/baya-web/idle/frame-001.webp,338213,219180,119033,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-002.png,apps/mobile/assets/branding/baya-web/idle/frame-002.webp,338164,219146,119018,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-003.png,apps/mobile/assets/branding/baya-web/idle/frame-003.webp,338219,219540,118679,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-004.png,apps/mobile/assets/branding/baya-web/idle/frame-004.webp,338229,219168,119061,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-005.png,apps/mobile/assets/branding/baya-web/idle/frame-005.webp,339011,219158,119853,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-006.png,apps/mobile/assets/branding/baya-web/idle/frame-006.webp,339234,219694,119540,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-007.png,apps/mobile/assets/branding/baya-web/idle/frame-007.webp,339704,220346,119358,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-008.png,apps/mobile/assets/branding/baya-web/idle/frame-008.webp,340070,219904,120166,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-009.png,apps/mobile/assets/branding/baya-web/idle/frame-009.webp,336986,216374,120612,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-010.png,apps/mobile/assets/branding/baya-web/idle/frame-010.webp,328748,210880,117868,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-011.png,apps/mobile/assets/branding/baya-web/idle/frame-011.webp,328167,210292,117875,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-012.png,apps/mobile/assets/branding/baya-web/idle/frame-012.webp,328837,209886,118951,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-013.png,apps/mobile/assets/branding/baya-web/idle/frame-013.webp,331529,212412,119117,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-014.png,apps/mobile/assets/branding/baya-web/idle/frame-014.webp,338767,215970,122797,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-015.png,apps/mobile/assets/branding/baya-web/idle/frame-015.webp,339855,218300,121555,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-016.png,apps/mobile/assets/branding/baya-web/idle/frame-016.webp,339228,219184,120044,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-017.png,apps/mobile/assets/branding/baya-web/idle/frame-017.webp,338486,219096,119390,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-018.png,apps/mobile/assets/branding/baya-web/idle/frame-018.webp,338206,218808,119398,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-019.png,apps/mobile/assets/branding/baya-web/idle/frame-019.webp,338591,218864,119727,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-020.png,apps/mobile/assets/branding/baya-web/idle/frame-020.webp,338293,218208,120085,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-021.png,apps/mobile/assets/branding/baya-web/idle/frame-021.webp,338126,218344,119782,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-022.png,apps/mobile/assets/branding/baya-web/idle/frame-022.webp,338396,216640,121756,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-023.png,apps/mobile/assets/branding/baya-web/idle/frame-023.webp,338997,219204,119793,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+apps/mobile/assets/branding/baya/idle/frame-024.png,apps/mobile/assets/branding/baya-web/idle/frame-024.webp,338384,219146,119238,Exact decoded RGBA and dimensions; browser offline decode; SHA-256 gate
+assets/fonts/AntDesign.3f78af31cca60105799838a1a7a59fbd.ttf,not exported,130484,0,130484,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Entypo.31b5ffea3daddc69dd01a1f3d6cf63c5.ttf,not exported,66200,0,66200,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/EvilIcons.140c53a7643ea949007aa9a282153849.ttf,not exported,13456,0,13456,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Feather.ca4b48e04dc1ce10bfbddb262c8b835f.ttf,not exported,55596,0,55596,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome.b06871f281fee6b241d60582ae9369b9.ttf,not exported,165548,0,165548,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome5_Brands.3b89dd103490708d19a95adcae52210e.ttf,not exported,134040,0,134040,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome5_Regular.1f77739ca9ff2188b539c36f30ffa2be.ttf,not exported,33736,0,33736,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome5_Solid.605ed7926cf39a2ad5ec2d1f9d391d3d.ttf,not exported,202744,0,202744,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome6_Brands.56c8d80832e37783f12c05db7c8849e2.ttf,not exported,209376,0,209376,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome6_Regular.370dd5af19f8364907b6e2c41f45dbbf.ttf,not exported,67976,0,67976,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/FontAwesome6_Solid.adec7d6f310bc577f05e8fe06a5daccf.ttf,not exported,423676,0,423676,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Fontisto.b49ae8ab2dbccb02c4d11caaacf09eab.ttf,not exported,313528,0,313528,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Foundation.e20945d7c929279ef7a6f1db184a4470.ttf,not exported,56976,0,56976,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf,not exported,1307660,0,1307660,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/MaterialIcons.4e85bc9ebe07e0340c9c4fc2f6c38908.ttf,not exported,356840,0,356840,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Octicons.871378c6eab492a3e689a9385dc45a12.ttf,not exported,69436,0,69436,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/SimpleLineIcons.d2285965fe34b05465047401b8595dd0.ttf,not exported,54056,0,54056,Unreachable after direct Ionicons import; export validation + browser storybook
+assets/fonts/Zocial.1681f34aaca71b8dfb70756bca331eb2.ttf,not exported,25788,0,25788,Unreachable after direct Ionicons import; export validation + browser storybook
+CATEGORY TOTAL: audio,see AFTER inventory,1534044,1534044,0,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: image,see AFTER inventory,4645239,4645239,0,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: javascript,see AFTER inventory,3063201,2634431,428770,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: litert-runtime,see AFTER inventory,22638204,22638204,0,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: model,see AFTER inventory,44928344,44928344,0,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: other,see AFTER inventory,641726,641726,0,Disjoint category total; not an additional per-file saving
+CATEGORY TOTAL: video,see AFTER inventory,23095890,23095890,0,Disjoint category total; not an additional per-file saving

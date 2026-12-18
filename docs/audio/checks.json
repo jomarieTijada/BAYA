@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Taipei",
+  "commands": [
+    {
+      "command": "npx tsc --noEmit -p apps/mobile/tsconfig.json",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run lint --workspace mobile",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run export:web --workspace mobile",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test --workspace mobile -- --runInBand --forceExit",
+      "exit_code": 0,
+      "suites_passed": 80,
+      "tests_passed": 830,
+      "note": "Existing act warnings/open handles; forceExit used."
+    },
+    {
+      "command": "python scripts/audio/process_audio.py verify",
+      "exit_code": 0,
+      "unchanged_originals": 87,
+      "verified_outputs": 69
+    },
+    {
+      "command": "node apps/mobile/scripts/generate-pwa-service-worker.mjs --check",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/audio/browser_verify.mjs chrome",
+      "exit_code": 0,
+      "tests_passed": 16
+    },
+    {
+      "command": "node scripts/audio/browser_verify.mjs edge",
+      "exit_code": 0,
+      "tests_passed": 16
+    }
+  ],
+  "tools": {
+    "python": "3.12.10",
+    "PyAV": "19.0.2",
+    "numpy": "2.5.1",
+    "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers"
+  },
+  "platforms": {
+    "desktop_chrome": "PASS",
+    "desktop_edge": "PASS",
+    "android_chrome": "UNVERIFIED \u2014 no connected device",
+    "installed_android_pwa": "UNVERIFIED",
+    "safari_ios": "UNVERIFIED",
+    "native_android_ios": "UNVERIFIED",
+    "human_listening": "PENDING"
+  }
+}

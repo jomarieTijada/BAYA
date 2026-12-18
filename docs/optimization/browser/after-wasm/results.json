@@ -1,0 +1,1873 @@
+[
+  {
+    "run": 0,
+    "physical": false,
+    "transport": "localhost HTTP gzip level 6, no bandwidth throttling; timings are not field performance",
+    "failures": [],
+    "usableInterfaceMs": 2758,
+    "pageTransferAtUsableBytes": 703706,
+    "pageRequestsAtUsable": 5,
+    "offlineReadyMs": 5347,
+    "ready": {
+      "ready": true,
+      "version": "baya-pwa-151c96663f875b84",
+      "missing": []
+    },
+    "cache": {
+      "name": "baya-pwa-151c96663f875b84",
+      "bytes": 88295561,
+      "count": 237,
+      "urls": [
+        "/manifest.json",
+        "/",
+        "/favicon.ico",
+        "/icon-192.png",
+        "/icon-512.png",
+        "/models/baya/resnet18-v1/labels.json",
+        "/models/baya/resnet18-v1/preprocessing.json",
+        "/litert/2.6.0/litert_wasm_internal.js",
+        "/litert/2.6.0/litert_wasm_compat_internal.js",
+        "/litert/2.6.0/litert_wasm_internal.wasm",
+        "/models/baya/resnet18-v1/BAYA_ResNet18_spatial.tflite",
+        "/_expo/static/js/web/entry-7f740ee89eb2768c9f3d6512ba8f9ff4.js",
+        "/_expo/static/js/web/worker-c76df59f3d343cef23683a2bb1ca3d72.js",
+        "/litert/2.6.0/litert_wasm_compat_internal.wasm",
+        "/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a",
+        "/assets/assets/audio/baya/baya-a-dara.6cfec1708504f24da4215f6107a816f4.m4a",
+        "/assets/assets/audio/baya/baya-a-ga.2f59bd3488ac4e404bca33d1f1bea4f9.m4a",
+        "/assets/assets/audio/baya/baya-a-ha.d9703d5a03cfbdfe48e51626567321cc.m4a",
+        "/assets/assets/audio/baya/baya-a-ka.614c93d58b304852780e53edd1089af9.m4a",
+        "/assets/assets/audio/baya/baya-a-la.15041118c559d7ae9c8189643bfe0970.m4a",
+        "/assets/assets/audio/baya/baya-a-ma.9eba47e179e8c4f98b2776956e62a5c9.m4a",
+        "/assets/assets/audio/baya/baya-a-na.2ac435d43d4fb6903407f22288e2ed13.m4a",
+        "/assets/assets/audio/baya/baya-a-nga.3a798532804343e3542ee2f40c63432f.m4a",
+        "/assets/assets/audio/baya/baya-a-pa.b8063458b3c8420da6ae70f4277f6247.m4a",
+        "/assets/assets/audio/baya/baya-a-sa.127f733d364b0cf5adc2bbd5a372203a.m4a",
+        "/assets/assets/audio/baya/baya-a-ta.131c7dc1fd13d0fadd356bfd5bd29f73.m4a",
+        "/assets/assets/audio/baya/baya-a-wa.114f5e5625aad49a58c69ae3b08b4996.m4a",
+        "/assets/assets/audio/baya/baya-a-ya.3e1257bb9c97241a4b81cd0ae169e178.m4a",
+        "/assets/assets/audio/baya/baya-e-be.61579fe343f3edc7b01e031b9f219df5.m4a",
+        "/assets/assets/audio/baya/baya-e-ge.d90269852fcce80b2661fc0f5e183539.m4a",
+        "/assets/assets/audio/baya/baya-e-he.be9bd127d3d7ad0daa0ef11ef17c219d.m4a",
+        "/assets/assets/audio/baya/baya-e-ke.dba3599f04d2efc3ced72ada5dd6584e.m4a",
+        "/assets/assets/audio/baya/baya-e-le.3ae8a766cc2aebc749c42f1d5e90b88e.m4a",
+        "/assets/assets/audio/baya/baya-e-me.0ee72001e032813c9c6cb33a4160390a.m4a",
+        "/assets/assets/audio/baya/baya-e-ne.ab0bc5ac12d534959f559f1bd53364db.m4a",
+        "/assets/assets/audio/baya/baya-e-nge.8f1653738f247a9ed75c6cce1c253083.m4a",
+        "/assets/assets/audio/baya/baya-e-pe.077089466c2890214c66f35b12c25f42.m4a",
+        "/assets/assets/audio/baya/baya-e-se.4c2c035b2f56d77005244a8f52d7307b.m4a",
+        "/assets/assets/audio/baya/baya-e-te.20dcc57d0777b81938f71172df0c645f.m4a",
+        "/assets/assets/audio/baya/baya-e-we.addc90664c23f8e61be529e4b293db09.m4a",
+        "/assets/assets/audio/baya/baya-e-ye.1c118b3c6dbe23ee480df2601452a4cd.m4a",
+        "/assets/assets/audio/baya/baya-i-bi.dcf6af9bd8c2ed52d994b78ffb5c4095.m4a",
+        "/assets/assets/audio/baya/baya-i-gi.4c8680997ed2c4e7e5ee1d7b71dd375d.m4a",
+        "/assets/assets/audio/baya/baya-i-hi.f4053420b9254c7da2808d438621c709.m4a",
+        "/assets/assets/audio/baya/baya-i-ki.69931060a93348f609f7fe4650d457ca.m4a",
+        "/assets/assets/audio/baya/baya-i-li.5fe60919bc12d750ea2b146ca5a99c12.m4a",
+        "/assets/assets/audio/baya/baya-i-mi.4c66eef87628506c8dd9826147205d84.m4a",
+        "/assets/assets/audio/baya/baya-i-ngi.9711cc57e8a9f3bd1a2f0a4665245801.m4a",
+        "/assets/assets/audio/baya/baya-i-ni.21d0aca76cb26ac74ecdfe40e560d6c9.m4a",
+        "/assets/assets/audio/baya/baya-i-pi.adad31c4aca9c7c296f04afb00ca5686.m4a",
+        "/assets/assets/audio/baya/baya-i-si.7c93a8393109b01e8f86348fd6fb4439.m4a",
+        "/assets/assets/audio/baya/baya-i-ti.b2b80c580c82752e34fc73947ad5c264.m4a",
+        "/assets/assets/audio/baya/baya-i-wi.574b2997c61d1477ab578e8db45fc6b9.m4a",
+        "/assets/assets/audio/baya/baya-i-yi.611e4132dfadaecd84bb2bdc6942632c.m4a",
+        "/assets/assets/audio/baya/baya-o-bo.81d05bccb2d0d70e2090cd7505c76639.m4a",
+        "/assets/assets/audio/baya/baya-o-go.5b8922fd1fed5b50a541a72938913879.m4a",
+        "/assets/assets/audio/baya/baya-o-ho.df0847063fb714fc6c9f767fee420dff.m4a",
+        "/assets/assets/audio/baya/baya-o-ko.35042c8ad05de834334ce8600fa57309.m4a",
+        "/assets/assets/audio/baya/baya-o-lo.1037641fb6d90310e34480822bd8838f.m4a",
+        "/assets/assets/audio/baya/baya-o-mo.a445acd7d9799617432062e7d969d3e0.m4a",
+        "/assets/assets/audio/baya/baya-o-ngo.3b30317f5d4946fbb3a362e41f89e167.m4a",
+        "/assets/assets/audio/baya/baya-o-no.bc770c04323f05d0fef2ce44e134a809.m4a",
+        "/assets/assets/audio/baya/baya-o-po.05f1eb2c4d7e221c4c8bbefa2f8bd37f.m4a",
+        "/assets/assets/audio/baya/baya-o-so.10ea185cb7a46baabfc26dd39cb0fd0b.m4a",
+        "/assets/assets/audio/baya/baya-o-to.1d66e4cad95b9938e00c2db1aac3c64d.m4a",
+        "/assets/assets/audio/baya/baya-o-wo.3aab0601641d90d140c76cea539dab66.m4a",
+        "/assets/assets/audio/baya/baya-o-yo.6bafd9879299a2d5f0613dafcb08bb8e.m4a",
+        "/assets/assets/audio/baya/baya-u-bu.fe20bb2056aa9a73cf9cddd6e6dd0518.m4a",
+        "/assets/assets/audio/baya/baya-u-gu.ab383b94ce5541a52b98c5cc4a55dedf.m4a",
+        "/assets/assets/audio/baya/baya-u-hu.126c225e1828e5b03e66a5d76d085053.m4a",
+        "/assets/assets/audio/baya/baya-u-ku.abae23b434bf282552f7a31853d4c466.m4a",
+        "/assets/assets/audio/baya/baya-u-lu.7bff0f9317097d4065a08402d3d6f21f.m4a",
+        "/assets/assets/audio/baya/baya-u-mu.1017a9e76dfb1f636d7ba6928502c878.m4a",
+        "/assets/assets/audio/baya/baya-u-ngu.fd2975a6bdbab230f1797b124861780a.m4a",
+        "/assets/assets/audio/baya/baya-u-nu.a125fc48c7004a0a486cf9af8b90cd21.m4a",
+        "/assets/assets/audio/baya/baya-u-pu.9d3d8ef08f1fc2ce49481b047493dbd6.m4a",
+        "/assets/assets/audio/baya/baya-u-su.ce9bd724ecaafa525dbcdbaa17a06467.m4a",
+        "/assets/assets/audio/baya/baya-u-tu.67604cacd824874abe757e5d9aff736a.m4a",
+        "/assets/assets/audio/baya/baya-u-wu.7821c53335206c14532252fc8613a76c.m4a",
+        "/assets/assets/audio/baya/baya-u-yu.0d9677d0246aa73c61f56a8f3a581802.m4a",
+        "/assets/assets/audio/baya/baya-vowel-a.9220d41962d998aa3714d38c801c0c7a.m4a",
+        "/assets/assets/audio/baya/baya-vowel-eoi.570ff96c40f8e8aeba61a39f8f76f6d8.m4a",
+        "/assets/assets/audio/baya/baya-vowel-oou.855948b904c6694addde23056afce8f9.m4a",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-000.940d25486738d4581272d35462b80c2f.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-001.94d5f47882172b3f463e0bb306f4bd58.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-002.f524abe786dee90b592804064fc96a4e.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-003.c38eb66287188a0339866f5a3d343ad6.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-004.7199f45d586d83d323dc04a6fd12240e.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-005.07dabfffd2976041484fa975c6286f67.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-006.dd8486dd10fca8a59da2eb165b2e28b1.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-007.a445caf733c6c66be03b9635438f4ec2.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-008.1bbc1474d2cd0f4a726943f3fed7ad58.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-009.00204f7535c06b317f9cc22921e9d6b6.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-010.4b7d120b7f8e2d754a0403ca8c2e30e2.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-011.01534a57a9524645777b09b0ad8ebfdf.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-012.dae81aa9f70afd9e1719fe46561d72e0.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-013.536f54e5681fce16190309b6a57affb4.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-014.e1e56b32fc8023a96b4fd95868e75779.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-015.ed4903d4356193bb838db3ae4852892d.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-016.bf120e4bd7ea275c63b6bfc9c39bc667.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-017.2d3548bd6bb88ef74333fbcccc7ccb93.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-018.758f4bc63a7ec8abdbd39ad50bcad0cd.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-019.55f91993fb8bebb35f9a0f8501748b32.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-020.1b703395acb4e269b9a589c1f00fd185.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-021.e58fa24bd71f87398980efed87855561.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-022.aab78686d73271753dfe77c70abd2249.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-023.90e596c1e2f86ce41f51eac69c08e1b6.webp",
+        "/assets/assets/branding/baya-web/expressions/wave/frame-024.bb36884bb50e8954a1d08f6c2436af32.webp",
+        "/assets/assets/branding/baya-web/idle/frame-000.4d810fa72252c97c186d70ce8cabf70f.webp",
+        "/assets/assets/branding/baya-web/idle/frame-001.23badc682242ac56f844ebb43a864083.webp",
+        "/assets/assets/branding/baya-web/idle/frame-002.635db16295db319baab63b48bd8a1317.webp",
+        "/assets/assets/branding/baya-web/idle/frame-003.428449fedd4165a0958c4a6f33584413.webp",
+        "/assets/assets/branding/baya-web/idle/frame-004.a490b222c5a9bc4b7c42e1be97c63b91.webp",
+        "/assets/assets/branding/baya-web/idle/frame-005.19de2d6d90cb9bc5843bdfe5acc22a97.webp",
+        "/assets/assets/branding/baya-web/idle/frame-006.62324cc94c04731730d33a89c7e5dd47.webp",
+        "/assets/assets/branding/baya-web/idle/frame-007.b15a70de47c0519ba11da78e0ef53925.webp",
+        "/assets/assets/branding/baya-web/idle/frame-008.d962db28c9e65722d4365493d18fd4b8.webp",
+        "/assets/assets/branding/baya-web/idle/frame-009.dfac3fa8ff636cfc48368fdbcde67e07.webp",
+        "/assets/assets/branding/baya-web/idle/frame-010.4c42d26c1bf3433921df67a6ce1e3318.webp",
+        "/assets/assets/branding/baya-web/idle/frame-011.74fe9f1ec77cbb28a07c0238161488b0.webp",
+        "/assets/assets/branding/baya-web/idle/frame-012.42823c02fb13484edba104c93aa49ec7.webp",
+        "/assets/assets/branding/baya-web/idle/frame-013.a04398ad62e5861fda3082ac83c0473e.webp",
+        "/assets/assets/branding/baya-web/idle/frame-014.673c697abee2dd94c4c45ce7fbbd88a3.webp",
+        "/assets/assets/branding/baya-web/idle/frame-015.952c4dc9721cb73ccb3e5f8a26cd08c7.webp",
+        "/assets/assets/branding/baya-web/idle/frame-016.18f2d3fce66f090a175b5ea9849513f3.webp",
+        "/assets/assets/branding/baya-web/idle/frame-017.25cc97c23215807726d976c54c5b2672.webp",
+        "/assets/assets/branding/baya-web/idle/frame-018.b2a09acb82b32c6d7eb498c673dc624b.webp",
+        "/assets/assets/branding/baya-web/idle/frame-019.71a45444fba3554d7cc67bf8c678c339.webp",
+        "/assets/assets/branding/baya-web/idle/frame-020.560bb635fe292265d6785b7b2034933b.webp",
+        "/assets/assets/branding/baya-web/idle/frame-021.1529c045e16434b302a936fcf981d1d6.webp",
+        "/assets/assets/branding/baya-web/idle/frame-022.56c9f164ace198be945d4b7f00d0eb99.webp",
+        "/assets/assets/branding/baya-web/idle/frame-023.13614f45264fd32828478f7a9fdc6db4.webp",
+        "/assets/assets/branding/baya-web/idle/frame-024.ad6db94b2a4865007478425678f4cbd4.webp",
+        "/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+        "/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+        "/assets/assets/illustrations/baybayin/gavino/da_ra.2d9cbe18de7d4828e5da6059edc16a62.png",
+        "/assets/assets/illustrations/baybayin/gavino/e_i.f0c11680592d0734a699bf47729123f7.png",
+        "/assets/assets/illustrations/baybayin/gavino/ga.d051382c72ca010e71e9c5b6efe83520.png",
+        "/assets/assets/illustrations/baybayin/gavino/ha.051c26c3a521585f53f96f5105054f75.png",
+        "/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+        "/assets/assets/illustrations/baybayin/gavino/la.76730f764d74db594ae8f5838e2c7fcf.png",
+        "/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+        "/assets/assets/illustrations/baybayin/gavino/na.683df3d54cc852f42d48bc2a1ba1075d.png",
+        "/assets/assets/illustrations/baybayin/gavino/nga.c2464b90a90f643af7ea4cf36da4a7fc.png",
+        "/assets/assets/illustrations/baybayin/gavino/o_u.5fb4a1db3b8def1756dfb9b7100b5f6b.png",
+        "/assets/assets/illustrations/baybayin/gavino/pa.8863a4777b1707c9763bec5c29a97587.png",
+        "/assets/assets/illustrations/baybayin/gavino/sa.084f3700d6e2aff288c0618c397357f8.png",
+        "/assets/assets/illustrations/baybayin/gavino/ta.0cb7fdeef515b127bfd96e4374d77a5b.png",
+        "/assets/assets/illustrations/baybayin/gavino/wa.c39b34b86ce7d737dddb85924da62336.png",
+        "/assets/assets/illustrations/baybayin/gavino/ya.2abb3c35620a46637703f3b6fb87ae1d.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/a.7b77735d4a1e441cb91da63493563adb.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/b.29bef31492ea4e85e98f5439981950de.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/d.c5dbe20ae5848fa4427235610b75c761.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/da_ra.f2eb76bba7a118a7ae9096ec92e3699b.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/de_di.0da23c0795bdf48e35ea964c89574303.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/do_du.a21f923cd487077b7b090539813618fb.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/e_i.834169bf1a92e7666fa1d84bd7ccb01e.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/g.690f88f8ea4af5828e9a74d9d3571774.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ga.7d2fe9258b1cc74f1b50944b9f291f7a.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ge_gi.bb6f4234fa6f809790e6e32f2ea315b0.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/go_gu.440bf2d7bd51edbeccd05e955a710af8.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/h.3aea813184badb72634d6ce2b4f95064.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ha.b07d49410f31cab56d8747559b157df1.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/he_hi.6052aa1024acae71f7cb8f455e4d4c80.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ho_hu.600997ceb9d11fa547c7e3aef51981a3.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/k.2fe850447a7e09fc564d8aabe1b307d6.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ka.2666d09920feb14d25d7107cceacfa59.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ke_ki.a503c2e3cf73fe9f240ff2b18c710715.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ko_ku.3ef3beee1d7414e0fd2ec613f9206197.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/l.528d595b8ad71b1874ab1e395f1ea72b.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/la.9e20e9b280096cc8537847dfd40c8755.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/le_li.6e68d527a80f8ea639748d5b3dd091eb.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/lo_lu.b87797fe485884d600bbbe2657f31baa.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/m.d93017015810478bbc36aed84324eb28.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ma.bdb2c8302d1cbbc7e2faadb9e9ee0e1e.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/me_mi.9ca7e29d41afda14c8aebc2e59c2aa35.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/mo_mu.b4b2214702d7ed906c60eee61d1199e6.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/n.e4f613cb8a1a2b5f124f3da47852f799.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/na.35a0f971aef8ee581f087abb964589c8.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ne_ni.da724c90b91488e233cf5324754eb5b5.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ng.4ddcdce77fbfb44cc02fa0421034dd59.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/nga.e59edf41487193214f23e704cb171a30.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/nge_ngi.6d61118c2c58fc842bad50ea0c82bb56.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ngo_ngu.7a3a4f8e36d2414f0b7c5f4c4a7825ee.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/no_nu.6a4b55cb2201523dc3191eee747bda3b.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/o_u.1752be5b70427390c0004b39c1545e1a.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/p.bcf4455410a059a73c3d3c568ef1fdf3.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/pa.b487a555d9730be2a6157967e8148044.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/pe_pi.e9745bdf2c89904091ca921eace04c40.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/po_pu.f6cbe73374e0762c4f48b8d1dfff1aa6.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/r.774f2913498bd82f2da790b2ac789b69.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ra.04b4142e8114930a12b032d1148bb333.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/re_ri.4b37eba749dafcbfdd3b6639ae8155f3.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ro_ru.9603a24cc37843308585a42dbd8d2aaa.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/s.b3d1806ac8e31eda186d4f34ee547f22.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/sa.8bd3222101846863868b80c05635738a.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/se_si.39e674184966ba4ddf0ef33d094e60f5.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/so_su.82c5feee388caae46240367e0b9f2ee5.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/t.6c98d57100666fd8ccb0b3f3c2c3504c.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ta.a09460e0805c25e763aa5188ef5ea8b5.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/te_ti.fb0b156756e78b8422502dbcc69bc04c.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/to_tu.6af1d74b4a3790a3cdd951c2fbf61d93.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/w.dd9e6ae85c42a5a49ce68427eda52472.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/wa.45e4d09237142143d96c01b8cab50fe1.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/we_wi.c7b4feaf5fee97d098ffc1c4927121bf.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/wo_wu.febed9a066d618c6ffd1b18228581d24.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/y.d4cafdfb23f7d52143062da0bde179c2.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ya.b7d438153bae8d76f802f730b67f775a.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/ye_yi.9e7ebfac857c26db64e3ea80fd9131c9.png",
+        "/assets/assets/illustrations/baybayin/guides-1024/yo_yu.552d98b55b1344a92ae834df65b7269d.png",
+        "/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+        "/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+        "/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+        "/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+        "/assets/fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+        "/assets/__node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
+        "/assets/__node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png",
+        "/assets/__node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png",
+        "/assets/__node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png",
+        "/assets/__node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+        "/assets/__node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+        "/assets/__node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png",
+        "/assets/__node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png",
+        "/assets/__node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.7ca566fbbc2ec2a172c5aefa63a20f4b.wasm"
+      ]
+    },
+    "pageNetwork": [
+      {
+        "url": "http://127.0.0.1:59154/learner/setup",
+        "status": 200,
+        "fromServiceWorker": false
+      },
+      {
+        "url": "http://127.0.0.1:59154/_expo/static/js/web/entry-7f740ee89eb2768c9f3d6512ba8f9ff4.js",
+        "status": 200,
+        "fromServiceWorker": false
+      },
+      {
+        "url": "http://127.0.0.1:59154/manifest.json",
+        "status": 200,
+        "fromServiceWorker": false
+      },
+      {
+        "url": "http://127.0.0.1:59154/favicon.ico",
+        "status": 200,
+        "fromServiceWorker": false
+      },
+      {
+        "url": "http://127.0.0.1:59154/icon-192.png",
+        "status": 200,
+        "fromServiceWorker": false
+      }
+    ],
+    "offlineRoutes": [
+      {
+        "route": "/learner/home",
+        "offline": true,
+        "text": "Learning offline — Your progress is saved on this device.\nAsset optimization isolated test\nIndependent Learner\nBaybayin Learner\n0/20\nEXP\nLVL 1\nBEGIN INTRODUCTION TO BAYBAYIN\nHistory and Importance of Baybayin\nTopic 1 of 5\nBegin\nTODAY'S GOAL\nDaily Progress\nComplete 3 activities\nLessons\nVALUES ADVENTURE\nAdventures Locked\nComplete Baybayin Basics to unlock values stories.\nLocked\nRECENT ACHIEVEMENT\nNo achievements yet\nComplete lessons to earn your first achievement.\nNone Yet\nHome\nLessons\nAchievements\nProfile"
+      },
+      {
+        "route": "/learner/lessons",
+        "offline": true,
+        "text": "Learning offline — Your progress is saved on this device.\nBaybayin Basics\nLearn the foundation before starting your adventures.\n1\nIntroduction to Baybayin\n1. History and Importance of Baybayin\n2. Baybayin: A Syllabary\n3. The 17 Characters of Baybayin\n4. Different Letters, One Character?\n5. What About Da and Ra?\nStart Topics\n2\nBaybayin Characters\n1. The Vowels\n2. Meet the Consonants\nLocked\n3\nWriting Baybayin\n1. Vowels\n2. Consonants\nLocked\nHome\nLessons\nAchievements\nProfile"
+      },
+      {
+        "route": "/learner/activities/topic-1-2",
+        "offline": true,
+        "text": "Learning offline — Your progress is saved on this device.\nIntroduction to Baybayin\nBaybayin: A Syllabary\nIllustration not yet available.\nBaybayin: A Syllabary\nBaybayin is not an alphabet like the one we use today. It is a SYLLABARY. Each character represents a syllable, unlike an alphabet, where each letter represents a sound.\nIt comes from the root word “baybáy,” meaning to spell or divide words into syllables.\nLet's read:\nᜊ = Ba\nᜃ = Ka\nᜆ = Ta\nOne character, one syllable! That's how Baybayin works.\nBack\nNext"
+      },
+      {
+        "route": "/learner/activities/topic-2-1",
+        "offline": true,
+        "text": "Learning offline — Your progress is saved on this device.\nBaybayin Characters\nThe Vowels\nA\nCharacters\nA\nE / I\nO / U\nExample\nᜀ\nᜐᜓ\nAso\nBack\nNext"
+      },
+      {
+        "route": "/learner/activities/topic-3-1",
+        "offline": true,
+        "text": "Learning offline — Your progress is saved on this device.\nWriting Baybayin\nVowels\nCHARACTER\nA\n/a/\nWrite the character and earn a star!\nCheck Results\nLet's write!\nCheck"
+      }
+    ],
+    "images": [
+      {
+        "url": "/icon-192.png",
+        "width": 192,
+        "height": 192,
+        "decodeMs": 459.3899999856949,
+        "ok": true
+      },
+      {
+        "url": "/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "decodeMs": 15.964999973773956,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-000.940d25486738d4581272d35462b80c2f.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.4449999928474426,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-001.94d5f47882172b3f463e0bb306f4bd58.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.189999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-002.f524abe786dee90b592804064fc96a4e.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 1.5049999952316284,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-003.c38eb66287188a0339866f5a3d343ad6.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 1.0099999904632568,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-004.7199f45d586d83d323dc04a6fd12240e.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.36000001430511475,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-005.07dabfffd2976041484fa975c6286f67.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 5.634999990463257,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-006.dd8486dd10fca8a59da2eb165b2e28b1.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.3799999952316284,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-007.a445caf733c6c66be03b9635438f4ec2.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 2.5049999952316284,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-008.1bbc1474d2cd0f4a726943f3fed7ad58.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 1.9950000047683716,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-009.00204f7535c06b317f9cc22921e9d6b6.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 1.4050000309944153,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-010.4b7d120b7f8e2d754a0403ca8c2e30e2.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.39499998092651367,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-011.01534a57a9524645777b09b0ad8ebfdf.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.3050000071525574,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-012.dae81aa9f70afd9e1719fe46561d72e0.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.25999999046325684,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-013.536f54e5681fce16190309b6a57affb4.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2600000500679016,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-014.e1e56b32fc8023a96b4fd95868e75779.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1850000023841858,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-015.ed4903d4356193bb838db3ae4852892d.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1499999761581421,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-016.bf120e4bd7ea275c63b6bfc9c39bc667.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.125,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-017.2d3548bd6bb88ef74333fbcccc7ccb93.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.13499999046325684,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-018.758f4bc63a7ec8abdbd39ad50bcad0cd.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.12999999523162842,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-019.55f91993fb8bebb35f9a0f8501748b32.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.15500003099441528,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-020.1b703395acb4e269b9a589c1f00fd185.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.14499998092651367,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-021.e58fa24bd71f87398980efed87855561.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.12000000476837158,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-022.aab78686d73271753dfe77c70abd2249.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.15500003099441528,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-023.90e596c1e2f86ce41f51eac69c08e1b6.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1899999976158142,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/expressions/wave/frame-024.bb36884bb50e8954a1d08f6c2436af32.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1899999976158142,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-000.4d810fa72252c97c186d70ce8cabf70f.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2250000238418579,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-001.23badc682242ac56f844ebb43a864083.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2399999499320984,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-002.635db16295db319baab63b48bd8a1317.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.3399999737739563,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-003.428449fedd4165a0958c4a6f33584413.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2800000309944153,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-004.a490b222c5a9bc4b7c42e1be97c63b91.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.32999998331069946,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-005.19de2d6d90cb9bc5843bdfe5acc22a97.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2799999713897705,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-006.62324cc94c04731730d33a89c7e5dd47.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.2600000500679016,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-007.b15a70de47c0519ba11da78e0ef53925.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.22499996423721313,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-008.d962db28c9e65722d4365493d18fd4b8.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1850000023841858,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-009.dfac3fa8ff636cfc48368fdbcde67e07.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.13499999046325684,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-010.4c42d26c1bf3433921df67a6ce1e3318.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.11000001430511475,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-011.74fe9f1ec77cbb28a07c0238161488b0.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.11500000953674316,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-012.42823c02fb13484edba104c93aa49ec7.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1499999761581421,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-013.a04398ad62e5861fda3082ac83c0473e.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.11500000953674316,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-014.673c697abee2dd94c4c45ce7fbbd88a3.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.17500001192092896,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-015.952c4dc9721cb73ccb3e5f8a26cd08c7.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.19499999284744263,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-016.18f2d3fce66f090a175b5ea9849513f3.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.16500002145767212,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-017.25cc97c23215807726d976c54c5b2672.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.11000001430511475,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-018.b2a09acb82b32c6d7eb498c673dc624b.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.07999998331069946,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-019.71a45444fba3554d7cc67bf8c678c339.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.12000000476837158,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-020.560bb635fe292265d6785b7b2034933b.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.14499998092651367,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-021.1529c045e16434b302a936fcf981d1d6.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.16500002145767212,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-022.56c9f164ace198be945d4b7f00d0eb99.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.12999999523162842,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-023.13614f45264fd32828478f7a9fdc6db4.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.1600000262260437,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/branding/baya-web/idle/frame-024.ad6db94b2a4865007478425678f4cbd4.webp",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.09999996423721313,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+        "width": 309,
+        "height": 296,
+        "decodeMs": 0.10000002384185791,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+        "width": 296,
+        "height": 296,
+        "decodeMs": 3.7549999952316284,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/da_ra.2d9cbe18de7d4828e5da6059edc16a62.png",
+        "width": 296,
+        "height": 296,
+        "decodeMs": 5.105000019073486,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/e_i.f0c11680592d0734a699bf47729123f7.png",
+        "width": 296,
+        "height": 296,
+        "decodeMs": 5.2799999713897705,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ga.d051382c72ca010e71e9c5b6efe83520.png",
+        "width": 292,
+        "height": 296,
+        "decodeMs": 4.785000026226044,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ha.051c26c3a521585f53f96f5105054f75.png",
+        "width": 296,
+        "height": 296,
+        "decodeMs": 6.810000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+        "width": 296,
+        "height": 296,
+        "decodeMs": 6.564999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/la.76730f764d74db594ae8f5838e2c7fcf.png",
+        "width": 282,
+        "height": 296,
+        "decodeMs": 4,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+        "width": 306,
+        "height": 296,
+        "decodeMs": 5.060000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/na.683df3d54cc852f42d48bc2a1ba1075d.png",
+        "width": 274,
+        "height": 296,
+        "decodeMs": 3.5550000071525574,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/nga.c2464b90a90f643af7ea4cf36da4a7fc.png",
+        "width": 301,
+        "height": 296,
+        "decodeMs": 3.584999978542328,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/o_u.5fb4a1db3b8def1756dfb9b7100b5f6b.png",
+        "width": 193,
+        "height": 296,
+        "decodeMs": 5.0450000166893005,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/pa.8863a4777b1707c9763bec5c29a97587.png",
+        "width": 306,
+        "height": 296,
+        "decodeMs": 6.8450000286102295,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/sa.084f3700d6e2aff288c0618c397357f8.png",
+        "width": 315,
+        "height": 296,
+        "decodeMs": 4.459999978542328,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ta.0cb7fdeef515b127bfd96e4374d77a5b.png",
+        "width": 285,
+        "height": 367,
+        "decodeMs": 3.9800000190734863,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/wa.c39b34b86ce7d737dddb85924da62336.png",
+        "width": 272,
+        "height": 296,
+        "decodeMs": 4.800000011920929,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/gavino/ya.2abb3c35620a46637703f3b6fb87ae1d.png",
+        "width": 309,
+        "height": 296,
+        "decodeMs": 4.050000011920929,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/a.7b77735d4a1e441cb91da63493563adb.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 0.41499996185302734,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/b.29bef31492ea4e85e98f5439981950de.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.27999997138977,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 12.949999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 11.735000014305115,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.840000033378601,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/d.c5dbe20ae5848fa4427235610b75c761.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.949999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/da_ra.f2eb76bba7a118a7ae9096ec92e3699b.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.274999976158142,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/de_di.0da23c0795bdf48e35ea964c89574303.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.760000050067902,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/do_du.a21f923cd487077b7b090539813618fb.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.939999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/e_i.834169bf1a92e7666fa1d84bd7ccb01e.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.2950000166893,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/g.690f88f8ea4af5828e9a74d9d3571774.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.689999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ga.7d2fe9258b1cc74f1b50944b9f291f7a.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.0799999833106995,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ge_gi.bb6f4234fa6f809790e6e32f2ea315b0.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.620000004768372,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/go_gu.440bf2d7bd51edbeccd05e955a710af8.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.735000014305115,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/h.3aea813184badb72634d6ce2b4f95064.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.75,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ha.b07d49410f31cab56d8747559b157df1.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.850000023841858,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/he_hi.6052aa1024acae71f7cb8f455e4d4c80.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 6.75,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ho_hu.600997ceb9d11fa547c7e3aef51981a3.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.73499995470047,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/k.2fe850447a7e09fc564d8aabe1b307d6.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.439999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ka.2666d09920feb14d25d7107cceacfa59.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.664999961853027,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ke_ki.a503c2e3cf73fe9f240ff2b18c710715.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.355000019073486,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ko_ku.3ef3beee1d7414e0fd2ec613f9206197.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.310000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/l.528d595b8ad71b1874ab1e395f1ea72b.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.665000021457672,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/la.9e20e9b280096cc8537847dfd40c8755.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.774999976158142,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/le_li.6e68d527a80f8ea639748d5b3dd091eb.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.145000040531158,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/lo_lu.b87797fe485884d600bbbe2657f31baa.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.98499995470047,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/m.d93017015810478bbc36aed84324eb28.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.085000038146973,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ma.bdb2c8302d1cbbc7e2faadb9e9ee0e1e.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.90499997138977,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/me_mi.9ca7e29d41afda14c8aebc2e59c2aa35.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.054999947547913,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/mo_mu.b4b2214702d7ed906c60eee61d1199e6.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.2049999833107,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/n.e4f613cb8a1a2b5f124f3da47852f799.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.824999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/na.35a0f971aef8ee581f087abb964589c8.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.035000026226044,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ne_ni.da724c90b91488e233cf5324754eb5b5.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 24.539999961853027,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ng.4ddcdce77fbfb44cc02fa0421034dd59.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.324999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/nga.e59edf41487193214f23e704cb171a30.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.969999969005585,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/nge_ngi.6d61118c2c58fc842bad50ea0c82bb56.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.569999992847443,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ngo_ngu.7a3a4f8e36d2414f0b7c5f4c4a7825ee.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 6.5950000286102295,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/no_nu.6a4b55cb2201523dc3191eee747bda3b.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.15499997138977,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/o_u.1752be5b70427390c0004b39c1545e1a.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.509999990463257,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/p.bcf4455410a059a73c3d3c568ef1fdf3.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.884999990463257,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/pa.b487a555d9730be2a6157967e8148044.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.014999985694885,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/pe_pi.e9745bdf2c89904091ca921eace04c40.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.585000038146973,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/po_pu.f6cbe73374e0762c4f48b8d1dfff1aa6.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.925000011920929,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/r.774f2913498bd82f2da790b2ac789b69.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.834999978542328,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ra.04b4142e8114930a12b032d1148bb333.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.040000021457672,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/re_ri.4b37eba749dafcbfdd3b6639ae8155f3.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.069999992847443,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ro_ru.9603a24cc37843308585a42dbd8d2aaa.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.865000009536743,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/s.b3d1806ac8e31eda186d4f34ee547f22.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.959999978542328,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/sa.8bd3222101846863868b80c05635738a.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.650000035762787,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/se_si.39e674184966ba4ddf0ef33d094e60f5.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 11.394999980926514,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/so_su.82c5feee388caae46240367e0b9f2ee5.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.645000040531158,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/t.6c98d57100666fd8ccb0b3f3c2c3504c.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 10.089999973773956,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ta.a09460e0805c25e763aa5188ef5ea8b5.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 9.199999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/te_ti.fb0b156756e78b8422502dbcc69bc04c.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.695000052452087,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/to_tu.6af1d74b4a3790a3cdd951c2fbf61d93.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.8299999833106995,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/w.dd9e6ae85c42a5a49ce68427eda52472.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.139999985694885,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/wa.45e4d09237142143d96c01b8cab50fe1.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.055000007152557,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/we_wi.c7b4feaf5fee97d098ffc1c4927121bf.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 6.085000038146973,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/wo_wu.febed9a066d618c6ffd1b18228581d24.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.144999980926514,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/y.d4cafdfb23f7d52143062da0bde179c2.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.969999969005585,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ya.b7d438153bae8d76f802f730b67f775a.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.019999980926514,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/ye_yi.9e7ebfac857c26db64e3ea80fd9131c9.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 8.574999988079071,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/illustrations/baybayin/guides-1024/yo_yu.552d98b55b1344a92ae834df65b7269d.png",
+        "width": 1024,
+        "height": 1024,
+        "decodeMs": 7.930000007152557,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+        "width": 960,
+        "height": 948,
+        "decodeMs": 8.935000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+        "width": 447,
+        "height": 447,
+        "decodeMs": 4.120000004768372,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+        "width": 2048,
+        "height": 2048,
+        "decodeMs": 44.3400000333786,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+        "width": 1024,
+        "height": 614,
+        "decodeMs": 4.98499995470047,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 3.0149999856948853,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 3.810000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.8700000047683716,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.4850000143051147,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.459999978542328,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+        "width": 50,
+        "height": 85,
+        "decodeMs": 2.540000021457672,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+        "width": 96,
+        "height": 96,
+        "decodeMs": 2.365000009536743,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+        "width": 16,
+        "height": 16,
+        "decodeMs": 4.685000002384186,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+        "width": 32,
+        "height": 32,
+        "decodeMs": 2.6449999809265137,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.7049999833106995,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+        "width": 64,
+        "height": 64,
+        "decodeMs": 2.814999997615814,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+        "width": 24,
+        "height": 24,
+        "decodeMs": 2.775000035762787,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.3399999737739563,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+        "width": 72,
+        "height": 72,
+        "decodeMs": 3.75,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+        "width": 96,
+        "height": 96,
+        "decodeMs": 3.6399999856948853,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+        "width": 96,
+        "height": 96,
+        "decodeMs": 3.7049999833106995,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png",
+        "width": 48,
+        "height": 48,
+        "decodeMs": 2.8299999833106995,
+        "ok": true
+      },
+      {
+        "url": "/assets/__node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png",
+        "width": 436,
+        "height": 266,
+        "decodeMs": 3.060000002384186,
+        "ok": true
+      }
+    ],
+    "audio": [
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a",
+        "duration": 2.837,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-dara.6cfec1708504f24da4215f6107a816f4.m4a",
+        "duration": 4.181,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ga.2f59bd3488ac4e404bca33d1f1bea4f9.m4a",
+        "duration": 2.048,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ha.d9703d5a03cfbdfe48e51626567321cc.m4a",
+        "duration": 1.962,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ka.614c93d58b304852780e53edd1089af9.m4a",
+        "duration": 2.517,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-la.15041118c559d7ae9c8189643bfe0970.m4a",
+        "duration": 1.685,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ma.9eba47e179e8c4f98b2776956e62a5c9.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-na.2ac435d43d4fb6903407f22288e2ed13.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-nga.3a798532804343e3542ee2f40c63432f.m4a",
+        "duration": 2.24,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-pa.b8063458b3c8420da6ae70f4277f6247.m4a",
+        "duration": 1.728,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-sa.127f733d364b0cf5adc2bbd5a372203a.m4a",
+        "duration": 1.77,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ta.131c7dc1fd13d0fadd356bfd5bd29f73.m4a",
+        "duration": 1.941,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-wa.114f5e5625aad49a58c69ae3b08b4996.m4a",
+        "duration": 1.813,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-a-ya.3e1257bb9c97241a4b81cd0ae169e178.m4a",
+        "duration": 1.856,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-be.61579fe343f3edc7b01e031b9f219df5.m4a",
+        "duration": 3.072,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-ge.d90269852fcce80b2661fc0f5e183539.m4a",
+        "duration": 2.517,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-he.be9bd127d3d7ad0daa0ef11ef17c219d.m4a",
+        "duration": 2.752,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-ke.dba3599f04d2efc3ced72ada5dd6584e.m4a",
+        "duration": 4.096,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-le.3ae8a766cc2aebc749c42f1d5e90b88e.m4a",
+        "duration": 3.008,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-me.0ee72001e032813c9c6cb33a4160390a.m4a",
+        "duration": 3.264,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-ne.ab0bc5ac12d534959f559f1bd53364db.m4a",
+        "duration": 3.498,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-nge.8f1653738f247a9ed75c6cce1c253083.m4a",
+        "duration": 2.944,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-pe.077089466c2890214c66f35b12c25f42.m4a",
+        "duration": 3.456,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-se.4c2c035b2f56d77005244a8f52d7307b.m4a",
+        "duration": 2.944,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-te.20dcc57d0777b81938f71172df0c645f.m4a",
+        "duration": 3.008,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-we.addc90664c23f8e61be529e4b293db09.m4a",
+        "duration": 2.474,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-e-ye.1c118b3c6dbe23ee480df2601452a4cd.m4a",
+        "duration": 3.541,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-bi.dcf6af9bd8c2ed52d994b78ffb5c4095.m4a",
+        "duration": 2.88,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-gi.4c8680997ed2c4e7e5ee1d7b71dd375d.m4a",
+        "duration": 2.645,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-hi.f4053420b9254c7da2808d438621c709.m4a",
+        "duration": 2.602,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-ki.69931060a93348f609f7fe4650d457ca.m4a",
+        "duration": 3.029,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-li.5fe60919bc12d750ea2b146ca5a99c12.m4a",
+        "duration": 2.432,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-mi.4c66eef87628506c8dd9826147205d84.m4a",
+        "duration": 2.368,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-ngi.9711cc57e8a9f3bd1a2f0a4665245801.m4a",
+        "duration": 2.261,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-ni.21d0aca76cb26ac74ecdfe40e560d6c9.m4a",
+        "duration": 1.984,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-pi.adad31c4aca9c7c296f04afb00ca5686.m4a",
+        "duration": 2.048,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-si.7c93a8393109b01e8f86348fd6fb4439.m4a",
+        "duration": 2.005,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-ti.b2b80c580c82752e34fc73947ad5c264.m4a",
+        "duration": 2.197,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-wi.574b2997c61d1477ab578e8db45fc6b9.m4a",
+        "duration": 2.24,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-i-yi.611e4132dfadaecd84bb2bdc6942632c.m4a",
+        "duration": 2.645,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-bo.81d05bccb2d0d70e2090cd7505c76639.m4a",
+        "duration": 2.901,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-go.5b8922fd1fed5b50a541a72938913879.m4a",
+        "duration": 2.325,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-ho.df0847063fb714fc6c9f767fee420dff.m4a",
+        "duration": 2.282,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-ko.35042c8ad05de834334ce8600fa57309.m4a",
+        "duration": 2.517,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-lo.1037641fb6d90310e34480822bd8838f.m4a",
+        "duration": 2.346,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-mo.a445acd7d9799617432062e7d969d3e0.m4a",
+        "duration": 1.856,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-ngo.3b30317f5d4946fbb3a362e41f89e167.m4a",
+        "duration": 2.09,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-no.bc770c04323f05d0fef2ce44e134a809.m4a",
+        "duration": 2.09,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-po.05f1eb2c4d7e221c4c8bbefa2f8bd37f.m4a",
+        "duration": 1.962,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-so.10ea185cb7a46baabfc26dd39cb0fd0b.m4a",
+        "duration": 1.941,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-to.1d66e4cad95b9938e00c2db1aac3c64d.m4a",
+        "duration": 2.005,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-wo.3aab0601641d90d140c76cea539dab66.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-o-yo.6bafd9879299a2d5f0613dafcb08bb8e.m4a",
+        "duration": 1.898,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-bu.fe20bb2056aa9a73cf9cddd6e6dd0518.m4a",
+        "duration": 2.517,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-gu.ab383b94ce5541a52b98c5cc4a55dedf.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-hu.126c225e1828e5b03e66a5d76d085053.m4a",
+        "duration": 2.005,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-ku.abae23b434bf282552f7a31853d4c466.m4a",
+        "duration": 2.474,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-lu.7bff0f9317097d4065a08402d3d6f21f.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-mu.1017a9e76dfb1f636d7ba6928502c878.m4a",
+        "duration": 1.898,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-ngu.fd2975a6bdbab230f1797b124861780a.m4a",
+        "duration": 1.962,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-nu.a125fc48c7004a0a486cf9af8b90cd21.m4a",
+        "duration": 1.877,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-pu.9d3d8ef08f1fc2ce49481b047493dbd6.m4a",
+        "duration": 1.77,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-su.ce9bd724ecaafa525dbcdbaa17a06467.m4a",
+        "duration": 1.685,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-tu.67604cacd824874abe757e5d9aff736a.m4a",
+        "duration": 1.92,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-wu.7821c53335206c14532252fc8613a76c.m4a",
+        "duration": 1.77,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-u-yu.0d9677d0246aa73c61f56a8f3a581802.m4a",
+        "duration": 1.984,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-vowel-a.9220d41962d998aa3714d38c801c0c7a.m4a",
+        "duration": 2.666,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-vowel-eoi.570ff96c40f8e8aeba61a39f8f76f6d8.m4a",
+        "duration": 3.797,
+        "ok": true
+      },
+      {
+        "url": "/assets/assets/audio/baya/baya-vowel-oou.855948b904c6694addde23056afce8f9.m4a",
+        "duration": 6.25,
+        "ok": true
+      }
+    ],
+    "playback": [
+      {
+        "url": "http://127.0.0.1:59154/assets/assets/audio/baya/baya-a-ba.a2292d777c0ac1befd09848ae7e27a15.m4a",
+        "ended": true,
+        "duration": 2.837
+      },
+      {
+        "url": "http://127.0.0.1:59154/assets/assets/audio/baya/baya-e-be.61579fe343f3edc7b01e031b9f219df5.m4a",
+        "ended": true,
+        "duration": 3.072
+      },
+      {
+        "url": "http://127.0.0.1:59154/assets/assets/audio/baya/baya-i-bi.dcf6af9bd8c2ed52d994b78ffb5c4095.m4a",
+        "ended": true,
+        "duration": 2.88
+      }
+    ],
+    "inference": {
+      "predictions": [
+        {
+          "classIndex": 34,
+          "label": "nga",
+          "probability": 0.48218995332717896
+        },
+        {
+          "classIndex": 15,
+          "label": "ha",
+          "probability": 0.1953122615814209
+        },
+        {
+          "classIndex": 11,
+          "label": "ga",
+          "probability": 0.11698433011770248
+        }
+      ],
+      "backend": "wasm",
+      "ms": 89.81000000238419,
+      "offline": true
+    },
+    "sqlitePersistence": true,
+    "locales": [
+      {
+        "lang": "English",
+        "text": "Learning offline — Your progress is saved on this device.\nSettings\nLanguage\nEnglish\nTagalog\nOffline learning materials downloaded. Videos require internet.\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices."
+      },
+      {
+        "lang": "Tagalog",
+        "text": "Nag-aaral nang offline — Naka-save ang iyong progreso sa device na ito.\nMga Setting\nWika\nEnglish\nTagalog\nNa-download na ang mga materyal para sa offline na pag-aaral. Kailangan ng internet para sa mga video.\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device."
+      }
+    ],
+    "originStory": [
+      {
+        "page": "20",
+        "images": [
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/branding/baya-web/expressions/wave/frame-002.f524abe786dee90b592804064fc96a4e.webp",
+            "ok": true
+          }
+        ],
+        "text": "Kilalanin ang BAYA!\nDito Nagsisimula ang Iyong Pag-aaral ng Baybayin\nMabuhay! Maligayang pagdating sa BAYA! Handa ka na bang tuklasin ang Baybayin?\nKilalanin si Bayani, ang iyong kaibigan sa pagkatuto! Mausisa (curious) at masayahin siya. Sasamahan ka niya sa mga aralin, pagsasanay sa pagsulat, at bagong pagtuklas.\nSama-sama nating tuklasin ang mga titik ng Baybayin, magsanay sa pagsulat, at kilalanin ang ating pamanang (heritage) Pilipino. Halika na—magsisimula na ang ating paglalakbay!"
+      },
+      {
+        "page": "40",
+        "images": [
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+            "ok": true
+          }
+        ],
+        "text": "Ang Kuwento ni Bayani\nKilalanin ang Tunay na Agilang Pilipino na Nagbigay-Inspirasyon sa BAYA\nIsang tunay na agilang Pilipino na si Bayani ang inspirasyon ng ating iginuhit na kaibigan. Napisa siya noong Disyembre 5, 2025, sa National Bird Breeding Sanctuary sa Davao City. Ang kaniyang pangalan ay nangangahulugang “bayani.”\nSi Dakila ang kaniyang ina at si Sinag ang kaniyang ama. Ang lola niyang si LDI ay nasagip maraming taon na ang nakalipas. Ang pagsilang ni Bayani ay nagbibigay ng pag-asa sa Philippine Eagle Foundation sa pangangalaga sa mga agilang nanganganib nang tuluyang mawala.\nDahil sa kaniyang kuwento, pinaikli ng mga mananaliksik (researchers) ang Bayani bilang BAYA para sa app na ito. Kasama mo naman ang ating iginuhit na Bayani sa pagtuklas ng Baybayin!"
+      },
+      {
+        "page": "60",
+        "images": [
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+            "ok": true
+          }
+        ],
+        "text": "Ang Kuwento ng BAYA\nPag-aaral ng Baybayin, Paisa-isang Titik\nNagsisimula sa pagkamausisa (curiosity) ang bawat paglalakbay sa pagkatuto. Nilikha ang BAYA upang maging masaya, interaktibo, at makabuluhan ang pagtuklas ng Baybayin.\nSa mga aralin, pagsasanay sa pagsulat, pagsusulit, at gawain, natutuklasan ng mga bata ang mga titik at nasusubukan ang kanilang natutuhan.\nKasama mo si Bayani upang hikayatin kang patuloy na tumuklas, magsanay, at matuto!"
+      },
+      {
+        "page": "80",
+        "images": [
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+            "ok": true
+          }
+        ],
+        "text": "Tuklasin ang Baybayin\nMagandang Bahagi ng Ating Pamanang (heritage) Pilipino\nKilalanin naman natin ang Baybayin, ang paksa ng ating paglalakbay. Isa ito sa mga tradisyonal na paraan ng pagsulat sa ilang bahagi ng Pilipinas.\nMaraming titik nito ang kumakatawan sa pantig (syllable). May tunog na a ang Ba. Ang kudlit (vowel mark) sa itaas ng katinig (consonant) ay nagpapalit ng patinig (vowel) sa e o i; sa ibaba naman, sa o o u.\nSa pag-aaral ng Baybayin, nakikilala natin ang isang paraan ng pagpapahayag (expression) ng ating mga ninuno (ancestors). Handa ka na bang tumuklas kasama si Bayani?"
+      },
+      {
+        "page": "100",
+        "images": [
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+            "ok": true
+          },
+          {
+            "src": "http://127.0.0.1:59154/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+            "ok": true
+          }
+        ],
+        "text": "Isang Paglalakbay na Binuo Nang Sama-sama\nMay Pasasalamat at Pagpapahalaga\nMas nagiging makabuluhan ang pagkatuto dahil sa mga taong nagbabahagi ng kaalaman at inspirasyon.\nNagpapasalamat ang pangkat ng BAYA sa Buhayin Baybayin at Ginhawa Baybayin Creativity Workshops para sa kanilang ambag sa pagpapahalaga at pagtataguyod (promotion) ng Baybayin.\nNatatanging pasasalamat kay Ma’am Mini Gavino sa kaniyang paggabay, kaalaman, at suporta sa pagbuo at pagsusuri ng nilalamang pang-edukasyon ng BAYA. Maraming salamat po!\nNagsisimula pa lamang ang ating paglalakbay sa Baybayin!"
+      }
+    ],
+    "reconnectPreservesProgress": true
+  }
+]

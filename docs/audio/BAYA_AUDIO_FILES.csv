@@ -1,0 +1,119 @@
+﻿path,change,notes
+apps/mobile/app/_layout.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/landing/StorybookVisual.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/characters/CharacterViewer.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/characters/__tests__/CharacterViewer.test.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/characters/useCharacterPronunciation.ts,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/story/StoryGuide.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/story/StoryMascot.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/components/learner/writing/CharacterReferenceCard.tsx,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/content/baybayinCharactersData.ts,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/jest.setup-media.js,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/scripts/generate-pwa-service-worker.mjs,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/scripts/__tests__/pwaCache.test.ts,MODIFIED,Audio-specific edits; existing unrelated edits preserved
+apps/mobile/modules/audio/__tests__/controller.test.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/controller.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/driver.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/driver.web.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/KudlitRecordings.tsx,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/manifest.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/PronunciationButton.tsx,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/types.ts,CREATED,Audio implementation/documentation
+apps/mobile/modules/audio/usePronunciation.ts,CREATED,Audio implementation/documentation
+apps/mobile/assets/audio/baya/baya-a-ba.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-dara.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ga.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ha.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ka.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-la.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ma.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-na.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-nga.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-pa.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-sa.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ta.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-wa.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-a-ya.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-be.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-ge.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-he.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-ke.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-le.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-me.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-ne.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-nge.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-pe.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-se.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-te.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-we.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-e-ye.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-bi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-gi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-hi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-ki.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-li.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-mi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-ngi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-ni.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-pi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-si.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-ti.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-wi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-i-yi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-bo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-go.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-ho.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-ko.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-lo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-mo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-ngo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-no.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-po.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-so.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-to.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-wo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-o-yo.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-bu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-gu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-hu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-ku.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-lu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-mu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-ngu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-nu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-pu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-su.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-tu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-wu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-u-yu.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-vowel-a.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-vowel-eoi.m4a,CREATED,Generated output
+apps/mobile/assets/audio/baya/baya-vowel-oou.m4a,CREATED,Generated output
+scripts/audio/browser_verify.mjs,CREATED,Audio implementation/documentation
+scripts/audio/process_audio.py,CREATED,Audio implementation/documentation
+scripts/audio/report_audio.py,CREATED,Audio implementation/documentation
+docs/audio/audio-export.log,CREATED,Audio implementation/documentation
+docs/audio/audio-lint.log,CREATED,Audio implementation/documentation
+docs/audio/audio-tsc.log,CREATED,Audio implementation/documentation
+docs/audio/BAYA_AUDIO_BENCHMARK.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_COMPRESSION_REPORT.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_INVENTORY.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_LISTENING_REVIEW.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_MAPPING.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_OUTPUT_VERIFICATION.csv,CREATED,Generated output
+docs/audio/BAYA_AUDIO_QUALITY_REVIEW.md,CREATED,Audio implementation/documentation
+docs/audio/BAYA_AUDIO_TEST_CASES.csv,CREATED,Generated output
+docs/audio/browser/chrome-mobile-layout.png,CREATED,Generated output
+docs/audio/browser/chrome.json,CREATED,Generated output
+docs/audio/browser/edge-mobile-layout.png,CREATED,Generated output
+docs/audio/browser/edge.json,CREATED,Generated output
+docs/audio/checks.json,CREATED,Generated output
+docs/audio/duplicate-candidates.json,CREATED,Generated output
+docs/audio/inventory.json,CREATED,Generated output
+docs/audio/listening-review.html,CREATED,Generated output
+docs/audio/manifest.json,CREATED,Generated output
+docs/audio/mapping.json,CREATED,Generated output
+docs/audio/summary.json,CREATED,Generated output
+docs/audio/test-suite-summary.txt,CREATED,Audio implementation/documentation
+docs/BAYA-AUDIO-INTEGRATION.md,CREATED,Implementation and limitations
+docs/audio/BAYA_AUDIO_FILES.csv,CREATED,This inventory

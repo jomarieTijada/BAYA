@@ -1,0 +1,68 @@
+[
+  {
+    "a": "a/Ha.m4a",
+    "b": "a/Ya.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9714715662408561
+  },
+  {
+    "a": "a/Ma.m4a",
+    "b": "u/Gu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9700893813608226
+  },
+  {
+    "a": "a/Na.m4a",
+    "b": "u/Ngu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9767123274924503
+  },
+  {
+    "a": "a/Ta.m4a",
+    "b": "o/Mo.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9769495796926227
+  },
+  {
+    "a": "a/Ta.m4a",
+    "b": "u/Gu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9836950222760887
+  },
+  {
+    "a": "e/Ge.m4a",
+    "b": "e/We.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9734213770164223
+  },
+  {
+    "a": "KATINIG/H.m4a",
+    "b": "u/Tu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9806300786529244
+  },
+  {
+    "a": "KATINIG/M.m4a",
+    "b": "u/Lu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.972038099332042
+  },
+  {
+    "a": "o/Mo.m4a",
+    "b": "u/Gu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9727597332738551
+  },
+  {
+    "a": "o/Mo.m4a",
+    "b": "u/Wu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9769893869033038
+  },
+  {
+    "a": "u/Ngu.m4a",
+    "b": "u/Nu.m4a",
+    "reason": "similar envelope only; not proof of duplicate",
+    "score": 0.9788937422814025
+  }
+]

@@ -1,0 +1,71 @@
+ M apps/mobile/app/_layout.tsx
+ M apps/mobile/app/learner/_layout.tsx
+ M apps/mobile/components/landing/StorybookVisual.tsx
+ M apps/mobile/components/learner/characters/CharacterViewer.tsx
+ M apps/mobile/components/learner/characters/__tests__/CharacterViewer.test.tsx
+ M apps/mobile/components/learner/characters/useCharacterPronunciation.ts
+ M apps/mobile/components/learner/settings/SettingsScreen.tsx
+ M apps/mobile/components/learner/story/StoryGuide.tsx
+ M apps/mobile/components/learner/story/StoryMascot.tsx
+ M apps/mobile/components/learner/writing/CharacterReferenceCard.tsx
+ M apps/mobile/content/baybayinCharactersData.ts
+ M apps/mobile/database/__tests__/pwaServiceWorker.test.ts
+ M apps/mobile/jest.setup-media.js
+ M apps/mobile/localization/en.ts
+ M apps/mobile/localization/tl.ts
+ M apps/mobile/metro.config.js
+ M apps/mobile/ml/registerBayaPwa.ts
+ M apps/mobile/modules/cloud/CloudProvider.tsx
+ M apps/mobile/modules/progress/__tests__/supabaseProgress.test.ts
+ M apps/mobile/modules/progress/supabaseProgress.ts
+ M apps/mobile/scripts/__tests__/pwaCache.test.ts
+ M apps/mobile/scripts/generate-pwa-service-worker.mjs
+ M netlify.toml
+ M scripts/testing/device-browser.mjs
+?? "CHAP_2_draft_2_101226 (LATEST) (1).docx"
+?? apps/mobile/assets/audio/
+?? apps/mobile/components/learner/OfflineLearningStatus.tsx
+?? apps/mobile/components/learner/settings/OfflinePreparation.tsx
+?? apps/mobile/modules/audio/
+?? apps/mobile/public/404.html
+?? apps/mobile/scripts/export-font-path.cjs
+?? docs/BAYA-AUDIO-INTEGRATION.md
+?? docs/BAYA-OFFLINE-FIRST-QA-AND-FIX.md
+?? docs/audio/
+?? docs/verification/BAYA_Functional_Testing_Package.zip
+?? docs/verification/baya-new-features-2026-11-20/
+?? docs/verification/baya-new-features/
+?? docs/verification/offline-first/
+?? scripts/audio/
+?? scripts/testing/baya-current-contract.mjs
+?? scripts/testing/baya-current-functional.mjs
+?? scripts/testing/baya-current-litert.mjs
+?? scripts/testing/baya-current-resume.mjs
+?? scripts/testing/baya-current-retest.mjs
+?? scripts/testing/baya-current-sw-diagnostic.mjs
+?? scripts/testing/baya-fix-audit.mjs
+?? scripts/testing/baya-fix-offline.mjs
+?? scripts/testing/baya-fix-resume.mjs
+?? scripts/testing/baya-fix-server.mjs
+?? scripts/testing/baya-live-content-check.mjs
+?? scripts/testing/baya-live-contract.mjs
+?? scripts/testing/baya-live-functional.mjs
+?? scripts/testing/baya-live-integrity.mjs
+?? scripts/testing/baya-live-litert.mjs
+?? scripts/testing/baya-live-offline.mjs
+?? scripts/testing/baya-live-probe.mjs
+?? scripts/testing/baya-live-resume.mjs
+?? scripts/testing/baya-live-retest.mjs
+?? scripts/testing/baya-live-sw-diagnostic.mjs
+?? scripts/testing/baya-offline-assets.mjs
+?? scripts/testing/baya-offline-learning.mjs
+?? scripts/testing/baya-offline-litert.mjs
+?? scripts/testing/baya-offline-live-integrity.mjs
+?? scripts/testing/baya-offline-register-mentor.mjs
+?? scripts/testing/baya-offline-report.mjs
+?? scripts/testing/baya-offline-restart.mjs
+?? scripts/testing/baya-offline-resume.mjs
+?? scripts/testing/baya-offline-update.mjs
+?? scripts/testing/baya-offline-workspace-setup.mjs
+?? scripts/testing/baya-offline-workspace.mjs
+?? sounds/

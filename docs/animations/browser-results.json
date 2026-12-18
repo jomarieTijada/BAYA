@@ -1,0 +1,6150 @@
+{
+  "checks": [
+    {
+      "name": "Landing wave and blink playback",
+      "status": "PASS",
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-020.cc27cd98401876f8e1dfe465b20be037.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-010.768c5c547439511cb84e061a14458ae2.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-017.024a74456498f6d9f044501885707974.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-019.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-020.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-021.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-022.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-023.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-024.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-001.451e44d49c13a6f17017676fa79c3f11.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-004.e094745de1ccc1039e7a58676a771eb7.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Image readiness 320x568",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 320x568",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          63.4375,
+          77.125,
+          193.109375,
+          193.109375
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 360x800",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 360x800",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          44,
+          85.59375,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 390x844",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 390x844",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          55,
+          85.59375,
+          280,
+          280
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 430x932",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 430x932",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          75,
+          85.59375,
+          280,
+          280
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 768x1024",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 768x1024",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          189,
+          222.046875,
+          390,
+          390
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 844x390",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 844x390",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          41.109375,
+          41,
+          300,
+          300
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 1024x768",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 1024x768",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          41.84375,
+          126,
+          500,
+          500
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 1280x800",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 1280x800",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          30.734375,
+          59.203125,
+          665.59375,
+          665.59375
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 1440x900",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 1440x900",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          33.921875,
+          67.59375,
+          748.796875,
+          748.796875
+        ]
+      }
+    },
+    {
+      "name": "Image readiness 2048x921",
+      "status": "PASS",
+      "unloadedSamples": 0
+    },
+    {
+      "name": "Stable mascot container 2048x921",
+      "status": "PASS",
+      "detail": {
+        "loaded": true,
+        "box": [
+          231.8125,
+          56.46875,
+          792.046875,
+          792.046875
+        ]
+      }
+    },
+    {
+      "name": "Reduced motion uses static frame",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp"
+    },
+    {
+      "name": "Every exported frame decodes in Chrome",
+      "status": "PASS",
+      "detail": [
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-010.768c5c547439511cb84e061a14458ae2.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-017.024a74456498f6d9f044501885707974.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-019.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-020.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-021.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-022.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-023.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-024.b949e0a12fbc492eee249b707a768104.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-001.451e44d49c13a6f17017676fa79c3f11.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-004.e094745de1ccc1039e7a58676a771eb7.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-009.c28c97864332115b68c4e3c39ac65c92.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-020.cc27cd98401876f8e1dfe465b20be037.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+          "width": 1024,
+          "height": 1024
+        }
+      ]
+    },
+    {
+      "name": "All 50 v1.1 assets precached",
+      "status": "PASS",
+      "detail": [
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-010.768c5c547439511cb84e061a14458ae2.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-017.024a74456498f6d9f044501885707974.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-019.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-020.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-021.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-022.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-023.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/blink/frame-024.b949e0a12fbc492eee249b707a768104.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-001.451e44d49c13a6f17017676fa79c3f11.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-004.e094745de1ccc1039e7a58676a771eb7.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-009.c28c97864332115b68c4e3c39ac65c92.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-020.cc27cd98401876f8e1dfe465b20be037.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+          "present": true
+        },
+        {
+          "url": "/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+          "present": true
+        }
+      ]
+    },
+    {
+      "name": "Offline reload plays both sequences",
+      "status": "PASS",
+      "detail": [
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-009.c28c97864332115b68c4e3c39ac65c92.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-020.cc27cd98401876f8e1dfe465b20be037.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-010.768c5c547439511cb84e061a14458ae2.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-017.024a74456498f6d9f044501885707974.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-019.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-020.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-021.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-022.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-023.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-024.b949e0a12fbc492eee249b707a768104.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-001.451e44d49c13a6f17017676fa79c3f11.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-004.e094745de1ccc1039e7a58676a771eb7.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-009.c28c97864332115b68c4e3c39ac65c92.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+          "loaded": true,
+          "box": [
+            30.734375,
+            59.203125,
+            665.59375,
+            665.59375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "status": "PASS",
+      "detail": {
+        "path": "/learner/home",
+        "text": "Mascot QA\nIndependent Learner\nBaybayin Learner\n0/20\nEXP\nLVL 1\nBEGIN INTRODUCTION TO BAYBAYIN\nHistory and Importance of Baybayin\nTopic 1 of 5\nBegin\nTODAY'S GOAL\nDaily Progress\nComplete 3 activities\nLessons\nVALUES ADVENTURE\nAdventures Locked\nComplete Baybayin Basics to unlock values stories.\nLocked\nRECENT ACHIEVEMENT\nNo achievements yet\nComplete lessons to earn your first achievement.\nNone Yet\nHome\nLessons\nAchievements\nProfile",
+        "mascots": [
+          {
+            "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+            "loaded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "topic",
+      "status": "PASS",
+      "detail": {
+        "path": "/learner/activities/topic-1-1",
+        "text": "Introduction to Baybayin\nHistory and Importance of Baybayin\nBaybayin in History\nBaybayin is one of the ancient ways of writing in the Philippines. Historical records associate it with the early Tagalog people. It is part of our culture and heritage as Filipinos.\nVideo by GINHAWA Baybayin Creativity Workshop\nIt is an important part of who we are.\nBack\nNext",
+        "mascots": [
+          {
+            "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+            "loaded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "lessons",
+      "status": "PASS",
+      "detail": {
+        "path": "/learner/lessons",
+        "text": "Baybayin Basics\nLearn the foundation before starting your adventures.\n1\nIntroduction to Baybayin\n1. History and Importance of Baybayin\n2. Baybayin: A Syllabary\n3. The 17 Characters of Baybayin\n4. Different Letters, One Character?\n5. What About Da and Ra?\nStart Topics\n2\nBaybayin Characters\n1. The Vowels\nQuiz: Vowels\n2. Meet the Consonants\nQuiz: Basic Consonants\nLocked\n3\nKudlit\n1. Upper Kudlit\nQuiz: Upper Kudlit\n2. Lower Kudlit\nQuiz: Lower Kudlit\nLocked\n4\nWriting Baybayin\n1. Vowels\n2. Consonants\nActivity: Consonant Writing\nLocked\nHome\nLessons\nAchievements\nProfile",
+        "mascots": []
+      }
+    }
+  ],
+  "errors": [],
+  "physical": false,
+  "online": [
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-020.cc27cd98401876f8e1dfe465b20be037.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-010.768c5c547439511cb84e061a14458ae2.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-013.f1cacd273f3201116359b94c1f666361.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-017.024a74456498f6d9f044501885707974.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-019.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-020.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-021.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-022.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-023.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-024.b949e0a12fbc492eee249b707a768104.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-000.433ea6ac8c130882ec755ca3455f1f96.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-001.451e44d49c13a6f17017676fa79c3f11.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-002.f76e2df7dd4e706c53ef3167ba2cc787.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-003.f14f93d4551443d715727d11631a9836.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-004.e094745de1ccc1039e7a58676a771eb7.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-005.25cb62c84bde66d1e3a898daa0c9a759.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-006.3f61bded6252faaac2e5ecd056ef94ed.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-007.7b6de4a054adbb4c3686fcb63e78d533.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-008.5d366be92bdeaf4b7c6cefb49378ea1b.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-010.dad22b251ffb27be4b82b9aca939ab31.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-011.b5e30e4e99ab259f2400ee9dcc97ccfb.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-012.b4938a3971d6a67dd0d6a82a544c1ee1.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-013.001c81a820de35ecb118ba0e1fecd24b.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-014.3424352955c7854f2775f2c84c07044b.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-015.ed1e7cc0af9103912cb251a17a065bf5.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-016.5b76a5885f5ebf7b4f56a67c15171518.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-017.e47031498f98cdfec077ff1bd399fed7.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-018.a8acbebf782f84c3bbb80a38b1039fda.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-019.b06918cf5b23d5d5a95f6c0755eac228.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-021.6fae3e60780c8fd108b7ce84dd8af756.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-022.392fd43a2713ffd955b4af6a98a0f761.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-023.043d14e67d5c9735052843c9045e5019.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/wave/frame-024.d4f0218313ed4ee413ea518809a59f0c.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    },
+    {
+      "src": "http://127.0.0.1:5082/assets/assets/branding/baya-web/animations/v1.1/blink/frame-000.f241b419e9314deb8c37db99715197f9.webp",
+      "loaded": true,
+      "box": [
+        30.734375,
+        59.203125,
+        665.59375,
+        665.59375
+      ]
+    }
+  ],
+  "imageReadiness": {
+    "status": "PASS",
+    "unloadedSamples": []
+  },
+  "offlineReadiness": {
+    "status": "PASS",
+    "unloadedSamples": []
+  },
+  "setup": "SET UP YOUR PROFILE\nStart your Baybayin journey.\nYour Name*\n \nWorkspace ID\nOPTIONAL\nHave a Workspace ID? We’ll save it on this device for future mentor connection.\nCONTINUE\nNo Workspace ID? You can continue independently.",
+  "setupButtons": [
+    {
+      "text": "",
+      "label": "Back"
+    },
+    {
+      "text": "CONTINUE",
+      "label": "Continue learner profile setup"
+    }
+  ],
+  "exportedBlinkFiles": [
+    "frame-000.f241b419e9314deb8c37db99715197f9.webp",
+    "frame-001.b6dc56c9859fd6908490795a90572b9a.webp",
+    "frame-002.ba6c6bffe3c863118990922027977c4b.webp",
+    "frame-003.c27c9327b4cebc3a57e4f2cd4024d4b4.webp",
+    "frame-004.391d58a0df7cff0ac06b1299bc88a85d.webp",
+    "frame-005.f2e87ed3e23fb2ad767f8ddb465bcf7c.webp",
+    "frame-006.db7c18f2183b4bc4a1c2c3b581b9af20.webp",
+    "frame-007.9ef71914f432c9e3ab8cf8a0c5da1a74.webp",
+    "frame-008.fc4e86f74e8d7ff49d4a0b455f8c8da5.webp",
+    "frame-009.93005a85cf8b4dbbfedb585c6ae96c12.webp",
+    "frame-010.768c5c547439511cb84e061a14458ae2.webp",
+    "frame-011.d212f20e3346098a9d030ce4aaec405f.webp",
+    "frame-012.426067ecd9085897c6ee3b883222ebca.webp",
+    "frame-013.f1cacd273f3201116359b94c1f666361.webp",
+    "frame-014.023b5e13e5a2492e0af0a44cb0756d0b.webp",
+    "frame-015.a62f8f13b6e660ee9ea7b84fb58b6c51.webp",
+    "frame-016.8b16ab038058c8089235e8ffd3d59ad6.webp",
+    "frame-017.024a74456498f6d9f044501885707974.webp",
+    "frame-018.d4d3ba387ed81c3fadfdb913630ce6a6.webp",
+    "frame-019.b949e0a12fbc492eee249b707a768104.webp",
+    "frame-020.b949e0a12fbc492eee249b707a768104.webp",
+    "frame-021.b949e0a12fbc492eee249b707a768104.webp",
+    "frame-022.b949e0a12fbc492eee249b707a768104.webp",
+    "frame-023.b949e0a12fbc492eee249b707a768104.webp",
+    "frame-024.b949e0a12fbc492eee249b707a768104.webp"
+  ]
+}

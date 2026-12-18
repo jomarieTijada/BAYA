@@ -1,0 +1,3 @@
+after 0 {"usable":3000,"ready":5541,"cache":88295561,"failures":[]}
+after 1 {"usable":1368,"ready":3779,"cache":88295561,"failures":[]}
+after 2 {"usable":1229,"ready":3043,"cache":88295561,"failures":[]}

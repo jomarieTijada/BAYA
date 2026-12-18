@@ -1,0 +1,446 @@
+[
+  {
+    "package": "application/workspace",
+    "generated_characters": 653260,
+    "sources": 460,
+    "original_source_bytes": 1116466
+  },
+  {
+    "package": "expo-router",
+    "generated_characters": 439537,
+    "sources": 371,
+    "original_source_bytes": 1200956
+  },
+  {
+    "package": "react-native-web",
+    "generated_characters": 282337,
+    "sources": 194,
+    "original_source_bytes": 738691
+  },
+  {
+    "package": "react-dom",
+    "generated_characters": 178881,
+    "sources": 4,
+    "original_source_bytes": 545403
+  },
+  {
+    "package": "expo-sqlite",
+    "generated_characters": 158622,
+    "sources": 28,
+    "original_source_bytes": 319818
+  },
+  {
+    "package": "@supabase/auth-js",
+    "generated_characters": 126343,
+    "sources": 18,
+    "original_source_bytes": 433789
+  },
+  {
+    "package": "@litertjs/core",
+    "generated_characters": 54794,
+    "sources": 1,
+    "original_source_bytes": 100117
+  },
+  {
+    "package": "react-native-svg",
+    "generated_characters": 47250,
+    "sources": 21,
+    "original_source_bytes": 116829
+  },
+  {
+    "package": "@supabase/realtime-js",
+    "generated_characters": 39283,
+    "sources": 14,
+    "original_source_bytes": 103357
+  },
+  {
+    "package": "expo-image",
+    "generated_characters": 34856,
+    "sources": 28,
+    "original_source_bytes": 126491
+  },
+  {
+    "package": "@supabase/phoenix",
+    "generated_characters": 25851,
+    "sources": 1,
+    "original_source_bytes": 56197
+  },
+  {
+    "package": "@supabase/storage-js",
+    "generated_characters": 25660,
+    "sources": 1,
+    "original_source_bytes": 117050
+  },
+  {
+    "package": "react-native-url-polyfill",
+    "generated_characters": 20891,
+    "sources": 6,
+    "original_source_bytes": 24358
+  },
+  {
+    "package": "@supabase/postgrest-js",
+    "generated_characters": 18540,
+    "sources": 1,
+    "original_source_bytes": 111546
+  },
+  {
+    "package": "expo-modules-core",
+    "generated_characters": 15669,
+    "sources": 37,
+    "original_source_bytes": 50630
+  },
+  {
+    "package": "react-native-screens",
+    "generated_characters": 15258,
+    "sources": 26,
+    "original_source_bytes": 28834
+  },
+  {
+    "package": "@expo/devtools",
+    "generated_characters": 14832,
+    "sources": 13,
+    "original_source_bytes": 33385
+  },
+  {
+    "package": "@react-native/js-polyfills",
+    "generated_characters": 14214,
+    "sources": 2,
+    "original_source_bytes": 24084
+  },
+  {
+    "package": "@supabase/supabase-js",
+    "generated_characters": 12856,
+    "sources": 2,
+    "original_source_bytes": 39537
+  },
+  {
+    "package": "expo-video",
+    "generated_characters": 12461,
+    "sources": 7,
+    "original_source_bytes": 28660
+  },
+  {
+    "package": "expo",
+    "generated_characters": 11495,
+    "sources": 33,
+    "original_source_bytes": 31266
+  },
+  {
+    "package": "tslib",
+    "generated_characters": 11255,
+    "sources": 1,
+    "original_source_bytes": 17648
+  },
+  {
+    "package": "expo-font",
+    "generated_characters": 10568,
+    "sources": 11,
+    "original_source_bytes": 28465
+  },
+  {
+    "package": "color-convert",
+    "generated_characters": 10175,
+    "sources": 3,
+    "original_source_bytes": 21005
+  },
+  {
+    "package": "expo-clipboard",
+    "generated_characters": 7963,
+    "sources": 8,
+    "original_source_bytes": 21564
+  },
+  {
+    "package": "react",
+    "generated_characters": 7799,
+    "sources": 4,
+    "original_source_bytes": 18589
+  },
+  {
+    "package": "expo-asset",
+    "generated_characters": 7521,
+    "sources": 12,
+    "original_source_bytes": 24109
+  },
+  {
+    "package": "@react-native/normalize-colors",
+    "generated_characters": 7346,
+    "sources": 1,
+    "original_source_bytes": 12860
+  },
+  {
+    "package": "iceberg-js",
+    "generated_characters": 6585,
+    "sources": 1,
+    "original_source_bytes": 17187
+  },
+  {
+    "package": "@expo/vector-icons",
+    "generated_characters": 6405,
+    "sources": 10,
+    "original_source_bytes": 49046
+  },
+  {
+    "package": "react-native-safe-area-context",
+    "generated_characters": 6224,
+    "sources": 6,
+    "original_source_bytes": 11228
+  },
+  {
+    "package": "color",
+    "generated_characters": 5860,
+    "sources": 1,
+    "original_source_bytes": 11169
+  },
+  {
+    "package": "css-in-js-utils",
+    "generated_characters": 5740,
+    "sources": 15,
+    "original_source_bytes": 7858
+  },
+  {
+    "package": "query-string",
+    "generated_characters": 5194,
+    "sources": 1,
+    "original_source_bytes": 11554
+  },
+  {
+    "package": "inline-style-prefixer",
+    "generated_characters": 5096,
+    "sources": 12,
+    "original_source_bytes": 10863
+  },
+  {
+    "package": "@expo/cli",
+    "generated_characters": 4874,
+    "sources": 1,
+    "original_source_bytes": 23553
+  },
+  {
+    "package": "expo-constants",
+    "generated_characters": 4791,
+    "sources": 3,
+    "original_source_bytes": 11423
+  },
+  {
+    "package": "postcss-value-parser",
+    "generated_characters": 4773,
+    "sources": 5,
+    "original_source_bytes": 12844
+  },
+  {
+    "package": "expo-linking",
+    "generated_characters": 4431,
+    "sources": 7,
+    "original_source_bytes": 10856
+  },
+  {
+    "package": "fontfaceobserver",
+    "generated_characters": 4360,
+    "sources": 1,
+    "original_source_bytes": 4455
+  },
+  {
+    "package": "@supabase/functions-js",
+    "generated_characters": 4334,
+    "sources": 4,
+    "original_source_bytes": 17235
+  },
+  {
+    "package": "@babel/runtime",
+    "generated_characters": 3748,
+    "sources": 12,
+    "original_source_bytes": 4664
+  },
+  {
+    "package": "scheduler",
+    "generated_characters": 3510,
+    "sources": 2,
+    "original_source_bytes": 10375
+  },
+  {
+    "package": "color-name",
+    "generated_characters": 3421,
+    "sources": 1,
+    "original_source_bytes": 4617
+  },
+  {
+    "package": "color-string",
+    "generated_characters": 3164,
+    "sources": 1,
+    "original_source_bytes": 5716
+  },
+  {
+    "package": "@radix-ui/react-slot",
+    "generated_characters": 3072,
+    "sources": 1,
+    "original_source_bytes": 7790
+  },
+  {
+    "package": "expo-secure-store",
+    "generated_characters": 2193,
+    "sources": 2,
+    "original_source_bytes": 6869
+  },
+  {
+    "package": "react-is",
+    "generated_characters": 1777,
+    "sources": 2,
+    "original_source_bytes": 4677
+  },
+  {
+    "package": "react-fast-compare",
+    "generated_characters": 1738,
+    "sources": 1,
+    "original_source_bytes": 4823
+  },
+  {
+    "package": "styleq",
+    "generated_characters": 1603,
+    "sources": 3,
+    "original_source_bytes": 7434
+  },
+  {
+    "package": "await-lock",
+    "generated_characters": 1524,
+    "sources": 1,
+    "original_source_bytes": 4842
+  },
+  {
+    "package": "expo-status-bar",
+    "generated_characters": 1152,
+    "sources": 2,
+    "original_source_bytes": 3190
+  },
+  {
+    "package": "expo-glass-effect",
+    "generated_characters": 1072,
+    "sources": 5,
+    "original_source_bytes": 1976
+  },
+  {
+    "package": "@radix-ui/react-compose-refs",
+    "generated_characters": 1062,
+    "sources": 1,
+    "original_source_bytes": 2728
+  },
+  {
+    "package": "decode-uri-component",
+    "generated_characters": 942,
+    "sources": 1,
+    "original_source_bytes": 2261
+  },
+  {
+    "package": "@litertjs/wasm-utils",
+    "generated_characters": 820,
+    "sources": 1,
+    "original_source_bytes": 1494
+  },
+  {
+    "package": "fbjs",
+    "generated_characters": 727,
+    "sources": 3,
+    "original_source_bytes": 4182
+  },
+  {
+    "package": "fast-deep-equal",
+    "generated_characters": 714,
+    "sources": 1,
+    "original_source_bytes": 1177
+  },
+  {
+    "package": "memoize-one",
+    "generated_characters": 585,
+    "sources": 1,
+    "original_source_bytes": 1358
+  },
+  {
+    "package": "shallowequal",
+    "generated_characters": 422,
+    "sources": 1,
+    "original_source_bytes": 979
+  },
+  {
+    "package": "nanoid",
+    "generated_characters": 392,
+    "sources": 1,
+    "original_source_bytes": 508
+  },
+  {
+    "package": "invariant",
+    "generated_characters": 359,
+    "sources": 1,
+    "original_source_bytes": 1397
+  },
+  {
+    "package": "@expo/metro-runtime",
+    "generated_characters": 355,
+    "sources": 3,
+    "original_source_bytes": 2107
+  },
+  {
+    "package": "simple-swizzle",
+    "generated_characters": 259,
+    "sources": 1,
+    "original_source_bytes": 571
+  },
+  {
+    "package": "hyphenate-style-name",
+    "generated_characters": 252,
+    "sources": 1,
+    "original_source_bytes": 452
+  },
+  {
+    "package": "split-on-first",
+    "generated_characters": 238,
+    "sources": 1,
+    "original_source_bytes": 459
+  },
+  {
+    "package": "is-arrayish",
+    "generated_characters": 220,
+    "sources": 1,
+    "original_source_bytes": 318
+  },
+  {
+    "package": "nullthrows",
+    "generated_characters": 214,
+    "sources": 1,
+    "original_source_bytes": 384
+  },
+  {
+    "package": "filter-obj",
+    "generated_characters": 177,
+    "sources": 1,
+    "original_source_bytes": 346
+  },
+  {
+    "package": "escape-string-regexp",
+    "generated_characters": 162,
+    "sources": 1,
+    "original_source_bytes": 461
+  },
+  {
+    "package": "strict-uri-encode",
+    "generated_characters": 122,
+    "sources": 1,
+    "original_source_bytes": 138
+  },
+  {
+    "package": "standard-navigation",
+    "generated_characters": 102,
+    "sources": 1,
+    "original_source_bytes": 186
+  },
+  {
+    "package": "warn-once",
+    "generated_characters": 39,
+    "sources": 1,
+    "original_source_bytes": 314
+  },
+  {
+    "package": "metro-runtime",
+    "generated_characters": 3,
+    "sources": 1,
+    "original_source_bytes": 14
+  }
+]

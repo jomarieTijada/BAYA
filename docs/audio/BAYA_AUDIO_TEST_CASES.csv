@@ -1,0 +1,36 @@
+﻿Test Case ID,Description,Steps,Expected Results,Actual Results,Status
+AUD-A01,Correct asset loads,Open each selected asset and decode/play it.,All 69 mapped assets load.,69 files decoded and advanced media timelines in Chrome and Edge.,PASS
+AUD-A02,Missing asset,Remove a cached vowel recording while offline; press its control.,Recoverable error; lesson remains usable.,Browser cache deletion produced the retry message.,PASS
+AUD-A03,Corrupted asset,Replace cached vowel bytes with invalid media; press its control.,Recoverable error; no synthesized substitution.,Browser invalid-media injection produced the retry message; restoration recovered playback.,PASS
+AUD-A04,Selected format,Play selected AAC64 files and representative five-codec trials.,Selected format actually decodes and plays.,69 selected files and 40 trial files played in each desktop browser.,PASS
+AUD-A05,Repeated loading,Press a pronunciation control 20 times rapidly.,Only one active playback resource.,Browser active-player count was one; unit tests verified 30 selections and disposal.,PASS
+AUD-B01,Vowel,"Open Module 2 vowels; activate A, then combined vowel reference.",Correct explicitly mapped recordings.,A played through real lesson controls; E/I played after error restoration; all vowel assets decoded.,PASS
+AUD-B02,Base consonant,Open Module 2 consonants and press BAYA for BA.,BA source plays.,Recorded source URL contains baya-a-ba.,PASS
+AUD-B03,Upper kudlit,Select KA; expand kudlit references; play KE/KI.,Distinct KE/KI assets.,KE control played baya-e-ke; rapid KI playback selected baya-i-ki.,PASS
+AUD-B04,Lower kudlit,Select KA; play KU.,"KU asset, not KO or KA.",KU control played baya-u-ku; registry retains separate KO.,PASS
+AUD-B05,Vowel-cancelled forms,Content validator identifies KATINIG clip content.,Only approved consonant-final audio is integrated.,No approved mapping; all 14 KATINIG clips withheld.,NOT RUN — CONTENT REVIEW
+AUD-C01,Play,Press existing lesson pronunciation control.,Playback starts following the press.,Real HTML media timeline advanced after press.,PASS
+AUD-C02,Replay,Activate the recording again.,Playback restarts with one active player.,Repeated control activation passed; controller releases prior resource.,PASS
+AUD-C03,Stop/replace,Switch from BA to KA while BA plays.,Previous sound stops.,No active prior player after character selection.,PASS
+AUD-C04,Rapid selection,Repeat KI control 20 times.,No overlapping or stale playback.,One active player; stale-callback unit tests pass.,PASS
+AUD-C05,Navigation cleanup,Change character/unmount owner; navigate/reload offline.,Prior player releases safely.,Browser character change stopped playback; component unmount tests confirmed removal; offline navigation/reload passed.,PASS
+AUD-D01,English labels,Use English lesson UI and inspect control.,Descriptive English pronunciation label.,English controls used Play <syllable> pronunciation.,PASS
+AUD-D02,Tagalog labels,Choose Tagalog in settings and reopen vowels offline.,Localized label; same recorded pronunciation.,Pakinggan label observed; A recording played offline.,PASS
+AUD-D03,Accessible name,"Inspect button semantics, state and selected syllable label.",Button role and meaningful name/state.,Component/browser labels and states verified; real screen reader not tested.,PASS — SEMANTICS ONLY
+AUD-D04,Keyboard/touch targets,Focus BAYA and press Enter; inspect 44px compact controls.,Keyboard activation; touch-friendly controls.,Browser Enter activated playback; code specifies 44px targets; physical touch not tested.,PASS — DESKTOP
+AUD-D05,Error feedback,"Inject missing/corrupt media, then restore and retry.",Visible live-region feedback and recovery.,Both injected failures displayed retry text; restored recording played.,PASS
+AUD-E01,Initial caching,Export and wait for BAYA_OFFLINE_STATUS readiness.,All audio present before readiness.,255 required entries; 69 audio files cached.,PASS
+AUD-E02,Offline playback,Disable HTTP cache/network and reject server requests; play all assets.,No pronunciation network dependency.,All 69 decoded/played; only worker-update requests reached blocked server.,PASS
+AUD-E03,Offline replay,Replay lesson pronunciation with network blocked.,Repeat works from cache.,Browser replay and repeated KI requests passed.,PASS
+AUD-E04,Offline navigation,Navigate between consonants and vowels and use kudlit controls.,Lessons render and recorded controls work.,"BA, KE, KU, KI and A exercised in offline lessons.",PASS
+AUD-E05,Offline restart,Reload app offline; separately cold-restart browser/OS.,Audio persists across reload and cold restart.,Offline page reload/playback passed; browser-process/OS cold restart not executed.,PARTIAL
+AUD-F01,Output decoding,Run Python verify and browser decoder.,Every selected output decodes.,69 selected outputs passed both independent decoding paths; 435 benchmark outputs decoded in pipeline.,PASS
+AUD-F02,Duration,Compare original/output decoded sample durations.,"Difference below 80ms, no timing modification.",All 69 passed; per-file deltas in compression CSV.,PASS
+AUD-F03,Clipping,Inspect decoded sample peaks.,No unexpected digital clipping.,All 69 have zero samples at clipping threshold.,PASS
+AUD-F04,Audible quality,Researcher compares original and optimized recordings.,"Intelligible, correct pronunciations without unacceptable artifacts.",87-row A/B worksheet supplied; no human approval claimed.,NOT RUN — LISTENING REVIEW
+AUD-F05,Measured reduction,Sum original and generated file sizes.,Documented savings agree with bytes.,"3,458,330 matched source bytes to 1,534,044 output bytes: 55.64% reduction.",PASS
+AUD-G01,Lessons render,Open consonant/vowel lessons and run content/layout suites.,Existing lesson text and images retained.,Real browser lesson controls and existing component/content tests pass.,PASS
+AUD-G02,Handwriting recognition,Run existing ML/writing tests and inspect changed files.,Recognition pipeline unchanged.,Existing ML/writing tests pass; no inference/model source changed. New hardware inference not run.,PASS — REGRESSION SUITE
+AUD-G03,Quiz scoring,Run existing assessment and activity suites.,Scoring and answers unchanged.,Full suite passes; no scoring code changed.,PASS — REGRESSION SUITE
+AUD-G04,Progress persistence,Run existing local/cloud progress tests.,Persistence remains unchanged.,Full suite passes; audio introduces no database/schema/cloud changes.,PASS — REGRESSION SUITE
+AUD-G05,Independent offline learner,Create isolated local learner; navigate/play with network blocked.,Learning audio works without cloud authentication.,"Real local profile, offline lesson navigation and audio passed. Workspace-linked setup not retested.",PASS

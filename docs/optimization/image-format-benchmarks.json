@@ -1,0 +1,402 @@
+[
+  {
+    "source": "apps/mobile/assets/branding/baya/idle/frame-000.png",
+    "original_bytes": 338033,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 300797,
+    "encode_ms": 258.20489996112883,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/branding/baya/idle/frame-000.png",
+    "original_bytes": 338033,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 218958,
+    "encode_ms": 1422.947600018233,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/branding/baya/idle/frame-000.png",
+    "original_bytes": 338033,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 48488,
+    "encode_ms": 3375.6458000279963,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/branding/baya/idle/frame-000.png",
+    "original_bytes": 338033,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 41314,
+    "encode_ms": 321.0875999648124,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/gavino/ba.png",
+    "original_bytes": 6629,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 8760,
+    "encode_ms": 16.366199997719377,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/gavino/ba.png",
+    "original_bytes": 6629,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 3126,
+    "encode_ms": 16.624599986243993,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/gavino/ba.png",
+    "original_bytes": 6629,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 3824,
+    "encode_ms": 2414.2452000523917,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/gavino/ba.png",
+    "original_bytes": 6629,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 4503,
+    "encode_ms": 134.892400004901,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/guides-1024/be_bi.png",
+    "original_bytes": 53390,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 51510,
+    "encode_ms": 117.43149999529123,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/guides-1024/be_bi.png",
+    "original_bytes": 53390,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 26008,
+    "encode_ms": 56.17910000728443,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/guides-1024/be_bi.png",
+    "original_bytes": 53390,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 25118,
+    "encode_ms": 7584.559599985369,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/illustrations/baybayin/guides-1024/be_bi.png",
+    "original_bytes": 53390,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 26711,
+    "encode_ms": 121.46749999374151,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_buhayin_logo.jpg",
+    "original_bytes": 81951,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 905043,
+    "encode_ms": 552.872899977956,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_buhayin_logo.jpg",
+    "original_bytes": 81951,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 584296,
+    "encode_ms": 1433.6673999787308,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_buhayin_logo.jpg",
+    "original_bytes": 81951,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 72962,
+    "encode_ms": 329.1377000277862,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_buhayin_logo.jpg",
+    "original_bytes": 81951,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 81957,
+    "encode_ms": 175.4922000109218,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.jpg",
+    "original_bytes": 781459,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 6413197,
+    "encode_ms": 1720.2068000333384,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.jpg",
+    "original_bytes": 781459,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 4385832,
+    "encode_ms": 4800.854899978731,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.jpg",
+    "original_bytes": 781459,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 716912,
+    "encode_ms": 1746.7527000117116,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.jpg",
+    "original_bytes": 781459,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 766787,
+    "encode_ms": 645.8210999844596,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/ms-mini-gavino.jpg",
+    "original_bytes": 32157,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 239934,
+    "encode_ms": 123.09949996415526,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/ms-mini-gavino.jpg",
+    "original_bytes": 32157,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 168670,
+    "encode_ms": 829.4123000232503,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/ms-mini-gavino.jpg",
+    "original_bytes": 32157,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 24508,
+    "encode_ms": 78.9568000473082,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/acknowledgements/ms-mini-gavino.jpg",
+    "original_bytes": 32157,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 29778,
+    "encode_ms": 228.99839997990057,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/bayani-real/bayani_pic.jpg",
+    "original_bytes": 133361,
+    "format": "PNG",
+    "settings": {
+      "optimize": true
+    },
+    "bytes": 791168,
+    "encode_ms": 433.07369999820367,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/bayani-real/bayani_pic.jpg",
+    "original_bytes": 133361,
+    "format": "WEBP",
+    "settings": {
+      "lossless": true,
+      "exact": true,
+      "method": 6
+    },
+    "bytes": 473666,
+    "encode_ms": 1212.8566999454051,
+    "pixel_identical": true,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/bayani-real/bayani_pic.jpg",
+    "original_bytes": 133361,
+    "format": "WEBP",
+    "settings": {
+      "quality": 85,
+      "method": 6
+    },
+    "bytes": 70802,
+    "encode_ms": 325.20919997477904,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "source": "apps/mobile/assets/storybook/bayani-real/bayani_pic.jpg",
+    "original_bytes": 133361,
+    "format": "AVIF",
+    "settings": {
+      "quality": 85,
+      "speed": 6
+    },
+    "bytes": 83284,
+    "encode_ms": 199.00049996795133,
+    "pixel_identical": false,
+    "deployed": false
+  },
+  {
+    "state": "wave",
+    "format": "sprite",
+    "bytes": 5755568,
+    "decoded_canvas_bytes": 104857600,
+    "encode_ms": 14120.802899997216,
+    "deployed": false,
+    "decision": "retain frame renderer: preserves rest/phase/reduced-motion controls and independent frame decode; no renderer migration without native/browser timing validation"
+  },
+  {
+    "state": "wave",
+    "format": "animated-webp",
+    "bytes": 4663670,
+    "decoded_canvas_bytes": 4194304,
+    "encode_ms": 30362.739000003785,
+    "deployed": false,
+    "decision": "retain frame renderer: preserves rest/phase/reduced-motion controls and independent frame decode; no renderer migration without native/browser timing validation"
+  },
+  {
+    "state": "blink",
+    "format": "sprite",
+    "bytes": 5603676,
+    "decoded_canvas_bytes": 104857600,
+    "encode_ms": 16604.24780001631,
+    "deployed": false,
+    "decision": "retain frame renderer: preserves rest/phase/reduced-motion controls and independent frame decode; no renderer migration without native/browser timing validation"
+  },
+  {
+    "state": "blink",
+    "format": "animated-webp",
+    "bytes": 4615150,
+    "decoded_canvas_bytes": 4194304,
+    "encode_ms": 37321.57949998509,
+    "deployed": false,
+    "decision": "retain frame renderer: preserves rest/phase/reduced-motion controls and independent frame decode; no renderer migration without native/browser timing validation"
+  }
+]

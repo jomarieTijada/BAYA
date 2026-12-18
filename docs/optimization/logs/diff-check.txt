@@ -1,0 +1,11 @@
+warning: in the working copy of 'apps/mobile/app/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/app/learner/_layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/components/learner/characters/CharacterViewer.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/components/learner/story/StoryMascot.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/components/learner/writing/CharacterReferenceCard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/content/baybayinCharactersData.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/database/__tests__/pwaServiceWorker.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/metro.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/ml/registerBayaPwa.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/mobile/modules/progress/__tests__/supabaseProgress.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/testing/device-browser.mjs', LF will be replaced by CRLF the next time Git touches it
