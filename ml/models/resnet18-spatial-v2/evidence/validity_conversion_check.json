@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "output": "validity_logit",
+  "input_layout": "NCHW",
+  "threshold": 0.005,
+  "samples": 20,
+  "max_abs_logit_error": 6.67572021484375e-06,
+  "size_bytes": 44728408
+}

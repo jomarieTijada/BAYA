@@ -1,0 +1,7 @@
+{
+  "threshold": 0.005,
+  "test_proxy_auc": 1.0,
+  "test_proxy_positive_acceptance": 1.0,
+  "test_proxy_negative_acceptance": 0.0,
+  "labels": "unreviewed capture targets and synthetic proxy negatives; not clinical or educational validation"
+}

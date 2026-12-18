@@ -1,0 +1,47 @@
+{
+  "approved_for_production": false,
+  "source_zip_sha256": "c1f2fe8d5977eaf7c5bca20f74fb40f9ecceb9111a838747d5fd3224d63fcdcf",
+  "source_labels": "target-labelled unreviewed unless reviewed CSV supplied",
+  "writer_disjoint_verified": false,
+  "synthetic_negatives_reviewed": false,
+  "genuine_word_evaluation": "not run",
+  "cross_source_evaluation": "not run",
+  "browser_android_offline": "not run",
+  "classification_conversion": {
+    "source_checkpoint": "best_resnet18.pt",
+    "verified": true,
+    "format": "LiteRT/TFLite",
+    "precision": "float32",
+    "test_type": "PyTorch vs LiteRT inference parity; not independent recognition validation",
+    "samples": 12,
+    "output_order": [
+      "class_logits",
+      "base_logits",
+      "modifier_logits",
+      "kudlit_xy",
+      "body_bbox"
+    ],
+    "max_abs_errors": {
+      "class_logits": 5.7220458984375e-06,
+      "base_logits": 9.5367431640625e-06,
+      "modifier_logits": 5.7220458984375e-06,
+      "kudlit_xy": 1.1920928955078125e-07,
+      "body_bbox": 1.9371509552001953e-07
+    },
+    "class_head_agreement": 1.0,
+    "base_head_agreement": 1.0,
+    "modifier_head_agreement": 1.0,
+    "max_xy_difference_pixels": 2.6973983040079474e-05,
+    "max_bbox_difference_normalized": 1.9371509552001953e-07,
+    "size_mib": 42.847
+  },
+  "validity_conversion": {
+    "verified": true,
+    "output": "validity_logit",
+    "input_layout": "NCHW",
+    "threshold": 0.005,
+    "samples": 20,
+    "max_abs_logit_error": 6.67572021484375e-06,
+    "size_bytes": 44728408
+  }
+}

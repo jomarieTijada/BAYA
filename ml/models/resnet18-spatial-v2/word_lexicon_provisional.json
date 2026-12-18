@@ -1,0 +1,330 @@
+{
+  "status": "pending_validation",
+  "glyphs": {
+    "a": "ᜀ",
+    "b": "ᜊ᜔",
+    "ba": "ᜊ",
+    "be_bi": "ᜊᜒ",
+    "bo_bu": "ᜊᜓ",
+    "d": "ᜇ᜔",
+    "da_ra": "ᜇ",
+    "de_di": "ᜇᜒ",
+    "do_du": "ᜇᜓ",
+    "e_i": "ᜁ",
+    "g": "ᜄ᜔",
+    "ga": "ᜄ",
+    "ge_gi": "ᜄᜒ",
+    "go_gu": "ᜄᜓ",
+    "h": "ᜑ᜔",
+    "ha": "ᜑ",
+    "he_hi": "ᜑᜒ",
+    "ho_hu": "ᜑᜓ",
+    "k": "ᜃ᜔",
+    "ka": "ᜃ",
+    "ke_ki": "ᜃᜒ",
+    "ko_ku": "ᜃᜓ",
+    "l": "ᜎ᜔",
+    "la": "ᜎ",
+    "le_li": "ᜎᜒ",
+    "lo_lu": "ᜎᜓ",
+    "m": "ᜋ᜔",
+    "ma": "ᜋ",
+    "me_mi": "ᜋᜒ",
+    "mo_mu": "ᜋᜓ",
+    "n": "ᜈ᜔",
+    "na": "ᜈ",
+    "ne_ni": "ᜈᜒ",
+    "ng": "ᜅ᜔",
+    "nga": "ᜅ",
+    "nge_ngi": "ᜅᜒ",
+    "ngo_ngu": "ᜅᜓ",
+    "no_nu": "ᜈᜓ",
+    "o_u": "ᜂ",
+    "p": "ᜉ᜔",
+    "pa": "ᜉ",
+    "pe_pi": "ᜉᜒ",
+    "po_pu": "ᜉᜓ",
+    "r": null,
+    "ra": null,
+    "re_ri": null,
+    "ro_ru": null,
+    "s": null,
+    "sa": null,
+    "se_si": null,
+    "so_su": null,
+    "t": "ᜆ᜔",
+    "ta": "ᜆ",
+    "te_ti": "ᜆᜒ",
+    "to_tu": "ᜆᜓ",
+    "w": "ᜏ᜔",
+    "wa": "ᜏ",
+    "we_wi": "ᜏᜒ",
+    "wo_wu": "ᜏᜓ",
+    "y": "ᜌ᜔",
+    "ya": "ᜌ",
+    "ye_yi": "ᜌᜒ",
+    "yo_yu": "ᜌᜓ"
+  },
+  "readings": {
+    "a": [
+      "a"
+    ],
+    "b": [
+      "b"
+    ],
+    "ba": [
+      "ba"
+    ],
+    "be_bi": [
+      "be",
+      "bi"
+    ],
+    "bo_bu": [
+      "bo",
+      "bu"
+    ],
+    "d": [
+      "d"
+    ],
+    "da_ra": [
+      "da",
+      "ra"
+    ],
+    "de_di": [
+      "de",
+      "di"
+    ],
+    "do_du": [
+      "do",
+      "du"
+    ],
+    "e_i": [
+      "e",
+      "i"
+    ],
+    "g": [
+      "g"
+    ],
+    "ga": [
+      "ga"
+    ],
+    "ge_gi": [
+      "ge",
+      "gi"
+    ],
+    "go_gu": [
+      "go",
+      "gu"
+    ],
+    "h": [
+      "h"
+    ],
+    "ha": [
+      "ha"
+    ],
+    "he_hi": [
+      "he",
+      "hi"
+    ],
+    "ho_hu": [
+      "ho",
+      "hu"
+    ],
+    "k": [
+      "k"
+    ],
+    "ka": [
+      "ka"
+    ],
+    "ke_ki": [
+      "ke",
+      "ki"
+    ],
+    "ko_ku": [
+      "ko",
+      "ku"
+    ],
+    "l": [
+      "l"
+    ],
+    "la": [
+      "la"
+    ],
+    "le_li": [
+      "le",
+      "li"
+    ],
+    "lo_lu": [
+      "lo",
+      "lu"
+    ],
+    "m": [
+      "m"
+    ],
+    "ma": [
+      "ma"
+    ],
+    "me_mi": [
+      "me",
+      "mi"
+    ],
+    "mo_mu": [
+      "mo",
+      "mu"
+    ],
+    "n": [
+      "n"
+    ],
+    "na": [
+      "na"
+    ],
+    "ne_ni": [
+      "ne",
+      "ni"
+    ],
+    "ng": [
+      "ng"
+    ],
+    "nga": [
+      "nga"
+    ],
+    "nge_ngi": [
+      "nge",
+      "ngi"
+    ],
+    "ngo_ngu": [
+      "ngo",
+      "ngu"
+    ],
+    "no_nu": [
+      "no",
+      "nu"
+    ],
+    "o_u": [
+      "o",
+      "u"
+    ],
+    "p": [
+      "p"
+    ],
+    "pa": [
+      "pa"
+    ],
+    "pe_pi": [
+      "pe",
+      "pi"
+    ],
+    "po_pu": [
+      "po",
+      "pu"
+    ],
+    "r": [
+      "r"
+    ],
+    "ra": [
+      "ra"
+    ],
+    "re_ri": [
+      "re",
+      "ri"
+    ],
+    "ro_ru": [
+      "ro",
+      "ru"
+    ],
+    "s": [
+      "s"
+    ],
+    "sa": [
+      "sa"
+    ],
+    "se_si": [
+      "se",
+      "si"
+    ],
+    "so_su": [
+      "so",
+      "su"
+    ],
+    "t": [
+      "t"
+    ],
+    "ta": [
+      "ta"
+    ],
+    "te_ti": [
+      "te",
+      "ti"
+    ],
+    "to_tu": [
+      "to",
+      "tu"
+    ],
+    "w": [
+      "w"
+    ],
+    "wa": [
+      "wa"
+    ],
+    "we_wi": [
+      "we",
+      "wi"
+    ],
+    "wo_wu": [
+      "wo",
+      "wu"
+    ],
+    "y": [
+      "y"
+    ],
+    "ya": [
+      "ya"
+    ],
+    "ye_yi": [
+      "ye",
+      "yi"
+    ],
+    "yo_yu": [
+      "yo",
+      "yu"
+    ]
+  },
+  "words": {
+    "bata": [
+      "ba",
+      "ta"
+    ],
+    "mata": [
+      "ma",
+      "ta"
+    ],
+    "ama": [
+      "a",
+      "ma"
+    ],
+    "gabi": [
+      "ga",
+      "be_bi"
+    ],
+    "puso": [
+      "po_pu",
+      "so_su"
+    ],
+    "bahay": [
+      "ba",
+      "ha",
+      "y"
+    ],
+    "salamat": [
+      "sa",
+      "la",
+      "ma",
+      "t"
+    ],
+    "ibon": [
+      "e_i",
+      "bo_bu",
+      "n"
+    ]
+  }
+}

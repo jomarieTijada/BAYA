@@ -1,0 +1,11 @@
+{
+  "min_precision": 0.95,
+  "min_coverage": 0.95,
+  "max_extra_component_fraction": 0.025,
+  "max_chamfer_px": 3.0,
+  "tolerance_px": 5.0,
+  "alignment_shift_px": 3,
+  "mask_ink_threshold": 0.2,
+  "validation_proxy_constraint_met": true,
+  "status": "research_candidate_not_approved"
+}
