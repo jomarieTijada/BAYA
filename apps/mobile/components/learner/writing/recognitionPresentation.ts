@@ -1,13 +1,13 @@
 import type { BayaPrediction } from '../../../ml/writingRecognition';
 import { BAYA_CLASS_LABELS } from '../../../ml/bayaClassLabels';
-import { validPredictions } from '../../../content/writingMastery';
+import { validPredictions, ocrRejection } from '../../../content/writingMastery';
 import { getBaybayinTracingGuide } from '../../../content/baybayinTracingGuides';
 
 export type TopPrediction = Readonly<BayaPrediction & { glyphSource: number }>;
 
 /** Copy only the selected class into UI state; never carry candidate arrays. */
 export function presentTopPrediction(top: BayaPrediction): TopPrediction {
-  if (!validPredictions([top])) throw new Error('Invalid top prediction.');
+  if (top.label === 'no_class' || !validPredictions([top])) throw new Error('Invalid top prediction.');
   const label = BAYA_CLASS_LABELS[top.classIndex];
   return { label, classIndex: top.classIndex, probability: top.probability, glyphSource: getBaybayinTracingGuide(label) };
 }
@@ -16,10 +16,12 @@ export function presentTopPrediction(top: BayaPrediction): TopPrediction {
 export type RecognitionState =
   | { status: 'idle' }
   | { status: 'analyzing' }
-  | { status: 'success'; prediction: TopPrediction }
+  | { status: 'success'; prediction: TopPrediction; accepted: boolean; shapeReason?: BayaPrediction['shape'] }
   | { status: 'empty' }
   | { status: 'uncertain' }
-  | { status: 'rejected' }
+  | { status: 'rejected'; reason?: 'wrong-character' | 'low-confidence' | 'validated-non-baybayin' }
+  | { status: 'too-small' }
+  | { status: 'separate-ink' }
   | { status: 'error' };
 
 /** Rank existing model probabilities without changing their values. */
@@ -69,4 +71,42 @@ export function getConfidencePresentation(confidence: number) {
 
 export function displayPredictedClass(label: string): string {
   return label.replace(/_/g, '/').toUpperCase();
+}
+
+export function resolveWritingFeedback(
+  recognition: RecognitionState,
+  { targetClass, guided, assessment, feedback }: {
+    targetClass: string; guided: boolean; assessment: boolean; feedback?: string;
+  },
+): { message: string; prediction?: TopPrediction; target?: string } {
+  switch (recognition.status) {
+    case 'error': return { message: feedback || 'Hindi masuri ni BAYA ang sulat. Subukan muli.' };
+    case 'empty': return { message: 'Magsulat muna sa kahon bago suriin.' };
+    case 'too-small': return { message: 'Gawing mas malaki ang sulat. Subukan muli.' };
+    case 'separate-ink': return { message: 'Check for a stray stroke. Write one character.' };
+    case 'uncertain':
+    case 'rejected':
+      return { message: recognition.status === 'rejected' && recognition.reason === 'wrong-character'
+        ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
+    case 'analyzing': return { message: 'Sinusuri ang sulat' };
+    case 'idle': return { message: 'Magsulat na!' };
+    case 'success': {
+      const reason = ocrRejection(recognition.prediction, targetClass);
+      if (reason) return { message: reason === 'wrong-character'
+        ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
+      if (recognition.accepted) return { message: feedback || 'Mahusay!', prediction: recognition.prediction };
+      if (guided && !assessment) {
+        switch (recognition.shapeReason?.vowelIssue) {
+          case 'lower-wave': return { message: 'Make two waves in the lower stroke.' };
+          case 'upper-curve': return { message: 'Curve the upper stroke like the guide.' };
+          case 'separation': return { message: 'Keep the upper and lower strokes separate.' };
+        }
+      }
+      switch (recognition.shapeReason?.reason) {
+        case 'extra-ink': return { message: 'Check your strokes and try again.' };
+        case 'missing-ink': return { message: 'Check if a part is missing.' };
+        default: return { message: guided ? 'Check the shape against the guide.' : 'Check the overall shape and try again.' };
+      }
+    }
+  }
 }

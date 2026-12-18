@@ -1,13 +1,14 @@
+import { matchedShape } from '../../test-utils/v4Shape';
 import { BAYA_WRITING_MASTERY_POLICY, isValidWritingResult, nextValidCount, validPredictions, writingClassId } from '../writingMastery';
 import { rankPredictions, getConfidencePresentation } from '../../components/learner/writing/recognitionPresentation';
 import { writingTopics } from '../writingLessonData';
 
-const prediction = (label: string, probability: number) => ({ label, probability, classIndex: writingClassId(label) });
+const prediction = (label: string, probability: number) => ({ shape: matchedShape, label, probability, classIndex: writingClassId(label) });
 describe('strict writing mastery policy', () => {
-  it('enforces the approved two-success rule with the unchanged confidence threshold', () => {
-    expect(BAYA_WRITING_MASTERY_POLICY).toEqual({ minConfidence: 0.80, requiredValidAttempts: 2 });
+  it('enforces the approved two-success rule', () => {
+    expect(BAYA_WRITING_MASTERY_POLICY).toEqual({ requiredValidAttempts: 2 });
   });
-  it.each([[0.80, true], [0.800001, true], [0.799999, false], [0.7996, false], [0, false], [1, true]])('compares raw %s inclusively', (probability, valid) => {
+  it.each([[0.80, true], [0.800001, true], [0.799999, false], [0.7996, false], [0.789, false], [0, false], [1, true]])('compares raw %s inclusively', (probability, valid) => {
     expect(isValidWritingResult('ba', [prediction('ba', probability as number)])).toBe(valid);
   });
   it.each([NaN, Infinity, -Infinity, undefined, null, -0.01, 1.01, '0.99'])('rejects malformed confidence %s', probability => {

@@ -1,8 +1,9 @@
+import { rememberEntry } from '../../../modules/cloud/learnerEntry';
+import { Text } from '../../../localization/components';
 import { StorybookSettings } from '../../landing/StorybookSettings';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { LanguageSelector } from '../../../localization/LanguageSelector';
-import { OfflinePreparation } from './OfflinePreparation';
-import { Text } from '../../../localization/components';
+import * as Clipboard from 'expo-clipboard';
 import React, { useCallback, useState } from 'react';
 import { router } from 'expo-router';
 import { View, useWindowDimensions } from 'react-native';
@@ -30,6 +31,8 @@ export function SettingsScreen({ onClose }: { onClose?: () => void } = {}) {
       return Promise.resolve({ ok: true as const, data: null });
     }
   }, [services]));
+  const backup = useCloudRead(useCallback(() => services.learnerAuth?.backupStatus?.() ?? Promise.resolve({ok:true as const,data:{enabled:false,last:null}}),[services]));
+  const backupOp = useOperation();
   const [confirmLogout, setConfirmLogout] = useState(false);
   const { width, height } = useWindowDimensions();
   const compact = width > height && height < 600;
@@ -43,13 +46,25 @@ export function SettingsScreen({ onClose }: { onClose?: () => void } = {}) {
   } else {
     active = [];
   }
+  const publicId = account.result?.ok ? account.result.data?.publicId : undefined;
   const membership = active.find(m => m.workspace.workspace_id === selected) ?? active[0];
   return <ProgressPage compact={compact} title="Settings" onBack={onClose ?? (() => { if (router.canGoBack()) router.back(); else router.replace('/learner/home'); })}>
     <View style={columns ? { flexDirection: 'row', gap: 12, alignItems: 'flex-start' } : undefined}>
     <View style={columns ? { width: '42%', gap: compact ? 4 : 8 } : undefined}>
+    {publicId && <View style={[p.card, { padding: 8, borderRadius: 16, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 6 }]}>
+      <View><Text style={{ fontWeight: '700' }}>BAYA Learner ID</Text><Text selectable verbatim>{publicId}</Text></View>
+      <TextAction label="Copy learner ID" onPress={() => { void Clipboard.setStringAsync(publicId).catch(() => {}); }} />
+    </View>}
     <LanguageSelector compact={compact} />
     <StorybookSettings compact={compact} />
-    <OfflinePreparation compact={compact} />
+    {backup.result?.ok && backup.result.data.enabled && <>
+      <TextAction label="Back up now" disabled={backupOp.busy} onPress={() => void backupOp.run(() => services.learnerAuth!.syncBackup!(), backup.refresh)} />
+      <Notice busy={backupOp.busy} text={backupOp.message} />
+    </>}
+    {membership && services.workspaces.recoveryHelper && <>
+      <TextAction label="Allow this mentor to help recover my profile" onPress={() => void op.run(() => services.workspaces.recoveryHelper!(membership.workspace.workspace_id),() => op.setMessage('Recovery helper saved.'))} />
+      <TextAction label="Turn off mentor recovery" onPress={() => void op.run(() => services.workspaces.recoveryHelper!(null),() => op.setMessage('Mentor recovery turned off.'))} />
+    </>}
     </View>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: compact ? 6 : 22, alignItems: 'flex-start', ...(columns ? { flex: 1 } : {}) }}>
     <View style={{ display: (() => {
@@ -101,16 +116,15 @@ export function SettingsScreen({ onClose }: { onClose?: () => void } = {}) {
         }
       }
     })()}
-    <Text style={[p.text, { fontSize: compact ? 11 : 14, lineHeight: compact ? 14 : 21 }]}>Keep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.</Text>
     </View>
     </View>
     </View>
-    {!!(account.result?.ok && account.result.data?.email) && <>
+    {!!(account.result?.ok && (account.result.data?.email || account.result.data?.publicId)) && <>
       <AppButton compact density="compact" fullWidth={false} style={{ minHeight: 32, height: 32, paddingVertical: 2, alignSelf: 'center' }} labelStyle={{ fontSize: 12 }} label="LOG OUT" accessibilityLabel="Log out learner" disabled={logout.busy} onPress={() => setConfirmLogout(true)} />
       <Notice text={logout.message} busy={logout.busy} />
       <BayaDialog visible={confirmLogout} title="Log out of your learner account?" description="Your learning progress will stay on this device. Use the same account to reconnect."
         detail={logout.message || undefined} onDismiss={() => setConfirmLogout(false)}
-        primaryAction={{label:'YES, LOG OUT',loading:logout.busy,onPress:()=>{void logout.run(()=>services.learnerAuth!.signOut(),()=>{setConfirmLogout(false);account.refresh();refresh();});}}}
+        primaryAction={{label:'YES, LOG OUT',loading:logout.busy,onPress:()=>{void logout.run(()=>services.learnerAuth!.signOut(),async ()=>{await rememberEntry(null);setConfirmLogout(false);router.dismissAll();router.replace('/learner/password');});}}}
         secondaryAction={{label:'CANCEL',onPress:()=>setConfirmLogout(false)}} />
     </>}
   </ProgressPage>;

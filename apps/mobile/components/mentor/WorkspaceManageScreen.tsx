@@ -45,6 +45,11 @@ function WorkspaceEditor({ workspace, refresh }: { workspace: WorkspaceSummary; 
     }
   })() };
   const toast = useBayaToast();
+  const {workspaces}=useCloudServices();
+  const invite=useOperation();
+  const [publicId,setPublicId]=useState('');
+  const [invitation,setInvitation]=useState('');
+  const [issuing,setIssuing]=useState(false);
   const [copying, setCopying] = useState(false);
   const [copyIssue, setCopyIssue] = useState('');
   const copyCode = async () => {
@@ -104,7 +109,17 @@ function WorkspaceEditor({ workspace, refresh }: { workspace: WorkspaceSummary; 
       </View>
     </BaseCard>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8, alignItems: 'flex-start' }}>
-    <View style={cell}>
+    <View>{workspaces.inviteLearner && workspace.status==='active' && <>
+        <TextAction label="Individual enrollment code" onPress={()=>{setIssuing(!issuing);setInvitation('')}} />
+        {issuing && <>
+          <AppTextInput label="Public learner ID" value={publicId} onChangeText={v=>{setPublicId(v);setInvitation('')}} autoCapitalize="characters" />
+          <TextAction label="Generate enrollment code" disabled={invite.busy || !/^BAYA-[A-F0-9]{12}$/i.test(publicId.trim())}
+            onPress={()=>void invite.run(()=>workspaces.inviteLearner!(workspace.workspace_id,publicId),setInvitation)} />
+          {invitation && <Text selectable verbatim style={ws.description}>{invitation}</Text>}
+          <Notice busy={invite.busy} text={invite.message} />
+        </>}
+      </>}</View>
+      <View style={cell}>
     <PendingJoinRequests workspaceId={workspace.workspace_id} onReviewed={() => { void members.refresh(); refresh(); }} />
     </View>
     <View style={cell}>

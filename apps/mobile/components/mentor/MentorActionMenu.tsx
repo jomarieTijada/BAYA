@@ -1,3 +1,4 @@
+import { rememberEntry } from '../../modules/cloud/learnerEntry';
 import React, { useState } from 'react';
 import { router } from 'expo-router';
 import { useCloudServices } from '../../modules/cloud/services';
@@ -19,7 +20,7 @@ export function MentorActionMenu({ groups = [], label = 'Settings' }: { groups?:
       onDismiss={() => { if (!op.busy) setConfirm(false); }}
       primaryAction={{ label: 'YES, LOG OUT', loading: op.busy, disabled: !services.auth.signOut, onPress: () => {
         if (!services.auth.signOut) return;
-        void op.run(() => services.auth.signOut!(), () => { setConfirm(false); router.replace('/mentor'); });
+        void op.run(() => services.auth.signOut!(), async () => { await rememberEntry(null); setConfirm(false); router.replace('/mentor'); });
       } }}
       secondaryAction={{ label: 'CANCEL', onPress: () => setConfirm(false) }} />
   </>;

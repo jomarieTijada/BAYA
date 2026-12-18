@@ -14,7 +14,7 @@ export async function verifyWritingRewards({ledger,nav,ev,wait,send,press,click,
   check('Prerequisite fixture completed through the topic service');
   await nav('/learner/character-activities?checkpointId=checkpoint-v1-topic-3-2');
   await wait("!!document.querySelector('[data-testid=writing-canvas]')");
-  await press('Hint · 2 ★');await press('Use hint');await press('Got it');await press('View hint');await snap('writing-hint');await press('Got it');
+  await press('Hint · 5 coins');await press('Use hint');await press('View hint');await snap('writing-hint');
   for(let i=0;i<25;i++){
     await wait("!!document.querySelector('[data-testid=writing-canvas]')&&!document.querySelector('[data-testid=answer-feedback]')");
     const rect=await ev("(()=>{const e=document.querySelector('[data-testid=writing-canvas]');e.scrollIntoView({block:'center'});const {x,y,width,height}=e.getBoundingClientRect();return{x,y,width,height}})()");
@@ -31,6 +31,6 @@ export async function verifyWritingRewards({ledger,nav,ev,wait,send,press,click,
   await wait("!!document.querySelector('[data-testid=set-result]')");await snap('writing-completion');
   await press('BACK');await wait("location.pathname.includes('/learner/lessons')");
   const transactions=await ledger();
-  assert(transactions.some(t=>t.kind==='writing'));assert.equal(transactions.filter(t=>t.kind==='hint').length,1);
+  assert(transactions.some(t=>t.kind==='checkpoint'));assert.equal(transactions.filter(t=>t.kind==='hint').length,1);
   check('25 canvas submissions, writing credit, saved assistance and return to lessons',{transactions});
 }

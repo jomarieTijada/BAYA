@@ -4,9 +4,7 @@ import React from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 
 import { Colors, FontFamily, Radius, Spacing } from '../../../constants/theme';
-import { FilipinoLabels } from '../../../constants/filipinoLabels';
 import { useResponsiveLayout } from '../../../hooks/useResponsiveLayout';
-import { AppButton } from '../../ui/AppButton';
 import { AppIcon } from '../../ui/AppIcon';
 import { DashboardCard } from './DashboardCard';
 import type { LearnerHomeViewModel } from './learnerHomeDemo';
@@ -87,26 +85,7 @@ export function DashboardCards({
       testID="dashboard-cards-wrapper"
     >
       <DashboardCard
-        action={
-          <AppButton
-            accessibilityLabel="Go to lessons"
-            compact
-            style={{ minHeight: 44 }}
-            labelStyle={landscapeCompact ? { fontSize: 12, lineHeight: 16 } : undefined}
-            density={(() => {
-              if (landscapeCompact) {
-                return 'landscapeCompact';
-              } else {
-                return 'compact';
-              }
-            })()}
-            fullWidth
-            label={FilipinoLabels.lessons}
-            onPress={onGoToLessons}
-            pill
-            tone="success"
-          />
-        }
+        onPress={onGoToLessons} accessibilityLabel="Go to lessons"
         compact={landscapeCompact}
         label="TODAY'S GOAL"
         style={cardLayoutStyle}
@@ -140,9 +119,9 @@ export function DashboardCards({
                 name="star"
                 size={(() => {
                   if (landscapeCompact) {
-                    return 14;
+                    return 23;
                   } else {
-                    return 35;
+                    return 40;
                   }
                 })()}
               />
@@ -156,29 +135,6 @@ export function DashboardCards({
       </DashboardCard>
 
       <DashboardCard
-        action={
-          <AppButton
-            accessibilityLabel="Adventure is locked"
-            compact
-            style={{ minHeight: 44 }}
-            labelStyle={landscapeCompact ? { fontSize: 12, lineHeight: 16 } : undefined}
-            density={(() => {
-              if (landscapeCompact) {
-                return 'landscapeCompact';
-              } else {
-                return 'compact';
-              }
-            })()}
-            disabled
-            fullWidth
-            icon="lock"
-            iconPosition="leading"
-            label={FilipinoLabels.locked}
-            onPress={() => undefined}
-            pill
-            tone="muted"
-          />
-        }
         compact={landscapeCompact}
         label="VALUES ADVENTURE"
         style={cardLayoutStyle}
@@ -200,9 +156,9 @@ export function DashboardCards({
           >
             <AppIcon color="adventure" name="lock" size={(() => {
               if (landscapeCompact) {
-                return 11;
+                return 21;
               } else {
-                return 26;
+                return 32;
               }
             })()} />
           </View>
@@ -216,51 +172,7 @@ export function DashboardCards({
       </DashboardCard>
 
       <DashboardCard
-        action={
-          <AppButton
-            accessibilityLabel={(() => {
-              if (hasAchievement) {
-                return 'View rewards';
-              } else {
-                return 'No rewards yet';
-              }
-            })()}
-            compact
-            style={{ minHeight: 44 }}
-            labelStyle={landscapeCompact ? { fontSize: 12, lineHeight: 16 } : undefined}
-            density={(() => {
-              if (landscapeCompact) {
-                return 'landscapeCompact';
-              } else {
-                return 'compact';
-              }
-            })()}
-            disabled={!hasAchievement}
-            fullWidth
-            label={(() => {
-              if (hasAchievement) {
-                return 'Rewards';
-              } else {
-                return 'None Yet';
-              }
-            })()}
-            onPress={(() => {
-              if (hasAchievement) {
-                return onViewRewards;
-              } else {
-                return () => undefined;
-              }
-            })()}
-            pill
-            tone={(() => {
-              if (hasAchievement) {
-                return 'achievement';
-              } else {
-                return 'muted';
-              }
-            })()}
-          />
-        }
+        onPress={onViewRewards} accessibilityLabel="View achievements"
         compact={landscapeCompact}
         label="RECENT ACHIEVEMENT"
         style={cardLayoutStyle}
@@ -286,7 +198,7 @@ export function DashboardCards({
               landscapeCompact && styles.featureIconCompact,
             ]}
           >
-            {recentAchievement?.iconKey ? <Ionicons name={recentAchievement.iconKey as keyof typeof Ionicons.glyphMap} size={landscapeCompact ? 12 : 29} color="#B96300" /> : (            <AppIcon
+            {recentAchievement?.iconKey ? <Ionicons name={recentAchievement.iconKey as keyof typeof Ionicons.glyphMap} size={landscapeCompact ? 22 : 34} color="#B96300" /> : (            <AppIcon
               color={(() => {
                 if (hasAchievement) {
                   return 'achievement';
@@ -303,9 +215,9 @@ export function DashboardCards({
               })()}
               size={(() => {
                 if (landscapeCompact) {
-                  return 12;
+                  return 22;
                 } else {
-                  return 29;
+                  return 34;
                 }
               })()}
             />)}
@@ -348,20 +260,20 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     gap: 8,
     paddingHorizontal: 8,
-    width: '97%',
+    width: '100%',
   },
   cardSingle: {
-    minHeight: 224,
+    minHeight: 180,
     width: '100%',
   },
   cardThird: {
     flex: 1,
-    minHeight: 250,
+    minHeight: 220,
     minWidth: 0,
   },
   cardThirdCompact: {
     flex: 1,
-    minHeight: 124,
+    minHeight: 128,
     minWidth: 0,
   },
   horizontalHeader: {
@@ -447,10 +359,10 @@ const styles = StyleSheet.create({
   featureIconCompact: {
     alignItems: 'center',
     borderWidth: 1.5,
-    height: 18,
+    height: 32,
     justifyContent: 'center',
     marginBottom: 0,
-    width: 18,
+    width: 32,
   },
   adventureIcon: {
     borderColor: Colors.adventure,

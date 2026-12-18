@@ -1,5 +1,8 @@
+import {metalName,tierProgress} from '../../../content/achievements/tiers';
 import {readWallet,type Wallet} from '../../../modules/rewards/wallet';
-import { reconcileAchievements } from '../../../modules/achievements/service';
+import { useCloudRead } from '../../../modules/progress/useCloudRead';
+import { useCloudServices } from '../../../modules/cloud/services';
+import { subscribeAchievements, reconcileAchievements } from '../../../modules/achievements/service';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import { activityResumeService } from '../../../database/services/activityResumeService';
@@ -22,6 +25,11 @@ import { localLearnerService } from '../../../database/services/localLearnerServ
 export function LearnerHomeScreen() {
   const router = useRouter();
   const { language } = useLocalization();
+  const services = useCloudServices();
+  const memberships = useCloudRead(useCallback(() => services.workspaces.memberships(), [services]));
+  const mode = memberships.result?.ok
+    ? memberships.result.data.some(m => m.membership.is_active && m.workspace.status === 'active') ? 'Workspace Learner' : 'Independent Learner'
+    : '';
   const [wallet,setWallet]=useState<Wallet|null>(null);
   const [data, setData] = useState<LearnerHomeViewModel>(learnerHomeDemo);
   const { isPhone, isPhoneLandscape } = useResponsiveLayout();
@@ -38,10 +46,11 @@ export function LearnerHomeScreen() {
         const model = buildLearnerHomeModel(profile, modules, completedToday);
         if (profile) {
           const achievements = await reconcileAchievements(profile.profile_id);
-          const currentWallet=await readWallet(profile.profile_id);
+          const currentWallet=await readWallet(profile.profile_id).catch(() => null);
           if(active)setWallet(currentWallet);
           const recent = achievements.filter(a => a.unlockedAt).sort((a, b) => b.unlockedAt!.localeCompare(a.unlockedAt!) || b.definition.sortOrder - a.definition.sortOrder)[0];
-          model.recentAchievement = recent ? { title: recent.definition.title[language], description: recent.definition.description[language], iconKey: recent.definition.iconKey } : null;
+          const tier = recent && tierProgress(recent)?.earned;
+          model.recentAchievement = recent ? { title: recent.definition.title[language], description: tier ? `${metalName(tier.metal,language==='tl')} · ${recent.current}/${recent.target} ${tier.unit[language]}` : recent.definition.description[language], iconKey: recent.definition.iconKey } : null;
         }
         const checkpoint = profile ? await activityResumeService.read(profile.profile_id).catch(() => null) : null;
         const savedModule = modules.find(m => m.topics.some(t => t.id === checkpoint?.topicId));
@@ -56,8 +65,11 @@ export function LearnerHomeScreen() {
         if (__DEV__) console.warn('[LearnerHomeScreen] Could not read local learner data', error);
       }
     }
-    void hydrate();
-    return () => { active = false; };
+    let pending = Promise.resolve();
+    const refresh = () => { pending = pending.then(() => active ? hydrate() : undefined); };
+    refresh();
+    const unsubscribe = subscribeAchievements(refresh);
+    return () => { active = false; unsubscribe(); };
   }, [language]));
 
   return (
@@ -65,7 +77,7 @@ export function LearnerHomeScreen() {
       activeRoute="/learner/home"
       header={(
         <LearnerHeader
-          learner={data.learner} wallet={wallet}
+          learner={{ ...data.learner, mode }} wallet={wallet}
           onOpenSettings={() => openLearnerSettings()}
         />
       )}
@@ -132,7 +144,8 @@ const styles = StyleSheet.create({
   },
   scrollContentLandscape: {
     paddingHorizontal: 6,
-    paddingVertical: 2,
+    paddingTop: 14,
+    paddingBottom: 2,
   },
   content: {
     alignSelf: 'stretch',

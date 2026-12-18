@@ -1,5 +1,6 @@
-import {RewardCelebration,EarnedStars} from '../rewards/RewardCelebration';
+import {RewardCelebration,EarnedCoins} from '../rewards/RewardCelebration';
 import {performanceRating} from '../../../modules/rewards/policy';
+import {checkpointRating} from '../../../modules/rewards/awards';
 import {readWallet,type Wallet} from '../../../modules/rewards/wallet';
 import {approvedCurriculum} from '../../../content/approvedCurriculum';
 import React, { useState,useEffect } from 'react';
@@ -32,6 +33,21 @@ export function AttemptReview({attempts,history,wallet}: {wallet?:Wallet|null;at
     <Text style={s.eyebrow}>{copy.history}: {history.filter(a=>a.setId===attempt.setId&&a.cursor===getAssessmentSet(a.setId).set.questions.length).map(a=>`${score(a)}/${attemptedCount(a)} ${copy.scored}`).join(' · ')}</Text>
   </View>)}</View>;
 }
+const encouragement = {
+  en: [
+    ['Try another round!', 'Take it one step at a time!'],
+    ['Try another round!', 'Take it one step at a time!'],
+    ['Nice progress!', 'You’re getting the hang of it!'],
+    ['Excellent work!', 'Strong performance!'],
+  ],
+  tl: [
+    ['Tapos na ang pagsasanay!', 'Salamat sa pagsubok!'],
+    ['Subukan mo ulit!', 'Dahan-dahan lang, kaya mo ito!'],
+    ['Mahusay ang progreso mo!', 'Nakukuha mo na!'],
+    ['Mahusay!', 'Napakagaling!'],
+  ],
+};
+
 function AssessmentCompletion({activity,selected,onBack,set,busy,error,onNext,onRetry}: {
   activity: CharacterActivity; selected: readonly SetAttempt[]; onBack:()=>void; set?: CharacterSet;
   busy:boolean; error?:string;onNext:()=>void;onRetry:()=>void;
@@ -45,20 +61,24 @@ function AssessmentCompletion({activity,selected,onBack,set,busy,error,onNext,on
   const account=selected[0]?.profileId, attemptKey=selected.map(a=>a.id).join(',');
   const [wallet,setWallet]=useState<Wallet|null>(null),[walletError,setWalletError]=useState(false);
   useEffect(()=>{let live=true;if(account)void readWallet(account).then(w=>{if(live)setWallet(w)}).catch(()=>{if(live)setWalletError(true)});return()=>{live=false}},[account,attemptKey]);
-  const rows=wallet?.rows.filter(r=>selected.some(a=>a.id===r.attempt_id))??[];
+  const rows=wallet?.rows.filter(r=>r.policy_version===2 && selected.some(a=>a.id===r.attempt_id))??[];
   const earned=rows.reduce((n,r)=>n+Math.max(0,r.amount),0);
-  const rating=performanceRating(totals.correct,totals.scored);
+  const rating=totals.pending ? 0 : checkpoint && selected.length===1 ? checkpointRating(selected[0]) : performanceRating(totals.correct,totals.scored);
+  const variants = encouragement[tl ? 'tl' : 'en'][totals.pending && rating === 3 ? 2 : rating];
+  const variant = Array.from(attemptKey).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 0) % variants.length;
   const label=language === 'tl' ? 'Iskor' : 'Score';
   const overall = set?.questions.length ?? selected.reduce((sum, attempt) => sum + getAssessmentSet(attempt.setId).set.questions.length, 0);
   const metrics: CompletionMetric[]=[
     {label,value:`${totals.correct} / ${overall - totals.pending}`,icon:'check',tone:'green'},
     ...(totals.pending?[{label:copy.pendingValidation,value:String(totals.pending),icon:'help' as const,tone:'blue' as const}]:[]),
     {label:set?(totals.pending?copy.questionsVisited:activity.number===4?copy.writingCompleted:copy.questionsCompleted):(totals.pending?copy.setsReviewed:copy.setsCompleted),value:set?`${totals.visited} / ${set.questions.length}`:`${totals.sets} / 5`,icon:'checkboxChecked',tone:'blue'},
-    {label:tl?'Gantimpala':'Reward',value:<EarnedStars earned={wallet?earned:null} tl={tl}/>,icon:'star',tone:'orange'},
+    {label:tl?'Pagganap':'Performance',value:totals.scored?`${Math.round(totals.correct*100/totals.scored)}%`:'—',icon:'check',tone:'green'},
+    ...(checkpoint ? [{label:tl?'Ngayon / Pinakamahusay':'This attempt / Best stars',value:`${rating}★ / ${(wallet ? wallet.best[checkpoint.id]??0 : '…')}★`,icon:'star' as const,tone:'orange' as const}] : []),
+    {label:tl?'Baryang nakuha':'Coins earned',value:<EarnedCoins earned={wallet?earned:null}/>,tone:'orange',icon:'check'},
   ];
   return <View testID={set?'set-result':'activity-result'}>
     <CompletionDialog badge={checkpoint ? (language === 'tl' ? 'NATAPOS ANG PAGSASANAY' : 'PRACTICE COMPLETE') : totals.pending?copy.reviewedBadge:set?copy.setBadge:copy.activityBadge}
-      title={totals.practice===0&&totals.pending===0?copy.greatJob:copy.keepPracticing}
+      title={variants[variant]}
       description={checkpoint ? name : set?copy.setDescription(set.number,name):copy.activityDescription(name)}
       celebration={<RewardCelebration rating={rating} compact={height<600||width<600} tl={tl}/>} metrics={metrics} busy={busy} error={error || (walletError?(tl?'Hindi mabasa ang pitaka.':'Wallet unavailable.'):undefined)}
       back={{label:copy.completionReturn,onPress:onBack}} next={{label:copy.completionNext,onPress:onNext}} retry={{label:copy.completionRetry,onPress:onRetry}} />

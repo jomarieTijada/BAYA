@@ -53,7 +53,7 @@ export function CompletionDialog({badge,title,description,metrics,note,error,bus
         {!!error&&<Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
       </ScrollView>
       <View style={styles.actions} testID="completion-actions">
-        {[{...back,key:'back',icon:'arrowLeft' as const,color:'#ED6684'},{...next,key:'next',icon:'arrowRight' as const,color:'#20AC5A'},{...retry,key:'retry',icon:'sync' as const,color:'#159CD9'}].map(action=>{
+        {[{...back,key:'back',icon:'arrowLeft' as const,color:'#ED6684'},{...retry,key:'retry',icon:'sync' as const,color:'#159CD9'},{...next,key:'next',icon:'arrowRight' as const,color:'#20AC5A'}].map(action=>{
           const size=(landscape?40:compact?46:56)+(action.key==='next'?8:0);
           return <Pressable key={action.key} testID={`completion-${action.key}`} accessibilityRole="button" accessibilityLabel={action.label} disabled={busy} onPress={action.onPress} onFocus={()=>setFocused(action.key)} onBlur={()=>setFocused('')}
             style={({pressed})=>({alignItems:'center',justifyContent:'flex-end',minWidth:54,opacity:(busy||pressed)?0.65:1})}>

@@ -1,0 +1,97 @@
+[
+  {
+    "file": "sounds\\a\\DaRa.m4a",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "text": " Da-o-ra",
+        "avgLogprob": -0.84866563975811,
+        "noSpeech": 0.5184677839279175
+      }
+    ]
+  },
+  {
+    "file": "sounds\\e\\DeRe.m4a",
+    "segments": [
+      {
+        "start": 1.0,
+        "end": 2.0,
+        "text": " Da",
+        "avgLogprob": -0.7200367621013096,
+        "noSpeech": 0.444596529006958
+      },
+      {
+        "start": 3.0,
+        "end": 4.0,
+        "text": " Ora",
+        "avgLogprob": -0.7200367621013096,
+        "noSpeech": 0.444596529006958
+      }
+    ]
+  },
+  {
+    "file": "sounds\\i\\DiRi.m4a",
+    "segments": [
+      {
+        "start": 1.0,
+        "end": 2.0,
+        "text": " D.",
+        "avgLogprob": -0.6211519922528949,
+        "noSpeech": 0.4376220107078552
+      },
+      {
+        "start": 2.0,
+        "end": 3.0,
+        "text": " O.",
+        "avgLogprob": -0.6211519922528949,
+        "noSpeech": 0.4376220107078552
+      },
+      {
+        "start": 3.0,
+        "end": 4.0,
+        "text": " Rhee.",
+        "avgLogprob": -0.6211519922528949,
+        "noSpeech": 0.4376220107078552
+      }
+    ]
+  },
+  {
+    "file": "sounds\\o\\DoRo.m4a",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.0,
+        "text": " DO",
+        "avgLogprob": -0.7067931890487671,
+        "noSpeech": 0.353139191865921
+      },
+      {
+        "start": 2.0,
+        "end": 3.0,
+        "text": " O",
+        "avgLogprob": -0.7067931890487671,
+        "noSpeech": 0.353139191865921
+      },
+      {
+        "start": 3.0,
+        "end": 4.0,
+        "text": " RO",
+        "avgLogprob": -0.7067931890487671,
+        "noSpeech": 0.353139191865921
+      }
+    ]
+  },
+  {
+    "file": "sounds\\u\\DuRu.m4a",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "text": " DU O RU",
+        "avgLogprob": -1.0660109179360526,
+        "noSpeech": 0.2761043608188629
+      }
+    ]
+  }
+]

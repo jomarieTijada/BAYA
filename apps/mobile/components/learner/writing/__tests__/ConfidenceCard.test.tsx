@@ -33,8 +33,8 @@ it('opens a guided popup beside Pagsusuri and keeps feedback mounted', () => {
   expect(screen.getByText("How Do I Earn a Star?")).toBeTruthy();
   expect(screen.queryByText(/80%/)).toBeNull();
   fireEvent.press(screen.getByTestId('writing-technical-toggle'));
-  expect(screen.getByText(/first recognized character.*at least 80%/)).toBeTruthy();
-  expect(screen.getByText(/80%.*not a grade for your writing/)).toBeTruthy();
+  expect(screen.getByText(/shape must match the target/)).toBeTruthy();
+  expect(screen.getByText(/percentage shows recognition confidence/)).toBeTruthy();
   fireEvent.press(screen.getByLabelText("Close the guide"));
   expect(screen.queryByTestId('writing-help-popup')).toBeNull();
   expect(screen.getByText('Saved result')).toBeTruthy();

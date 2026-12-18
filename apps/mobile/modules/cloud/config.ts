@@ -4,7 +4,8 @@ export type CloudConfig = { url: string; key: string };
 export function readCloudConfig(url?: string, key?: string): CloudConfig | null {
   if (!url?.trim() || !key?.trim()) return null;
   const parsed = new URL(url.trim());
-  if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.pathname !== '/') {
+  const localStack = parsed.protocol === 'http:' && ['localhost','127.0.0.1'].includes(parsed.hostname);
+  if ((!localStack && parsed.protocol !== 'https:') || parsed.username || parsed.password || parsed.pathname !== '/') {
     throw new Error('Use the HTTPS Supabase project URL.');
   }
   const publicKey = key.trim();

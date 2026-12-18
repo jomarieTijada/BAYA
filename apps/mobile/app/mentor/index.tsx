@@ -1,1 +1,6 @@
-export { AuthScreen as default } from "../../components/mentor/AuthScreen";
+import React from 'react';
+import { AuthScreen, MentorAuthEntry } from '../../components/mentor/AuthScreen';
+
+export default function MentorAuthRoute() {
+  return <MentorAuthEntry><AuthScreen mode="login" /></MentorAuthEntry>;
+}

@@ -4,7 +4,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, BackHandler, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors, FontFamily, Shadows } from '../../constants/theme';
+import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
+import { Colors, FontFamily, Shadows, LearnerHeaderMetrics } from '../../constants/theme';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
 import { AppIcon, type AppIconName } from './AppIcon';
 import { PopoverLayer } from './PopoverLayer';
@@ -15,6 +16,8 @@ export type MenuGroup = { label: string; actions: MenuAction[] };
 
 /** Presentation only: callers own navigation, network requests and authentication. */
 export function BayaActionMenu({ groups, label = 'Workspace options' }: { groups: MenuGroup[]; label?: string }) {
+  const { isPhoneLandscape, isPhone, isCompactHeight } = useResponsiveLayout();
+  const metrics = LearnerHeaderMetrics[isPhoneLandscape ? 'landscapeCompact' : isPhone || isCompactHeight ? 'compact' : 'regular'];
   const trigger = useRef<View>(null);
   const panel = useRef<View>(null);
   const [anchor, setAnchor] = useState<MenuAnchor>();
@@ -116,14 +119,14 @@ export function BayaActionMenu({ groups, label = 'Workspace options' }: { groups
   const size = groups.reduce((total, group) => total + 36 + group.actions.length * 44, 16);
   const busy = groups.some(group => group.actions.some(action => action.busy));
   return <>
-    <Pressable ref={trigger} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open }} aria-expanded={open} aria-haspopup="menu"
+    <Pressable hitSlop={8} ref={trigger} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open }} aria-expanded={open} aria-haspopup="menu"
       onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-      onPress={() => { if (open) close(); else { measure(); setOpen(true); } }} style={[styles.trigger, focused && styles.focused]}>
+      onPress={() => { if (open) close(); else { measure(); setOpen(true); } }} style={[styles.trigger, {width: metrics.settingsButton, height: metrics.settingsButton}, focused && styles.focused]}>
       {(() => {
         if (busy) {
           return <ActivityIndicator color={Colors.rolePrimary} size="small" />;
         } else {
-          return <AppIcon name="settings" color="accent" size={26} />;
+          return <AppIcon name="settings" color="accent" size={metrics.settingsIcon} />;
         }
       })()}
     </Pressable>

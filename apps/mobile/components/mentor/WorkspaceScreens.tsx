@@ -89,7 +89,7 @@ export function MentorBoundary({ children }: React.PropsWithChildren) {
           />
           <TextAction
             label="Go to Mentor Login"
-            onPress={() => router.replace('/mentor')}
+            onPress={() => router.replace('/mentor?reauthenticate=1')}
           />
         </>
       )}
@@ -127,7 +127,7 @@ export function WorkspaceSelectionScreen() {
           />
           <TextAction
             label="Go to Mentor Login"
-            onPress={() => router.replace('/mentor')}
+            onPress={() => router.replace('/mentor?reauthenticate=1')}
           />
         </>
       );

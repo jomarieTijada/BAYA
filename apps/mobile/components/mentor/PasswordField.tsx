@@ -10,6 +10,7 @@ export function PasswordField({
   error,
   disabled,
   labelAction,
+  newPassword = label !== 'PASSWORD',
 }: {
   label: string;
   value: string;
@@ -17,6 +18,7 @@ export function PasswordField({
   error?: string;
   disabled: boolean;
   labelAction?: React.ReactNode;
+  newPassword?: boolean;
 }) {
   const [visible, setVisible] = useState(false);
   return (
@@ -31,15 +33,7 @@ export function PasswordField({
         error={error}
         editable={!disabled}
         secureTextEntry={!visible}
-        autoComplete={
-          (() => {
-            if (label === 'PASSWORD') {
-              return 'current-password';
-            } else {
-              return 'new-password';
-            }
-          })()
-        }
+        autoComplete={newPassword ? 'new-password' : 'current-password'}
         placeholder="Enter your password"
         trailing={
           <Pressable

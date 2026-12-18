@@ -82,7 +82,7 @@ it('sends code only, prevents duplicate presses, shows pending confirmation, and
   fireEvent.press(within(screen.UNSAFE_getByType(Modal)).getByRole('button', { name: 'JOIN WORKSPACE' }));
   fireEvent.press(within(screen.UNSAFE_getByType(Modal)).getByRole('button', { name: 'JOIN WORKSPACE' }));
   expect(requestJoin).toHaveBeenCalledTimes(1);
-  expect(requestJoin).toHaveBeenCalledWith('BAYA-ABCDEF123456');
+  expect(requestJoin).toHaveBeenCalledWith('BAYA-ABCDEF123456',expect.stringMatching(/^[a-f0-9-]{36}$/i));
   expect(screen.getByLabelText('Close join workspace').props.accessibilityState.disabled).toBe(true);
   fireEvent(screen.UNSAFE_getByType(Modal), 'requestClose');
   expect(screen.getByLabelText('WORKSPACE CODE, required')).toBeTruthy();

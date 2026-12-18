@@ -269,7 +269,7 @@ it('handles existing memberships through the authorized service', async () => {
   );
   fireEvent.press(within(screen.UNSAFE_getByType(Modal)).getByRole('button', { name: 'JOIN WORKSPACE' }));
   await screen.findByText('You are now connected to your mentor’s workspace.');
-  expect(requestJoin).toHaveBeenCalledWith('BAYA-7K2P');
+  expect(requestJoin).toHaveBeenCalledWith('BAYA-7K2P',expect.stringMatching(/^[a-f0-9-]{36}$/i));
   fireEvent.press(screen.getByLabelText('MY WORKSPACES'));
   expect(screen.getByText('MY WORKSPACES')).toBeTruthy();
 });

@@ -99,9 +99,9 @@ describe('Learner Home — English copy consistency', () => {
       const view = renderDashboard();
 
       // English labels that MUST appear
-      expect(screen.getByText('Lessons')).toBeTruthy();
-      expect(screen.getByText('Locked')).toBeTruthy();
-      expect(screen.getByText('None Yet')).toBeTruthy();
+      expect(screen.queryByText('Lessons')).toBeNull();
+      expect(screen.getByText('Adventures Locked')).toBeTruthy();
+      expect(screen.queryByText('Achievements')).toBeNull();
 
       // Filipino labels that must NOT appear
       const text = view.toJSON();
@@ -118,12 +118,13 @@ describe('Learner Home — English copy consistency', () => {
       view.unmount();
     });
 
-    it('shows "None Yet" when there is no achievement', () => {
-      renderDashboard(); // learnerHomeDemo has recentAchievement: null
-      expect(screen.getByText('None Yet')).toBeTruthy();
+    it('opens achievements even when none have been earned', () => {
+      renderDashboard();
+      fireEvent.press(screen.getByLabelText('View achievements'));
+      expect(noOpRewards).toHaveBeenCalled();
     });
 
-    it('shows "Rewards" and enables button when there is an achievement', () => {
+    it('shows the latest achievement and opens the collection', () => {
       render(
         <DashboardCards
           adventure={learnerHomeDemo.adventure}
@@ -133,7 +134,9 @@ describe('Learner Home — English copy consistency', () => {
           recentAchievement={{ title: 'First Steps', description: 'Completed your first lesson.' }}
         />
       );
-      expect(screen.getByText('Rewards')).toBeTruthy();
+      expect(screen.getByText('First Steps')).toBeTruthy();
+      fireEvent.press(screen.getByLabelText('View achievements'));
+      expect(noOpRewards).toHaveBeenCalled();
     });
   });
 
@@ -164,7 +167,6 @@ describe('Learner Home — English copy consistency', () => {
 
     it.each([
       ['Join Workspace', '/learner/workspaces'],
-      ['Learner Account', '/learner/workspaces/account'],
       ['Language & BAYA Story', '/learner/settings'],
     ])('navigates from %s and closes the menu', async (label, route) => {
       renderHeader();

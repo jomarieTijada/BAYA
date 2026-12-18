@@ -1,3 +1,4 @@
+import {CoinIcon} from '../learner/rewards/CoinIcon';
 import { useLocalization } from '../../localization/LocalizationProvider';
 import { Pressable, Text } from '../../localization/components';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
@@ -8,8 +9,8 @@ import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreferen
 import { AppIcon } from './AppIcon';
 
 type Tone = 'success' | 'information' | 'warning' | 'error';
-type Toast = { message: string; tone: Tone; id: number };
-const Context = createContext<(message: string, tone?: Tone) => void>(() => undefined);
+type Toast = { message: string; tone: Tone; coins?: number; id: number };
+const Context = createContext<(message: string, tone?: Tone, coins?: number) => void>(() => undefined);
 export const useBayaToast = () => useContext(Context);
 
 /** One nonblocking live region persists across navigation; repeated messages coalesce. */
@@ -36,7 +37,7 @@ export function BayaNotifications({ children }: React.PropsWithChildren) {
       if (reduced) {
         return 0;
       } else {
-        return 150;
+        return 220;
       }
     })(), useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
       if (finished) setToast(current => {
@@ -48,12 +49,12 @@ export function BayaNotifications({ children }: React.PropsWithChildren) {
       });
     });
   }, [opacity, reduced]);
-  const show = useCallback((message: string, tone: Tone = 'success') => {
+  const show = useCallback((message: string, tone: Tone = 'success', coins?: number) => {
     const now = Date.now();
     if (last.current.message === message && now - last.current.at < 1500) return;
     last.current = { message, at: now };
-    setToast({ message, tone, id: ++sequence.current });
-    AccessibilityInfo.announceForAccessibility(text(message));
+    setToast({ message, tone, coins, id: ++sequence.current });
+    AccessibilityInfo.announceForAccessibility(text(message) + (coins ? ' +' + coins : ''));
   }, [text]);
   useEffect(() => {
     if (!toast) return;
@@ -68,23 +69,17 @@ export function BayaNotifications({ children }: React.PropsWithChildren) {
       if (reduced) {
         return 0;
       } else {
-        return 180;
+        return 260;
       }
     })(),useNativeDriver:Platform.OS !== 'web'});
     opening.start();
-    const timer = setTimeout(() => dismiss(toast.id), (() => {
-      if (toast.tone === 'error') {
-        return 9000;
-      } else {
-        return 6000;
-      }
-    })());
+    const timer = setTimeout(() => dismiss(toast.id), reduced ? 2000 : 1780);
     return () => { clearTimeout(timer); opening.stop(); };
   }, [toast, reduced, opacity, dismiss]);
   return <Context.Provider value={show}>
     {children}
     {!!toast && <View pointerEvents="box-none" style={[styles.host, { top: Math.max(12, insets.top) }]}>
-      <Animated.View accessibilityLiveRegion="polite" style={[styles.toast, {opacity}]}>
+      <Animated.View testID="baya-notification" accessibilityLiveRegion="polite" style={[styles.toast, {opacity, transform: [{translateY: reduced ? 0 : opacity.interpolate({inputRange:[0,1],outputRange:[-26,0]})}] }]}>
         <AppIcon name={(() => {
           if (toast.tone === 'success') {
             return 'check';
@@ -103,12 +98,14 @@ export function BayaNotifications({ children }: React.PropsWithChildren) {
           }
         })()} size={24} />
         <Text style={styles.text}>{toast.message}</Text>
+        {!!toast.coins && <View style={styles.reward}><Text style={styles.text}>+{toast.coins}</Text><CoinIcon size={22} /></View>}
         <Pressable accessibilityRole="button" accessibilityLabel="Dismiss notification" onPress={() => dismiss(toast.id)} style={styles.close}><AppIcon name="close" size={20} /></Pressable>
       </Animated.View>
     </View>}
   </Context.Provider>;
 }
 const styles = StyleSheet.create({
+  reward: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   host: { position: 'absolute', left: 12, right: 12, zIndex: 1000, alignItems: 'center' },
   toast: { maxWidth: 560, flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 18, paddingVertical: 6, paddingRight: 6, backgroundColor: Colors.surface, borderColor: Colors.border, borderWidth: 1, borderRadius: 20, ...Shadows.card },
   text: { flexShrink: 1, fontFamily: FontFamily.body, fontSize: 16, lineHeight: 23, color: Colors.textPrimary },

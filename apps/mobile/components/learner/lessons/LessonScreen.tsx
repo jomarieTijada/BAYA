@@ -1,3 +1,7 @@
+import { canPractice } from '../../../modules/wordRecognition/gates';
+import { useLocalization } from '../../../localization/LocalizationProvider';
+import {localLearnerService} from '../../../database/services/localLearnerService';
+import {readWallet} from '../../../modules/rewards/wallet';
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import React, { useCallback, useState } from 'react';
 import {
@@ -8,7 +12,8 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { LearnerScreenContainer } from '../LearnerScreenContainer';
 import { LearnerAppShell } from '../LearnerAppShell';
-import { LessonHeader } from './LessonHeader';
+import { LessonHeader, type LessonLevel } from './LessonHeader';
+import { WordPracticeCards } from './WordPracticeCards';
 import { LessonJourney } from './LessonJourney';
 import { createApprovedModules, getLessonProgress, type LessonItem } from './lessonData';
 import { activityResumeService } from '../../../database/services/activityResumeService';
@@ -25,6 +30,8 @@ import { ModuleAssessments } from '../characterActivities/ModuleAssessments';
 export function LessonScreen() {
   const { moduleId } = useLocalSearchParams<{ moduleId?: string }>();
   const router = useRouter();
+  const { language } = useLocalization();
+  const [level, setLevel] = useState<LessonLevel>('characters');
   const [attempts, setAttempts] = useState<SetAttempt[]>([]);
   const [lastTopics, setLastTopics] = useState<Record<string, string | null>>({});
   const [availableHeight, setAvailableHeight] = useState(0);
@@ -43,6 +50,11 @@ export function LessonScreen() {
           if (isMounted) setAttempts(saved);
           const bookmarks = await Promise.all(modules.map(async module => [module.id, await activityResumeService.lastOpened(module.id)] as const));
           if (isMounted) setLastTopics(Object.fromEntries(bookmarks));
+          const learner=await localLearnerService.getActiveLearner();
+          if(learner) {
+            const wallet=await readWallet(learner.profile_id);
+            if(isMounted) setLessons(modules.map(m=>({...m,topics:m.topics.map(t=>({...t,bestStars:wallet.best[t.id]}))})));
+          }
         }
       } catch (err) {
         if (__DEV__) {
@@ -57,6 +69,13 @@ export function LessonScreen() {
   }, []));
 
   const progress = getLessonProgress(lessons);
+  const available = canPractice(lessons);
+  const showWords = available && level === 'words';
+  const subtitle = showWords
+    ? (language === 'tl' ? 'Paunang subok · Walang puntos' : 'Preview · No scores')
+    : (language === 'tl'
+      ? `${progress.completedTopicsCount} sa ${progress.totalTopicsCount} paksa ang natapos`
+      : `${progress.completedTopicsCount} of ${progress.totalTopicsCount} topics completed`);
 
   const handleContinueLesson = (lesson: LessonItem) => {
     if (lesson.status === 'locked') return;
@@ -82,6 +101,9 @@ export function LessonScreen() {
           onBack={handleBack}
           onOpenSettings={handleOpenSettings}
           progressPercentage={progress.percentage}
+          level={showWords ? 'words' : 'characters'}
+          onLevelChange={available ? setLevel : undefined}
+          subtitle={available ? subtitle : undefined}
         />
       )}
       testID="learner-lessons-root"
@@ -99,15 +121,19 @@ export function LessonScreen() {
         <View style={styles.organicBlob3} />
       </View>
 
-      <LearnerScreenContainer alignTop testID="lesson-scroll" onViewportHeightChange={setAvailableHeight}>
-        <LessonJourney
-          lessons={lessons}
-          renderAssessments={id => <ModuleAssessments topicId={id} modules={lessons} attempts={attempts} />}
-          moduleId={moduleId}
-          availableHeight={availableHeight}
-          onTopicPress={topicId => router.push({ pathname: '/learner/activities/[topicId]', params: { topicId } })}
-          onContinueLesson={handleContinueLesson}
-        />
+      <LearnerScreenContainer key={showWords ? 'words' : 'characters'} alignTop testID="lesson-scroll" onViewportHeightChange={setAvailableHeight}>
+        {showWords ? (
+          <WordPracticeCards onChoose={mode => router.push({ pathname: '/learner/word-practice', params: { mode } })} />
+        ) : (
+          <LessonJourney
+            lessons={lessons}
+            renderAssessments={id => <ModuleAssessments topicId={id} modules={lessons} attempts={attempts} />}
+            moduleId={moduleId}
+            availableHeight={availableHeight}
+            onTopicPress={topicId => router.push({ pathname: '/learner/activities/[topicId]', params: { topicId } })}
+            onContinueLesson={handleContinueLesson}
+          />
+        )}
       </LearnerScreenContainer>
 
     </LearnerAppShell>

@@ -2,10 +2,10 @@ import {getReadyDatabase} from '../../database/lifecycle';
 import type {DatabaseConnection} from '../../database/types';
 import {matchingPair} from '../../content/characterActivities/matching';
 import {baybayinCharacters} from '../../content/baybayinCharactersData';
-import {findCheckpoint} from '../../content/characterActivities/checkpoints';
+import {findCheckpoint,getAssessmentSet} from '../../content/characterActivities/checkpoints';
 import type {CharacterQuestion} from '../../content/characterActivities';
 import {parseAttempt,type SetAttempt} from '../characterActivities/assessment';
-import {rewardPolicy} from './policy';
+import {questionHintCost,rewardPolicy} from './policy';
 import {requireOwner} from './wallet';
 
 export type Hint = {level:'clue'|'answer-revealed';en:string;tl:string};
@@ -24,7 +24,8 @@ export function resolveHint(q:CharacterQuestion):Hint|null {
       tl:upper?'Isulat ang batayang titik. Ang kudlit sa itaas ay para sa E/I.':'Isulat ang batayang titik. Ang kudlit sa ibaba ay para sa O/U.'};
   }
   const example=baybayinCharacters.find(c=>c.unicodeSymbol===glyph)?.example;
-  if(!example||example.word.toLowerCase()===q.prompt.toLowerCase())return null;
+  if(!example||example.word.toLowerCase()===q.prompt.toLowerCase())
+    return {level:'clue',en:'Follow the tracing guide on the canvas.',tl:'Sundan ang gabay sa pagsulat sa canvas.'};
   return {level:'clue',en:'Think of '+example.highlightedSyllable+' in '+example.word+' ('+example.baybayinWord+'). Write that syllable for this word.',
     tl:'Isipin ang '+example.highlightedSyllable+' sa '+example.word+' ('+example.baybayinWord+'). Isulat ang pantig na iyon.'};
 }
@@ -38,16 +39,17 @@ export async function redeemHint(attempt:SetAttempt,questionId:string,override?:
   return db.withTransactionAsync(async tx=>{
     await requireOwner(tx,attempt.profileId);
     const row=await tx.getFirstAsync<{state_value:string}>('SELECT state_value FROM local_app_state WHERE state_key=?',['character_assessment:v1:'+attempt.profileId+':'+attempt.id]);
-    if(!row||!rewardPolicy.hintsEnabled)throw Error('Hint unavailable');
+    if(!row||!findCheckpoint(attempt.setId)||!rewardPolicy.hintsEnabled)throw Error('Hint unavailable');
     const a=parseAttempt(row.state_value,attempt.profileId);
-    const checkpoint=findCheckpoint(a.setId),q=checkpoint?.questions[a.cursor];
+    const q=getAssessmentSet(a.setId).set.questions[a.cursor];
     if(!q||q.id!==questionId||a.responses.some(r=>r.questionId===questionId))throw Error('Question already submitted or changed');
     const existing=await savedHint(tx,a,questionId);
     if(existing)return existing;
     const hint=resolveHint(q);
     if(!hint)throw Error('Hint unavailable');
+    // SQLite checks funds and commits the charge and clue together. Backup syncs the receipt later.
     const debit=await tx.runAsync("INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,attempt_id,checkpoint_id,policy_version) VALUES(?,'hint',?,?,?,?,?)",
-      [a.profileId,a.id+':'+q.id,-rewardPolicy.hintCost,a.id,a.setId,rewardPolicy.version]);
+      [a.profileId,a.id+':'+q.id,-questionHintCost(q.type),a.id,a.setId,rewardPolicy.version]);
     await tx.runAsync('INSERT INTO learner_hint_usage(transaction_id,learner_id,attempt_id,question_id,level,payload) VALUES(?,?,?,?,?,?)',
       [debit.lastInsertRowId,a.profileId,a.id,q.id,hint.level,JSON.stringify(hint)]);
     return hint;

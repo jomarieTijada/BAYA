@@ -1,3 +1,4 @@
+import { matchedShape as mockMatchedShape } from '../../../../test-utils/v4Shape';
 import * as activityResume from '../../../../modules/resume/ActivityResumeBoundary';
 import * as reliability from '../../../../ml/recognitionReliability';
 import { APPROVED_CONTENT_VERSION_ID } from '../../../../content/approvedCurriculum';
@@ -35,7 +36,12 @@ jest.mock('../../../../hooks/useResponsiveLayout', () => ({
 // Motion has dedicated component tests; keep workflow tests deterministic.
 jest.mock('../../../../hooks/useReducedMotionPreference', () => ({ useReducedMotionPreference: () => true }));
 jest.mock('../../../../ml/writingRecognition', () => ({
-  recognizeWriting: (...args: unknown[]) => mockRecognizeWriting(...args),
+  recognizeWriting: async (...args: unknown[]) => {
+    const ranked = await mockRecognizeWriting(...args);
+    return ranked?.map((p: {probability:number;shape?:unknown}) => ({shape: mockMatchedShape, ...p}));
+  },
+  strokeExtent: () => 1000,
+  MIN_RECOGNIZABLE_EXTENT: 0,
 }));
 jest.mock('../../../../database/services/localLearnerService', () => ({
   localLearnerService: {
@@ -54,9 +60,9 @@ jest.mock('../CharacterReferenceCard', () => ({ CharacterReferenceCard: ({ exerc
   const { Text } = jest.requireActual('react-native');
   return <Text testID="test-target">{exercise.characterId}</Text>;
 } }));
-jest.mock('../WritingToolbar', () => ({ WritingToolbar: ({ onClear, onUndo, canEdit }: any) => {
+jest.mock('../WritingToolbar', () => ({ WritingToolbar: ({ onClear, onUndo, onTracingHint, canEdit }: any) => {
   const { Pressable, Text, View } = jest.requireActual('react-native');
-  return <View><Pressable disabled={!canEdit} accessibilityLabel="Clear test canvas" onPress={onClear}><Text>Clear</Text></Pressable><Pressable disabled={!canEdit} accessibilityLabel="Undo test canvas" onPress={onUndo}><Text>Undo</Text></Pressable></View>;
+  return <View>{onTracingHint && <Pressable accessibilityLabel="Show tracing hint" onPress={onTracingHint}><Text>Hint</Text></Pressable>}<Pressable disabled={!canEdit} accessibilityLabel="Clear test canvas" onPress={onClear}><Text>Clear</Text></Pressable><Pressable disabled={!canEdit} accessibilityLabel="Undo test canvas" onPress={onUndo}><Text>Undo</Text></Pressable></View>;
 } }));
 jest.mock('../../../branding/BayaMascot', () => ({
   BayaMascot: ({ state }: { state: string }) => {
@@ -65,7 +71,8 @@ jest.mock('../../../branding/BayaMascot', () => ({
   },
 }));
 jest.mock('../WritingCanvas', () => ({
-  WritingCanvas: ({ onChange, onSizeChange, strokes }: {
+  WritingCanvas: ({ onChange, onSizeChange, strokes, hintImage }: {
+    hintImage?: number;
     onChange: (strokes: unknown) => void;
     onSizeChange?: (size: { width: number; height: number }) => void;
     strokes: unknown[];
@@ -74,7 +81,7 @@ jest.mock('../WritingCanvas', () => ({
     return <View><Text testID="test-stroke-count">{strokes.length}</Text><Pressable accessibilityLabel="Draw a test stroke" onPress={() => {
       onSizeChange?.({ width: 200, height: 100 });
       onChange(mockStrokeData);
-    }}><Text>Drawing canvas</Text></Pressable></View>;
+    }}><Text>Drawing canvas</Text>{hintImage !== undefined && <Text>Visible tracing guide</Text>}</Pressable></View>;
   },
 }));
 
@@ -98,6 +105,13 @@ describe('Module 3 single-action BAYA recognition', () => {
     mockRecognizeWriting.mockResolvedValue(modelPredictions);
   });
 
+  it('shows the tracing guide immediately and keeps it after clearing a drawing', () => {
+    render(<WritingPracticeScreen topicId="topic-3-1" />);
+    expect(screen.getByText('Visible tracing guide')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Draw a test stroke'));
+    fireEvent.press(screen.getByLabelText('Clear test canvas'));
+    expect(screen.getByText('Visible tracing guide')).toBeTruthy();
+  });
   it('restores a submitted draft without inference or duplicate attempt and requires retry', () => {
     jest.spyOn(activityResume, 'useActivityResume').mockReturnValue({
       initial: { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID, profileId: 'A', topicId: 'topic-3-1', startedAt: '2026-11-01T00:00:00Z', savedAt: '2026-11-01T00:01:00Z', draft: { kind: 'writing', index: 0, characterId: 'a', strokes: mockStrokeData, width: 200, height: 100, submitted: true } },
@@ -143,20 +157,20 @@ describe('Module 3 single-action BAYA recognition', () => {
     // Controlled decision contract test, not evidence of a working OOD detector.
     jest.spyOn(reliability, 'assessRecognition').mockReturnValue(status === 'rejected'
       ? { status, reason: 'validated-non-baybayin' }
-      : { status, reason: 'below-existing-confidence-requirement' });
+      : { status, reason: 'missing-structural-assessment' });
     const storage = { load: async () => 'en' as const, save: jest.fn(async () => {}) };
     render(<LocalizationProvider storage={storage}><LanguageSelector /><WritingPracticeScreen topicId="topic-3-1" /></LocalizationProvider>);
     await screen.findByLabelText('Tagalog');
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText('Check your writing'));
-    await screen.findByText(status === 'rejected' ? 'No recognizable Baybayin character detected. Try again.' : 'Your writing is unclear. Try writing the character again.');
+    await screen.findByText('Try writing the character more clearly.');
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByTestId('baya-predicted-glyph')).toBeNull();
     expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
     expect(mockRecordAttempt).not.toHaveBeenCalled();
     expect(screen.getByLabelText('No stars earned yet. Two stars are needed.')).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Tagalog'));
-    expect(screen.getByText(status === 'rejected' ? 'Walang nakilalang karakter ng Baybayin. Subukan muli.' : 'Hindi malinaw ang iyong sulat. Subukang isulat muli ang karakter.')).toBeTruthy();
+    expect(screen.getByText('Subukang isulat nang mas malinaw ang karakter.')).toBeTruthy();
     expect(screen.getByTestId('test-stroke-count').props.children).toBe(1);
     expect(mockRecognizeWriting).toHaveBeenCalledTimes(1);
     fireEvent.press(screen.getByLabelText('Ulitin ang pagsulat'));
@@ -249,33 +263,44 @@ describe('Module 3 single-action BAYA recognition', () => {
     warning.mockRestore();
   });
 
+  it.each([.789, .799999])('hides a low confidence match and gives no new credit at %s', async probability => {
+    mockRecognizeWriting.mockResolvedValue([{ classIndex: 0, label: 'a', probability, shape: mockMatchedShape }]);
+    render(<WritingPracticeScreen topicId="topic-3-1" />);
+    fireEvent.press(screen.getByLabelText('Draw a test stroke'));
+    fireEvent.press(screen.getByLabelText('Check your writing'));
+    await screen.findByText('Try writing the character more clearly.');
+    expect(screen.queryByText('Great!')).toBeNull();
+    expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
+    expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
+    expect(screen.getByTestId('test-baya-mascot').props.children).toBe('ambient');
+    expect(screen.getByLabelText('Retry writing')).toBeTruthy();
+    expect(mockRecordAttempt).toHaveBeenCalledWith('topic-3-1', expect.objectContaining({result:'invalid'}));
+  });
+
   it('does not treat a high-confidence wrong class as a match', async () => {
     mockRecognizeWriting.mockResolvedValue([{ classIndex: 27, label: 'ma', probability: 0.97 }]);
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
-    await waitFor(() => expect(screen.getByTestId('baya-predicted-class').props.children).toBe('MA'));
-    expect(screen.getByText("Almost there!")).toBeTruthy();
+    await screen.findByText("Try writing the requested character.");
+    expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByText('Ibang simbolo ang nakita ni BAYA. Subukan nating muli.')).toBeNull();
     expect(screen.queryByText("Let's look at the writing again.")).toBeNull();
     expect(StyleSheet.flatten(screen.getByTestId('baya-result-bubble').props.style).borderColor).toBe(SpeechBubbleColors.border);
     expect(screen.getByTestId('test-baya-mascot').props.children).toBe('ambient');
   });
 
-  it('shows a compact retry result in the shared cream bubble for wrong DA/RA at 99.3% confidence', () => {
-    render(<BayaWritingGuide mascotSize={240} recognition={{ status: 'success', prediction: presentTopPrediction({ classIndex: 7, label: 'de_di', probability: 0.993 }) }} targetClass="da_ra" />);
-    expect(screen.getByTestId('baya-predicted-class').props.children).toBe('DE/DI');
-    expect(screen.getByTestId('baya-confidence-percentage').props.children).toBe('99.3%');
-    expect(screen.queryByText('DA/RA', { includeHiddenElements: true })).toBeNull();
-    expect(screen.queryByText('TE/TI', { includeHiddenElements: true })).toBeNull();
-    expect(screen.getByText("Almost there!")).toBeTruthy();
-    expect(screen.queryByText('Ibang simbolo ang nakita ni BAYA. Subukan nating muli.')).toBeNull();
-    expect(screen.queryByText("Let's look at the writing again.")).toBeNull();
-    expect(StyleSheet.flatten(screen.getByTestId('baya-result-bubble').props.style).borderColor).toBe(SpeechBubbleColors.border);
+  it.each([.19, .95, .999])('hides every wrong prediction at confidence %s', probability => {
+    render(<BayaWritingGuide mascotSize={108} recognition={{status:'success',accepted:false,
+      prediction:presentTopPrediction({classIndex:36,label:'ngo_ngu',probability})}} targetClass="e_i" />);
+    expect(screen.getByText(probability < .8 ? "Try writing the character more clearly." : "Try writing the requested character.")).toBeTruthy();
+    expect(screen.queryByText('Recognized Character')).toBeNull();
+    expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
+    expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
   });
 
   it('keeps long class names and percentages on one compact row in a narrow feedback column', () => {
-    render(<BayaWritingGuide mascotSize={108} recognition={{ status: 'success', prediction: presentTopPrediction({ classIndex: 36, label: 'ngo_ngu', probability: 0.3 }) }} targetClass="a" />);
+    render(<BayaWritingGuide mascotSize={108} recognition={{ status: 'success', accepted:true, prediction: presentTopPrediction({ classIndex: 36, label: 'ngo_ngu', probability: 0.83 }) }} targetClass="ngo_ngu" />);
     fireEvent(screen.getByTestId('baya-result-bubble'), 'layout', { nativeEvent: { layout: { width: 149 } } });
 
     const primaryLabel = screen.getByTestId('baya-predicted-class');
@@ -283,8 +308,8 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(primaryLabel.props.numberOfLines).toBe(1);
     expect(StyleSheet.flatten(primaryLabel.props.style).fontSize).toBe(15);
     expect(StyleSheet.flatten(screen.getByTestId('baya-confidence-percentage').props.style).fontSize).toBe(13);
-    expect(screen.getByTestId('baya-confidence-percentage').props.children).toBe('30.0%');
-    expect(screen.getByText("Almost there!")).toBeTruthy();
+    expect(screen.getByTestId('baya-confidence-percentage').props.children).toBe('83.0%');
+    expect(screen.getByText("Great!")).toBeTruthy();
     expect(screen.queryByText("Let's look at the writing again.")).toBeNull();
     expect(screen.queryByText('Ibang simbolo ang nakita ni BAYA. Subukan nating muli.')).toBeNull();
   });
@@ -308,7 +333,7 @@ describe('Module 3 single-action BAYA recognition', () => {
 
   async function masterCurrent() {
     for (let i = 0; i < 2; i++) {
-      if (i) fireEvent.press(screen.getByLabelText("Retry writing"));
+      if (i) fireEvent.press(screen.getByLabelText("Next trial"));
       fireEvent.press(screen.getByLabelText('Draw a test stroke'));
       fireEvent.press(screen.getByLabelText("Check your writing"));
       await waitFor(() => expect(screen.getByLabelText(english(masteryLabel(i + 1)))).toBeTruthy());
@@ -322,7 +347,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(screen.getByTestId('test-target').props.children).toBe('e_i');
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
-    await waitFor(() => expect(screen.getByTestId('baya-predicted-class')).toBeTruthy());
+    await screen.findByText("Try writing the requested character.");
     expect(screen.getByText("Back")).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Back'));
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
@@ -331,12 +356,12 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(screen.getByLabelText("Check your writing")).toBeTruthy();
   });
 
-  it('Ulitin returns to writing on the same target and clears strokes', async () => {
+  it('Next trial returns to writing on the same target and clears strokes', async () => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
     await waitFor(() => expect(screen.getByTestId('baya-predicted-class')).toBeTruthy());
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.getByTestId('test-target').props.children).toBe('a');
     expect(screen.getByTestId('test-stroke-count').props.children).toBe(0);
@@ -356,9 +381,9 @@ describe('Module 3 single-action BAYA recognition', () => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
-    await waitFor(() => expect(screen.getByLabelText("Retry writing")).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText("Next trial")).toBeTruthy());
     const retry = screen.UNSAFE_getByType(WritingNavigation).props.onRetry;
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     expect(screen.getByLabelText("Check your writing").props.accessibilityState.disabled).toBe(true);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
@@ -381,18 +406,18 @@ describe('Module 3 single-action BAYA recognition', () => {
       expect(screen.getByTestId('baya-confidence-percentage').props.children).toBe('97.6%');
       expect(screen.queryByTestId('baya-match-3', { includeHiddenElements: true })).toBeNull();
       expect(screen.getByText("Great!")).toBeTruthy();
-      expect(screen.getByLabelText("Retry writing")).toBeTruthy();
+      expect(screen.getByLabelText("Next trial")).toBeTruthy();
     },
   );
 
-  it('requires Ulitin to start a fresh drawing after evaluation', async () => {
+  it('requires Next trial to start a fresh drawing after evaluation', async () => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
     await waitFor(() => expect(screen.getByTestId('baya-predicted-class')).toBeTruthy());
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     expect(screen.getByTestId('baya-predicted-class')).toBeTruthy();
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     fireEvent.press(screen.getByLabelText("Check your writing"));
@@ -400,44 +425,13 @@ describe('Module 3 single-action BAYA recognition', () => {
   });
 
 
-  it.each([0.8, 0.800001, 0.799999, 0.7996])('gates a real screen evaluation at raw %s', async probability => {
-    mockRecognizeWriting.mockResolvedValue([{ label: 'a', classIndex: 0, probability }]);
+  it.each([true, false])('uses the structural result at the same confidence (%s)', async passed => {
+    mockRecognizeWriting.mockResolvedValue([{ label:'a', classIndex:0, probability:.99, shape:{...mockMatchedShape,passed} }]);
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
-    fireEvent.press(screen.getByLabelText("Check your writing"));
-    if (probability < 0.8) {
-      await screen.findByText('Your writing is unclear. Try writing the character again.');
-      expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
-      expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
-      expect(mockRecordAttempt).not.toHaveBeenCalled();
-      expect(screen.getByLabelText(english(masteryLabel(0)))).toBeTruthy();
-      return;
-    }
-    await waitFor(() => expect(screen.getByTestId('baya-predicted-class')).toBeTruthy());
-    expect(screen.getByLabelText(english(masteryLabel((() => {
-      if (probability >= 0.8) {
-        return 1;
-      } else {
-        return 0;
-      }
-    })())))).toBeTruthy();
-    expect(screen.getByText(english((() => {
-      if (probability >= 0.8) {
-        return 'Mahusay!';
-      } else {
-        return 'Malapit na!';
-      }
-    })()))).toBeTruthy();
-    expect(screen.queryByLabelText("Next character")).toBeNull();
-    expect(mockRecordAttempt).toHaveBeenCalledWith('topic-3-1', expect.objectContaining({
-      characterId: 'a', recognizedClassId: 'a', confidence: probability, result: (() => {
-        if (probability >= 0.8) {
-          return 'valid';
-        } else {
-          return 'invalid';
-        }
-      })(), attemptedAt: expect.any(String),
-    }));
+    fireEvent.press(screen.getByLabelText('Check your writing'));
+    await waitFor(() => expect(mockRecordAttempt).toHaveBeenCalledWith('topic-3-1',expect.objectContaining({result:passed?'valid':'invalid'})));
+    expect(screen.getByLabelText(english(masteryLabel(Number(passed))))).toBeTruthy();
   });
 
   it('guards the handler at 0 and 1; preserves progress on failure and retry; caps at 2', async () => {
@@ -452,11 +446,11 @@ describe('Module 3 single-action BAYA recognition', () => {
       fireEvent.press(screen.getByLabelText("Check your writing"));
       await waitFor(() => expect(screen.getByLabelText(english(masteryLabel(count + 1)))).toBeTruthy());
       if (count === 0) {
-        fireEvent.press(screen.getByLabelText("Retry writing"));
+        fireEvent.press(screen.getByLabelText("Next trial"));
         mockRecognizeWriting.mockResolvedValueOnce([{ label: 'ma', classIndex: 27, probability: 0.99 }]);
         fireEvent.press(screen.getByLabelText('Draw a test stroke'));
         fireEvent.press(screen.getByLabelText("Check your writing"));
-        await waitFor(() => expect(screen.getByText("Almost there!")).toBeTruthy());
+        await screen.findByText("Try writing the requested character.");
         expect(screen.getByLabelText("One of two stars earned.")).toBeTruthy();
       }
     }
@@ -481,7 +475,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     await act(async () => { check(); screen.UNSAFE_getByType(WritingNavigation).props.onCheck(); });
     expect(mockRecognizeWriting).toHaveBeenCalledTimes(1);
     expect(mockRecordAttempt).toHaveBeenCalledTimes(1);
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     expect(screen.getByLabelText("One of two stars earned.")).toBeTruthy();
   });
 
@@ -492,7 +486,7 @@ describe('Module 3 single-action BAYA recognition', () => {
   ])('enforces independent drawing progression %j', async (probabilities, counts) => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     for (let i = 0; i < probabilities.length; i++) {
-      if (i) fireEvent.press(screen.getByLabelText("Retry writing"));
+      if (i) fireEvent.press(screen.getByLabelText(probabilities[i-1] >= .8 ? "Next trial" : "Retry writing"));
       const probability = probabilities[i];
       let label;
       if (probability < 0) {
@@ -500,12 +494,11 @@ describe('Module 3 single-action BAYA recognition', () => {
       } else {
         label = 'a';
       }
-      mockRecognizeWriting.mockResolvedValueOnce([{ label, classIndex: writingClassId(label), probability: Math.abs(probability) }]);
+      mockRecognizeWriting.mockResolvedValueOnce([{ label, classIndex: writingClassId(label), probability: Math.abs(probability), shape:{...mockMatchedShape,passed:i!==1 || probabilities.length===2} }]);
       fireEvent.press(screen.getByLabelText('Draw a test stroke'));
       fireEvent.press(screen.getByLabelText("Check your writing"));
       await waitFor(() => expect(mockRecognizeWriting).toHaveBeenCalledTimes(i + 1));
-      if (Math.abs(probability) < 0.8) await screen.findByText('Your writing is unclear. Try writing the character again.');
-      expect(mockRecordAttempt).toHaveBeenCalledTimes(probabilities.slice(0, i + 1).filter(p => Math.abs(p) >= 0.8).length);
+      expect(mockRecordAttempt).toHaveBeenCalledTimes(i+1);
       await waitFor(() => expect(screen.getByLabelText(english(masteryLabel(counts[i])))).toBeTruthy());
       if (counts[i] < 2) expect(screen.queryByLabelText("Next character")).toBeNull();
       else expect(screen.getByLabelText("Next character").props.accessibilityState.disabled).toBe(false);
@@ -546,7 +539,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
     await waitFor(() => expect(screen.getByLabelText("One of two stars earned.")).toBeTruthy());
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     mockRecognizeWriting.mockRejectedValueOnce(new Error('WASM execution failed'));
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
@@ -626,7 +619,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(screen.getByLabelText("No stars earned yet. Two stars are needed.")).toBeTruthy();
     fireEvent.press(screen.getByLabelText("Help with checking"));
     fireEvent.press(screen.getByTestId('writing-technical-toggle'));
-    expect(screen.getByText(/not a grade for your writing/)).toBeTruthy();
+    expect(screen.getByText(/percentage shows recognition confidence/)).toBeTruthy();
     fireEvent.press(screen.getByLabelText("Close the guide"));
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     const toolbar = screen.UNSAFE_getByType(WritingToolbar).props;
@@ -693,7 +686,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
     await act(async () => screen.UNSAFE_getByType(WritingNavigation).props.onCheck());
-    expect(screen.getByText("Write in the box before checking.")).toBeTruthy();
+    expect(screen.getByText(strokes.length ? "Write a little bigger and try again." : "Write in the box before checking.")).toBeTruthy();
     expect(mockRecognizeWriting).not.toHaveBeenCalled();
     expect(mockRecordAttempt).not.toHaveBeenCalled();
     expect(screen.getByLabelText("No stars earned yet. Two stars are needed.")).toBeTruthy();
@@ -705,7 +698,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     const check = screen.UNSAFE_getByType(WritingNavigation).props.onCheck;
     await act(async () => check());
     await waitFor(() => expect(screen.getByLabelText("One of two stars earned.")).toBeTruthy());
-    fireEvent.press(screen.getByLabelText("Retry writing"));
+    fireEvent.press(screen.getByLabelText("Next trial"));
     await act(async () => check());
     expect(mockRecognizeWriting).toHaveBeenCalledTimes(1);
   });

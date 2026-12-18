@@ -108,6 +108,7 @@ export function TopicCard({
           {topic.title}
         </Text>
       </View>
+      {!!topic.bestStars && <Text style={styles.number}>{topic.bestStars} ★</Text>}
     </BaseCard>
   );
 }

@@ -43,16 +43,11 @@ function ViewerHarness({ topic }: { topic: BaybayinCharacterTopic }) {
 }
 
 describe('CharacterViewer', () => {
-  it('shows one contextual swipe hint only while the selector overflows', () => {
+  it('keeps the overflowing selector free of the animated hand', () => {
     render(<ViewerHarness topic={getBaybayinCharacterTopic('topic-2-2')!} />);
     const row = screen.getByTestId('character-selector');
     fireEvent(row, 'layout', { nativeEvent: { layout: { width: 300 } } });
     fireEvent(row, 'contentSizeChange', 900, 50);
-    expect(screen.getAllByTestId('lesson-swipe-hint')).toHaveLength(1);
-    expect(screen.getByLabelText("Swipe left")).toBeTruthy();
-    fireEvent.scroll(row, { nativeEvent: { contentOffset: { x: 600, y: 0 } } });
-    expect(screen.getByLabelText("Swipe right")).toBeTruthy();
-    fireEvent(row, 'layout', { nativeEvent: { layout: { width: 1000 } } });
     expect(screen.queryByTestId('lesson-swipe-hint')).toBeNull();
   });
   it.each([

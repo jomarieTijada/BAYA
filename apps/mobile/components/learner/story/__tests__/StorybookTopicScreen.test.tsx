@@ -40,6 +40,9 @@ jest.mock('../../../../hooks/useResponsiveLayout', () => ({ useResponsiveLayout:
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
 jest.mock('../../../branding/BayaMascot', () => ({ BayaMascot: () => null }));
+jest.mock('../../../media/mediaResolver', () => ({
+  useMediaSource: ({ assetId }: { assetId: string }) => ({ uri: 'file:///' + assetId + '.jpg' }),
+}));
 jest.mock('../../../media/VideoPlayer', () => ({
   VideoPlayer: ({ testID, title, startAtSeconds }: { testID: string; title: string; startAtSeconds: number }) => {
     jest.requireActual('react').useEffect(() => { mockVideoMount(); }, []);
@@ -50,6 +53,34 @@ jest.mock('../../../media/VideoPlayer', () => ({
 }));
 
 describe('Approved storybooks with a separate introductory slide', () => {
+  it.each([
+    ['topic-1-2', 'alphabet-and-baybayin'],
+    ['topic-1-3', 'baybayin-chart'],
+    ['topic-1-4', 'patinig'],
+    ['topic-1-5', 'katinig'],
+  ])('fits the complete %s diagram in both views without advancing', (topicId, assetId) => {
+    setViewport(640, 320);
+    render(<StorybookTopicScreen topicId={topicId} />);
+    fireEvent(screen.getByTestId('storybook-page'), 'layout', {
+      nativeEvent: { layout: { width: 640, height: 260 } },
+    });
+    const preview = screen.getByTestId('story-illustration-area');
+    const checkImage = (container: typeof preview) => {
+      const image = within(container).getAllByLabelText(preview.props.accessibilityLabel)
+        .find(node => node.props.source);
+      if (!image) throw new Error('Missing diagram for ' + topicId);
+      expect(image.props.source.uri).toBe('file:///' + assetId + '.jpg');
+      expect(image.props.resizeMode).toBe('contain');
+      expect(StyleSheet.flatten(image.props.style).minHeight).toBe(0);
+    };
+    checkImage(preview);
+    fireEvent.press(preview);
+    checkImage(screen.getByTestId('story-diagram-viewer'));
+    fireEvent.press(screen.getByLabelText('Close'));
+    expect(screen.queryByTestId('story-diagram-viewer')).toBeNull();
+    checkImage(screen.getByTestId('story-illustration-area'));
+  });
+
   it('keeps Topic 1.3 active while switching complete body paragraphs without saving progress', async () => {
     setViewport(1366, 768);
     const { localLearnerService } = jest.requireMock('../../../../database/services/localLearnerService');
@@ -270,7 +301,7 @@ describe('Approved storybooks with a separate introductory slide', () => {
       expect(screen.getByText('Baybayin Song')).toBeTruthy();
       expect(screen.queryByText('Illustration not yet available.')).toBeNull();
     } else {
-      expect(within(screen.getByTestId('story-image-column')).getByText('Illustration not yet available.')).toBeTruthy();
+      expect(within(screen.getByTestId('story-image-column')).getByText('Enlarge diagram')).toBeTruthy();
       expect(screen.queryByTestId('topic-intro-video-player')).toBeNull();
     }
     expect(screen.queryByTestId('lesson-slide-card')).toBeNull();
@@ -491,7 +522,7 @@ describe('Approved storybooks with a separate introductory slide', () => {
     expect(screen.getByText('ᜊ = Ba\nᜃ = Ka\nᜆ = Ta')).toBeTruthy();
     expect(screen.getByText(english(baybayinSyllabaryParagraphs[1]))).toBeTruthy();
     expect(screen.queryByTestId('topic-intro-video-player')).toBeNull();
-    expect(screen.getByTestId('story-image-placeholder')).toBeTruthy();
+    expect(screen.getByTestId('story-illustration-area')).toBeTruthy();
   });
 
   it('keeps a bounded, nonzero video frame while rotating through portrait and short landscape', () => {
@@ -531,7 +562,8 @@ describe('Approved storybooks with a separate introductory slide', () => {
     for (const activity of activities) {
       expect(activity.steps.length).toBeGreaterThan(0);
       expect(['story', 'slide']).toContain(activity.steps[0].type);
-      expect(activity.steps[0].content).not.toHaveProperty('illustration');
+      if (activity.id === 'topic-1-1') expect(activity.steps[0].content).not.toHaveProperty('illustration');
+      else expect(activity.steps[0].content).toHaveProperty('illustration.type', 'asset');
       expect(activity.steps[0].content).not.toHaveProperty('imageSource');
     }
     expect(activities[0].video).toEqual({

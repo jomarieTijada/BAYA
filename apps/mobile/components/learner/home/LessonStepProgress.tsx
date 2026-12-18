@@ -273,7 +273,7 @@ function StepCircle({
               name="check"
               size={(() => {
                 if (isLandscapeCompact) {
-                  return 12;
+                  return 9;
                 } else {
                   if (compact) {
                     return 18;
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   },
   rowLandscapeCompact: {
     marginTop: 1,
-    maxWidth: 260,
+    maxWidth: 178,
   },
   stepWrapper: {
     alignItems: 'center',
@@ -455,8 +455,8 @@ const styles = StyleSheet.create({
   },
   stepLandscapeCompact: {
     borderWidth: 1.5,
-    height: 20,
-    width: 20,
+    height: 13,
+    width: 13,
   },
   stepReached: {
     backgroundColor: Colors.rolePrimary,
@@ -480,8 +480,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.rolePrimary,
     borderColor: '#FFBA66',
     borderWidth: 2.5,
-    height: 22,
-    width: 22,
+    height: 15,
+    width: 15,
   },
   connector: {
     borderRadius: Radius.full,
@@ -498,7 +498,7 @@ const styles = StyleSheet.create({
     minWidth: 8,
   },
   connectorLandscapeCompact: {
-    height: 4,
+    height: 3,
     marginHorizontal: 2,
     minWidth: 6,
   },

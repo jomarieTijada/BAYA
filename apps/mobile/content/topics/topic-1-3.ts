@@ -18,6 +18,8 @@ type StoryBody = Omit<SlideStepContent, "title" | "number" | "totalInDeck">;
 
 const storyBodies: Readonly<Record<string, StoryBody>> = Object.freeze({
   "topic-1-3": {
+    illustration: { type: "asset", assetId: "baybayin-chart" },
+    illustrationPlaceholder: "Baybayin chart with 14 consonants and 3 vowels.",
     subtitle: "Maligayang pagdating sa mundo ng mga simbolo!",
     openingNarration: "Maligayang pagdating sa mundo ng mga simbolo!",
     content:
@@ -39,6 +41,8 @@ const storyBodies: Readonly<Record<string, StoryBody>> = Object.freeze({
     ],
   },
   "topic-1-4": {
+    illustration: { type: "asset", assetId: "patinig" },
+    illustrationPlaceholder: "The three vowel symbols represent A, E or I, and O or U.",
     subtitle: "Napansin mo ba?",
     openingNarration: "Napansin mo ba?",
     content:
@@ -57,6 +61,8 @@ const storyBodies: Readonly<Record<string, StoryBody>> = Object.freeze({
     ],
   },
   "topic-1-5": {
+    illustration: { type: "asset", assetId: "katinig" },
+    illustrationPlaceholder: "The 14 consonants include one shared symbol for Da and Ra.",
     subtitle: "Isa pang sorpresa!",
     openingNarration: "Isa pang sorpresa!",
     content:

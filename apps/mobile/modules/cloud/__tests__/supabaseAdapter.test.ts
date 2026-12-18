@@ -10,7 +10,7 @@ function mockClient() {
     mfa: { getAuthenticatorAssuranceLevel: jest.fn().mockResolvedValue({data:{currentAuthenticationMethods:[{method:'otp'}]},error:null}) },
     signInWithOtp: jest.fn().mockResolvedValue({error:null}),
     getSession: jest.fn().mockResolvedValue({ data: { session: null }, error: null }),
-    getUser: jest.fn().mockResolvedValue({data:{user:{id:'cloud-user',is_anonymous:true}}}), signInWithPassword: jest.fn(), signUp: jest.fn(), verifyOtp: jest.fn(),
+    getUser: jest.fn().mockResolvedValue({data:{user:{id:'cloud-user',email:'learner@example.test',email_confirmed_at:'2026-10-22'}}}), signInWithPassword: jest.fn(), signUp: jest.fn(), verifyOtp: jest.fn(),
     resend: jest.fn(), resetPasswordForEmail: jest.fn(), updateUser: jest.fn(),
     signOut: jest.fn().mockResolvedValue({ error: null }),
     signInAnonymously: jest.fn().mockResolvedValue({ data: {session:{user:{id:'cloud-user'}}}, error: null }),
@@ -32,12 +32,11 @@ it('does not create anonymous users while reading memberships', async () => {
   expect(learner.auth.signInAnonymously).not.toHaveBeenCalled();
   expect(learner.rpc).not.toHaveBeenCalled();
 });
-it('creates and verifies a device learner before authorizing a code-only join', async () => {
+it('requires account sign-in before joining on a fresh installation', async () => {
   const { service, learner } = setup();
-  expect(await service.workspaces.join(workspace.workspace_code)).toEqual({ ok: true, data: joined });
-  expect(learner.auth.signInAnonymously).toHaveBeenCalledTimes(1);
-  expect(learner.auth.getUser).toHaveBeenCalled();
-  expect(learner.rpc).toHaveBeenCalledWith('join_workspace', {p_code: workspace.workspace_code});
+  expect(await service.workspaces.join(workspace.workspace_code)).toEqual({ ok: false, code: 'learner_login_required' });
+  expect(learner.auth.signInAnonymously).not.toHaveBeenCalled();
+  expect(learner.rpc).not.toHaveBeenCalled();
 });
 it('does not fall back to mentor identity when no active learner exists', async () => {
   const { service, activeLearner, learnerClient } = setup(); activeLearner.mockResolvedValue(null);
@@ -162,15 +161,20 @@ it('rejects a different authenticated identity before requesting membership', as
   expect(await service.workspaces.join(workspace.workspace_code)).toEqual({ ok: false, code: 'account_mismatch' });
   expect(learner.rpc).not.toHaveBeenCalled();
 });
-it('reports disabled anonymous Auth without fabricating a membership', async () => {
+it.each([true,false])('submits a workspace request without a card (existing session: %s)', async existing => {
   const { service, learner } = setup();
-  learner.auth.signInAnonymously.mockResolvedValue({ error: { code: 'anonymous_provider_disabled' } });
-  expect(await service.workspaces.requestJoin!(workspace.workspace_code)).toEqual({ ok: false, code: 'learner_auth_disabled' });
-  expect(learner.rpc).not.toHaveBeenCalled();
+  if(existing) learner.auth.getSession.mockResolvedValue({data:{session:{}}});
+  learner.auth.getUser.mockResolvedValue({data:{user:{id:'cloud-user',is_anonymous:true}}});
+  learner.rpc.mockResolvedValueOnce({data:{profile_id:'local-one'}})
+    .mockResolvedValueOnce({data:{kind:'request_submitted',request:pendingRequest}});
+  expect((await service.workspaces.requestJoin!(workspace.workspace_code)).ok).toBe(existing);
+  expect(learner.auth.signInAnonymously).not.toHaveBeenCalled();
+  if(existing) expect(learner.rpc).toHaveBeenCalledWith('request_workspace_join',{p_code:workspace.workspace_code});
 });
 const pendingRequest = { request_id: 'r1', workspace_id: 'w1', learner_profile_id: 'p1', display_name: 'Learner', workspace_name: 'Class', status: 'pending', requested_at: '2026-10-25T00:00:00Z', reviewed_at: null, reviewed_by: null };
 it('submits only a code under verified learner identity, never a caller profile ID', async () => {
   const { service, learner, mentor } = setup();
+  learner.auth.getSession.mockResolvedValue({data:{session:{}}});
   learner.rpc.mockResolvedValue({ data: { kind: 'request_submitted', request: pendingRequest } });
   const result = await service.workspaces.requestJoin!(' baya-abcdef123456 ');
   expect(result).toEqual({ ok: true, data: { kind: 'request_submitted', request: pendingRequest } });

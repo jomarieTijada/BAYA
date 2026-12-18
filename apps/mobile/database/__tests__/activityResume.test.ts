@@ -1,3 +1,4 @@
+import { matchedShape } from '../../test-utils/v4Shape';
 import { DatabaseSync } from 'node:sqlite';
 import type { DatabaseConnection } from '../types';
 import { runMigrations } from '../migrate';
@@ -75,7 +76,7 @@ describe('profile-owned activity resume (real SQLite)', () => {
   });
   it('derives capped mastery only from validated saved attempts in this instance', async () => {
     const c = checkpoint();
-    const sample = { characterId: 'a', strokeData: [[{ x: .1, y: .2 }, { x: .5, y: .7 }]], imageData: null, recognizedClassId: 'a', attemptedAt: '2026-11-01T00:00:01.000Z', confidence: .9, result: 'valid' as const };
+    const sample = { characterId: 'a', strokeData: [[{ x: .1, y: .2 }, { x: .5, y: .7 }]], imageData: null, recognizedClassId: 'a', attemptedAt: '2026-11-01T00:00:01.000Z', shape:matchedShape, confidence: .9, result: 'valid' as const };
     await localLearnerService.recordWritingAttempt(c.topicId, { ...sample, attemptedAt: '2026-10-01T00:00:00.000Z' }, db, owner);
     expect(await resume.acceptedCounts(c, db)).toEqual({});
     for (let n = 0; n < 3; n++) await localLearnerService.recordWritingAttempt(c.topicId, sample, db, owner);

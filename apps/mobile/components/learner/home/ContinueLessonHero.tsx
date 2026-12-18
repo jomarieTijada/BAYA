@@ -37,10 +37,10 @@ export function ContinueLessonHero({ lesson, onContinue, onLayout }: ContinueLes
   const landscapeCompact = isPhoneLandscape;
   let mascotSize;
   if (stacked) {
-    mascotSize = 190;
+    mascotSize = 235;
   } else {
     if (landscapeCompact) {
-      mascotSize = 94;
+      mascotSize = 106;
     } else {
       if (compact) {
         mascotSize = 165;
@@ -48,7 +48,7 @@ export function ContinueLessonHero({ lesson, onContinue, onLayout }: ContinueLes
         if (width < 1100) {
           mascotSize = 220;
         } else {
-          mascotSize = 265;
+          mascotSize = 310;
         }
       }
     }
@@ -83,7 +83,7 @@ export function ContinueLessonHero({ lesson, onContinue, onLayout }: ContinueLes
       ]}
       testID="continue-lesson-hero"
     >
-      <View accessibilityElementsHidden style={styles.decorativeOrb} />
+      <View pointerEvents="none" style={styles.orbClip}><View accessibilityElementsHidden style={styles.decorativeOrb} /></View>
       <View
         style={[
           styles.mascotArea,
@@ -202,7 +202,7 @@ export function ContinueLessonHero({ lesson, onContinue, onLayout }: ContinueLes
           compact={stacked || compact}
           density={(() => {
             if (landscapeCompact) {
-              return 'heroCompact';
+              return 'landscapeCompact';
             } else {
               return undefined;
             }
@@ -210,7 +210,7 @@ export function ContinueLessonHero({ lesson, onContinue, onLayout }: ContinueLes
           fullWidth={stacked}
           icon="chevronRight"
           label={ctaLabel}
-          style={{ minHeight: 44 }}
+          style={landscapeCompact ? styles.compactCTA : { minHeight: 44 }}
           onPress={onContinue}
           pill
         />
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     minWidth: 0,
     minHeight: 238,
-    overflow: 'hidden',
+    overflow: 'visible',
     paddingHorizontal: 24,
     position: 'relative',
     width: '100%',
@@ -257,6 +257,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 0,
   },
+  orbClip: { position: 'absolute', top: 0, left: 0, bottom: 0, right: 0, borderRadius: Radius.xl, overflow: 'hidden' },
   decorativeOrb: {
     backgroundColor: Colors.heroLandscape,
     borderRadius: Radius.full,
@@ -287,11 +288,12 @@ const styles = StyleSheet.create({
   },
   mascotAreaLandscapeCompact: {
     alignSelf: 'flex-end',
-    height: 70,
-    justifyContent: 'flex-end',
+    height: 78,
+    marginTop: -6,
+    justifyContent: 'flex-start',
     marginBottom: 0,
     overflow: 'hidden',
-    width: 96,
+    width: 106,
   },
   lessonContent: {
     flex: 1,
@@ -361,8 +363,8 @@ const styles = StyleSheet.create({
   },
   writingIconLandscapeCompact: {
     borderWidth: 1.5,
-    height: 28,
-    width: 28,
+    height: 22,
+    width: 22,
   },
   titleCopy: {
     flexShrink: 1,
@@ -379,9 +381,9 @@ const styles = StyleSheet.create({
     lineHeight: 26,
   },
   titleLandscapeCompact: {
-    fontSize: 17,
+    fontSize: 15,
     includeFontPadding: false,
-    lineHeight: 19,
+    lineHeight: 18,
   },
   subtitle: {
     color: Colors.textMuted,
@@ -404,6 +406,7 @@ const styles = StyleSheet.create({
     minWidth: 205,
     width: '18%',
   },
+  compactCTA: { height: 34, minHeight: 34, paddingHorizontal: 14 },
   actionStacked: {
     marginTop: Spacing.lg,
     maxWidth: 430,
@@ -414,7 +417,9 @@ const styles = StyleSheet.create({
     minWidth: 150,
   },
   actionLandscapeCompact: {
-    maxWidth: 160,
-    minWidth: 140,
+    alignItems: 'flex-end',
+    minWidth: 0,
+    width: 'auto',
+    maxWidth: 124,
   },
 });

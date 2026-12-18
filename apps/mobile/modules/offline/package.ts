@@ -30,8 +30,8 @@ export function workerMessage<T>(worker: ServiceWorker, type: string): Promise<T
 export async function validateRuntime(manifest: OfflineManifest) {
   const { getReadyDatabase } = await import('../../database');
   await getReadyDatabase();
-  const { runBayaSpatialInference } = await import('../../ml/bayaModel');
-  await runBayaSpatialInference(new Float32Array(3 * 160 * 160));
+  const { runHybridInference } = await import('../../ml/bayaModel');
+  await runHybridInference(new Float32Array(3 * 160 * 160));
   const illustration = manifest.assets.find(a => a.category === 'Character illustrations' && /\.(png|webp)$/.test(a.url));
   if (illustration) {
     const image = new Image();

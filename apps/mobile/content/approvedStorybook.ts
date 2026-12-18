@@ -1,6 +1,6 @@
 import { approvedCurriculum } from './approvedCurriculum';
 import { baybayinHistoryContent, baybayinVideoIntroduction } from './baybayinIntroduction';
-import { baybayinSyllabaryHighlights, baybayinSyllabaryText } from './baybayinSyllabary';
+import { baybayinSyllabaryHighlights, baybayinSyllabaryText, syllabaryDiagram } from './baybayinSyllabary';
 import {
   topic13ActivityData,
   topic14ActivityData,
@@ -19,6 +19,7 @@ const approvedStories: Readonly<Record<string, Omit<SlideStepContent, 'number' |
     ...baybayinHistoryContent,
   },
   'topic-1-2': {
+    ...syllabaryDiagram,
     title: 'Baybayin: Isang Silabaryo (Pantigan)',
     content: baybayinSyllabaryText,
     highlightWords: baybayinSyllabaryHighlights,

@@ -1,3 +1,4 @@
+import {checkpointRating} from '../../../modules/rewards/awards';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -40,6 +41,7 @@ export function ModuleAssessments({ topicId, modules, attempts }: { topicId: str
   const label = checkpointLabels[c.topicId][tl ? 'tl' : 'en'];
   const access = checkpointEligibility(c.id, modules);
   const own = attempts.filter(a => a.setId === c.id).sort((a,b) => b.startedAt.localeCompare(a.startedAt));
+  const best = own.reduce((max,a)=>Math.max(max,checkpointRating(a)),0);
   const current = own.find(a => a.cursor < c.questions.length) ?? own[0];
   const complete = own.some(a => a.cursor === c.questions.length);
   const state = !access.eligible ? (tl ? 'Naka-lock' : 'Locked') : current?.cursor !== undefined && current.cursor < c.questions.length ? copy.resume : complete ? copy.review : copy.start;
@@ -53,6 +55,7 @@ export function ModuleAssessments({ topicId, modules, attempts }: { topicId: str
       style={({ pressed }) => [styles.row, compact && { minHeight: 30, paddingVertical: 4 }, !access.eligible && styles.locked, pressed && { opacity: .75 }]}>
       <AppIcon name={!access.eligible ? 'lock' : complete ? 'check' : 'pencil'} size={16} />
       <Text style={[styles.heading, { flex: 1 }]}>{label}</Text>
+      {complete && <Text>{best} / 3 ★</Text>}
     </Pressable>
     {!!legacy.length && <Pressable accessibilityRole="button" onPress={() => setHistory(true)} style={{ minHeight: 28, justifyContent: 'center' }}><Text style={styles.detail}>{tl ? 'Mga dating resulta' : 'Previous source-set results'}</Text></Pressable>}
     {history && <CompletionDialog badge={tl ? 'MGA DATING RESULTA' : 'SOURCE-SET HISTORY'} title={title}

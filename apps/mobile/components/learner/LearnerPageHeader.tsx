@@ -16,7 +16,11 @@ import { BackButton } from '../ui/BackButton';
 const LearnerHeaderMetrics = LayoutTokens.headerMetrics;
 
 export type LearnerPageHeaderProps = {
-  onBack: () => void;
+  onBack?: () => void;
+  action?: React.ReactNode;
+  belowRow?: React.ReactNode;
+  showStepCount?: boolean;
+  progressAccessibilityLabel?: string;
   onLayout?: (event: LayoutChangeEvent) => void;
   onOpenSettings?: () => void;
   progress?: { current: number; total: number };
@@ -29,6 +33,10 @@ export type LearnerPageHeaderProps = {
 /** Fixed-height shared top bar for learner pages, with an optional progress track. */
 export function LearnerPageHeader({
   onBack,
+  action,
+  belowRow,
+  showStepCount,
+  progressAccessibilityLabel,
   onLayout,
   onOpenSettings,
   progress,
@@ -110,7 +118,7 @@ export function LearnerPageHeader({
             landscapeCompact && styles.headerLeftLandscapeCompact,
           ]}
         >
-          <BackButton
+          {onBack && <BackButton
             accessibilityLabel="Back"
             onPress={onBack}
             size={(() => {
@@ -124,7 +132,7 @@ export function LearnerPageHeader({
                 }
               }
             })()}
-          />
+          />}
           <View style={styles.titleColumn}>
             <Text
               accessibilityRole="header"
@@ -160,6 +168,8 @@ export function LearnerPageHeader({
           </View>
         </View>
 
+        {showStepCount && progress && <Text style={[styles.subtitle, compact && styles.subtitleCompact, landscapeCompact && styles.subtitleLandscapeCompact]}>{progress.current} / {progress.total}</Text>}
+        {action}
         {(() => {
           if (onOpenSettings) {
             return (
@@ -191,11 +201,12 @@ export function LearnerPageHeader({
         })()}
       </View>
 
+      {belowRow}
       {(() => {
         if (percentage != null) {
           return (
         <AccessibilityView
-          accessibilityLabel={progressLabel}
+          accessibilityLabel={progressAccessibilityLabel ?? progressLabel}
           accessibilityRole="progressbar"
           accessibilityValue={{ min: 0, max: 100, now: percentage }}
           style={[
@@ -255,8 +266,8 @@ const styles = StyleSheet.create({
     minHeight: LearnerHeaderMetrics.landscapeCompact.minHeight,
   },
   headerPhonePortrait: {
-    height: undefined,
-    maxHeight: undefined,
+    height: LearnerHeaderMetrics.phonePortrait.minHeight,
+    maxHeight: LearnerHeaderMetrics.phonePortrait.minHeight,
     minHeight: LearnerHeaderMetrics.phonePortrait.minHeight,
     overflow: 'visible',
   },

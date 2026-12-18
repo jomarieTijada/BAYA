@@ -1,7 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { PageHeader } from '../layout/PageHeader';
+import { LearnerPageHeader } from '../learner/LearnerPageHeader';
+import { Text } from '../../localization/components';
 import { Colors, FontFamily, Shadows } from '../../constants/theme';
 
 export function ProgressPage({ title, subtitle, onBack, action, compact = false, children }: React.PropsWithChildren<{
@@ -10,8 +11,9 @@ export function ProgressPage({ title, subtitle, onBack, action, compact = false,
   const { width, height } = useWindowDimensions();
   compact = compact || height < 500 || width < 900;
   return <SafeAreaView style={p.screen}>
+    <LearnerPageHeader title={title} onBack={onBack} action={action} testID="progress-page-header" />
     <ScrollView contentContainerStyle={[p.page, width < 750 && { padding: 16 }, compact && { padding: 4, gap: 4 }]}>
-      <PageHeader compact={compact} title={title} subtitle={subtitle} onBack={onBack} action={action} />
+      {!!subtitle && <Text style={[p.text, compact && {fontSize: 13, lineHeight: 18}]}>{subtitle}</Text>}
       {children}
     </ScrollView>
   </SafeAreaView>;

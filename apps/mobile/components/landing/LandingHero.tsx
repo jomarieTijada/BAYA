@@ -5,6 +5,7 @@ import { useStorybookIntroduction } from './useStorybookIntroduction';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BayaLogo } from '../branding/BayaLogo';
+import { AppVersion } from '../branding/AppVersion';
 import { BayaMascot } from '../branding/BayaMascot';
 import {
   Colors,
@@ -42,9 +43,11 @@ export function LandingHero({ onLearnerPress, onMentorPress, introductionEligibl
   const compactControls = isPhone || isCompactHeight;
 
   const safeHeight = height - insets.top - insets.bottom;
+  // Leave room for both role buttons and the version on short portrait phones.
+  const portraitMascotRatio = isPhonePortrait && safeHeight < 520 ? 0.35 : 0.43;
   const mascotSize = useWideLayout
     ? Math.min(width * (isPhoneLandscape ? 0.46 : 0.53), safeHeight - (isPhoneLandscape ? 16 : 36), isTablet ? 620 : 900)
-    : Math.min(width * 0.9, safeHeight * (isPhonePortrait ? 0.43 : 0.48), 480);
+    : Math.min(width * 0.9, safeHeight * (isPhonePortrait ? portraitMascotRatio : 0.48), 480);
   let logoSize;
   if (isPhoneLandscape) {
     logoSize = Math.min(66, height * 0.17);
@@ -106,7 +109,7 @@ export function LandingHero({ onLearnerPress, onMentorPress, introductionEligibl
           })(),
           isPhoneLandscape && styles.scrollContentPhoneLandscape,
           isPhonePortrait && styles.scrollContentPhonePortrait,
-          { paddingBottom: Math.max(insets.bottom + Spacing.sm, Spacing.md) },
+          { paddingBottom: Spacing.sm },
         ]}
         showsVerticalScrollIndicator={false}
         style={styles.scrollView}
@@ -152,6 +155,9 @@ export function LandingHero({ onLearnerPress, onMentorPress, introductionEligibl
           }
         })()}
       </ScrollView>
+      <View style={styles.versionFooter}>
+        <AppVersion />
+      </View>
       {story.mode && <OriginStorybook onClose={() => {
         story.close();
         if (Platform.OS === 'web') requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="welcome-role-selector"] [role="button"]')?.focus());
@@ -161,6 +167,10 @@ export function LandingHero({ onLearnerPress, onMentorPress, introductionEligibl
 }
 
 const styles = StyleSheet.create({
+  versionFooter: {
+    paddingRight: 16,
+    paddingBottom: 8,
+  },
   safeArea: {
     backgroundColor: Colors.background,
     flex: 1,

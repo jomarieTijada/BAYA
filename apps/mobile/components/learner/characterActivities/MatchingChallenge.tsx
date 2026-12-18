@@ -81,6 +81,7 @@ export function MatchingChallenge({board,attempt,onChange}:{board:MatchingBoard;
  const remaining=[...cards.slice(rotation),...cards.slice(0,rotation)].filter(p=>!completeIds.includes(p.id));
  const size=portrait?125:compact?Math.min(180,height-190):230,step=compact||portrait?18:24;
  const mini=portrait||height<350?50:62;
+ const collectionWidth = Math.max(mini, ...board.pairs.map(pair => pair.reading.length * 10 + 12));
  const mascotSize=Math.min(portrait?width*.8:width*.49,compact?height*.78:400);
  const measureReceiver=()=>receiver.current?.measureInWindow((x,y,w,h)=>{bounds.current={x,y,w,h};});
  const hit=(x:number,y:number)=>{const b=bounds.current;return x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;};
@@ -132,8 +133,8 @@ export function MatchingChallenge({board,attempt,onChange}:{board:MatchingBoard;
  return <View style={s.stage} testID="matching-board">
   <View style={{position:'absolute',right:10,bottom:6,zIndex:8}}><HintButton key={attempt.id+current.id} attempt={attempt} question={current.question} disabled={busy||won||!!saved||pending}/></View>
   <Pressable style={s.instructions} accessibilityRole="button" accessibilityLabel={tl?'Panuto':'Instructions'} onPress={()=>setHelp(h=>!h)}><Text style={s.hint}>{'\u24D8 '}{tl?'Panuto':'Instructions'}</Text></Pressable>
-  <View ref={collectionTarget} collapsable={false} style={[s.collection,{width:mini}]} testID="matched-pairs" accessibilityLiveRegion="polite">{board.pairs.filter(p=>completeIds.includes(p.id)).map(p=><View key={p.id} style={[s.collected,{width:mini,height:mini}]}><Glyph glyph={p.glyph} label={p.reading} size={mini-22}/><Text style={s.pairLabel}>{p.reading}</Text></View>)}</View>
-  <View style={[s.playArea,{paddingLeft:mini+44},portrait&&{flexDirection:'column',gap:4,paddingTop:42,paddingLeft:0}]}>
+  <View ref={collectionTarget} collapsable={false} style={[s.collection,{width:collectionWidth}]} testID="matched-pairs" accessibilityLiveRegion="polite">{board.pairs.filter(p=>completeIds.includes(p.id)).map(p=><View key={p.id} style={[s.collected,{width:collectionWidth,minHeight:mini}]}><Glyph glyph={p.glyph} label={p.reading} size={mini-22}/><Text style={s.pairLabel}>{p.reading}</Text></View>)}</View>
+  <View style={[s.playArea,{paddingLeft:collectionWidth+44},portrait&&{flexDirection:'column',gap:4,paddingTop:42,paddingLeft:0}]}>
    <View ref={deckTarget} collapsable={false} style={[s.deck,{height:size+step*(board.pairs.length-1),width:size+9*(board.pairs.length-1)}]} testID="character-deck">
     <View style={{width:'100%',height:'100%'}} pointerEvents={switching?'none':'auto'}>
     {!pending&&remaining.map((p,i)=>{
@@ -170,7 +171,7 @@ export function MatchingChallenge({board,attempt,onChange}:{board:MatchingBoard;
 const s=StyleSheet.create({
  stage:{flex:1,minHeight:0,width:'100%',maxWidth:1100,alignSelf:'center',paddingHorizontal:18},
  instructions:{position:'absolute',left:12,top:2,minHeight:32,justifyContent:'center',zIndex:40},hint:{fontSize:13,color:Colors.textPrimary},
- collection:{position:'absolute',left:12,top:44,gap:6,zIndex:2},collected:{alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#289C47',borderRadius:10,backgroundColor:'#BCEFA9'},pairLabel:{fontSize:12,fontWeight:'700',color:'#175C2B'},
+ collection:{position:'absolute',left:12,top:44,gap:6,zIndex:2},collected:{alignItems:'center',justifyContent:'center',borderWidth:2,borderColor:'#289C47',borderRadius:10,backgroundColor:'#BCEFA9'},pairLabel:{width:'100%',textAlign:'center',paddingHorizontal:3,fontSize:12,fontWeight:'700',color:'#175C2B'},
  playArea:{flex:1,minHeight:0,flexDirection:'row',alignItems:'center',justifyContent:'space-evenly',gap:48},deck:{flexShrink:0,overflow:'visible',zIndex:5},guide:{flex:1,alignSelf:'stretch',width:'100%',alignItems:'center',justifyContent:'flex-end'},
  switchCard:{position:'absolute',left:-56,top:'50%',marginTop:-22,width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22,backgroundColor:'#FFE2BC',zIndex:40},switchText:{fontSize:13,fontWeight:'700',color:'#863B09'},
  card:{alignItems:'center',justifyContent:'center',backgroundColor:Colors.surface,borderColor:Colors.border,borderWidth:2,borderRadius:20,outlineWidth:0,userSelect:'none',...({touchAction:'none'} as object)},selected:{borderColor:Colors.accent,backgroundColor:'#FFF6E7'},wrong:{borderColor:'#CB3D36',backgroundColor:'#FFF0ED'},lift:{boxShadow:'0 8px 20px #0003'},error:{position:'absolute',left:90,bottom:6,color:'#CB3D36'},retry:{position:'absolute',right:12,bottom:10,zIndex:10},

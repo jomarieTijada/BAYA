@@ -1,7 +1,8 @@
+import { secureId } from '../../modules/secureId';
 import { Text } from '../../localization/components';
 import { useCloudRead } from '../../modules/progress/useCloudRead';
 import { JoinRequestStatus } from './JoinRequestStatus';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { View, useWindowDimensions } from 'react-native';
 import {
@@ -12,7 +13,7 @@ import { useOperation } from '../../modules/cloud/useOperation';
 import { codeError, normalizeCode } from '../../modules/cloud/validation';
 import { AppTextInput } from '../ui/AppTextInput';
 import { AppButton } from '../ui/AppButton';
-import { FeatureScreen, Notice, s } from '../mentor/FeatureScreen';
+import { FeatureScreen, Notice, TextAction, s } from '../mentor/FeatureScreen';
 import { BaseCard } from '../ui/cards/BaseCard';
 import { BayaDialog } from '../ui/BayaDialog';
 const joinMessages = {
@@ -41,14 +42,17 @@ function JoinWorkspaceForm({ visible, onClose, onSubmitted, initialCode }: {
   const services = useCloudServices();
   const op = useOperation(joinMessages);
   const [code, setCode] = useState(initialCode);
+  const operation=useRef<{code:string;id:string} | null>(null);
   const [error, setError] = useState<string>();
   const [confirmation, setConfirmation] = useState<'sent' | 'pending' | 'member'>();
-  const close = () => { if (!op.busy) { setConfirmation(undefined); onClose(); } };
+  const close = () => { if (!op.busy) { operation.current=null;setConfirmation(undefined); onClose(); } };
   const submit = () => {
       const issue = codeError(code, services.policy); setError(issue); if (issue) return;
       void op.run(() => {
         if (services.workspaces.requestJoin) {
-          return services.workspaces.requestJoin(normalizeCode(code));
+          const normalized=normalizeCode(code);
+          if(operation.current?.code!==normalized) operation.current={code:normalized,id:secureId()};
+          return services.workspaces.requestJoin(normalized,operation.current.id);
         } else {
           return Promise.resolve({ ok: false as const, code: 'unavailable' as const });
         }
@@ -143,6 +147,10 @@ function JoinWorkspaceForm({ visible, onClose, onSubmitted, initialCode }: {
           return 'form';
         }
       })()} label="WORKSPACE CODE" required placeholder="Code from your mentor" autoCapitalize="characters" autoCorrect={false} returnKeyType="go" onSubmitEditing={submit} value={code} onChangeText={value => { setCode(value); setError(undefined); op.setMessage(''); }} error={error} editable={!op.busy} />
+      {op.message === joinMessages.learner_login_required && <>
+        <TextAction label="Set password" onPress={()=>{onClose();router.push('/learner/password?mode=setup');}} />
+        <TextAction label="Sign in" onPress={()=>{onClose();router.push('/learner/password');}} />
+      </>}
       <Notice busy={op.busy} text={(() => {
         if (op.busy) {
           return 'Sending your request…';
@@ -184,6 +192,7 @@ export function LearnerMembershipScreen() {
             return (
         <>
           <Notice text={failureMessage[result.code]} />
+          {result.code === 'learner_login_required' && <TextAction label="Recover existing profile" onPress={() => router.push('/learner/recovery')} />}
           <AppButton
             label="TRY AGAIN"
             accessibilityLabel="Retry memberships"

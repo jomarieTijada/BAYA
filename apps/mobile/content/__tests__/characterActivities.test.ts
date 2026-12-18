@@ -1,3 +1,4 @@
+import { matchedShape } from '../../test-utils/v4Shape';
 import fs from 'node:fs';
 import path from 'node:path';
 import { characterActivities, validateCharacterContent, glyphClass, glyphAsset, questionRecording } from '../characterActivities';
@@ -27,7 +28,7 @@ describe('DOCX Character Level content', () => {
         expect(q.target).toBe(row[2].text); expect(q.expectedGlyph).toBe(row[3].text);
         expect(q.prefix + q.target + q.suffix).toBe(q.prompt);
         const label = glyphClass(q.expectedGlyph);
-        expect(evaluateAnswer(q, { kind: 'writing', prediction: { label, classIndex: writingClassId(label), probability: .95 } })).toBe(true);
+        expect(evaluateAnswer(q, { kind: 'writing', prediction: { label, classIndex: writingClassId(label), shape:matchedShape, probability: .95 } })).toBe(true);
         expect(glyphAsset(q.expectedGlyph)).toBeDefined();
       }
     });
@@ -41,6 +42,6 @@ describe('DOCX Character Level content', () => {
   it('does not score uncertain or mismatched recognition as a correct answer', () => {
     const q = characterActivities[3].sets[0].questions[0];
     expect(() => evaluateAnswer(q, {kind: 'writing', prediction: {label:'ga',classIndex:writingClassId('ga'),probability:.79}})).toThrow();
-    expect(evaluateAnswer(q, {kind: 'writing', prediction: {label:'ba',classIndex:writingClassId('ba'),probability:.99}})).toBe(false);
+    expect(evaluateAnswer(q, {kind: 'writing', prediction: {label:'ba',classIndex:writingClassId('ba'),shape:matchedShape,probability:.99}})).toBe(false);
   });
 });

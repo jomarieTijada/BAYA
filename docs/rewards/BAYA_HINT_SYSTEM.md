@@ -1,5 +1,8 @@
 # Optional assessment help
 
+This document describes the version-one star wallet. See the current [stars, performance and coins policy](BAYA_REWARD_POLICY.md) for version two.
+
+
 The question control shows the price and current balance. Confirmation previews the remaining balance. Canceling closes the dialog. A learner with fewer than two Stars can dismiss the explanation and continue answering. Ordinary audio playback remains free.
 
 | Context | Assistance | Assessment treatment |

@@ -80,7 +80,7 @@ export function WritingHelpGuide({ targets, phase, onClose, assessment = false, 
   })(), width - insets.left - insets.right - 24);
   const maxHeight = Math.max(100, height - insets.top - insets.bottom - 24);
   const position = placeWritingGuide(width, height, cardWidth, Math.min(cardHeight, maxHeight), insets, target);
-  const { requiredValidAttempts, minConfidence } = BAYA_WRITING_MASTERY_POLICY;
+  const { requiredValidAttempts } = BAYA_WRITING_MASTERY_POLICY;
   let goal;
   if (requiredValidAttempts === 2) {
     goal = 'dalawang bituin';
@@ -154,7 +154,7 @@ export function WritingHelpGuide({ targets, phase, onClose, assessment = false, 
               return 'add';
             }
           })()} size={16} /></Pressable>}
-          {technical && <View style={styles.technical} testID="writing-technical-details"><Text style={styles.note}>Kailangang ang unang nakilalang simbolo ni BAYA ay ang ipinapasulat, na may hindi bababa sa {Math.round(minConfidence * 100)}% kumpiyansa.</Text><Text style={styles.note}>Ang {Math.round(minConfidence * 100)}% ay kumpiyansa ni BAYA sa pagkilala, hindi grado ng iyong sulat.</Text>{!assessment && <Text style={styles.note}>Bawat natanggap at bagong naitalang sulat ay isang bituin. Hindi binibilang muli ang parehong guhit. Kailangan ng {requiredValidAttempts} bituin upang magpatuloy.</Text>}</View>}
+          {technical && <View style={styles.technical} testID="writing-technical-details"><Text style={styles.note}>The character and its shape must match the target. Check for extra or missing strokes.</Text>{!assessment && <><Text style={styles.note}>The percentage shows recognition confidence. BAYA checks the shape separately.</Text><Text style={styles.note}>Bawat natanggap at bagong naitalang sulat ay isang bituin. Hindi binibilang muli ang parehong guhit. Kailangan ng {requiredValidAttempts} bituin upang magpatuloy.</Text></>}</View>}
         </ScrollView>
         <View style={styles.navigation}>
           {step > 0 && <Pressable accessibilityRole="button" onPress={() => changeStep(step - 1)} style={styles.previous}><Text style={styles.previousText}>Bumalik</Text></Pressable>}

@@ -1,3 +1,5 @@
+import { matchedShape } from '../../test-utils/v4Shape';
+import {tierProgress} from '../../content/achievements/tiers';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -144,7 +146,7 @@ describe('complete catalog reachability and thresholds', () => {
     const responses: SetAttempt['responses'] = checkpoint.questions.map((q, index) => {
       if (q.type === 'handwriting') {
         const label = glyphClass(q.expectedGlyph);
-        return { questionId: q.id, answer: { kind: 'writing', prediction: { label, classIndex: BAYA_CLASS_LABELS.indexOf(label), probability: .99 } }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };
+        return { questionId: q.id, answer: { kind: 'writing', prediction: { label, classIndex: BAYA_CLASS_LABELS.indexOf(label), shape:matchedShape, probability: .99 } }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };
       }
       const board = matchingBoards(checkpoint.id).find(b => b.pairs.some(p => p.id === q.id))!;
       return { questionId: q.id, answer: { kind: 'mascot-match-v3', targetQuestionId: q.id, boardId: board.id, boardStart: board.start, audioPlayed: true }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };
@@ -213,7 +215,7 @@ it('upgrades a populated version-five database and reopens with stable learner e
       await db.runAsync('INSERT INTO local_app_state VALUES (?,?)', ['character_assessment:v1:old:'+value.id,JSON.stringify(value)]);
     }
     const before = await snapshot();
-    expect((await runMigrations(db)).appliedCount).toBe(2);
+    expect((await runMigrations(db)).appliedCount).toBe(MIGRATIONS.length - 5);
     expect(await snapshot()).toEqual(before);
     const states = await reconcileAchievements('old', db);
     expect(states.find(s=>s.definition.id==='first_step')?.unlockedAt).toBeTruthy();
@@ -229,4 +231,33 @@ it('upgrades a populated version-five database and reopens with stable learner e
     await db.closeAsync?.();
     rmSync(directory,{recursive:true,force:true});
   }
+});
+
+it('preserves the highest tier across retries, restored evidence and legacy full unlocks', async () => {
+  const db=createInMemoryDatabase();
+  try {
+    await runMigrations(db);
+    await db.execAsync("INSERT INTO profiles VALUES('tiers',NULL,'Learner','learner','old','old')");
+    const read=async()=> (await reconcileAchievements('tiers',db)).find(s=>s.definition.id==='listening_legend')!;
+    const add=async(from:number,to:number)=>{
+      for(let i=from;i<=to;i++) await db.runAsync("INSERT INTO achievement_events VALUES('tiers','audio',?,'now')",['clip'+i]);
+    };
+    await add(1,3);
+    expect(tierProgress(await read())?.earned).toBeUndefined();
+    await add(4,4);
+    expect(tierProgress(await read())?.earned?.metal).toBe('bronze');
+    await add(5,9);
+    expect(await read()).toMatchObject({current:9,target:15});
+    expect(tierProgress(await read())?.earned?.metal).toBe('silver');
+    expect(await db.getFirstAsync("SELECT count(*) AS n FROM achievement_events WHERE entity_id='listening_legend'")).toEqual({n:2});
+    // A recovered installation may receive the tier receipts before raw events.
+    await db.execAsync("DELETE FROM achievement_events WHERE event_type='audio'");
+    expect(await read()).toMatchObject({current:8,target:15});
+    await add(1,15);
+    expect(tierProgress(await read())?.earned?.metal).toBe('gold');
+    await db.execAsync('DELETE FROM achievement_events');
+    expect(tierProgress(await read())?.earned?.metal).toBe('gold');
+    expect(await db.getFirstAsync("SELECT count(*) AS n FROM learner_achievements WHERE achievement_id='listening_legend'")).toEqual({n:1});
+    expect(await db.getFirstAsync("SELECT sum(amount) AS balance FROM learner_star_transactions WHERE learner_id='tiers'")).toEqual({balance:20});
+  } finally {await db.closeAsync?.();}
 });

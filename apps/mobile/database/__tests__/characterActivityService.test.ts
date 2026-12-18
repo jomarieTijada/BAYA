@@ -1,8 +1,11 @@
+import {backfillRewards,rewardCheckpoint} from '../../modules/rewards/awards';
 import { readWallet } from '../../modules/rewards/wallet';
-import { questionPlacements } from '../../content/characterActivities/checkpoints';
+import { backupRecords, applyLearningRecord } from '../../modules/cloud/learningRecordBackup';
+import { approvedCurriculum } from '../../content/approvedCurriculum';
+import { getAssessmentSet, questionPlacements } from '../../content/characterActivities/checkpoints';
 import { achievementCatalog } from '../../content/achievements/achievementCatalog';
 import { redeemHint, resolveHint } from '../../modules/rewards/hints';
-import { performanceRating,rewardPolicy } from '../../modules/rewards/policy';
+import { performanceRating,rewardPolicy,writingPoints } from '../../modules/rewards/policy';
 import { matchingBoards, matchingPair } from '../../content/characterActivities/matching';
 import { DatabaseSync } from 'node:sqlite';
 import type { DatabaseConnection } from '../types';
@@ -118,10 +121,10 @@ describe('Character assessment SQLite persistence', () => {
     const historic=await service.begin(set.id,false,db);
     await expect(service.begin(id,false,db)).rejects.toThrow('prerequisites');
     for (const topic of ['topic-1-1','topic-1-2','topic-1-3','topic-1-4','topic-1-5','topic-2-1']) await localLearnerService.completeTopic(topic,db);
-    const { getAssessmentSet } = require('../../content/characterActivities/checkpoints');
     const questions=getAssessmentSet(id).set.questions;
     let attempt=await service.begin(id,false,db);
     for (const q of questions) {
+      if (q.type !== 'multiple-choice') throw Error('Expected a matching question');
       attempt=await service.submit(attempt,q.id,{kind:'choice',optionId:`${q.id}-${q.correctLetter}`,audioPlayed:true},db);
       expect(await service.begin(id,false,db)).toEqual(attempt);
       attempt=await service.advance(attempt,db);
@@ -134,7 +137,6 @@ describe('Character assessment SQLite persistence', () => {
   });
 
   it('atomically saves a whole matching board and preserves it across duplicate submissions and reload', async () => {
-    const { matchingBoards } = require('../../content/characterActivities/matching');
     const a = await service.begin(set.id, false, db), board = matchingBoards(set.id)[0];
     const matches = Object.fromEntries(board.pairs.map((p: {id:string}) => [p.id,p.id]));
     const saved = await service.submitMatches(a,board.id,matches,[],db);
@@ -145,7 +147,6 @@ describe('Character assessment SQLite persistence', () => {
     expect(await service.advance(saved,db)).toEqual(advanced);
   });
   it('rejects partial matching without storing any response', async () => {
-    const { matchingBoards } = require('../../content/characterActivities/matching');
     const a = await service.begin(set.id,false,db), board = matchingBoards(set.id)[0];
     await expect(service.submitMatches(a,board.id,{},[],db)).rejects.toThrow();
     expect((await service.list(db))[0].responses).toEqual([]);
@@ -161,11 +162,57 @@ describe('Character assessment SQLite persistence', () => {
   it('credits distinct topics, modules and achievements once per owner', async()=>{
     const a=await prepareWallet();
     const first=await readWallet(a.profileId,db);
-    expect(first.rows.filter(r=>r.kind==='topic')).toHaveLength(6);
-    expect(first.rows.find(r=>r.kind==='module')?.amount).toBe(5);
-    expect(first.rows.find(r=>r.source_id==='first_step')?.amount).toBe(1);
+    expect(first.rows.filter(r=>r.kind==='topic')).toHaveLength(12);
+    expect(first.stars).toBe(6);
+    expect(first.balance).toBe(20+6*15);
     await localLearnerService.completeTopic('topic-1-1',db);
     expect(await readWallet(a.profileId,db)).toEqual(first);
+  });
+  it.each(['1','0'])('uses a five-coin writing hint offline with backup spending flag %s',async flag=>{
+    for(const {topics} of approvedCurriculum) {
+      for(const {id} of topics) await localLearnerService.completeTopic(id,db);
+    }
+    const a=await service.begin('checkpoint-v1-topic-3-2',false,db);
+    const q=getAssessmentSet(a.setId).set.questions[0];
+    expect(q.type).toBe('handwriting');
+    await db.runAsync('INSERT OR REPLACE INTO local_app_state VALUES(?,?),(?,?)',
+      ['backup.owner.'+a.profileId,'remote','backup.spendAllowed.'+a.profileId,flag]);
+    const before=await readWallet(a.profileId,db);
+    const clue=await redeemHint(a,q.id,db);
+    expect(clue.level).toBe('clue');
+    const resumed=await service.begin(a.setId,false,db);
+    expect(await redeemHint(resumed,q.id,db)).toEqual(clue);
+    const wallet=await readWallet(a.profileId,db);
+    expect(wallet.balance).toBe(before.balance-5);
+    expect(wallet.rows.filter(r=>r.kind==='hint')).toHaveLength(1);
+  });
+  it('backs up a restored learner’s offline reveal after credits and retries a lost acknowledgement safely',async()=>{
+    const a=await prepareWallet(), q=matchingBoards(a.setId)[0].pairs[0].id;
+    await db.runAsync('INSERT OR REPLACE INTO local_app_state VALUES(?,?)',['backup.spendAllowed.'+a.profileId,'0']);
+    const hint=await redeemHint(a,q,db);
+    const after=await readWallet(a.profileId,db);
+    const receipt={kind:'hint',source_id:a.id+':'+q,attempt_id:a.id,checkpoint_id:a.setId,
+      question_id:q,amount:-10,level:hint.level,payload:JSON.stringify(hint),policy_version:2};
+    let purchases=0;
+    const rpc=jest.fn(async(name:string,params:Record<string,unknown>)=>{
+      if(name==='backup_learning_record'){
+        expect(purchases).toBe(0);
+        expect(params.p_body).not.toMatchObject({kind:'hint'});
+        return {error:null,data:'credit'};
+      }
+      expect(name).toBe('purchase_learner_hint');
+      expect(params).toEqual({p_expected:'remote',p_attempt:a.id,p_question:q,p_checkpoint:a.setId,p_payload:receipt.payload,p_cost:10});
+      if(++purchases===1) throw Error('lost response');
+      return {error:null,data:receipt};
+    });
+    const sync=()=>backupRecords({rpc} as unknown as Parameters<typeof backupRecords>[0],db,a.profileId,'remote',['stars']);
+    await expect(sync()).rejects.toThrow('lost response');
+    expect(await redeemHint(a,q,db)).toEqual(hint);
+    await sync();
+    await sync();
+    expect(purchases).toBe(2);
+    await applyLearningRecord(db,a.profileId,'remote','stars',receipt);
+    expect(await readWallet(a.profileId,db)).toEqual(after);
   });
   it('restores a paid clue and records actual correctness independently of answer credit',async()=>{
     const a=await prepareWallet(), board=matchingBoards(a.setId)[0], q=board.pairs[0].id;
@@ -174,8 +221,9 @@ describe('Character assessment SQLite persistence', () => {
     expect(hint.level).toBe('answer-revealed');
     expect(await redeemHint(a,q,db)).toEqual(hint);
     const after=await readWallet(a.profileId,db);
-    expect(after.balance).toBe(before.balance-rewardPolicy.hintCost);
+    expect(after.balance).toBe(before.balance-rewardPolicy.revealCost);
     expect(after.earned).toBe(before.earned);
+    expect(after.stars).toBe(before.stars);
     const saved=await service.submit(a,q,{kind:'mascot-match-v3',boardId:board.id,boardStart:0,targetQuestionId:q},db);
     expect(saved.responses[0].correct).toBe(true);
     expect((await readWallet(a.profileId,db)).rows.some(r=>r.kind==='matching'&&r.source_id===q)).toBe(false);
@@ -183,16 +231,17 @@ describe('Character assessment SQLite persistence', () => {
   });
   it('rolls back undelivered hints and rejects stale identities and invalid debits',async()=>{
     const a=await prepareWallet(),q=matchingBoards(a.setId)[0].pairs[0].id;
+    await db.runAsync('INSERT OR REPLACE INTO local_app_state VALUES(?,?)',['backup.owner.'+a.profileId,'remote']);
     const before=await readWallet(a.profileId,db);
     await db.execAsync("CREATE TRIGGER simulate_delivery_failure BEFORE INSERT ON learner_hint_usage BEGIN SELECT RAISE(ABORT,'delivery failed'); END;");
     await expect(redeemHint(a,q,db)).rejects.toThrow('delivery failed');
     expect(await readWallet(a.profileId,db)).toEqual(before);
-    await expect(db.runAsync("INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,policy_version) VALUES(?,'hint','overspend',-99999,1)",[a.profileId])).rejects.toThrow('Insufficient Stars');
+    await expect(db.runAsync("INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,policy_version) VALUES(?,'hint','overspend',-99999,1)",[a.profileId])).rejects.toThrow('Insufficient coins');
     await expect(db.runAsync('UPDATE learner_star_transactions SET amount=99')).rejects.toThrow('Immutable');
     await db.runAsync("DELETE FROM local_app_state WHERE state_key='active_learner_profile_id'");
     const second=await localLearnerService.saveProfile('Other wallet','',db);
     await expect(redeemHint(a,q,db)).rejects.toThrow('changed');
-    expect((await readWallet(second.profile_id,db)).balance).toBe(0);
+    expect((await readWallet(second.profile_id,db)).balance).toBe(20);
   });
   it('offers only approved assistance and validates each live catalog price', () => {
     for (const definition of achievementCatalog) {
@@ -217,9 +266,28 @@ describe('Character assessment SQLite persistence', () => {
       }
     }
   });
+  it('grants only new quiz milestones and retains best performance through replay and reconciliation', async () => {
+    const attempt=await prepareWallet(), initial=await readWallet(attempt.profileId,db);
+    const questions=questionPlacements.filter(p=>p.topicId==='topic-2-1').map(p=>p.question);
+    const run=async (id:string,count:number,finished=true) => {
+      const responses=questions.map((q,index)=>({questionId:q.id,answeredAt:attempt.startedAt,
+        answer:{kind:'choice' as const,optionId:q.id},correct:index<count}));
+      await db.withTransactionAsync!(tx=>rewardCheckpoint(tx,{...attempt,id,cursor:finished?questions.length:0,responses}));
+      return readWallet(attempt.profileId,db);
+    };
+    expect((await run('partial',questions.length,false)).balance).toBe(initial.balance);
+    expect((await run('first',1)).balance).toBe(initial.balance+15);
+    expect((await run('perfect',questions.length)).balance).toBe(initial.balance+25);
+    expect((await run('perfect',questions.length)).balance).toBe(initial.balance+25);
+    expect((await run('worse',0)).best[attempt.setId]).toBe(3);
+    await db.withTransactionAsync!(tx=>backfillRewards(tx,attempt.profileId));
+    expect((await readWallet(attempt.profileId,db)).balance).toBe(initial.balance+25);
+    expect(await db.getFirstAsync('SELECT percentage FROM learner_best_performance WHERE activity_id=?',[attempt.setId])).toEqual({percentage:100});
+    expect([0,1,2,8].map(writingPoints)).toEqual([10,7,4,4]);
+  });
   it('keeps performance rating independent from wallet balances',()=>{
-    expect([performanceRating(0,0),performanceRating(2,5),performanceRating(3,5),performanceRating(5,5)]).toEqual([0,1,2,3]);
-    expect(Object.values(rewardPolicy.earnings).every(n=>Number.isInteger(n)&&n>=0)).toBe(true);
+    expect([performanceRating(0,0),performanceRating(2,5),performanceRating(4,5),performanceRating(5,5)]).toEqual([0,1,2,3]);
+    expect(performanceRating(9,10)).toBe(3);
     expect(rewardPolicy.hintCost).toBeGreaterThan(0);
   });
 });

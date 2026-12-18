@@ -5,7 +5,7 @@ import type {
   SlideStepContent,
   TopicActivityData,
 } from "../types";
-import { baybayinSyllabaryHighlights, baybayinSyllabaryText } from '../baybayinSyllabary';
+import { baybayinSyllabaryHighlights, baybayinSyllabaryText, syllabaryDiagram } from '../baybayinSyllabary';
 
 const moduleOne = approvedCurriculum.find(item => item.id === 'module-1')!;
 const topic = moduleOne.topics.find(item => item.id === 'topic-1-2')!;
@@ -25,7 +25,7 @@ export const topic12Steps: ActivityStep[] = [
       storyHighlight: "Ang Baybayin ay isang SILABARYO, hindi alpabeto.",
       storyMessage: "Basa tayo ng pantig, hindi paisa-isang letra!",
       highlightWords: baybayinSyllabaryHighlights,
-      illustrationPlaceholder: "Paano Gumagana ang Baybayin (Silabaryo)",
+      ...syllabaryDiagram,
       illustrationTheme: "syllabary",
     } satisfies SlideStepContent,
   },

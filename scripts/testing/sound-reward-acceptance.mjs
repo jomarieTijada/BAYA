@@ -12,7 +12,7 @@ export async function verifySoundRewards({ev,nav,wait,press,ledger,snap,check,br
   const before=await ledger();
   for(let i=0;i<2;i++){await press(label);await wait("window.__audio.some(a=>a.currentTime>0)");await wait("window.__audio.every(a=>a.paused||a.ended)");}
   assert.deepEqual((await ledger()).filter(row=>row.amount<0),before.filter(row=>row.amount<0));check('Replayed downloaded approved sound twice without debit');
-  await press('Hint · 2 ★');await wait("!!document.querySelector('[aria-label=\"Use hint\"]')");
+  await press('Hint · 10 coins');await wait("!!document.querySelector('[aria-label=\"Use hint\"]')");
   await ev("(()=>{const b=document.querySelector('[aria-label=\"Use hint\"]');b.click();b.click()})()");
   await press('Got it');
   const after=await ledger();assert.equal(after.filter(r=>r.kind==='hint').length,1);

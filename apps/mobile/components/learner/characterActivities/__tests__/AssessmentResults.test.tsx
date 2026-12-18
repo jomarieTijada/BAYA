@@ -30,5 +30,5 @@ it('keeps pending items outside the scored denominator and practice count',()=>{
  expect(screen.queryByText('Great Job!')).toBeNull();expect(screen.queryByText(/3 stars/i)).toBeNull();
 });
 it('offers encouragement without claiming a perfect result for zero correct answers',()=>{
- fixture(1,0);expect(screen.getByText('0 / 5')).toBeTruthy();expect(screen.getByText('Keep Practicing!')).toBeTruthy();
+ fixture(1,0);expect(screen.getByText('0 / 5')).toBeTruthy();expect(screen.getByText(/Try another round|Take it one step/)).toBeTruthy();
 });

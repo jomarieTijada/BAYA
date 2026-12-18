@@ -1,3 +1,4 @@
+import {backfillRewards} from '../modules/rewards/awards';
 /**
  * apps/mobile/database/migrate.ts
  *
@@ -49,6 +50,11 @@ async function applyMigration(db: DatabaseConnection, migration: MigrationDefini
   const executeMigration = async (transactionDb: DatabaseConnection) => {
     // Execute migration DDL/SQL
     await transactionDb.execAsync(migration.sql);
+
+    if (migration.name === '010_performance_rewards') {
+      const learners = await transactionDb.getAllAsync<{profile_id:string}>("SELECT profile_id FROM profiles WHERE role='learner'");
+      for (const learner of learners) await backfillRewards(transactionDb,learner.profile_id);
+    }
 
     // Record migration in schema_migrations
     const nowIso = new Date().toISOString();

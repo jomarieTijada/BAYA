@@ -63,8 +63,8 @@ try {
     }
     assert(await ev(`__r(__modules.learner).localLearnerService.getCompletedTopicIds().then(ids=>ids.has('${topic}'))`));check('Completed through UI '+topic);
     if(topic==='topic-1-1'){
-      await wait(`!!document.querySelector('[data-testid=reward-popup]')`);await snap('topic-unlock-popup');
-      await wait(`!document.querySelector('[data-testid=reward-popup]')`);
+      await wait(`!!document.querySelector('[data-testid=baya-notification]')`);await snap('topic-unlock-popup');
+      await wait(`!document.querySelector('[data-testid=baya-notification]')`);
       await nav('/learner/home');await wait(`document.body.innerText.includes('Time Traveler')`);
       await snap('home-first-topic');check('Home recent achievement and unlock notification after first topic');
     }

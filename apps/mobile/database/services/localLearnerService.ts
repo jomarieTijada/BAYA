@@ -1,4 +1,6 @@
-import { grant } from '../../modules/rewards/wallet';
+import { writingMethod, writingFeedbackCode } from '../../ml/bayaModelConfig';
+import { secureId } from '../../modules/secureId';
+import { rewardTopic } from '../../modules/rewards/awards';
 import { refreshAchievements } from '../../modules/achievements/service';
 /** Local learner identity and progress, backed by the ERD tables. */
 import { approvedCurriculum } from '../../content/approvedCurriculum';
@@ -45,6 +47,28 @@ async function setState(db: DatabaseConnection, key: string, value: string) {
 }
 
 export const localLearnerService = {
+  async stageRecoveredProfile(id: string, userId: string, displayName: string): Promise<void> {
+    const db = await database();
+    if (!db.withTransactionAsync) throw new Error('Recovery requires a transaction.');
+    await db.withTransactionAsync(async tx => {
+      const now = new Date().toISOString();
+      await tx.runAsync(`INSERT INTO profiles(profile_id,auth_user_id,display_name,role,created_at,updated_at)
+        VALUES(?,?,?,'learner',?,?) ON CONFLICT(profile_id) DO UPDATE SET auth_user_id=excluded.auth_user_id
+        WHERE profiles.role='learner'`, [id,userId,displayName,now,now]);
+      const owner = await tx.getFirstAsync<{role:string}>('SELECT role FROM profiles WHERE profile_id=?',[id]);
+      if (owner?.role !== 'learner') throw new Error('Invalid learner profile.');
+      await tx.runAsync('INSERT OR IGNORE INTO local_app_state VALUES(?,?)',['backup.spendAllowed.'+id,'0']);
+    });
+  },
+  async activateRecoveredProfile(id:string,userId:string) {
+    const db=await database();
+    if (!db.withTransactionAsync) throw new Error('Recovery requires a transaction.');
+    await db.withTransactionAsync(async tx=>{
+      const verified=await tx.getFirstAsync('SELECT 1 FROM profiles WHERE profile_id=? AND auth_user_id=? AND role=?',[id,userId,'learner']);
+      if(!verified) throw new Error('Recovery session changed');
+      await setState(tx,ACTIVE_LEARNER_KEY,id);
+    });
+  },
   async bindCloudIdentity(localId: string, userId: string): Promise<void> {
     const db = await database();
     if (!db.withTransactionAsync) throw new Error('Profile linking requires a transaction.');
@@ -68,7 +92,7 @@ export const localLearnerService = {
     if (writingClassId(attempt.recognizedClassId) < 0 || !Number.isFinite(Date.parse(attempt.attemptedAt))
       || !['valid', 'invalid'].includes(attempt.result)
       || (attempt.result === 'valid') !== isValidWritingResult(attempt.characterId, [{
-        label: attempt.recognizedClassId, classIndex: writingClassId(attempt.recognizedClassId), probability: attempt.confidence,
+        label: attempt.recognizedClassId, classIndex: writingClassId(attempt.recognizedClassId), probability: attempt.confidence, shape: attempt.shape,
       }])) throw new Error('Invalid model assessment.');
     const db = await database(dbOverride);
     if (!db.withTransactionAsync) throw new Error('Writing attempt requires a transaction.');
@@ -77,7 +101,7 @@ export const localLearnerService = {
       if (expectedProfileId && learner?.profile_id !== expectedProfileId) throw new Error('Learner changed during the activity.');
       if (!learner) {
         const now = new Date().toISOString();
-        const id = await newId(transactionDb);
+        const id = secureId();
         await transactionDb.runAsync(
           `INSERT INTO profiles (profile_id, auth_user_id, display_name, role, created_at, updated_at)
            VALUES (?, NULL, 'Learner', 'learner', ?, ?);`, [id, now, now]
@@ -89,26 +113,36 @@ export const localLearnerService = {
       await transactionDb.runAsync(
         `INSERT INTO activity_attempts (attempt_id, learner_profile_id, activity_id, result_status, recognized_result, confidence_value, feedback_code, attempted_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?);`,
-        [attemptId, learner!.profile_id, topicId, attempt.result, attempt.recognizedClassId, attempt.confidence, `baya_model_v1:${attempt.result}`, attempt.attemptedAt]
+        [attemptId, learner!.profile_id, topicId, attempt.result, attempt.recognizedClassId, attempt.confidence, `${writingFeedbackCode}:${attempt.result}`, attempt.attemptedAt]
       );
       await transactionDb.runAsync(
         `INSERT INTO writing_attempts (attempt_id, character_id, stroke_json, image_data, scoring_method)
          VALUES (?, ?, ?, NULL, ?);`,
-        [attemptId, attempt.characterId, JSON.stringify(attempt.strokeData), 'baya_model_v1']
+        [attemptId, attempt.characterId, JSON.stringify(attempt.strokeData), writingMethod]
       );
     });
     await refreshAchievements(db);
   },
 
-  async saveProfile(name: string, workspaceCode = '', dbOverride?: DatabaseConnection): Promise<Profile> {
+  async pendingRegistration() {
+    const db=await database();
+    const active=await activeLearner(db);
+    const pending=await db.getFirstAsync<{state_value:string}>("SELECT state_value FROM local_app_state WHERE state_key='pending_password_registration'");
+    return active?.profile_id===pending?.state_value ? active : null;
+  },
+  async finishRegistration(id:string){
+    const db=await database();
+    await db.runAsync("DELETE FROM local_app_state WHERE state_key='pending_password_registration' AND state_value=?",[id]);
+  },
+  async saveProfile(name: string, workspaceCode = '', dbOverride?: DatabaseConnection, createNew = false, startRegistration=false): Promise<Profile> {
     const displayName = name.trim();
     if (!displayName) throw new Error('A learner name is required.');
     const db = await database(dbOverride);
     if (!db.withTransactionAsync) throw new Error('Profile save requires a transaction.');
     return db.withTransactionAsync(async (transactionDb) => {
-      const current = await activeLearner(transactionDb);
+      const current = createNew ? null : await activeLearner(transactionDb);
       const now = new Date().toISOString();
-      const profileId = current?.profile_id ?? await newId(transactionDb);
+      const profileId = current?.profile_id ?? secureId();
       if (current) {
         await transactionDb.runAsync('UPDATE profiles SET display_name = ?, updated_at = ? WHERE profile_id = ?;', [displayName, now, profileId]);
       } else {
@@ -119,6 +153,7 @@ export const localLearnerService = {
         );
       }
       await setState(transactionDb, ACTIVE_LEARNER_KEY, profileId);
+      if(startRegistration)await setState(transactionDb,'pending_password_registration',profileId);
       // A code alone is not a membership. Preserve it for a future mentor sync.
       const code = workspaceCode.trim().toUpperCase();
       if (code) await setState(transactionDb, PENDING_WORKSPACE_KEY, code);
@@ -195,7 +230,7 @@ export const localLearnerService = {
         }
         if (!learner) {
           const now = new Date().toISOString();
-          const id = await newId(transactionDb);
+          const id = secureId();
           await transactionDb.runAsync(
             `INSERT INTO profiles (profile_id, auth_user_id, display_name, role, created_at, updated_at)
              VALUES (?, NULL, 'Learner', 'learner', ?, ?);`,
@@ -224,8 +259,7 @@ export const localLearnerService = {
         );
         const completedIds = new Set(completedRows.map(row => row.activity_id));
         const completed = module.topics.every(topic => completedIds.has(topic.id));
-        if(!priorIds.has(topicId)) await grant(transactionDb,learnerId,'topic',topicId);
-        if(completed && !priorIds.has(topicId)) await grant(transactionDb,learnerId,'module',module.id);
+        await rewardTopic(transactionDb,learnerId,topicId);
         const progress = await transactionDb.getFirstAsync<{ learner_progress_id: string }>(
           'SELECT learner_progress_id FROM learner_progress WHERE learner_profile_id = ? AND lesson_id = ? LIMIT 1;',
           [learnerId, module.id]

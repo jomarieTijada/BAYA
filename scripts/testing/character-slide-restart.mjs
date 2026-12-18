@@ -29,7 +29,7 @@ try{
  for(const [width,height] of [[320,568],[360,800],[390,844],[430,932],[768,1024],[844,390],[1024,768],[1280,800],[1440,900]]){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(150);
   const g=await ev(`(()=>{const r=document.querySelector('[data-testid=writing-canvas]').getBoundingClientRect();return{width:r.width,height:r.height,scroll:document.documentElement.scrollWidth,underline:document.querySelector('[data-testid=underlined-syllable]').textContent}})()`);
-  assert(await ev(`!!document.querySelector('[data-testid=canonical-writing-layout]')&&!!document.querySelector('[data-testid=writing-reference-card]')&&!!document.querySelector('[data-testid=writing-trace-guide]')`));
+  assert(await ev(`!!document.querySelector('[data-testid=canonical-writing-layout]')&&!!document.querySelector('[data-testid=writing-reference-card]')&&!document.querySelector('[data-testid=writing-trace-guide]')`));
   assert(g.width>=140&&g.height>=145&&g.scroll<=width);assert.equal(g.underline,'KI');
   await ev(`document.querySelector('[data-testid=writing-canvas]').scrollIntoView({block:'center'})`);
   const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`${out}/writing-${width}x${height}.png`,Buffer.from(shot.result.data,'base64'));

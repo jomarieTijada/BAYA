@@ -19,6 +19,7 @@ const ok = <T>(data: T): Result<T> => ({ ok: true, data });
 export function cloudFailure(error: unknown): { ok: false; code: FailureCode } {
   const e = error as { code?: string; message?: string; status?: number } | null;
   // A known access denial must never become a retainable offline result.
+  if (e?.message === 'learner_login_required') return { ok: false, code: 'learner_login_required' };
   if (e?.status === 401 || e?.status === 403 || ['42501', 'session_not_found', 'refresh_token_not_found'].includes(e?.code ?? '')) return { ok: false, code: 'unauthorized' };
   if (e?.message === 'workspace_full') return { ok: false, code: 'workspace_full' };
   if (e?.code === 'P0001') return { ok: false, code: 'inactive' };
@@ -118,10 +119,10 @@ export function createSupabaseServices({ mentor, learnerClient, recoveryClient, 
   }
   const identityRequests = new Map<string, Promise<SupabaseClient | null>>();
   // Resolving a local identity never authorizes a cloud row. Only its separate Auth session does.
-  async function learner(create: boolean): Promise<SupabaseClient | null> {
+  async function learner(requireAccount: boolean): Promise<SupabaseClient | null> {
     const identity = await activeLearner();
-    if (!identity) { if (!create) return null; throw { code: 'learner_required' }; }
-    const key = `${identity.profile_id}:${create}`;
+    if (!identity) { if (!requireAccount) return null; throw { code: 'learner_required' }; }
+    const key = `${identity.profile_id}:${requireAccount}`;
     const existing = identityRequests.get(key);
     if (existing) return existing;
     const task = (async () => {
@@ -130,11 +131,8 @@ export function createSupabaseServices({ mentor, learnerClient, recoveryClient, 
       if (error) throw error;
       if (!data.session) {
         // Never replace a lost identity: doing so would orphan existing memberships.
-        if (identity.auth_user_id) throw { code: 'learner_login_required' };
-        if (!create) return null;
-        const created = await client.auth.signInAnonymously({ options: { data: { display_name: identity.display_name, account_type: 'learner' } } });
-        if (created.error) throw created.error;
-        if (!created.data.session) throw { code: 'learner_login_required' };
+        if (identity.auth_user_id || requireAccount) throw { code:'learner_login_required' };
+        return null;
       }
       await verifyLearnerIdentity(client, identity, bindLearner ?? (async () => { throw { code: 'unavailable' }; }));
       return client;
@@ -161,7 +159,7 @@ export function createSupabaseServices({ mentor, learnerClient, recoveryClient, 
         }
       },
       workspaceCodeError: c => {
-        if (/^BAYA-[A-F0-9]{12}$/.test(c)) {
+        if (/^(BAYA-[A-F0-9]{12}|ENROLL-[A-F0-9]{32})$/.test(c)) {
           return undefined;
         } else {
           return 'Enter the full workspace code from your mentor.';
@@ -258,7 +256,8 @@ export function createSupabaseServices({ mentor, learnerClient, recoveryClient, 
       }),
     },
     workspaces: {
-      requestJoin: code => attempt(async (): Promise<JoinRequestOutcome> => rpc((await learner(true))!, 'request_workspace_join', { p_code: code.trim().toUpperCase() }, value => {
+      requestJoin: (code,operationId) => attempt(async (): Promise<JoinRequestOutcome> => rpc((await learner(true))!, code.startsWith('ENROLL-') ? 'redeem_enrollment_code' : operationId ? 'submit_workspace_request' : 'request_workspace_join',
+        {p_code:code.trim().toUpperCase(),...(operationId && !code.startsWith('ENROLL-') ? {p_operation:operationId} : {})}, value => {
         const r = object(value);
         if (r.kind === 'already_member') {
           const member = joined(r.joined);
@@ -294,6 +293,14 @@ export function createSupabaseServices({ mentor, learnerClient, recoveryClient, 
         if (typeof row.active !== 'boolean') throw new Error('Invalid member');
         return { profileId: field(row, 'profileId'), displayName: field(row, 'displayName'), active: row.active };
       }))),
+      recoveryHelper: workspaceId => attempt(async () => {
+        const client = await learner(true);
+        const result = await client!.rpc('set_learner_recovery_helper',{p_workspace:workspaceId});
+        if (result.error) throw result.error;
+      }),
+      inviteLearner:(id,publicId)=>attempt(()=>rpc(mentor,'issue_enrollment_code',{p_workspace:id,p_public_id:publicId},value=>{if(typeof value!=='string')throw Error('Invalid enrollment code');return value;})),
+      mentorRecovery: (workspaceId,profileId,revoke) => attempt(() => rpc(mentor,'mentor_recovery_code',
+        {p_workspace:workspaceId,p_learner:profileId,p_revoke:revoke},value => revoke ? {} : {public_id:field(object(value),'public_id'),secret:field(object(value),'secret')})),
       setMemberActive: (id, profileId, active) => attempt(() => rpc(mentor, 'set_workspace_member_active', { p_workspace_id: id, p_profile_id: profileId, p_active: active }, () => undefined)),
       listOwned: () => attempt(() => rpc(mentor, 'list_owned_workspaces', {}, v => array(v, parseWorkspace))),
       create: (name, capacity) => attempt(() => rpc(mentor, 'create_workspace', { p_name: name.trim(), ...(capacity !== undefined && { p_capacity: capacity }) }, parseWorkspace)),

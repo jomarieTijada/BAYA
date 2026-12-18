@@ -1,3 +1,5 @@
+import { metalName, tierProgress } from '../../../content/achievements/tiers';
+import { LearnerPageHeader } from '../LearnerPageHeader';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -12,7 +14,6 @@ import type { AchievementState } from '../../../content/achievements/achievement
 import { FontFamily } from '../../../constants/theme';
 import { useDialogBack } from '../../../hooks/useDialogBack';
 import { AchievementCard, achievementStatus } from './AchievementCard';
-import { AchievementIconBadge } from './AchievementIconBadge';
 
 export function AchievementsScreen() {
   const { language } = useLocalization(), tl = language === 'tl';
@@ -36,7 +37,7 @@ export function AchievementsScreen() {
       try {
         const profile = await localLearnerService.getActiveLearner();
         const next = profile ? await reconcileAchievements(profile.profile_id) : evaluateAchievements({ topics: [], events: [], attempts: [], writingAttempts: 0, writingSuccess: 0 });
-        if (live) { setStates(next); setError(false); }
+        if (live) { setStates(next); setSelected(previous => previous ? next.find(s=>s.definition.id===previous.definition.id) ?? null : null); setError(false); }
       } catch { if (live) setError(true); }
     };
     setStates(null); void load(); const unsubscribe = subscribeAchievements(() => { void load(); });
@@ -45,11 +46,11 @@ export function AchievementsScreen() {
   const earned = states?.filter(s => s.unlockedAt).length ?? 0;
   const available = states?.filter(s => s.availability === 'available').length ?? 0;
   const shown = states?.filter(s => filter === 'all' || (filter === 'unlocked' ? !!s.unlockedAt : !s.unlockedAt));
+  const details = selected && tierProgress(selected);
   const columns = width / fontScale >= 940 ? 4 : width / fontScale >= 310 ? 3 : 2;
-  return <LearnerAppShell activeRoute="/learner/achievements" testID="achievements-screen">
+  return <LearnerAppShell activeRoute="/learner/achievements" testID="achievements-screen"
+    header={<LearnerPageHeader title={tl ? 'Aking mga Nakamit' : 'My Achievements'} onOpenSettings={openLearnerSettings} testID="achievements-header" />}>
     <ScrollView contentContainerStyle={styles.scroll} testID="achievements-scroll">
-      <View style={styles.headingRow}><View style={{ flex: 1 }}><Text accessibilityRole="header" style={styles.heading}>{tl ? 'Aking mga Nakamit' : 'My Achievements'}</Text></View>
-        <Pressable accessibilityRole="button" accessibilityLabel={tl ? 'Mga Setting' : 'Settings'} onPress={() => openLearnerSettings()} style={styles.settings}><Ionicons name="settings" size={26} color="#FA711B" /></Pressable></View>
       <View style={styles.filters}>{(['all', 'unlocked', 'locked'] as const).map((f, i) => <Pressable key={f} accessibilityRole="button" accessibilityState={{ selected: filter === f }} onPress={() => setFilter(f)} style={[styles.filter, filter === f && styles.activeFilter]}><Text style={[styles.filterText, filter === f && { color: '#FFF' }]}>{(tl ? ['Lahat', 'Nakamit', 'Hindi Pa Nakamit'] : ['All', 'Unlocked', 'Locked'])[i]}</Text></Pressable>)}</View>
       {error ? <Text accessibilityRole="alert">{tl ? 'Hindi mabasa ang mga nakamit. Buksan muli ang pahina upang subukan.' : 'Could not load achievements. Reopen this page to retry.'}</Text> : !states ? <ActivityIndicator accessibilityLabel={tl ? 'Naglo-load' : 'Loading achievements'} color="#FA711B" /> : <>
         <Text style={styles.summary}>{earned} / 50 {tl ? 'nakamit' : 'unlocked'} · {available} {tl ? 'maaaring makamit ngayon' : 'currently obtainable'}</Text>
@@ -59,16 +60,17 @@ export function AchievementsScreen() {
     </ScrollView>
     <Modal visible={!!selected} transparent animationType="none" onRequestClose={close} onShow={() => { if (Platform.OS === 'web') (heading.current as unknown as HTMLElement)?.focus(); }}>
       <View style={styles.backdrop}>{selected && <View role="dialog" accessibilityViewIsModal aria-label={selected.definition.title[language]} style={styles.dialog}>
-        <ScrollView contentContainerStyle={{ alignItems: 'center', gap: 18, padding: 28 }}>
-          <AchievementIconBadge definition={selected.definition} unlocked={!!selected.unlockedAt} />
-          <View ref={heading} tabIndex={-1}><Text accessibilityRole="header" style={styles.heading}>{selected.definition.title[language]}</Text></View>
-          <Text style={styles.subtitle}>{achievementStatus(selected, tl)}</Text>
-          <Text style={styles.subtitle}>{selected.definition.description[language]}</Text>
-          <Text style={styles.requirement}>{selected.definition.requirement[language]}</Text>
-          {selected.definition.condition.type === 'metric' && selected.definition.condition.metric === 'recordings' && <Text style={styles.subtitle}>{tl ? 'Ipinapakita nito na natapos ang pagpatugtog, hindi na nasukat ang pag-unawa.' : 'Playback completion records that a recording played; it does not measure understanding or hearing.'}</Text>}
-          <Text style={styles.summary}>{selected.current} / {selected.target}</Text>
-          {selected.unlockedAt && <Text style={styles.subtitle}>{tl ? 'Nakamit noong' : 'Unlocked on'} {new Date(selected.unlockedAt).toLocaleDateString(tl ? 'fil-PH' : 'en-PH')}</Text>}
-          <Pressable accessibilityRole="button" onPress={close} style={[styles.filter, styles.activeFilter]}><Text style={[styles.filterText, { color: '#FFF' }]}>{tl ? 'Isara' : 'Close'}</Text></Pressable>
+        <View style={styles.detailHeader}>
+          <View ref={heading} tabIndex={-1} style={{ flex: 1 }}><Text accessibilityRole="header" style={styles.detailTitle}>{selected.definition.title[language]}</Text></View>
+          <Pressable accessibilityRole="button" accessibilityLabel={tl ? 'Isara' : 'Close'} onPress={close} style={styles.close}><Ionicons name="close" size={22} color="#504334" /></Pressable>
+        </View>
+        <ScrollView contentContainerStyle={styles.detailBody}>
+          <Text style={styles.detailText}>{selected.definition.description[language]}</Text>
+          <Text style={styles.detailText}>{selected.definition.requirement[language]}</Text>
+          {details?.tiers.map(t => <Text key={t.metal} style={styles.detailText}>
+            {metalName(t.metal,tl)} · {Math.min(selected.current,t.target)} / {t.target} {t.unit[language]} · {selected.current>=t.target ? (tl?'Nakamit':'Unlocked') : details.next===t ? (tl?'Kasalukuyan':'In progress') : (tl?'Naka-lock':'Locked')}
+          </Text>)}
+          <Text style={styles.summary}>{achievementStatus(selected, tl)}{!selected.unlockedAt && selected.availability === 'available' && ` · ${selected.current} / ${selected.target}`}</Text>
         </ScrollView>
       </View>}</View>
     </Modal>
@@ -80,5 +82,9 @@ const styles = StyleSheet.create({
   settings: { width: 44, height: 44, borderRadius: 26, borderWidth: 2, borderColor: '#E6D9C7', backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center' },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, margin: 4, marginTop: 2 }, filter: { minHeight: 36, borderRadius: 18, borderWidth: 2, borderColor: '#DFD4C4', paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#FFF', justifyContent: 'center' }, activeFilter: { backgroundColor: '#ED6610', borderColor: '#ED6610' }, filterText: { fontFamily: FontFamily.rounded, fontSize: 14, fontWeight: '700', color: '#675B4D' },
   summary: { margin: 4, color: '#746957', fontSize: 14 }, grid: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' }, empty: { padding: 28, fontSize: 18, color: '#746957' },
-  backdrop: { flex: 1, backgroundColor: 'rgba(40,30,20,0.4)', justifyContent: 'center', alignItems: 'center', padding: 20 }, dialog: { width: '100%', maxWidth: 560, maxHeight: '90%', backgroundColor: '#FFFDF8', borderRadius: 28, borderColor: '#FA711B', borderWidth: 2 }, requirement: { fontFamily: FontFamily.body, color: '#504334', fontSize: 17, lineHeight: 26, textAlign: 'center' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(40,30,20,0.4)', justifyContent: 'center', alignItems: 'center', padding: 20 }, dialog: { width: '100%', maxWidth: 380, maxHeight: '90%', backgroundColor: '#FFFDF8', borderRadius: 28, borderColor: '#FA711B', borderWidth: 2 }, detailHeader: { flexDirection: 'row', alignItems: 'center', paddingLeft: 16, paddingRight: 4, paddingTop: 4 },
+  close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  detailTitle: { fontFamily: FontFamily.rounded, fontWeight: '800', fontSize: 19, color: '#30261F' },
+  detailBody: { paddingHorizontal: 16, paddingBottom: 12, gap: 4 },
+  detailText: { fontFamily: FontFamily.body, fontSize: 15, lineHeight: 20, color: '#504334' },
 });

@@ -106,44 +106,17 @@ export const workspaceRepository = {
       throw new Error(`Workspace with code "${workspaceCode}" not found.`);
     }
 
-    // Check if membership already exists
-    const existingMembership = await db.getFirstAsync<WorkspaceMembership>(
-      'SELECT membership_id, learner_profile_id, workspace_id, joined_at, last_synced_at, is_active FROM workspace_memberships WHERE learner_profile_id = ? AND workspace_id = ?;',
-      [learnerProfileId, workspace.workspace_id]
-    );
-
-    if (existingMembership) {
-      // Re-activate if inactive
-      if (existingMembership.is_active === 0) {
-        await db.runAsync(
-          'UPDATE workspace_memberships SET is_active = 1 WHERE membership_id = ?;',
-          [existingMembership.membership_id]
-        );
-        return {
-          membership: { ...existingMembership, is_active: 1 },
-          workspace,
-        };
-      }
-      return { membership: existingMembership, workspace };
-    }
-
     const joinedAt = new Date().toISOString();
     await db.runAsync(
-      `INSERT INTO workspace_memberships (
-        membership_id, learner_profile_id, workspace_id, joined_at, last_synced_at, is_active
-      ) VALUES (?, ?, ?, ?, ?, ?);`,
-      [membershipId, learnerProfileId, workspace.workspace_id, joinedAt, null, 1]
+      `INSERT INTO workspace_memberships(membership_id,learner_profile_id,workspace_id,joined_at,last_synced_at,is_active)
+       VALUES(?,?,?,?,NULL,1) ON CONFLICT(learner_profile_id,workspace_id) DO NOTHING`,
+      [membershipId,learnerProfileId,workspace.workspace_id,joinedAt]
     );
-
-    const membership: WorkspaceMembership = {
-      membership_id: membershipId,
-      learner_profile_id: learnerProfileId,
-      workspace_id: workspace.workspace_id,
-      joined_at: joinedAt,
-      last_synced_at: null,
-      is_active: 1,
-    };
-
+    const membership = await db.getFirstAsync<WorkspaceMembership>(
+      'SELECT * FROM workspace_memberships WHERE learner_profile_id=? AND workspace_id=?',
+      [learnerProfileId,workspace.workspace_id]
+    );
+    if (!membership) throw new Error('Unable to read workspace membership.');
     return { membership, workspace };
   },
 

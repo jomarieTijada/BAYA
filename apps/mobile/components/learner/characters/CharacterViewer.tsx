@@ -1,4 +1,3 @@
-import { SwipeHint, swipeDirection } from '../../ui/SwipeHint';
 import { Image, AccessibilityView, Pressable, Text } from '../../../localization/components';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import React, { useEffect, useRef, useState } from 'react';
@@ -25,6 +24,7 @@ type Props = {
 function CharacterExampleGuide({ character, compact, large, short, isStacked }: { character: BaybayinCharacter; compact: boolean; large: boolean; short: boolean; isStacked: boolean }) {
   const { pronounce, speaking, loading, error, available } = useCharacterPronunciation(character);
   const { language } = useLocalization();
+  const { width, height } = useResponsiveLayout();
   const tl = language === 'tl';
   return (
     <StoryGuide
@@ -37,6 +37,7 @@ function CharacterExampleGuide({ character, compact, large, short, isStacked }: 
       mascotSpeaking={speaking}
       mascotLoading={loading}
       mascotDisabled={!available}
+      mascotSize={Math.min(isStacked ? 200 : 280, width * (isStacked ? 0.44 : 0.23), height * 0.6)}
       maxSpreadMascotWidth={(() => {
         if (large) {
           return 360;
@@ -155,7 +156,6 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
   const { height, isCompactHeight, isDesktop, isPhone, isTablet } = useResponsiveLayout();
   const compact = isCompactHeight || isPhone || isTablet;
   const large = isDesktop && !isCompactHeight;
-  const [scrollOffset, setScrollOffset] = useState(0);
   const selector = useRef<ScrollView>(null);
   const [selectorWidth, setSelectorWidth] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);
@@ -204,7 +204,7 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
           <ScrollView style={styles.contentScroll} contentContainerStyle={[styles.content, isStacked && styles.contentStacked]} showsVerticalScrollIndicator>
             <View style={[styles.selectorSection, large && styles.selectorSectionLarge]}>
               <Text style={[styles.selectorTitle, large && styles.selectorTitleLarge]}>Mga simbolo</Text>
-              <ScrollView horizontal onScroll={e => setScrollOffset(e.nativeEvent.contentOffset.x)} scrollEventThrottle={32} ref={selector} onLayout={event => setSelectorWidth(event.nativeEvent.layout.width)} onContentSizeChange={width => setContentWidth(width)} showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.selectorContent, large && contentWidth <= selectorWidth && styles.selectorContentCentered]} style={styles.selector} testID="character-selector">
+              <ScrollView horizontal ref={selector} onLayout={event => setSelectorWidth(event.nativeEvent.layout.width)} onContentSizeChange={width => setContentWidth(width)} showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.selectorContent, large && contentWidth <= selectorWidth && styles.selectorContentCentered]} style={styles.selector} testID="character-selector">
                 {characters.map((item, index) => {
                   const selected = index === selectedIndex;
                   return (
@@ -230,7 +230,6 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
                   );
                 })}
               </ScrollView>
-              <SwipeHint direction={swipeDirection(selectorWidth, contentWidth, scrollOffset)} />
             </View>
             <View style={[styles.exampleRegion, isStacked && styles.exampleRegionStacked]}>
               {position ? <StoryGuide compact={compact} landscapeCompact={isCompactHeight} stackGuide={isStacked}
@@ -264,8 +263,8 @@ const styles = StyleSheet.create({
   exampleRegionStacked: { flexBasis: 'auto', flexGrow: 0, flexShrink: 0 },
   exampleGuide: { marginTop: 0 },
   exampleGuideLarge: { justifyContent: 'center', paddingRight: 0 },
-  exampleWord: { alignItems: 'center', gap: Spacing.xs, justifyContent: 'center', minHeight: 128, minWidth: 0, width: '100%' },
-  exampleWordShort: { gap: 2, minHeight: 96 },
+  exampleWord: { alignItems: 'center', gap: Spacing.xs, justifyContent: 'center', minHeight: 96, minWidth: 0, width: '100%' },
+  exampleWordShort: { gap: 1, minHeight: 68 },
   exampleCaption: { color: Colors.textSecondary, fontFamily: FontFamily.body, fontSize: 14, fontWeight: '700' },
   exampleCaptionLarge: { fontSize: 17 },
   exampleGlyphRow: { flexDirection: 'row', justifyContent: 'center' },

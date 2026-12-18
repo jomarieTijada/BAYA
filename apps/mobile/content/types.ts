@@ -53,7 +53,7 @@ export interface SlideStepContent {
   reference?: LessonReference;
   examples?: string;
   examplesLabel?: string;
-  /** Reserved for future validator-approved artwork; currently always a placeholder. */
+  /** Legacy alias for illustration. */
   imageSource?: import("../components/media/MediaSource").MediaSource;
   badge?: string;
   content: string;
@@ -89,7 +89,7 @@ export interface ActivityStep {
 }
 
 export interface SlideItem {
-  /** Reserved for future validator-approved artwork; currently always a placeholder. */
+  /** Legacy alias for illustration. */
   imageSource?: import("../components/media/MediaSource").MediaSource;
   content: string;
   highlightWords?: string[];

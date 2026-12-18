@@ -30,6 +30,7 @@ export interface Topic {
   type: ActivityType;
   status: TopicStatus;
   completed: boolean;
+  bestStars?: number;
   purpose?: string;
   learningPoints?: readonly string[];
   contentAvailable?: boolean;

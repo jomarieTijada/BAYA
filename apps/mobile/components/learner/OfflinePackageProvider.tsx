@@ -1,3 +1,4 @@
+import { enteredRole } from '../../modules/cloud/learnerEntry';
 import { usePwaInstall } from '../../modules/offline/usePwaInstall';
 import { PwaLaunchScreen } from './PwaLaunchScreen';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
@@ -20,22 +21,21 @@ function readyHint() {
   catch { return false; }
 }
 function browserChoice() {
-  try { return enabled && typeof sessionStorage !== 'undefined' && sessionStorage.getItem('baya.browser.continue') === '1'; }
+  try { return enabled && typeof sessionStorage !== 'undefined' && (localStorage.getItem('baya.browser.continue') === '1' || sessionStorage.getItem('baya.browser.continue') === '1'); }
   catch { return false; }
 }
 
 export function OfflinePackageProvider({ children }: React.PropsWithChildren) {
   const install = usePwaInstall();
-  const [continueBrowser, setContinueBrowser] = useState(browserChoice);
+  const [continueBrowser, setContinueBrowser] = useState(() => !!enteredRole() || browserChoice());
   const [state, setState] = useState<OfflineState>(() => ({ ...initialState, phase: install.standalone ? 'preparing' : 'not-started' }));
   const [manifest, setManifest] = useState<OfflineManifest>();
   const [storage, setStorage] = useState('');
   const [update, setUpdate] = useState('');
-  const [showSetup, setShowSetup] = useState(() => enabled && !readyHint());
+  const [showSetup, setShowSetup] = useState(() => enabled && !enteredRole() && !readyHint());
   const busy = useRef(false);
   const preparationRequested = useRef(false);
   const resumeRequested = useRef(false);
-  const initial = useRef(true);
   const currentWorker = useRef<ServiceWorker | undefined>(undefined);
 
   const run = useCallback(async (repair = true) => {
@@ -60,8 +60,6 @@ export function OfflinePackageProvider({ children }: React.PropsWithChildren) {
       // PREPARE already verifies existing files. Do not run two scans/reset
       // progress twice on every first launch or reconnection.
       let result = await workerMessage<OfflineState>(worker, repair ? 'BAYA_PREPARE' : 'BAYA_VERIFY');
-      if (!result.ready && initial.current && install.standalone) setShowSetup(true);
-      initial.current = false;
       if (result.phase === 'validating') {
         setState(result);
         await validateRuntime(inventory);
@@ -115,7 +113,6 @@ export function OfflinePackageProvider({ children }: React.PropsWithChildren) {
     const progress = (event: MessageEvent) => {
       if (event.data?.type === 'BAYA_PACKAGE_PROGRESS' && event.source === currentWorker.current) {
         setState(event.data);
-        if (initial.current && install.standalone && event.data.missing?.length) setShowSetup(true);
       }
     };
     const resume = () => {
@@ -132,7 +129,7 @@ export function OfflinePackageProvider({ children }: React.PropsWithChildren) {
   const welcome = enabled && !install.standalone && !continueBrowser;
   const proceed = () => {
     if (welcome) {
-      try { sessionStorage.setItem('baya.browser.continue', '1'); } catch { /* Optional preference. */ }
+      try { localStorage.setItem('baya.browser.continue', '1'); } catch { /* Optional preference. */ }
       setContinueBrowser(true);
     } else setShowSetup(false);
   };

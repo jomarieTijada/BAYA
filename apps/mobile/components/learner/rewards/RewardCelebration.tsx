@@ -1,3 +1,4 @@
+import {CoinIcon} from './CoinIcon';
 import React,{useEffect,useState} from 'react';
 import {Animated,Easing,Text,View} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
@@ -20,15 +21,6 @@ export function RewardCelebration({rating,compact,tl}:{rating:number;compact:boo
  </View>;
 }
 
-export function EarnedStars({earned,tl}:{earned:number|null;tl:boolean}){
- const reduced=useReducedMotionPreference();
- const [counter]=useState(()=>new Animated.Value(0)),[display,setDisplay]=useState(0);
- useEffect(()=>{
-   if(earned===null||reduced)return;
-   counter.setValue(0);
-   const id=counter.addListener(({value})=>setDisplay(Math.round(value)));
-   const animation=Animated.timing(counter,{toValue:earned,duration:580,delay:120,useNativeDriver:false});
-   animation.start();return()=>{animation.stop();counter.removeListener(id)};
- },[earned,reduced,counter]);
- return <Text testID="earned-stars-counter" accessibilityLabel={tl?'Mga nakuhang bituin':'Stars earned'} style={{fontWeight:'800',color:'#A95A00'}}>{earned===null?'…':`+${reduced?earned:display} ★`}</Text>;
+export function EarnedCoins({earned}:{earned:number|null}) {
+ return <View style={{flexDirection:'row',alignItems:'center',gap:4}}><CoinIcon/><Text style={{fontWeight:'800'}}>{earned===null?'…':`+${earned}`}</Text></View>;
 }

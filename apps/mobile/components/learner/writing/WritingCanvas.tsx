@@ -10,13 +10,13 @@ const inside = (point: { x: number; y: number }) => Number.isFinite(point.x) && 
 
 export type WritingCanvasSize = { width: number; height: number };
 
-export function WritingCanvas({ strokes, onChange, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, disabled = false, targetRef }: { strokes: StrokeData; onChange: (strokes: StrokeData) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
+export function WritingCanvas({ strokes, onChange, onInputFault, onStrokeActive, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, uniformPen = false, disabled = false, targetRef }: { strokes: StrokeData; onChange: (strokes: StrokeData) => void; onInputFault?: (fault: 'overflow'|'interrupted') => void; onStrokeActive?: (active:boolean) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; uniformPen?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
   const [size, setSize] = useState({ width: 1, height: 1 });
   const working = useRef<StrokeData>(strokes);
   const activeStroke = useRef(false);
   const surface = useRef<View | null>(null);
-  const handlers = useRef({ onChange, onStrokeEnd, disabled });
-  useEffect(() => { handlers.current = { onChange, onStrokeEnd, disabled }; }, [onChange, onStrokeEnd, disabled]);
+  const handlers = useRef({ onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled });
+  useEffect(() => { handlers.current = { onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled }; }, [onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled]);
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const element = surface.current as unknown as HTMLElement;
@@ -28,24 +28,27 @@ export function WritingCanvas({ strokes, onChange, onStrokeEnd, onSizeChange, hi
     const flush = () => { if (frame !== null) { cancelAnimationFrame(frame); publish(); } };
     const capture = (event: PointerEvent) => {
       const point = { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height, t: Date.now() };
-      if (!inside(point)) { activeStroke.current = false; return; }
+      if (!inside(point)) { handlers.current.onInputFault?.('interrupted'); activeStroke.current = false; return; }
+      if (handlers.current.onInputFault && working.current.reduce((n,s)=>n+s.length,0)>=WRITING_INPUT_LIMITS.maxPoints) {
+        handlers.current.onInputFault('overflow'); activeStroke.current=false; return;
+      }
       working.current = appendTouchPoint(working.current, point);
     };
     const finish = () => {
       if (pointer === null) return;
-      flush(); activeStroke.current = false;
+      flush(); activeStroke.current = false; handlers.current.onStrokeActive?.(false);
       const ended = pointer; pointer = null;
       if (element.hasPointerCapture(ended)) element.releasePointerCapture(ended);
       handlers.current.onStrokeEnd?.(working.current);
     };
     const down = (event: PointerEvent) => {
-      if (pointer !== null) { finish(); return; }
+      if (pointer !== null) { handlers.current.onInputFault?.('interrupted'); finish(); return; }
       if (handlers.current.disabled || !event.isPrimary || event.button !== 0) return;
-      if (working.current.reduce((n, stroke) => n + stroke.length, 0) >= WRITING_INPUT_LIMITS.maxPoints) return;
+      if (working.current.reduce((n, stroke) => n + stroke.length, 0) >= WRITING_INPUT_LIMITS.maxPoints) { handlers.current.onInputFault?.('overflow'); return; }
       event.preventDefault(); bounds = element.getBoundingClientRect();
       const point = { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height, t: Date.now() };
       if (!inside(point)) return;
-      pointer = event.pointerId; activeStroke.current = true;
+      pointer = event.pointerId; activeStroke.current = true; handlers.current.onStrokeActive?.(true);
       element.setPointerCapture(pointer);
       working.current = [...working.current, [point]];
       publish();
@@ -59,6 +62,7 @@ export function WritingCanvas({ strokes, onChange, onStrokeEnd, onSizeChange, hi
     };
     const up = (event: PointerEvent) => {
       if (event.pointerId !== pointer) return;
+      if (event.type !== 'pointerup') handlers.current.onInputFault?.('interrupted');
       if (event.type === 'pointerup' && activeStroke.current && !handlers.current.disabled) { capture(event); if (frame === null) frame = requestAnimationFrame(publish); }
       finish();
     };
@@ -87,7 +91,10 @@ export function WritingCanvas({ strokes, onChange, onStrokeEnd, onSizeChange, hi
     accessibilityLabel="Lugar ng pagsusulat ng Baybayin"
     onLayout={event => {
       const next = { width: Math.max(1, event.nativeEvent.layout.width), height: Math.max(1, event.nativeEvent.layout.height) };
-      if (next.width !== size.width || next.height !== size.height) activeStroke.current = false;
+      if (next.width !== size.width || next.height !== size.height) {
+        if(activeStroke.current) onInputFault?.('interrupted');
+        activeStroke.current=false;
+      }
       setSize(next);
       onSizeChange?.(next);
     }}
@@ -111,7 +118,8 @@ export function WritingCanvas({ strokes, onChange, onStrokeEnd, onSizeChange, hi
       <Image accessibilityLabel="Malabong gabay para sundan ang simbolo" resizeMode="contain" source={hintImage} style={styles.traceImage} testID="writing-trace-guide" />
     </View>}
     <Svg height="100%" pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} viewBox="0 0 1000 1000" width="100%">
-      {strokes.map((stroke, index) => <Path key={index} d={strokePath(stroke)} fill="none" stroke={Colors.textPrimary} strokeLinecap="round" strokeLinejoin="round" strokeWidth={(() => {
+      {strokes.map((stroke, index) => <Path key={index} d={stroke.length===1 ? strokePath(stroke)+' l0.01,0' : strokePath(stroke)} fill="none" stroke={Colors.textPrimary} strokeLinecap="round" strokeLinejoin="round" vectorEffect={uniformPen ? "non-scaling-stroke" : undefined} strokeWidth={(() => {
+        if (uniformPen) return Math.max(2, Math.min(size.width,size.height)*0.017);
         if (compact) {
           return 17;
         } else {

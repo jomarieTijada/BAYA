@@ -16,7 +16,9 @@ it('coalesces duplicate messages, permits dismissal, and expires notifications',
   expect(screen.queryByText('Verification code requested. Check your email.')).toBeNull();
   act(()=>jest.advanceTimersByTime(2000));
   fireEvent.press(screen.getByLabelText('Request completed'));
-  act(()=>jest.advanceTimersByTime(6000));
+  act(()=>jest.advanceTimersByTime(1999));
+  expect(screen.getByText('Verification code requested. Check your email.')).toBeTruthy();
+  act(()=>jest.advanceTimersByTime(1));
   expect(screen.queryByText('Verification code requested. Check your email.')).toBeNull();
   jest.useRealTimers();
 });

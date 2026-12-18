@@ -1,0 +1,873 @@
+{
+  "originals": [
+    {
+      "source": "a/Ba.m4a",
+      "sha256": "514ccef74a996791b0b1dfe6905cb557756eca292555c62fae62f149dfce1d07",
+      "unchanged": true,
+      "decodedSamples": 136191
+    },
+    {
+      "source": "a/DaRa.m4a",
+      "sha256": "d32388c7b451ce150ff17f81bbc539356f5e619f8576d2502fe77f557bbb7e68",
+      "unchanged": true,
+      "decodedSamples": 200703
+    },
+    {
+      "source": "a/Ga.m4a",
+      "sha256": "310e269f6ef528335c4aa29de43b3b00ad7e9eb30ff296c60e4693965b4a5a19",
+      "unchanged": true,
+      "decodedSamples": 98303
+    },
+    {
+      "source": "a/Ha.m4a",
+      "sha256": "d1e61645ff0557f21270785c2a96eb4081a53f8d88b86131d22e343b6642b7de",
+      "unchanged": true,
+      "decodedSamples": 94207
+    },
+    {
+      "source": "a/Ka.m4a",
+      "sha256": "0a85945edbcda201aa4202274eec7867a24952ba345ac9bae5e57401ed2df793",
+      "unchanged": true,
+      "decodedSamples": 120831
+    },
+    {
+      "source": "a/La.m4a",
+      "sha256": "4f5d55122b51bfe2aab753322a9f75feb0c13ddb15bda05c3247780f8ab4fbb2",
+      "unchanged": true,
+      "decodedSamples": 80895
+    },
+    {
+      "source": "a/Ma.m4a",
+      "sha256": "bf34053a0bd3ac65c7fcf310c82ed8424ddad58aaf06786bb1904dace03c1851",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "a/Na.m4a",
+      "sha256": "5c5d90eec38b3c00bbc10fba5f0625cd6d96efdfb39274062bb580c935b62907",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "a/Nga.m4a",
+      "sha256": "7ef79d3017bcc2f2ceabf7cd64103f8b6130402b0dc06f5431b5af6e72e793f2",
+      "unchanged": true,
+      "decodedSamples": 107519
+    },
+    {
+      "source": "a/Pa.m4a",
+      "sha256": "aa4cf2ee2abfc79c04905ecad101c12c2ecac08b4ff9f8810262b672fb64ac3a",
+      "unchanged": true,
+      "decodedSamples": 82943
+    },
+    {
+      "source": "a/Sa.m4a",
+      "sha256": "7257c6085a51ff4729371afd2438b2945509e9d5dfd3816610dcd7180037c6cc",
+      "unchanged": true,
+      "decodedSamples": 84991
+    },
+    {
+      "source": "a/Ta.m4a",
+      "sha256": "7840a2aa5549f0d1f454c504c4694699c60e4ffe8837e1b9ad4eef6e6c7bbc15",
+      "unchanged": true,
+      "decodedSamples": 93183
+    },
+    {
+      "source": "a/Wa.m4a",
+      "sha256": "8266162e7d6fcb40e41535f1378d5fdf163585cf5a3564830f38a1c08060ace2",
+      "unchanged": true,
+      "decodedSamples": 87039
+    },
+    {
+      "source": "a/Ya.m4a",
+      "sha256": "8488b8054e972dc0b811dfc0a106400472cd64febe7851a1d65c8690ab8ef294",
+      "unchanged": true,
+      "decodedSamples": 89087
+    },
+    {
+      "source": "e/Be.m4a",
+      "sha256": "b4775c95044d11abaf4de84d3cf98d21cd0930d23ab3e73857de3938a8f95b1e",
+      "unchanged": true,
+      "decodedSamples": 147455
+    },
+    {
+      "source": "e/DeRe.m4a",
+      "sha256": "e5b3190c4e22900d1a75934263f34a37f2ae980d1380320fa01dfb0695647a34",
+      "unchanged": true,
+      "decodedSamples": 215039
+    },
+    {
+      "source": "e/Ge.m4a",
+      "sha256": "8fc807584ae4cf38096cb0172f1b63c8d013bfca4812224b5f5172a119d7b156",
+      "unchanged": true,
+      "decodedSamples": 120831
+    },
+    {
+      "source": "e/He.m4a",
+      "sha256": "530605ddb1a4d692bbb9f32c3accc7a9698af13ba3f753114743a381dfc99eab",
+      "unchanged": true,
+      "decodedSamples": 132095
+    },
+    {
+      "source": "e/Ke.m4a",
+      "sha256": "8ab3854a356469070cd378e2e11e3287c2df1906a3315e2a605927568f92e41e",
+      "unchanged": true,
+      "decodedSamples": 196607
+    },
+    {
+      "source": "e/Le.m4a",
+      "sha256": "5ef3961787b15386f51373cd939ccfe0e44990f44d5ab34b10a61ce9c8635f19",
+      "unchanged": true,
+      "decodedSamples": 144383
+    },
+    {
+      "source": "e/Me.m4a",
+      "sha256": "ef73225394c1bc4240de0ea3c4c4cfbd35350c30fb356257c73de5f163fb7627",
+      "unchanged": true,
+      "decodedSamples": 156671
+    },
+    {
+      "source": "e/Ne.m4a",
+      "sha256": "ada76e878c64310dafc1d232a03158eb1e3562563ac86943b6018760872995b7",
+      "unchanged": true,
+      "decodedSamples": 167935
+    },
+    {
+      "source": "e/Nge.m4a",
+      "sha256": "2f2b2d6aa9a2c55d8e51a90b095bdf1be5453762157661e63b88001a6e22d887",
+      "unchanged": true,
+      "decodedSamples": 141311
+    },
+    {
+      "source": "e/Pe.m4a",
+      "sha256": "d83575bb45eadf5f423b67d5e60f34a02dc1ec91e95b12af05b7cf60df069d3a",
+      "unchanged": true,
+      "decodedSamples": 165887
+    },
+    {
+      "source": "e/Se.m4a",
+      "sha256": "45362eb7ad48ba824f5ffc5f251759de7374de9f1224d6e478ebd2d16baa1d6c",
+      "unchanged": true,
+      "decodedSamples": 141311
+    },
+    {
+      "source": "e/Te.m4a",
+      "sha256": "d9e79fa3e3a52282a2b8b1f229825ba059e6500f2e1820c6560a510e266ea009",
+      "unchanged": true,
+      "decodedSamples": 144383
+    },
+    {
+      "source": "e/We.m4a",
+      "sha256": "b784c04983b3982052c0103147145381f8a9feef991989aabf0beba45de6501f",
+      "unchanged": true,
+      "decodedSamples": 118783
+    },
+    {
+      "source": "e/Ye.m4a",
+      "sha256": "47a457569ec3d46678d3fdc8c4530c1964941d5d833163e51f1d2ad254440018",
+      "unchanged": true,
+      "decodedSamples": 169983
+    },
+    {
+      "source": "i/Bi.m4a",
+      "sha256": "a4d033a975168f50f87f52927ae862c964db1d00e331599cf0253a56dc9604d1",
+      "unchanged": true,
+      "decodedSamples": 138239
+    },
+    {
+      "source": "i/DiRi.m4a",
+      "sha256": "becf131a8854370e21a257254692f4ed05b62096d30d1d1f20eea55fde4751be",
+      "unchanged": true,
+      "decodedSamples": 198655
+    },
+    {
+      "source": "i/Gi.m4a",
+      "sha256": "2297b95f0e3b44e9c9c317cbd891db3488c00f669cd1d89be736afc60e2ff09b",
+      "unchanged": true,
+      "decodedSamples": 126975
+    },
+    {
+      "source": "i/Hi.m4a",
+      "sha256": "db76adce84431f6ad49cef9554da7f2111ae6da4872cb7e995b0173e3b906da3",
+      "unchanged": true,
+      "decodedSamples": 124927
+    },
+    {
+      "source": "i/Ki.m4a",
+      "sha256": "73755685b4683ec0b2a831d7c67db0b4fe5edb13193c1cced5593fcfe49f032b",
+      "unchanged": true,
+      "decodedSamples": 145407
+    },
+    {
+      "source": "i/Li.m4a",
+      "sha256": "669df9d79e9c914d4641a40b2fe015ea6940c81b4d18b16211a78d0e74171100",
+      "unchanged": true,
+      "decodedSamples": 116735
+    },
+    {
+      "source": "i/Mi.m4a",
+      "sha256": "f9aac6ed57473f9aa09514744b3fd98f81e52dd0cf28be34e72657eb660d45af",
+      "unchanged": true,
+      "decodedSamples": 113663
+    },
+    {
+      "source": "i/Ngi.m4a",
+      "sha256": "5858b4f4be91dc28bdc3fc1ce62d3da9ecd62d2072bbdbd1d421fff59175c5a2",
+      "unchanged": true,
+      "decodedSamples": 108543
+    },
+    {
+      "source": "i/Ni.m4a",
+      "sha256": "4869fb645ce78383a41193178a388b8cadbc75d4d959c9d9e2f8547de681bd15",
+      "unchanged": true,
+      "decodedSamples": 95231
+    },
+    {
+      "source": "i/Pi.m4a",
+      "sha256": "af98f325832418d3d4503e84f306611f5ee1f7d774a5240ecb65fbf0afed2d91",
+      "unchanged": true,
+      "decodedSamples": 98303
+    },
+    {
+      "source": "i/Si.m4a",
+      "sha256": "a1d81d1e040c9cd3489008afa2c6e898fff783fe127633ba23e37b96c06a5948",
+      "unchanged": true,
+      "decodedSamples": 96255
+    },
+    {
+      "source": "i/Ti.m4a",
+      "sha256": "e2d25d5a7fcd5a61f6a962b22e387b868f616710332a64158ce8ebeb9f84e6d6",
+      "unchanged": true,
+      "decodedSamples": 105471
+    },
+    {
+      "source": "i/Wi.m4a",
+      "sha256": "918e2bcc3a66559432a0ac2d453454284db56e95a6a62aee9d3433b2cf314149",
+      "unchanged": true,
+      "decodedSamples": 107519
+    },
+    {
+      "source": "i/Yi.m4a",
+      "sha256": "03d29391a6365a9b529e46475cbb3ede73f82a8b79e4e71a5f08cb039b49ae26",
+      "unchanged": true,
+      "decodedSamples": 126975
+    },
+    {
+      "source": "KATINIG/B.m4a",
+      "sha256": "344f552ebf39a29ec3b2cd530918c8def4b0b95118d218e04b5592beb917c838",
+      "unchanged": true,
+      "decodedSamples": 144383
+    },
+    {
+      "source": "KATINIG/DR.m4a",
+      "sha256": "9bc8e7027364c4a1b59b68845b7a55a00d905915f5c934c6f07b673c6a7678f5",
+      "unchanged": true,
+      "decodedSamples": 184319
+    },
+    {
+      "source": "KATINIG/G.m4a",
+      "sha256": "12df2dec453043cf7acc86c524545178170bf3238a0abced28523aa13fd367cd",
+      "unchanged": true,
+      "decodedSamples": 101375
+    },
+    {
+      "source": "KATINIG/H.m4a",
+      "sha256": "34f183099a258424be5803ee410d20727fca454c75be288c134b721ba6c654b5",
+      "unchanged": true,
+      "decodedSamples": 87039
+    },
+    {
+      "source": "KATINIG/K.m4a",
+      "sha256": "023d08e04280b0388a6b740784d352f5a04f308f3ac21196f977d0cdd2fbdc52",
+      "unchanged": true,
+      "decodedSamples": 171007
+    },
+    {
+      "source": "KATINIG/L.m4a",
+      "sha256": "8198e1ec3defef5c23bc53324b7eb8f408462b5cab5000bfcf57b0c49f161554",
+      "unchanged": true,
+      "decodedSamples": 110591
+    },
+    {
+      "source": "KATINIG/M.m4a",
+      "sha256": "d91c6a0674e30bd9983985bdbc680312337137a32a4973e3b375a4e193167f2b",
+      "unchanged": true,
+      "decodedSamples": 90111
+    },
+    {
+      "source": "KATINIG/N.m4a",
+      "sha256": "38e5ade67e7c52d395a6b6aa7910bd9d2ff9caa675497219d03c959644bc6e95",
+      "unchanged": true,
+      "decodedSamples": 94207
+    },
+    {
+      "source": "KATINIG/Ng.m4a",
+      "sha256": "12284ed0066f98bd2f6fb1c5186204c7a60cbcf35a8a58eb8b126f8ec906b038",
+      "unchanged": true,
+      "decodedSamples": 119807
+    },
+    {
+      "source": "KATINIG/P.m4a",
+      "sha256": "d7a6dd6a06495e405836bda9ab4b683fb6a59cfc5cabd5f57b272bf5ab83f34c",
+      "unchanged": true,
+      "decodedSamples": 107519
+    },
+    {
+      "source": "KATINIG/S.m4a",
+      "sha256": "2b7d540ea15dbe273643c3105921380217b6c112efa90911a4e480b3787f588a",
+      "unchanged": true,
+      "decodedSamples": 99327
+    },
+    {
+      "source": "KATINIG/T.m4a",
+      "sha256": "f47ef02586f0732c9339400b577f7ab0d11e7f19934d946c85732694d23a3036",
+      "unchanged": true,
+      "decodedSamples": 106495
+    },
+    {
+      "source": "KATINIG/W.m4a",
+      "sha256": "0744be0778c782e3454488892de91cb8f3eb256285715fd082bc5a26ab307a8e",
+      "unchanged": true,
+      "decodedSamples": 89087
+    },
+    {
+      "source": "KATINIG/Y.m4a",
+      "sha256": "1f29053ee3feb0bc8e61fbb932714ee5b2a096521b51ed2f2267aa976fc66e11",
+      "unchanged": true,
+      "decodedSamples": 108543
+    },
+    {
+      "source": "o/Bo.m4a",
+      "sha256": "8adf842daf9f0c8c73a0869f6120972ae3a8161530de47cdc731771ba77c2d91",
+      "unchanged": true,
+      "decodedSamples": 139263
+    },
+    {
+      "source": "o/DoRo.m4a",
+      "sha256": "d993d1497dec120ae4c9368ef33ea0bae2259b01bfb7fa3dca9e1acbed928ee3",
+      "unchanged": true,
+      "decodedSamples": 210943
+    },
+    {
+      "source": "o/Go.m4a",
+      "sha256": "238b9e895e10e878ad2cc47c1bc745194bab5181a2ef7f3c7b532cdf2a621fea",
+      "unchanged": true,
+      "decodedSamples": 111615
+    },
+    {
+      "source": "o/Ho.m4a",
+      "sha256": "5bfb9749f518025b15d861b70c6f2f6438272211f749834da3d4efb1d1055283",
+      "unchanged": true,
+      "decodedSamples": 109567
+    },
+    {
+      "source": "o/Ko.m4a",
+      "sha256": "d6fb065af94250c473fcac88b8e129ce6c31e4ab0b2de9185b23cdb4fcf98df3",
+      "unchanged": true,
+      "decodedSamples": 120831
+    },
+    {
+      "source": "o/Lo.m4a",
+      "sha256": "495679ee4931d9d7fb20448e233acfc88059774e4bcc49c33b48eba0e003f558",
+      "unchanged": true,
+      "decodedSamples": 112639
+    },
+    {
+      "source": "o/Mo.m4a",
+      "sha256": "6cb0e90089f250a6ab19fbb0e27b30fa933f97d6ffb44e29a6ad88213ab8c891",
+      "unchanged": true,
+      "decodedSamples": 89087
+    },
+    {
+      "source": "o/Ngo.m4a",
+      "sha256": "3470b1490b05c5075e8b1675fe752a8338f13509f7a248bec9fd5af43826902b",
+      "unchanged": true,
+      "decodedSamples": 100351
+    },
+    {
+      "source": "o/No.m4a",
+      "sha256": "690ee3feaa46e4dc8a505d688782e440087b58414293a62f5df45149cd589f90",
+      "unchanged": true,
+      "decodedSamples": 100351
+    },
+    {
+      "source": "o/Po.m4a",
+      "sha256": "916f58e4911cd74d49e4ce38a1bbf8835090e64f9c16152336d0d3d8b0877471",
+      "unchanged": true,
+      "decodedSamples": 94207
+    },
+    {
+      "source": "o/So.m4a",
+      "sha256": "6b5642c48fc9fc62a448cd67f7086e9c7f8568394169b3bf622cb2afa9897904",
+      "unchanged": true,
+      "decodedSamples": 93183
+    },
+    {
+      "source": "o/To.m4a",
+      "sha256": "d4cb065ac0ec11d2ac69726e7a6b2c4a191c6080716f140b0dbeab4298e90b84",
+      "unchanged": true,
+      "decodedSamples": 96255
+    },
+    {
+      "source": "o/Wo.m4a",
+      "sha256": "4cc0f878559c958517fba863c17878119bf92aaaef7b313090c32f35117268bd",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "o/Yo.m4a",
+      "sha256": "4bee82923358384729b2cc3a33516caab5d63feac4eaded2b7d298477cfb5d83",
+      "unchanged": true,
+      "decodedSamples": 91135
+    },
+    {
+      "source": "u/Bu.m4a",
+      "sha256": "8a4a49de81a6c9e8eff97651f27180867f65dcb2f96b76fcca7607dd08f1ed82",
+      "unchanged": true,
+      "decodedSamples": 120831
+    },
+    {
+      "source": "u/DuRu.m4a",
+      "sha256": "5d7033326a4c6ae72dc97248fe257605174ad5dc9e934fb1a9f8151d51080df9",
+      "unchanged": true,
+      "decodedSamples": 199679
+    },
+    {
+      "source": "u/Gu.m4a",
+      "sha256": "f258f6f0c8e64b90ccd3cfc3127c491314436c35e5ff45cee2dddb62c75b4b11",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "u/Hu.m4a",
+      "sha256": "9644a84073fc836e4f9ed949d60a152ef1631851a48bc07777dac2250dd55ab0",
+      "unchanged": true,
+      "decodedSamples": 96255
+    },
+    {
+      "source": "u/Ku.m4a",
+      "sha256": "6ef69155b6b1af1e617bb24da520c25c9b7fca8139c89525c89ede49cf75b5cc",
+      "unchanged": true,
+      "decodedSamples": 118783
+    },
+    {
+      "source": "u/Lu.m4a",
+      "sha256": "5ea1f37ccaf75658693ca677daf115a298321a2944fa4191c19fe9d9977db5b1",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "u/Mu.m4a",
+      "sha256": "9db6f912ff7c0396fed4e99f472cc43ff723b21742d1476b8a0a860bdb257368",
+      "unchanged": true,
+      "decodedSamples": 91135
+    },
+    {
+      "source": "u/Ngu.m4a",
+      "sha256": "c854a562c53048acff97bfd5db4825c39f0f8fc965cb4288768a2d3b68fc9645",
+      "unchanged": true,
+      "decodedSamples": 94207
+    },
+    {
+      "source": "u/Nu.m4a",
+      "sha256": "1a334498b02ed0515dc9cf8c2336835d10006e25635a6ceade5990cd9ae9465f",
+      "unchanged": true,
+      "decodedSamples": 90111
+    },
+    {
+      "source": "u/Pu.m4a",
+      "sha256": "474e68df12d97a46780e1300b7c09b7842ddb25501464ae630f6a64bdb8fe1f5",
+      "unchanged": true,
+      "decodedSamples": 84991
+    },
+    {
+      "source": "u/Su.m4a",
+      "sha256": "01794179ac8ea67b22a9823f31e81823a3a66ddce0334b94c66cd641ac2d390b",
+      "unchanged": true,
+      "decodedSamples": 80895
+    },
+    {
+      "source": "u/Tu.m4a",
+      "sha256": "df5c9faf81335b7184b53fa827ab1ac8b9d7dd9922da8558ba7be050e1f7e4fb",
+      "unchanged": true,
+      "decodedSamples": 92159
+    },
+    {
+      "source": "u/Wu.m4a",
+      "sha256": "77fa7ce1ce084ab0fc3c01ae34ee7c3126a3bacb037a58f8c7cdd1217fc4738a",
+      "unchanged": true,
+      "decodedSamples": 84991
+    },
+    {
+      "source": "u/Yu.m4a",
+      "sha256": "51cb8874720f99fd49639c1dd9a939ceb634e6d9f5f3c28abd6edcf67269161a",
+      "unchanged": true,
+      "decodedSamples": 95231
+    },
+    {
+      "source": "Vowel/a.m4a",
+      "sha256": "95a3bb587b9bc48b7305965c4c38e85d9ee393e7b4072d2c03888bb620600875",
+      "unchanged": true,
+      "decodedSamples": 127999
+    },
+    {
+      "source": "Vowel/EoI.m4a",
+      "sha256": "247619a7b7aac11b15c7b3c75f71139f9965cf9b4843f8d2082460322d9e64ff",
+      "unchanged": true,
+      "decodedSamples": 182271
+    },
+    {
+      "source": "Vowel/OoU.m4a",
+      "sha256": "780b7ce75a85707ca2da648ea53d2c1261aafcfb829520fbc817712ccc6ff22a",
+      "unchanged": true,
+      "decodedSamples": 300031
+    }
+  ],
+  "optimized": [
+    {
+      "id": "baya-a-ba",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-dara",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ga",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ha",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ka",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-la",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ma",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-na",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-nga",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-pa",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-sa",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ta",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-wa",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-a-ya",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-be",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-ge",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-he",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-ke",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-le",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-me",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-ne",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-nge",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-pe",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-se",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-te",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-we",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-e-ye",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-bi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-gi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-hi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-ki",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-li",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-mi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-ngi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-ni",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-pi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-si",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-ti",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-wi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-i-yi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-bo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-go",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-ho",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-ko",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-lo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-mo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-ngo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-no",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-po",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-so",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-to",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-wo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-o-yo",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-bu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-gu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-hu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-ku",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-lu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-mu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-ngu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-nu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-pu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-su",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-tu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-wu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-u-yu",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-vowel-a",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-vowel-eoi",
+      "exists": true,
+      "checksumMatches": true
+    },
+    {
+      "id": "baya-vowel-oou",
+      "exists": true,
+      "checksumMatches": true
+    }
+  ]
+}

@@ -97,7 +97,9 @@ try {
   await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
   await nav('/learner/activities/topic-3-1');await wait(`!!document.querySelector('[data-testid=canonical-writing-layout]')`);await snap('after-lesson-writing');
   const rects=await ev(`Object.fromEntries(['writing-reference-panel','writing-canvas','writing-feedback-panel'].map(id=>{const r=document.querySelector('[data-testid='+id+']').getBoundingClientRect();return [id,{x:r.x,y:r.y,width:r.width,height:r.height}]}))`);report.lessonRects=rects;
-  assert(await ev(`!!document.querySelector('[data-testid=writing-trace-guide]')`));
+  assert(await ev(`!document.querySelector('[data-testid=writing-trace-guide]')`));
+  await click('Show tracing hint');
+  await wait(`!!document.querySelector('[data-testid=writing-trace-guide]')`);
   const r=await ev(`(()=>{const r=document.querySelector('[data-testid=writing-canvas]').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()`);
   const points=prior.inferenceCandidates[0].stroke.map(p=>({x:r.x+r.w*p.x,y:r.y+r.h*p.y}));
   await send('Input.dispatchMouseEvent',{type:'mousePressed',...points[0],button:'left',buttons:1,clickCount:1});

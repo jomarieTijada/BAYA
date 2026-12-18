@@ -80,27 +80,12 @@ export function LearnerHeader({ learner, wallet=null, onOpenSettings, onLayout }
              verbatim>
               {learner.name || 'Learner'}
             </Text>
-            <View
+            {!!learner.mode && <View
               style={[
                 styles.modeBadge,
                 landscapeCompact && styles.modeBadgeLandscape,
               ]}
             >
-              <AppIcon
-                color="accent"
-                name="devicePortrait"
-                size={(() => {
-                  if (landscapeCompact) {
-                    return 10;
-                  } else {
-                    if (compact) {
-                      return 13;
-                    } else {
-                      return 15;
-                    }
-                  }
-                })()}
-              />
               <Text
                 style={[
                   styles.modeText,
@@ -110,37 +95,9 @@ export function LearnerHeader({ learner, wallet=null, onOpenSettings, onLayout }
               >
                 {learner.mode}
               </Text>
-            </View>
+            </View>}
           </View>
 
-          <View style={[styles.metaRow, landscapeCompact && styles.metaRowLandscape]}>
-            <View style={styles.titleRow}>
-              <AppIcon
-                color="achievement"
-                name="bookmark"
-                size={(() => {
-                  if (landscapeCompact) {
-                    return 12;
-                  } else {
-                    if (compact) {
-                      return 14;
-                    } else {
-                      return 17;
-                    }
-                  }
-                })()}
-              />
-              <Text
-                style={[
-                  styles.learnerTitle,
-                  compact && styles.learnerTitleCompact,
-                  landscapeCompact && styles.learnerTitleLandscapeCompact,
-                ]}
-              >
-                {learner.title || 'Baybayin Learner'}
-              </Text>
-            </View>
-          </View>
         </View>
       </View>
 
@@ -176,9 +133,6 @@ export function LearnerHeader({ learner, wallet=null, onOpenSettings, onLayout }
           { label: 'Workspace', actions: [
             { label: 'Join Workspace', icon: 'workspace', onPress: () => router.push('/learner/workspaces') },
             { label: 'Workspace & Sync', icon: 'sync', onPress: onOpenSettings },
-          ] },
-          { label: 'Account', actions: [
-            { label: 'Learner Account', icon: 'profile', onPress: () => router.push('/learner/workspaces/account') },
           ] },
         ]} />
       </View>
@@ -333,35 +287,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     includeFontPadding: false,
     lineHeight: 12,
-  },
-  metaRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexShrink: 0,
-    gap: 8,
-    marginTop: 2,
-  },
-  metaRowLandscape: {
-    marginTop: 0,
-  },
-  titleRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexShrink: 0,
-    gap: 5,
-  },
-  learnerTitle: {
-    color: Colors.rolePrimary,
-    fontFamily: FontFamily.rounded,
-    fontSize: LearnerHeaderMetrics.regular.learnerTitle,
-    fontWeight: '900',
-  },
-  learnerTitleCompact: {
-    fontSize: LearnerHeaderMetrics.compact.learnerTitle,
-  },
-  learnerTitleLandscapeCompact: {
-    fontSize: LearnerHeaderMetrics.landscapeCompact.learnerTitle,
-    includeFontPadding: false,
   },
   statusGroup: {
     alignItems: 'center',

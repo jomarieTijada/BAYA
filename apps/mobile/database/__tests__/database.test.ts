@@ -1,3 +1,8 @@
+import { writingMethod, writingFeedbackCode } from '../../ml/bayaModelConfig';
+import { matchedShape } from '../../test-utils/v4Shape';
+import {readWallet} from '../../modules/rewards/wallet';
+import {approvedCurriculum} from '../../content/approvedCurriculum';
+import {getWritingTopic} from '../../content/writingLessonData';
 /**
  * apps/mobile/database/__tests__/database.test.ts
  *
@@ -37,6 +42,8 @@ import { syncRepository } from '../repositories/syncRepository';
 import type { DatabaseConnection } from '../types';
 import { localLearnerService } from '../services/localLearnerService';
 import { curriculumService } from '../services/curriculumService';
+import { latestPractice, savePractice } from '../../modules/wordRecognition/practice';
+import { lessonWords, reconstruct } from '../../modules/wordRecognition/language';
 import { buildLearnerHomeModel } from '../../components/learner/home/learnerHomeModel';
 import { baybayinHistoryContent, baybayinVideoIntroduction } from '../../content/baybayinIntroduction';
 import { baybayinSyllabaryText } from '../../content/baybayinSyllabary';
@@ -100,6 +107,35 @@ describe('BAYA SQLite Database Foundation', () => {
     await closeDatabaseConnection();
   });
 
+  test('stores an account draft in SQLite until registration finishes', async () => {
+    await runMigrations(db);
+    const profile = await localLearnerService.saveProfile('Maya', '', db, true, true);
+    expect(await localLearnerService.pendingRegistration()).toMatchObject({
+      profile_id: profile.profile_id, auth_user_id: null, display_name: 'Maya',
+    });
+    await localLearnerService.bindCloudIdentity(profile.profile_id, 'owner');
+    expect(await localLearnerService.pendingRegistration()).toMatchObject({auth_user_id: 'owner'});
+    await localLearnerService.finishRegistration(profile.profile_id);
+    expect(await localLearnerService.pendingRegistration()).toBeNull();
+    expect(await localLearnerService.getActiveLearner(db)).toMatchObject({auth_user_id: 'owner'});
+  });
+
+  test('word previews isolate owners, preserve retries and leave rewards and sync untouched', async () => {
+    await runMigrations(db);
+    const first = await localLearnerService.saveProfile('QA First','',db,true);
+    const target = lessonWords[3];
+    const result = { ...reconstruct([]), raw:[], reasons:[], status:'technical-error' as const, processingTimeMs:2 };
+    const counts = () => db.getFirstAsync('SELECT (SELECT count(*) FROM sync_outbox) AS sync, (SELECT count(*) FROM learner_star_transactions) AS stars');
+    const before = await counts();
+    for (const id of ['one','one','two']) await savePractice(first.profile_id,id,target,'guided',result,db);
+    expect(await db.getFirstAsync('SELECT count(*) AS n FROM word_practice_attempts')).toEqual({n:2});
+    expect((await latestPractice(first.profile_id,db))?.assessment).toEqual({status:'technical-error',alignment:null});
+    expect(await counts()).toEqual(before);
+    const second = await localLearnerService.saveProfile('QA Second','',db,true);
+    expect(await latestPractice(second.profile_id,db)).toBeNull();
+    await expect(savePractice(first.profile_id,'three',target,'guided',result,db)).rejects.toThrow('Learner changed');
+  });
+
   test('1. Database opens and connects properly', async () => {
     expect(db).toBeDefined();
     const result = await db.getFirstAsync<{ test_val: number }>('SELECT 1 AS test_val;');
@@ -114,11 +150,11 @@ describe('BAYA SQLite Database Foundation', () => {
   test('3. Migrations execute in order and record completion', async () => {
     const migrationResult = await runMigrations(db);
     expect(migrationResult.success).toBe(true);
-    expect(migrationResult.appliedCount).toBe(7);
-    expect(migrationResult.appliedMigrations).toEqual(['001_initial_schema', '002_indexes', '003_activity_content', '004_local_learner_state', '005_writing_attempts', '006_achievements','007_star_wallet']);
+    expect(migrationResult.appliedCount).toBe(10);
+    expect(migrationResult.appliedMigrations).toEqual(['001_initial_schema', '002_indexes', '003_activity_content', '004_local_learner_state', '005_writing_attempts', '006_achievements','007_star_wallet','008_workspace_identity','009_word_practice','010_performance_rewards']);
 
     const applied = await getAppliedMigrations(db);
-    expect(applied.length).toBe(7);
+    expect(applied.length).toBe(10);
     expect(applied[0].version).toBe(1);
     expect(applied[0].name).toBe('001_initial_schema');
     expect(applied[1].version).toBe(2);
@@ -132,7 +168,7 @@ describe('BAYA SQLite Database Foundation', () => {
     expect(secondResult.success).toBe(true);
     expect(secondResult.appliedCount).toBe(0);
     expect(secondResult.appliedMigrations).toEqual([]);
-    expect(secondResult.alreadyAppliedCount).toBe(7);
+    expect(secondResult.alreadyAppliedCount).toBe(10);
   });
 
   test('5. All 11 ERD tables exist', async () => {
@@ -159,10 +195,11 @@ describe('BAYA SQLite Database Foundation', () => {
       'sync_outbox',
       'local_app_state',
       'writing_attempts',
+      'word_practice_attempts','learner_best_performance',
       'learner_achievements',
       'achievement_events',
       'learner_star_transactions',
-      'learner_hint_usage',
+      'learner_hint_usage','membership_reconciliation_history',
     ].sort();
 
     for (const expected of expectedTables) {
@@ -286,7 +323,7 @@ describe('BAYA SQLite Database Foundation', () => {
     expect(story2.steps[0].content.content).toBe(baybayinSyllabaryText);
     expect(story2.steps[0].content.storyMessage).toBe('Isang simbolo, isang pantig! Ganoon kadali ang Baybayin.');
     expect(story1.steps[0].content.illustration).toBeUndefined();
-    expect(story2.steps[0].content.illustration).toBeUndefined();
+    expect(story2.steps[0].content.illustration).toEqual({ type: 'asset', assetId: 'alphabet-and-baybayin' });
     expect(story1.video).toEqual({
       title: 'Baybayin Song',
       introduction: baybayinVideoIntroduction,
@@ -432,22 +469,81 @@ describe('BAYA SQLite Database Foundation', () => {
     expect(await service.getByTopicId('topic-1-1')).toBeNull();
   });
 
+  test('migrates the remaining historical balance exactly once without inferring stars from purchases', async () => {
+    await runMigrations(db,MIGRATIONS.slice(0,9));
+    const learner=await localLearnerService.saveProfile('Historical wallet','',db);
+    const id=learner.profile_id;
+    await db.runAsync("INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,policy_version) VALUES(?,'module','module-1',5,1),(?,'hint','old-hint',-2,1)",[id,id]);
+    expect((await runMigrations(db)).success).toBe(true);
+    expect(await readWallet(id,db)).toMatchObject({balance:23,stars:0});
+    expect((await runMigrations(db)).appliedCount).toBe(0);
+    expect(await readWallet(id,db)).toMatchObject({balance:23,stars:0});
+  });
+
+  test('improves a fully mastered writing topic from second-try successes to first-try successes', async () => {
+    await runMigrations(db); await seedCurriculum(db);
+    const learner=await localLearnerService.saveProfile('Writer','',db);
+    for (const module of approvedCurriculum.slice(0,-1)) {
+      for (const topic of module.topics) await localLearnerService.completeTopic(topic.id,db);
+    }
+    const before=await readWallet(learner.profile_id,db);
+    const topic=getWritingTopic('topic-3-1')!;
+    let time=Date.UTC(2026,0,1);
+    for (const [run,misses] of [1,0,1].entries()) {
+      for (const {characterId} of topic.exercises) {
+        for(let trial=0;trial<2;trial++) {
+          for(let i=0;i<=misses;i++) {
+            const valid=i===misses;
+            await localLearnerService.recordWritingAttempt(topic.id,{characterId,strokeData:[[{x:.1,y:.2},{x:.4,y:.8}]],imageData:null,
+              shape:{...matchedShape,passed:valid},recognizedClassId:valid?characterId:'ba',confidence:.95,result:valid?'valid':'invalid',attemptedAt:new Date(time++).toISOString()},db);
+          }
+        }
+      }
+      await localLearnerService.completeTopic(topic.id,db);
+      const wallet=await readWallet(learner.profile_id,db);
+      const best=await db.getFirstAsync<{percentage:number}>('SELECT percentage FROM learner_best_performance WHERE activity_id=?',[topic.id]);
+      if(run===0) {
+        expect(wallet.best[topic.id]).toBe(1);
+        expect(best?.percentage).toBe(70);expect(wallet.balance).toBe(before.balance+15);
+      } else {
+        expect(wallet.best[topic.id]).toBe(3);expect(best?.percentage).toBe(100);expect(wallet.balance).toBe(before.balance+25);
+      }
+    }
+  });
+
   test('upgrades a v6 unlock and credits it once while retaining its original evidence and date', async () => {
     await runMigrations(db, MIGRATIONS.slice(0, 6));
     await seedCurriculum(db);
     await db.runAsync("INSERT INTO profiles(profile_id,display_name,role,created_at,updated_at) VALUES('v6','Maria','learner','old','old')");
     await db.runAsync("INSERT INTO local_app_state(state_key,state_value) VALUES('active_learner_profile_id','v6')");
     await db.runAsync("INSERT INTO learner_achievements VALUES('v6','first_step','2026-01-02',1,'reconciled','original evidence',1)");
-    expect((await runMigrations(db)).appliedMigrations).toEqual(['007_star_wallet']);
+    expect((await runMigrations(db)).appliedMigrations).toEqual(['007_star_wallet','008_workspace_identity','009_word_practice','010_performance_rewards']);
     await reconcileAchievements('v6',db);
     await reconcileAchievements('v6',db);
-    expect(await db.getAllAsync('SELECT kind,source_id,amount FROM learner_star_transactions')).toEqual([{kind:'achievement',source_id:'first_step',amount:1}]);
+    expect(await db.getAllAsync('SELECT kind,source_id,amount FROM learner_star_transactions')).toEqual([{kind:'achievement',source_id:'wallet:opening',amount:20}]);
     expect(await db.getFirstAsync('SELECT unlocked_at,evidence_reference,notified FROM learner_achievements')).toEqual({
       unlocked_at:'2026-01-02',evidence_reference:'original evidence',notified:1,
     });
     expect((await runMigrations(db)).appliedCount).toBe(0);
   });
 
+  test('reconciles only equal profile/workspace keys and preserves both cached rows for review', async () => {
+    await runMigrations(db,MIGRATIONS.slice(0,7));
+    for(const id of ['qa-mentor','qa-one','qa-two'])
+      await db.runAsync("INSERT INTO profiles(profile_id,display_name,role,created_at,updated_at) VALUES(?,'Same name',?,'2026','2026')",[id,id==='qa-mentor'?'mentor':'learner']);
+    await db.runAsync("INSERT INTO mentor_profiles(mentor_profile_id,learner_profile_id) VALUES('m','qa-mentor')");
+    await db.runAsync("INSERT INTO workspaces VALUES('w','m','TEST','QA','active','2026')");
+    for(const [id,learner,active] of [['a','qa-one',1],['b','qa-one',0],['c','qa-two',1]])
+      await db.runAsync("INSERT INTO workspace_memberships VALUES(?,?,'w','2026',NULL,?)",[id,learner,active]);
+    await seedCurriculum(db);
+    await db.runAsync("INSERT INTO activity_attempts(attempt_id,learner_profile_id,activity_id,result_status,attempted_at) VALUES('original-attempt','qa-one','topic-1-1','completed','2026-01-01')");
+    const attempts = await db.getAllAsync('SELECT * FROM activity_attempts ORDER BY attempt_id');
+    await runMigrations(db);
+    expect(await db.getAllAsync('SELECT * FROM activity_attempts ORDER BY attempt_id')).toEqual(attempts);
+    expect(await db.getAllAsync('SELECT membership_id FROM membership_reconciliation_history ORDER BY membership_id')).toEqual([{membership_id:'a'},{membership_id:'b'}]);
+    expect(await db.getAllAsync('SELECT membership_id,is_active FROM workspace_memberships ORDER BY membership_id')).toEqual([{membership_id:'b',is_active:0},{membership_id:'c',is_active:1}]);
+    await expect(db.runAsync("INSERT INTO workspace_memberships VALUES('d','qa-one','w','2026',NULL,1)")).rejects.toThrow();
+  });
   test('upgrades an existing v3 database without losing learner rows', async () => {
     await runMigrations(db, MIGRATIONS.slice(0, 3));
     await seedCurriculum(db);
@@ -456,7 +552,7 @@ describe('BAYA SQLite Database Foundation', () => {
        VALUES ('existing-learner', 'Maria', 'learner', 'now', 'now');`
     );
     const upgrade = await runMigrations(db);
-    expect(upgrade.appliedMigrations).toEqual(['004_local_learner_state', '005_writing_attempts', '006_achievements','007_star_wallet']);
+    expect(upgrade.appliedMigrations).toEqual(['004_local_learner_state', '005_writing_attempts', '006_achievements','007_star_wallet','008_workspace_identity','009_word_practice','010_performance_rewards']);
     expect(await db.getFirstAsync<{ display_name: string }>(
       'SELECT display_name FROM profiles WHERE profile_id = ?;', ['existing-learner']
     )).toEqual({ display_name: 'Maria' });
@@ -606,10 +702,10 @@ describe('BAYA SQLite Database Foundation', () => {
       attemptedAt: '2026-10-06T08:00:00.000Z',
     };
     await localLearnerService.recordWritingAttempt('topic-3-1', sample, db);
-    await localLearnerService.recordWritingAttempt('topic-3-1', { ...sample, confidence: 0.8, result: 'valid' }, db);
+    await localLearnerService.recordWritingAttempt('topic-3-1', { ...sample, shape:matchedShape, confidence: 0.8, result: 'valid' }, db);
     const rows = await db.getAllAsync<any>(`SELECT a.*, w.character_id, w.scoring_method FROM activity_attempts a JOIN writing_attempts w ON a.attempt_id = w.attempt_id ORDER BY confidence_value;`);
     expect(rows).toHaveLength(2);
-    expect(rows[0]).toMatchObject({ character_id: 'a', recognized_result: 'a', confidence_value: 0.799999, result_status: 'invalid', attempted_at: sample.attemptedAt, scoring_method: 'baya_model_v1', feedback_code: 'baya_model_v1:invalid' });
+    expect(rows[0]).toMatchObject({ character_id: 'a', recognized_result: 'a', confidence_value: 0.799999, result_status: 'invalid', attempted_at: sample.attemptedAt, scoring_method: writingMethod, feedback_code: writingFeedbackCode + ':invalid' });
     expect(rows[1]).toMatchObject({ confidence_value: 0.8, result_status: 'valid' });
     expect(await localLearnerService.getCompletedTopicIds(db)).toEqual(new Set());
     await expect(localLearnerService.recordWritingAttempt('topic-3-1', { ...sample, result: 'valid' }, db)).rejects.toThrow('Invalid model assessment');

@@ -7,15 +7,15 @@ import { AppIcon } from '../../ui/AppIcon';
 import { useCharacterPronunciation } from '../characters/useCharacterPronunciation';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 
-export function CharacterReferenceCard({ exercise, fullHeight = false, compact = false, dense = false }: { exercise: WritingExercise; fullHeight?: boolean; compact?: boolean; dense?: boolean }) {
+export function CharacterReferenceCard({ exercise, prompt, fullHeight = false, compact = false, dense = false }: { exercise: WritingExercise; prompt?: React.ReactNode; fullHeight?: boolean; compact?: boolean; dense?: boolean }) {
   const { pronounce, speaking, loading, error, available } = useCharacterPronunciation(exercise.pronunciation);
   const { language } = useLocalization();
   const [focused, setFocused] = React.useState(false);
   return <View style={[styles.card, compact && styles.compactCard, fullHeight && styles.fullHeight]} testID="writing-reference-card">
     <Text style={styles.eyebrow}>SIMBOLO</Text>
-    <View style={[styles.glyphFrame, compact && styles.compactGlyphFrame, dense && styles.denseGlyphFrame]}>
+    {prompt ?? <View style={[styles.glyphFrame, compact && styles.compactGlyphFrame, dense && styles.denseGlyphFrame]}>
       <Image accessibilityLabel={`Simbolo ng ${exercise.romanization}`} resizeMode="contain" source={exercise.referenceImage} style={styles.glyph} />
-    </View>
+    </View>}
     <View style={styles.labelRow}>
       <View style={styles.labelText}>
         <Text style={[styles.romanization, compact && styles.compactRomanization, dense && styles.denseRomanization]}>{exercise.romanization}</Text>

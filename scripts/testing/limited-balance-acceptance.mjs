@@ -13,10 +13,10 @@ export async function verifyLimitedBalance({ev,nav,wait,send,press,testid,ledger
     for(const id of ids){
       await wait(`!!document.querySelector('[data-testid=match-source-${id}]')`);
       const before=await ledger();
-      await press('Hint · 2 ★');
-      if(before.reduce((sum,row)=>sum+row.amount,0)<2){
+      await press('Hint · 10 coins');
+      if(before.reduce((sum,row)=>sum+row.amount,0)<10){
         await wait("document.body.innerText.includes('You can still finish the activity')");
-        await snap('insufficient-stars');await press('Got it');
+        await snap('insufficient-coins');await press('Got it');
         assert.deepEqual(await ledger(),before);await testid('match-source-'+id);await testid('baya-drop-target');
         await wait("document.body.innerText.includes('Correct match!')");
         check('Insufficient funds leaves balance intact and allows submission');

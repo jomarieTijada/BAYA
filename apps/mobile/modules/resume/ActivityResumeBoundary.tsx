@@ -47,9 +47,9 @@ export function ActivityResumeBoundary({ topicId, children, initialPage, initial
     focused.current = true;
     focusEpoch.current += 1;
     void (async () => {
-      let profile = await localLearnerService.getActiveLearner();
-      if (!profile) profile = await localLearnerService.saveProfile('Learner');
+      const profile = await localLearnerService.getActiveLearner();
       if (!current) return;
+      if (!profile?.auth_user_id) { router.replace('/learner/password'); return; }
       if (topicId.startsWith('topic-kudlit-')) {
         const topic = await curriculumService.getTopicById(topicId);
         if (!topic || topic.status === 'locked') { if (current) router.replace('/learner/lessons'); return; }

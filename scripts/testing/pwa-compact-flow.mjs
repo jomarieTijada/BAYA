@@ -38,6 +38,11 @@ try {
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `const match=window.matchMedia.bind(window);window.matchMedia=q=>{const m=match(q);if(q==='(display-mode: fullscreen)'||(q==='(display-mode: standalone)'&&sessionStorage.getItem('test-standalone')))Object.defineProperty(m,'matches',{value:true});return m};Object.defineProperty(navigator,'gpu',{get:()=>undefined});` });
   await send('Page.navigate', { url: 'http://127.0.0.1:5057/' });
   await wait(`!!document.querySelector('[data-testid=pwa-install-welcome]') && !!navigator.serviceWorker.controller`);
+  const release = JSON.parse(fs.readFileSync('apps/mobile/app.json', 'utf8')).expo.version;
+  const build = await ev(`document.querySelector('meta[name="baya-build"]').content`);
+  assert.match(build, /^\d{8}\.\d{6}$/);
+  const readVersion = `document.querySelector('[data-testid=app-version]')?.textContent`;
+  assert.equal(await ev(readVersion), `v${release}+${build}`);
   await delay(1000);
   assert.equal((await ev(status)).phase, 'not-started');
   const cacheCount = await ev(`(async()=>{let count=0;for(const n of await caches.keys())count+=(await(await caches.open(n)).keys()).length;return count})()`);
@@ -69,6 +74,9 @@ try {
   }
   await wait(`(${status}).then(s=>s.ready)`);
   await wait(`!document.querySelector('[data-testid=offline-setup]')`);
+  await wait(`!!document.querySelector('[data-testid=welcome-role-selector]')`);
+  assert.equal(await ev(readVersion), `v${release}+${build}`);
+  report.checks.push('Install and onboarding show the same release and build number');
   report.checks.push('Actual assets download after app launch; final validation is separate from percentage; app opens automatically');
 } catch(error) { report.errors.push(String(error.stack || error)); process.exitCode = 1; }
 finally { hold=false;held.forEach(respond=>respond());fs.writeFileSync(`${out}/results.json`,JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));ws.close();await browser.close();server.closeAllConnections();server.close(); }

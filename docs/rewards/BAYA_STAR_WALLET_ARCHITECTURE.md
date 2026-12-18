@@ -1,5 +1,8 @@
 # Local Star wallet
 
+This document describes the version-one star wallet. See the current [stars, performance and coins policy](BAYA_REWARD_POLICY.md) for version two.
+
+
 The authoritative ledger is SQLite's `learner_star_transactions`. It stores learner, kind, source ID, signed amount, policy version, creation time and optional assessment attempt and checkpoint. Positive amounts contribute to lifetime earnings. Negative amounts contribute to lifetime spending. The Home counter, wallet dialog and results read this same ledger.
 
 Topic completion and module credit share the educational progress transaction. Assessment submission persists correctness and eligible question credit together. Cursor advancement commits the first checkpoint reward. The achievement insert trigger credits an unlock in the same statement. Existing educational reconciliation retries on subsequent visits.

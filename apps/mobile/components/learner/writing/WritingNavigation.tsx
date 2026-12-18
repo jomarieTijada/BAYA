@@ -4,7 +4,7 @@ import { Radius } from '../../../constants/theme';
 import { AppButton } from '../../ui/AppButton';
 import { useLoadingEllipsis } from './useLoadingEllipsis';
 
-export type WritingActionPhase = 'ready' | 'checking' | 'retry' | 'complete';
+export type WritingActionPhase = 'ready' | 'checking' | 'retry' | 'repeat' | 'complete';
 type WritingNavigationProps = {
   phase: WritingActionPhase;
   busy: boolean;
@@ -43,7 +43,9 @@ export function WritingNavigation({ phase, busy, canCheck, canEdit, canAdvance, 
       }
     })(), onPress: onNext, disabled: !canAdvance || busy };
   } else {
-    if (phase === 'retry') {
+    if (phase === 'repeat') {
+      primary = { label: 'Susunod', accessibilityLabel: 'Next trial', onPress: onRetry, disabled: !canEdit || busy };
+    } else if (phase === 'retry') {
       primary = { label: 'Ulitin', accessibilityLabel: 'Ulitin ang pagsulat', onPress: onRetry, disabled: !canEdit || busy };
     } else {
       primary = { label: (() => {

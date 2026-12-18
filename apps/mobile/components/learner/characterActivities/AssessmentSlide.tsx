@@ -1,22 +1,18 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { Colors, FontFamily } from '../../../constants/theme';
+import { Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Colors } from '../../../constants/theme';
 import { BayaMascot } from '../../branding/BayaMascot';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { AppIcon } from '../../ui/AppIcon';
 import { useKeyboardFocus } from '../../../hooks/useKeyboardFocus';
 import { StorySpeechBubble } from '../story/StorySpeechBubble';
 import { SpeechBubbleTail } from '../../ui/SpeechBubbleTail';
-import { BackButton } from '../../ui/BackButton';
+import { LearnerPageHeader } from '../LearnerPageHeader';
 
 export function AssessmentHeader({ title, context, onBack, position, total, progressLabel }: { title: string; context: string; onBack: () => void; position?: number; total?: number; progressLabel?: string }) {
-  return <View style={styles.header}>
-    <View style={styles.headerRow}><BackButton accessibilityLabel="Back" size="compact" onPress={onBack} />
-      <View style={{ flex: 1, minWidth: 0 }}><Text style={styles.title}>{title}</Text><Text style={styles.context}>{context}</Text></View>
-      {!!total && <Text style={styles.context}>{Math.min(position ?? 1, total)} / {total}</Text>}
-    </View>
-    {!!total && <View accessibilityRole="progressbar" accessibilityLabel={progressLabel} accessibilityValue={{ min: 0, max: total, now: Math.min(position ?? 1, total) }} style={styles.track}><View style={[styles.fill, { width: `${Math.min(position ?? 1, total) / total * 100}%` }]} /></View>}
-  </View>;
+  const progress = total ? { current: Math.min(position ?? 1, total), total } : undefined;
+  return <LearnerPageHeader title={title} subtitle={context} onBack={onBack} progress={progress}
+    showStepCount progressAccessibilityLabel={progressLabel} testID="assessment-header" />;
 }
 
 /** A bounded question stage. Only the central region may overflow at zoom/short heights. */
@@ -61,12 +57,6 @@ export function AssessmentSlide({ questionId, label, progress, guidance, focus, 
 }
 
 const styles = StyleSheet.create({
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  track: { height: 3, backgroundColor: Colors.border, borderRadius: 4, overflow: 'hidden' },
-  fill: { height: '100%', backgroundColor: Colors.bayaGreen },
-  header: { gap: 5, paddingHorizontal: 12, paddingVertical: 4, backgroundColor: Colors.background, borderBottomWidth: 1, borderColor: Colors.border },
-  title: { fontFamily: FontFamily.rounded, color: Colors.textPrimary, fontSize: 17, fontWeight: '800' },
-  context: { fontFamily: FontFamily.rounded, color: Colors.textSecondary, fontSize: 12 },
   stage: { flex: 1, minHeight: 0, width: '100%', maxWidth: 1100, alignSelf: 'center' },
   progress: { height: 0, overflow: 'hidden', outlineWidth: 0 },
   scroll: { flex: 1, minHeight: 0 },

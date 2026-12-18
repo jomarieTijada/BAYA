@@ -2,9 +2,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {createLearnerEmailAuth} from '../learnerEmailAuth';
 import {cloudFailure} from '../supabaseAdapter';
 function setup(){
- const auth={getSession:jest.fn().mockResolvedValue({data:{session:null}}),getUser:jest.fn().mockResolvedValue({data:{user:{id:'cloud',email:'learner@example.test',email_confirmed_at:'2026-10-22'}}}),signInWithOtp:jest.fn().mockResolvedValue({error:null}),verifyOtp:jest.fn().mockResolvedValue({error:null}),signOut:jest.fn().mockResolvedValue({error:null})};
+ const auth={updateUser:jest.fn().mockResolvedValue({error:null}),getSession:jest.fn().mockResolvedValue({data:{session:null}}),getUser:jest.fn().mockResolvedValue({data:{user:{id:'cloud',email:'learner@example.test',email_confirmed_at:'2026-10-22'}}}),signInWithOtp:jest.fn().mockResolvedValue({error:null}),verifyOtp:jest.fn().mockResolvedValue({error:null}),signOut:jest.fn().mockResolvedValue({error:null})};
  const single=jest.fn().mockResolvedValue({data:{profile_id:'profile',role:'learner'}});
- const client={auth,from:()=>({select:()=>({eq:()=>({single})})})} as unknown as SupabaseClient;
+ const client={auth,rpc:jest.fn().mockResolvedValue({data:{profile_id:'profile',public_id:null}}),from:()=>({select:()=>({eq:()=>({single})})})} as unknown as SupabaseClient;
  const activeLearner=jest.fn().mockResolvedValue({profile_id:'local',display_name:'Learner',auth_user_id:null});const bind=jest.fn().mockResolvedValue(undefined);
  return {auth,single,bind,activeLearner,service:createLearnerEmailAuth({clientFor:()=>client,activeLearner,bind,failure:cloudFailure})};
 }
@@ -27,5 +27,17 @@ it('does not bind or report success when the OTP is wrong',async()=>{
 });
 it('verifies and binds an authenticated anonymous learner session',async()=>{
  const {service,auth,bind}=setup();auth.getSession.mockResolvedValue({data:{session:{}}} as any);auth.getUser.mockResolvedValue({data:{user:{id:'cloud',email:'learner@example.test',is_anonymous:true}}} as any);
- expect(await service.session()).toEqual({ok:true,data:{email:'learner@example.test',profileId:'profile'}});expect(bind).toHaveBeenCalledWith('local','cloud');
+ expect(await service.session()).toEqual({ok:true,data:{email:'',profileId:'profile'}});expect(bind).toHaveBeenCalledWith('local','cloud');
+});
+
+it('links a legacy device session without creating another learner', async () => {
+ const {service,auth,bind}=setup();
+ auth.getSession.mockResolvedValue({data:{session:{user:{is_anonymous:true}}}} as any);
+ const request=await service.request('learner@example.test');
+ if(!request.ok) throw Error();
+ expect(auth.updateUser).toHaveBeenCalledWith({email:'learner@example.test'});
+ expect(auth.signInWithOtp).not.toHaveBeenCalled();
+ await service.verify(request.data.id,'123456');
+ expect(auth.verifyOtp).toHaveBeenCalledWith({email:'learner@example.test',token:'123456',type:'email_change'});
+ expect(bind).toHaveBeenCalledWith('local','cloud');
 });

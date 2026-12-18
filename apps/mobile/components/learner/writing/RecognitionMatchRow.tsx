@@ -3,12 +3,12 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Colors, FontFamily } from '../../../constants/theme';
 import { displayPredictedClass, getConfidencePresentation, type TopPrediction } from './recognitionPresentation';
-import { traditionalGroupForClass } from '../../../content/traditionalCharacters';
 
 /** A single model prediction, distinct from the instructional target card. */
-export function RecognitionMatchRow({ prediction, density = 'regular', showGlyph = true }: {
+export function RecognitionMatchRow({ prediction, density = 'regular', showGlyph = true, showConfidence = true }: {
   prediction: TopPrediction;
   showGlyph?: boolean;
+  showConfidence?: boolean;
   density?: 'regular' | 'compact' | 'tight';
 }) {
   const displayedLabel = displayPredictedClass(prediction.label);
@@ -23,9 +23,8 @@ export function RecognitionMatchRow({ prediction, density = 'regular', showGlyph
       <View style={[styles.details, !showGlyph && styles.textOnly]}>
         <Text verbatim accessibilityLabel={`Nabasa ni BAYA: ${displayedLabel}`} numberOfLines={1}
           style={[styles.label, compact && styles.compactLabel, tight && styles.tightLabel]} testID="baya-predicted-class">{displayedLabel}</Text>
-        <Text verbatim accessibilityLabel={`Confidence: ${percentage}`}
-          style={[styles.percentage, compact && styles.compactPercentage, tight && styles.tightPercentage]} testID="baya-confidence-percentage">{percentage}</Text>
-        {traditionalGroupForClass(prediction.label) && <Text verbatim style={styles.percentage}>{traditionalGroupForClass(prediction.label)!.label}</Text>}
+        {showConfidence && <Text verbatim accessibilityLabel={`Confidence: ${percentage}`}
+          style={[styles.percentage, compact && styles.compactPercentage, tight && styles.tightPercentage]} testID="baya-confidence-percentage">{percentage}</Text>}
       </View>
     </View>
   </View>;

@@ -1,22 +1,24 @@
 import { Text } from '../../../localization/components';
 import React, { type PropsWithChildren } from 'react';
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+import { type StyleProp, StyleSheet, Pressable, View, type ViewStyle } from 'react-native';
 
 import { Colors, FontFamily, Radius } from '../../../constants/theme';
 
 type DashboardCardTone = 'goal' | 'adventure' | 'achievement';
 
 type DashboardCardProps = PropsWithChildren<{
-  action?: React.ReactNode;
+  onPress?: () => void;
+  accessibilityLabel?: string;
   compact?: boolean;
   label: string;
   style?: StyleProp<ViewStyle>;
   tone: DashboardCardTone;
 }>;
 
-export function DashboardCard({ action, children, compact = false, label, style, tone }: DashboardCardProps) {
+export function DashboardCard({ onPress, accessibilityLabel, children, compact = false, label, style, tone }: DashboardCardProps) {
+  const Container = onPress ? Pressable : View;
   return (
-    <View
+    <Container onPress={onPress} accessibilityRole={onPress ? 'button' : undefined} accessibilityLabel={accessibilityLabel}
       style={[
         styles.card,
         styles[`${tone}Card`],
@@ -37,18 +39,7 @@ export function DashboardCard({ action, children, compact = false, label, style,
       <View style={[styles.body, compact && styles.bodyCompact]}>
         {children}
       </View>
-      {(() => {
-        if (action) {
-          return (
-        <View style={[styles.action, compact && styles.actionCompact]}>
-          {action}
-        </View>
-      );
-        } else {
-          return null;
-        }
-      })()}
-    </View>
+    </Container>
   );
 }
 
@@ -85,17 +76,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     minHeight: 0,
-    width: '100%',
-  },
-  action: {
-    alignItems: 'center',
-    marginTop: 12,
-    width: '100%',
-  },
-  actionCompact: {
-    alignItems: 'center',
-    flexShrink: 0,
-    marginTop: 2,
     width: '100%',
   },
   goalCard: {

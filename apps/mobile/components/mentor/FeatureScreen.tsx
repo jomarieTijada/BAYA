@@ -3,7 +3,7 @@ import React from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, FontFamily, Shadows } from '../../constants/theme';
-import { PageHeader } from '../layout/PageHeader';
+import { LearnerPageHeader } from '../learner/LearnerPageHeader';
 import { BaseCard } from '../ui/cards/BaseCard';
 export function FeatureScreen({
   title,
@@ -18,7 +18,7 @@ export function FeatureScreen({
   action,
 }: React.PropsWithChildren<{
   title: string;
-  subtitle: string;
+  subtitle?: string;
   onBack?: () => void;
   wide?: boolean;
   card?: boolean;
@@ -41,6 +41,7 @@ export function FeatureScreen({
           }
         })()}
       >
+        <LearnerPageHeader title={title} onBack={onBack} action={action} testID="feature-header" />
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={[
@@ -71,14 +72,14 @@ export function FeatureScreen({
                 })() }]}
               >
                 {icon && <View style={{ alignItems: 'center' }}>{icon}</View>}
-                <PageHeader title={title} subtitle={subtitle} onBack={onBack} compact={dense || compact} action={action} />
+                {!!subtitle && <Text style={s.subtitle}>{subtitle}</Text>}
                 {children}
               </BaseCard>
             );
               } else {
                 return (
               <>
-                <PageHeader title={title} subtitle={subtitle} onBack={onBack} compact action={action} />
+                {!!subtitle && <Text style={s.subtitle}>{subtitle}</Text>}
                 {children}
               </>
             );

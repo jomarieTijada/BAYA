@@ -4,8 +4,12 @@ import { StyleSheet, View } from 'react-native';
 import { Colors, Radius } from '../../../constants/theme';
 import { AppIcon } from '../../ui/AppIcon';
 
-export function WritingToolbar({ onClear, onUndo, canEdit, dense = false }: { onClear: () => void; onUndo: () => void; canEdit: boolean; dense?: boolean }) {
+export function WritingToolbar({ onClear, onUndo, hint, onTracingHint, canEdit, dense = false }: { hint?: React.ReactNode; onTracingHint?: () => void; onClear: () => void; onUndo: () => void; canEdit: boolean; dense?: boolean }) {
   return <View style={styles.row}>
+    {hint}
+    {onTracingHint && <Pressable accessibilityLabel="Show tracing hint" accessibilityRole="button" onPress={onTracingHint} style={[styles.button, dense && styles.denseButton]}>
+      <AppIcon name="help" color="accent" size={18} />
+    </Pressable>}
     <Pressable accessibilityLabel="Bawiin ang huling guhit" accessibilityRole="button" accessibilityState={{ disabled: !canEdit }} disabled={!canEdit} hitSlop={6} onPress={onUndo} style={[styles.button, dense && styles.denseButton, !canEdit && styles.disabled]} testID="writing-undo-button">
       <AppIcon name="undo" color="secondaryText" size={(() => {
         if (dense) {

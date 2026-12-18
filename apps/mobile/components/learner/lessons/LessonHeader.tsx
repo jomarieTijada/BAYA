@@ -1,29 +1,63 @@
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import React from 'react';
-import { type LayoutChangeEvent } from 'react-native';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { LearnerPageHeader } from '../LearnerPageHeader';
+import { Colors, FontFamily, Radius } from '../../../constants/theme';
+import { useResponsiveLayout } from '../../../hooks/useResponsiveLayout';
+import { Pressable, Text } from '../../../localization/components';
+import { useLocalization } from '../../../localization/LocalizationProvider';
+
+export type LessonLevel = 'characters' | 'words';
 
 type LessonHeaderProps = {
   onBack?: () => void;
   onLayout?: (event: LayoutChangeEvent) => void;
   onOpenSettings?: () => void;
   progressPercentage: number;
+  level?: LessonLevel;
+  onLevelChange?: (level: LessonLevel) => void;
   subtitle?: string;
   title?: string;
 };
 
-/** Lessons page adapter; all sizing and controls live in LearnerPageHeader. */
 export function LessonHeader({
   onBack,
   onLayout,
   onOpenSettings,
   progressPercentage,
+  level = 'characters',
+  onLevelChange,
   subtitle = 'Learn the foundation before starting your adventures.',
   title = 'Baybayin Basics',
 }: LessonHeaderProps) {
   const router = useRouter();
+  const { width, isPhoneLandscape, isPhonePortrait } = useResponsiveLayout();
+  const { language } = useLocalization();
+  const stacked = isPhonePortrait && width < 510;
+  const small = isPhoneLandscape && width < 500;
+  const selector = onLevelChange && (
+    <View style={[styles.switch, stacked && styles.stacked]} testID="lesson-level">
+      {(['characters', 'words'] as const).map(value => {
+        const selected = level === value;
+        const label = value === 'characters'
+          ? (language === 'tl' ? 'Mga simbolo' : 'Characters')
+          : (language === 'tl' ? 'Mga salita' : 'Words');
+        return (
+          <Pressable key={value} accessibilityRole="button" accessibilityLabel={label}
+            accessibilityState={{ selected }} testID={`level-${value}`}
+            hitSlop={{ top: 6, bottom: 6 }}
+            onPress={() => onLevelChange(value)}
+            style={({ pressed }) => [styles.option, isPhoneLandscape && styles.short,
+              small && styles.small, selected && styles.active, pressed && styles.pressed]}>
+            <Text numberOfLines={1} style={[styles.label, isPhoneLandscape && styles.shortLabel,
+              selected && styles.activeLabel]}>{label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
   const handleBack = onBack ?? (() => router.dismissTo('/learner/home'));
 
   return (
@@ -31,10 +65,26 @@ export function LessonHeader({
       onBack={handleBack}
       onLayout={onLayout}
       onOpenSettings={onOpenSettings ?? (() => openLearnerSettings())}
-      progressPercentage={progressPercentage}
-      subtitle={subtitle}
+      progressPercentage={level === 'characters' ? progressPercentage : undefined}
+      action={!stacked && selector}
+      belowRow={stacked && selector}
+      subtitle={small && selector ? undefined : subtitle}
       testID="lesson-header"
-      title={title}
+      title={small && selector ? 'Lessons' : title}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  switch: { flexDirection: 'row', flexShrink: 0, padding: 2, gap: 2, borderWidth: 1,
+    borderRadius: Radius.full, borderColor: Colors.border, backgroundColor: Colors.surface },
+  stacked: { alignSelf: 'center', marginBottom: 5 },
+  option: { minHeight: 38, justifyContent: 'center', alignItems: 'center', borderRadius: Radius.full, paddingHorizontal: 20 },
+  short: { minHeight: 30, paddingHorizontal: 15 },
+  small: { paddingHorizontal: 9 },
+  active: { backgroundColor: '#B9470D' },
+  pressed: { opacity: 0.8 },
+  label: { color: Colors.textSecondary, fontFamily: FontFamily.rounded, fontSize: 16, fontWeight: '700' },
+  shortLabel: { fontSize: 13 },
+  activeLabel: { color: Colors.surface },
+});

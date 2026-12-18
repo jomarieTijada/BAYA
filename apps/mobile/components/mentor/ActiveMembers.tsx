@@ -56,6 +56,7 @@ function MemberController({ member, workspaceId, refresh }: { member: WorkspaceM
   const services = useCloudServices();
   const op = useOperation();
   const toast = useBayaToast();
+  const [card,setCard] = useState<{public_id?:string;secret?:string}>();
   const [confirm, setConfirm] = useState(false);
   const name = member.displayName?.trim() || 'Unnamed learner';
   const changeAccess = () => {
@@ -79,6 +80,13 @@ function MemberController({ member, workspaceId, refresh }: { member: WorkspaceM
   };
   return <>
     <MemberRow name={name} active={member.active} busy={op.busy} onPress={() => { op.setMessage(''); setConfirm(true); }} />
+    {member.active && services.workspaces.mentorRecovery && <>
+      <TextAction label="Issue temporary recovery code" disabled={op.busy} onPress={() => void op.run(() => services.workspaces.mentorRecovery!(workspaceId,member.profileId,false),setCard)} />
+      {card?.secret && <><Text selectable style={ws.description}>{card.public_id}{'\n'}{card.secret}</Text>
+        <TextAction label="Hide code" onPress={() => setCard(undefined)} /></>}
+      <TextAction label="Revoke temporary code" disabled={op.busy} onPress={() => void op.run(() => services.workspaces.mentorRecovery!(workspaceId,member.profileId,true),() => setCard(undefined))} />
+      <Notice text={op.message} busy={op.busy} />
+    </>}
     <BayaDialog visible={confirm} variant="confirmation" icon="personFilled"
       title={(() => {
         if (member.active) {

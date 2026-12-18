@@ -11,6 +11,11 @@ export const baybayinSyllabaryParagraphs = [
 
 export const baybayinSyllabaryText = baybayinSyllabaryParagraphs.join('\n\n');
 
+export const syllabaryDiagram = {
+  illustration: { type: 'asset', assetId: 'alphabet-and-baybayin' },
+  illustrationPlaceholder: 'Alphabet letters represent sounds. Baybayin symbols represent syllables that form words.',
+} as const;
+
 export const baybayinSyllabaryHighlights = [
   'Baybayin',
   'SILABARYO',

@@ -16,9 +16,9 @@ const mount=(services:CloudServices)=>render(<CloudServicesContext.Provider valu
 beforeEach(()=>jest.clearAllMocks());
 it('matches the independent wireframe and opens real join navigation',async()=>{
  mount({...progressPreviewServices,workspaces:{...progressPreviewServices.workspaces,memberships:async()=>({ok:true,data:[]})}});
- await screen.findByText('You are currently learning independently.');
+ await screen.findByText('No Workspace Connected');
  expect(screen.getByText('Workspace & Sync')).toBeTruthy();
- expect(screen.getByText('No Workspace Connected')).toBeTruthy();
+ expect(screen.queryByText('Your learning stays saved on this device.')).toBeNull();
  expect(screen.queryByLabelText('Learner cloud account')).toBeNull();
  expect(screen.queryByLabelText('Keeping your workspace access')).toBeNull();
  fireEvent.press(screen.getByLabelText('Join workspace'));

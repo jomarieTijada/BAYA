@@ -102,11 +102,11 @@ describe('Topic 1.2 — Fullscreen Storybook Learning Screen (Baybayin: Isang Si
     expect(screen.getByTestId('story-content')).toBeTruthy();
   });
 
-  it('3. reserves the left panel with a placeholder and removes unvalidated mockups', () => {
+  it('3. shows the alphabet comparison in the left panel', () => {
     render(<ActivityScreen data={topic12ActivityData} />);
 
-    expect(screen.getByText('Illustration not yet available.')).toBeTruthy();
-    expect(screen.getByTestId('story-image-placeholder')).toBeTruthy();
+    expect(screen.getByText('Enlarge diagram')).toBeTruthy();
+    expect(screen.queryByTestId('story-image-placeholder')).toBeNull();
     expect(screen.queryByTestId('bamboo-illustration-area')).toBeNull();
     expect(screen.queryByText('PAANO GUMAGANA ANG TUNOG')).toBeNull();
     expect(screen.queryByText('ALPABETO')).toBeNull();

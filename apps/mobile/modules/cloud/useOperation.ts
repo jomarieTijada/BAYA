@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { failureMessage, type Result } from './services';
+import { failureMessage, type FailureCode, type Result } from './services';
 /** A synchronous lock prevents double presses before React has rendered disabled state. */
 export function useOperation(messages = failureMessage) {
   const lock = useRef(false);
@@ -16,6 +16,7 @@ export function useOperation(messages = failureMessage) {
     async <T>(
       operation: () => Promise<Result<T>>,
       success: (data: T) => void,
+      failure?: (code: FailureCode) => void,
     ) => {
       if (lock.current) return;
       lock.current = true;
@@ -24,10 +25,14 @@ export function useOperation(messages = failureMessage) {
       try {
         const result = await operation();
         if (!mounted.current) return;
-        if (result.ok) success(result.data);
+        if (result.ok) await success(result.data);
+        else if (failure) failure(result.code);
         else setMessage(messages[result.code]);
       } catch {
-        if (mounted.current) setMessage(messages.network);
+        if (mounted.current) {
+          if (failure) failure('network');
+          else setMessage(messages.network);
+        }
       } finally {
         lock.current = false;
         if (mounted.current) setBusy(false);

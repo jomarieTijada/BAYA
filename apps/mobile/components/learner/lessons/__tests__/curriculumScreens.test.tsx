@@ -1,6 +1,6 @@
 import React from 'react';
 import { activityResumeService } from '../../../../database/services/activityResumeService';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { LessonScreen } from '../LessonScreen';
 import { curriculumService } from '../../../../database/services/curriculumService';
 import { createApprovedModules } from '../lessonData';
@@ -32,7 +32,8 @@ jest.mock('../../../../hooks/useResponsiveLayout', () => ({
 jest.mock('../../../../database/services/curriculumService', () => ({
   curriculumService: { getCurriculumModules: jest.fn() },
 }));
-jest.mock('../LessonHeader', () => ({ LessonHeader: () => null }));
+const mockPreview = { enabled: false };
+jest.mock('../../../../modules/wordRecognition/gates', () => ({ canPractice: () => mockPreview.enabled }));
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
 jest.mock('../../../ui/BackButton', () => ({ BackButton: () => null }));
 
@@ -58,6 +59,7 @@ function expectOnlyApprovedTopics() {
 describe('Approved curriculum rendered in learner screens', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockPreview.enabled = false;
     jest.mocked(activityResumeService.lastOpened).mockResolvedValue(null);
     jest.mocked(curriculumService.getCurriculumModules).mockResolvedValue(createApprovedModules());
   });
@@ -68,8 +70,7 @@ describe('Approved curriculum rendered in learner screens', () => {
       .toEqual(['Home', 'Lessons', 'Achievements', 'Profile']);
     await waitFor(() => expect(curriculumService.getCurriculumModules).toHaveBeenCalled());
     expect(screen.getAllByTestId(/^lesson-card-/).map(c => c.props.testID)).toEqual(['lesson-card-module-1','lesson-card-module-2','lesson-card-module-kudlit','lesson-card-module-3']);
-    expect(screen.queryByText('Character Level')).toBeNull();
-    expect(screen.queryByText('Antas ng Karakter')).toBeNull();
+    expect(screen.queryByTestId('lesson-level')).toBeNull();
     expect(screen.getAllByTestId(/^checkpoint-/)).toHaveLength(5);
     expect(screen.queryByText('Sound Matching')).toBeNull();
     expect(screen.getByTestId('lesson-card-module-1').props.accessibilityLabel).toContain('Module 1');
@@ -77,6 +78,27 @@ describe('Approved curriculum rendered in learner screens', () => {
     expectOnlyApprovedTopics();
     fireEvent.press(screen.getByRole('button', { name: /Simulan ang mga Paksa/ }));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/learner/activities/[topicId]', params: { topicId: 'topic-1-1' } });
+  });
+  it('switches levels in the header and opens each unscored word mode directly', async () => {
+    mockPreview.enabled = true;
+    render(<LessonScreen />);
+    await waitFor(() => expect(activityResumeService.lastOpened).toHaveBeenCalled());
+    const header = within(screen.getByTestId('lesson-header'));
+    expect(header.getByTestId('level-characters').props.accessibilityState.selected).toBe(true);
+    expect(within(screen.getByTestId('lesson-scroll')).queryByTestId('lesson-level')).toBeNull();
+    fireEvent.press(header.getByTestId('level-words'));
+    expect(header.getByTestId('level-words').props.accessibilityState.selected).toBe(true);
+    expect(header.getByText('Preview · No scores')).toBeTruthy();
+    expect(screen.queryByTestId('lesson-header-progress')).toBeNull();
+    expect(screen.queryByTestId('lesson-journey')).toBeNull();
+    for (const mode of ['guided', 'freehand', 'open']) {
+      fireEvent.press(screen.getByTestId('practice-' + mode));
+      expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/learner/word-practice', params: { mode } });
+    }
+    fireEvent.press(header.getByTestId('level-characters'));
+    expect(screen.queryByTestId('word-practice-cards')).toBeNull();
+    expect(screen.getByTestId('lesson-header-progress')).toBeTruthy();
+    expectOnlyApprovedTopics();
   });
   it('shows completion only as an upper-right check on a finished module card', async () => {
     const completedModule = createApprovedModules()[0];

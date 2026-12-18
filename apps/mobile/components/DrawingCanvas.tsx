@@ -108,7 +108,7 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(
       width = 350,
       height = 350,
       containerStyle,
-      showGuide = true,
+      showGuide = false,
       targetClass = '',
       onGestureBegin,
       onGestureMove,

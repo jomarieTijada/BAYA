@@ -12,7 +12,7 @@ describe('Split Topic 1.3 storybook content', () => {
       const activity = getApprovedStorybookActivity(topic.id);
       expect(activity?.title).toBe(topic.title);
       expect(activity?.steps).toHaveLength(1);
-      expect(activity?.steps[0].content).not.toHaveProperty('illustration');
+      expect(activity?.steps[0].content).toHaveProperty('illustration.type', 'asset');
     }
   });
 });

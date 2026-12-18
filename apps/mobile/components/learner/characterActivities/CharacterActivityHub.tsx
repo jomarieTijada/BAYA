@@ -39,7 +39,7 @@ export function CharacterActivityHub({ checkpoint }: { checkpoint: TopicCheckpoi
     setBusy(true); setError(false);
     try {
       let saved = await service.begin(checkpoint.id, repeat);
-      if (saved.responses[saved.cursor]?.answer.kind === 'choice') saved = await service.advance(saved);
+      if (['choice', 'writing'].includes(saved.responses[saved.cursor]?.answer.kind ?? '')) saved = await service.advance(saved);
       setAttempt(saved);
     } catch { setError(true); }
     finally { setBusy(false); }

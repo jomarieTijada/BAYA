@@ -35,14 +35,11 @@ export function WorkspaceSyncCard({ initialInfo = defaultWorkspaceInfo, onJoinPr
           } else {
             return 29;
           }
-        })() }]}>{SETTINGS_COPY.workspaceTitle}</Text>{!landscapeCompact && <Text style={p.subtitle}>{SETTINGS_COPY.workspaceSubtitle}</Text>}</View>
+        })() }]}>{SETTINGS_COPY.workspaceTitle}</Text></View>
       </View>
       <ConnectionStatusBadge connected={connected} landscapeCompact={compact} />
     </View>
-    <View style={[styles.inset, landscapeCompact && { padding: 8, borderRadius: 12 }]}>
-      {(() => {
-        if (connected) {
-          return <>
+    {connected && <View style={[styles.inset, landscapeCompact && { padding: 8, borderRadius: 12 }]}>
         <View style={[p.row, landscapeCompact && { gap: 6 }, { justifyContent: 'space-between', alignItems: 'flex-start' }]}>
           <View style={{ flex: 1, minWidth: 80 }}><Text style={[styles.label, smallText, landscapeCompact && { marginBottom: 2, letterSpacing: 0 }]}>{SETTINGS_COPY.workspaceLabel}</Text><Text style={[p.name, smallName]} verbatim>{initialInfo.workspaceName}</Text></View>
           <View style={{ maxWidth: '100%' }}><Text style={[styles.label, smallText, { textAlign: 'right' }, landscapeCompact && { marginBottom: 2, letterSpacing: 0 }]}>{SETTINGS_COPY.workspaceCodeLabel}</Text><Text selectable style={[styles.code, landscapeCompact && { fontSize: 12, paddingVertical: 3, paddingHorizontal: 6 }]} verbatim>{initialInfo.workspaceCode}</Text></View>
@@ -52,33 +49,8 @@ export function WorkspaceSyncCard({ initialInfo = defaultWorkspaceInfo, onJoinPr
           <View style={[p.row, landscapeCompact && { gap: 6 }, { gap: 8 }]}>{initialInfo.lastSyncedText && initialInfo.lastSyncedText !== 'Not synchronized yet' && <AppIcon name="circleCheck" color="goal" size={22} />}<Text style={[p.text, smallText]}>{SETTINGS_COPY.lastSynchronized}</Text></View>
           <Text style={[p.text, smallText, { fontWeight: '700' }]}>{initialInfo.lastSyncedText ?? 'Not synchronized yet'}</Text>
         </View>
-      </>;
-        } else {
-          return <>
-        <View style={[p.row, landscapeCompact && { gap: 6 }, { flexWrap: 'nowrap' }]}><View style={styles.dot} /><Text style={[p.name, { fontSize: (() => {
-          if (compact) {
-            return landscapeCompact ? 12 : 20;
-          } else {
-            return landscapeCompact ? 16 : 23;
-          }
-        })(), flex: 1 }]}>{(() => {
-          if (pending) {
-            return 'Your request is with your mentor.';
-          } else {
-            return SETTINGS_COPY.independentHeadline;
-          }
-        })()}</Text></View>
-        <Text style={[p.text, smallText, { marginTop: landscapeCompact ? 5 : 16 }]}>{(() => {
-          if (pending) {
-            return 'You can keep learning while you wait. Sync becomes available after approval.';
-          } else {
-            return SETTINGS_COPY.independentDescription;
-          }
-        })()}</Text>
-      </>;
-        }
-      })()}
-    </View>
+    </View>}
+    {!connected && pending && <Text style={[p.text, smallText]}>Your request is with your mentor.</Text>}
     <View style={[styles.actions, landscapeCompact && { gap: 5, paddingTop: 0 }]}>
       {!!message && <Text accessibilityLiveRegion="polite" style={[p.text, smallText, { textAlign: 'center' }]}>{message}</Text>}
       {(connected || !pending) && <AppButton density={landscapeCompact ? "compact" : undefined} labelStyle={landscapeCompact ? { fontSize: 12 } : undefined} compact={landscapeCompact} accessibilityLabel={(() => {
@@ -113,13 +85,6 @@ export function WorkspaceSyncCard({ initialInfo = defaultWorkspaceInfo, onJoinPr
           }
         })()}
         style={{ width: '100%', maxWidth: 620, minHeight: landscapeCompact ? 32 : 64, height: landscapeCompact ? 32 : undefined, paddingVertical: landscapeCompact ? 2 : undefined, borderRadius: landscapeCompact ? 14 : 22 }} />}
-      <Text style={[p.text, smallText, { color: Colors.textMuted, textAlign: 'center' }]}>{(() => {
-        if (connected) {
-          return SETTINGS_COPY.connectedFooter;
-        } else {
-          return 'Your learning stays saved on this device.';
-        }
-      })()}</Text>
     </View>
   </View>;
 }
@@ -130,6 +95,5 @@ const styles = StyleSheet.create({
   label: { fontFamily: FontFamily.body, fontSize: 17, color: Colors.textMuted, letterSpacing: 1, marginBottom: 6 },
   code: { fontFamily: FontFamily.rounded, color: Colors.accent, fontWeight: '800', fontSize: 20, borderWidth: 1.5, borderColor: Colors.border, borderRadius: 12, backgroundColor: Colors.surface, paddingVertical: 6, paddingHorizontal: 14 },
   divider: { height: 1.5, backgroundColor: Colors.border, marginVertical: 18 },
-  dot: { width: 14, height: 14, backgroundColor: Colors.accent, borderRadius: 7 },
   actions: { alignItems: 'center', gap: 14, paddingTop: 4 },
 });

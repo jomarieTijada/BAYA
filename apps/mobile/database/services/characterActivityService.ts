@@ -1,4 +1,4 @@
-import {rewardResponses,rewardCheckpoint} from '../../modules/rewards/wallet';
+import {rewardCheckpoint} from '../../modules/rewards/awards';
 import { refreshAchievements, recordAchievementEvent } from '../../modules/achievements/service';
 import { observeOfflineCompletion } from '../../modules/achievements/offline';
 import { matchingBoards, validMatches } from '../../content/characterActivities/matching';
@@ -28,8 +28,7 @@ async function read(db: DatabaseConnection, a: SetAttempt) {
   return parseAttempt(row.state_value, a.profileId);
 }
 /** Uses existing transactional SQLite storage, scoped to the active learner. No raw drawings.
- * Cloud currently accepts approved foundational topic completions only; these attempts remain
- * explicitly local-only until a versioned assessment synchronization contract is approved.
+ * Assessments are written locally first. Personal backup reconciles validated attempts by stable ID and response prefix.
  */
 export const characterActivityService = {
   async list(override?: DatabaseConnection): Promise<SetAttempt[]> {
@@ -72,8 +71,10 @@ export const characterActivityService = {
       const q = set.questions[a.cursor];
       if (!q || q.id !== questionId || a.responses.length !== a.cursor) throw new Error('Question changed');
       const now = new Date().toISOString();
-      a.responses.push({ questionId, answer, correct: evaluateAnswer(q, answer), answeredAt: now });
-      a.updatedAt = now; await write(tx, a); await rewardResponses(tx,a,a.cursor); return a;
+      const correct = evaluateAnswer(q, answer);
+      if (answer.kind === 'writing' && !correct) throw new Error('Recognition needs another try.');
+      a.responses.push({ questionId, answer: answer.kind === 'writing' ? { ...answer, rubric: 'ocr-floor-v1' } : answer, correct, answeredAt: now });
+      a.updatedAt = now; await write(tx, a); return a;
     });
     await refreshAchievements(db,result);
     return result;
@@ -92,7 +93,7 @@ export const characterActivityService = {
         return { questionId: p.id, answer, correct: evaluateAnswer(p.question, answer), answeredAt: now };
       });
       a.responses.push(...responses); a.updatedAt = now;
-      await write(tx, a); await rewardResponses(tx,a,a.cursor); return a;
+      await write(tx, a); return a;
     });
     await refreshAchievements(db,result);
     return result;

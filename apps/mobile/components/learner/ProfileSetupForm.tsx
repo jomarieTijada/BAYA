@@ -15,6 +15,7 @@ import { localLearnerService } from '../../database/services/localLearnerService
 import { isOpfsLockConflictError } from '../../database/connection';
 
 type ProfileSetupFormProps = {
+  createNew?: boolean;
   density?: AppControlDensity;
   onContinue: () => void;
 };
@@ -27,6 +28,7 @@ export function isValidLearnerName(value: string) {
 
 /** Saves the learner profile locally before entering the learner area. */
 export function ProfileSetupForm({
+  createNew = false,
   density = 'regular',
   onContinue,
 }: ProfileSetupFormProps) {
@@ -62,7 +64,8 @@ export function ProfileSetupForm({
     submissionLockedRef.current = true;
     setIsSubmitting(true);
     try {
-      await localLearnerService.saveProfile(trimmedName, workspaceId);
+      if (createNew) await localLearnerService.saveProfile(trimmedName,workspaceId,undefined,true);
+      else await localLearnerService.saveProfile(trimmedName, workspaceId);
       setIsSubmitting(false);
       if (workspaceId.trim()) router.push({ pathname: '/learner/workspaces', params: { code: workspaceId.trim().toUpperCase() } });
       else setConfirmIndependent(true);

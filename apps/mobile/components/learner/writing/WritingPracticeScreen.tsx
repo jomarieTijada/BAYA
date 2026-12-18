@@ -9,11 +9,11 @@ import { useRouter } from 'expo-router';
 
 import { approvedCurriculum } from '../../../content/approvedCurriculum';
 import { type StrokeData } from '../../../content/writingEngine';
-import { BAYA_WRITING_MASTERY_POLICY, isValidWritingResult, nextValidCount, validPredictions, type ModelWritingAttempt } from '../../../content/writingMastery';
+import { BAYA_WRITING_MASTERY_POLICY, nextValidCount, validPredictions, type ModelWritingAttempt } from '../../../content/writingMastery';
 import { validWritingCanvas } from '../../../content/writingCanvasValidation';
 import { BAYA_CLASS_LABELS } from '../../../ml/bayaClassLabels';
 import { WritingMasteryIndicator } from './WritingMasteryIndicator';
-import { recognizeWriting } from '../../../ml/writingRecognition';
+import { recognizeWriting, strokeExtent, MIN_RECOGNIZABLE_EXTENT } from '../../../ml/writingRecognition';
 import { assessRecognition, canAwardWritingMastery } from '../../../ml/recognitionReliability';
 import { BayaModelError } from '../../../ml/BayaModelError';
 import { preloadBayaModel } from '../../../ml/bayaModel';
@@ -141,7 +141,9 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
   };
   const onCheck = async () => {
     if (!mounted.current || strokes !== currentStrokes.current || canvasSize !== currentSize.current || targetKey !== activeTarget.current || !exercise || checking.current || busy || needsRedraw.current || mastery.current >= BAYA_WRITING_MASTERY_POLICY.requiredValidAttempts || evaluatedVersion.current === drawingVersion.current) return;
-    if (!validWritingCanvas(strokes, canvasSize)) { setRecognition({ status: 'empty' }); return; }
+    const insufficientStatus = strokes.length ? 'too-small' : 'empty';
+    if (!validWritingCanvas(strokes, canvasSize)) { setRecognition({ status: insufficientStatus }); return; }
+    if (strokeExtent(strokes, canvasSize) < MIN_RECOGNIZABLE_EXTENT) { setRecognition({ status: 'too-small' }); return; }
     checking.current = true;
     const version = drawingVersion.current;
     const submittedTarget = targetKey;
@@ -169,6 +171,7 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
     try {
       const captureEnabled = Platform.OS === 'web' && isBayaCaptureEnabled();
       const modelRequest = recognizeWriting(submittedStrokes, submittedSize, 3, {
+        expectedCharacter: exercise.characterId,
         onCaptureStarted: () => {
           phases.captureStarted = true;
           if (__DEV__) console.info('[BAYA Recognition] Capture started', JSON.stringify({ ...diagnostic, ...phases }));
@@ -187,25 +190,24 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
       if (!isCurrent()) return;
       if (!validPredictions(predictions)) throw new Error('BAYA recognition returned malformed predictions.');
       const ranked = rankPredictions(predictions);
-      const decision = assessRecognition(ranked);
-      // All non-recognized outcomes stop before presentation, persistence and mastery.
-      if (decision.status !== 'recognized') {
-        setRecognition({ status: decision.status === 'insufficient-input' ? 'empty' : decision.status });
+      const decision = assessRecognition(ranked, exercise.characterId);
+      if (captureEnabled) {
+        try { setCaptureDownload(downloadBayaCapture(exercise.characterId, submittedStrokes, submittedSize, ranked)); }
+        catch (captureError) { if (__DEV__) console.warn('[BAYA CAPTURE] Could not download diagnostic JSON', captureError); }
+      }
+      // A low-confidence or wrong character still counts as a miss for the
+      // existing trial score. Never render it or persist a No Class guess.
+      const miss = decision.status === 'rejected' && decision.reason !== 'validated-non-baybayin';
+      if (decision.status !== 'recognized' && !miss) {
+        setRecognition(decision.status === 'insufficient-input' ? {status:'empty'} : decision);
         return;
       }
-      const top = decision.prediction;
-      const presentation = presentTopPrediction(top);
+      const top = ranked[0];
       const valid = canAwardWritingMastery({ strokes: submittedStrokes, geometry: submittedSize, target: exercise.characterId, decision });
       const result: ModelWritingAttempt = {
         characterId: exercise.characterId, strokeData: submittedStrokes, imageData: null,
-        recognizedClassId: BAYA_CLASS_LABELS[top.classIndex], confidence: top.probability,
-        result: (() => {
-          if (valid) {
-            return 'valid';
-          } else {
-            return 'invalid';
-          }
-        })(), attemptedAt: new Date().toISOString(),
+        recognizedClassId: BAYA_CLASS_LABELS[top.classIndex], confidence: top.probability, shape: top.shape,
+        result: valid ? 'valid' : 'invalid', attemptedAt: new Date().toISOString(),
       };
       try {
         if (resume) await localLearnerService.recordWritingAttempt(topicId, result, undefined, resume.initial.profileId);
@@ -219,12 +221,10 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
       mastery.current = nextValidCount(mastery.current, valid);
       setValidCount(mastery.current);
       if (mastery.current === BAYA_WRITING_MASTERY_POLICY.requiredValidAttempts) masteredCharacters.current.add(submittedTarget);
-      setRecognition({ status: 'success', prediction: presentation });
-      if (__DEV__) console.info('[BAYA Recognition] Result', JSON.stringify({ ...diagnostic, ...phases, top1: top.label, top1Confidence: top.probability, top3: ranked.map(prediction => prediction.label), isCorrect: valid, stateUpdated: true }));
-      if (captureEnabled) {
-        try { setCaptureDownload(downloadBayaCapture(exercise.characterId, submittedStrokes, submittedSize, ranked)); }
-        catch (captureError) { if (__DEV__) console.warn('[BAYA CAPTURE] Could not download diagnostic JSON', captureError); }
-      }
+      setRecognition(decision.status === 'recognized'
+        ? { status: 'success', prediction: presentTopPrediction(top), accepted: valid, shapeReason: top.shape }
+        : decision);
+      if (__DEV__) console.info('[BAYA Recognition] Result', JSON.stringify({ ...diagnostic, ...phases, top1: top.label, top1Confidence: top.probability, shape:top.shape, top3: ranked.map(prediction => prediction.label), isCorrect: valid, stateUpdated: true }));
     } catch (error) {
       const stateUpdated = isCurrent();
       if (__DEV__) console.warn('[BAYA Recognition] Failed', JSON.stringify({ ...diagnostic, ...phases, stateUpdated, error: (() => {
@@ -234,7 +234,7 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
           return String(error);
         }
       })() }));
-      if (stateUpdated) setRecognition({ status: error instanceof BayaModelError && error.code === 'INSUFFICIENT_INPUT' ? 'empty' : 'error' });
+      if (stateUpdated) setRecognition({ status: error instanceof BayaModelError && error.code === 'INSUFFICIENT_INPUT' ? 'too-small' : 'error' });
     } finally { checking.current = false; if (mounted.current) setBusy(false); }
   };
   const onNext = async () => {
@@ -269,8 +269,8 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
 
   if (!topic || !exercise) return null;
   const previousCount = writingTopics.slice(0, topicIndex).reduce((sum, item) => sum + item.exercises.length, 0);
-  const unsuccessful = recognition.status === 'error' || recognition.status === 'uncertain' || recognition.status === 'rejected' || (recognition.status === 'success' && !isValidWritingResult(exercise.characterId, [recognition.prediction]));
-  let actionPhase: 'complete' | 'checking' | 'retry' | 'ready';
+  const unsuccessful = recognition.status === 'error' || recognition.status === 'uncertain' || recognition.status === 'rejected' || recognition.status === 'too-small' || (recognition.status === 'success' && !recognition.accepted);
+  let actionPhase: 'repeat' | 'complete' | 'checking' | 'retry' | 'ready';
   if (canProceed) {
     actionPhase = 'complete';
   } else {
@@ -278,7 +278,7 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
       actionPhase = 'checking';
     } else {
       if (requiresRedraw) {
-        actionPhase = 'retry';
+        actionPhase = recognition.status === 'success' && recognition.accepted ? 'repeat' : 'retry';
       } else {
         actionPhase = 'ready';
       }
@@ -292,7 +292,7 @@ function WritingPracticeSession({ topicId, selection, setSelection, masteredChar
 
     testID={`writing-practice-screen-${topicId}`}
   >
-    <WritingPracticeLayout exercise={exercise} targetKey={targetKey}
+    <WritingPracticeLayout showTracingGuide exercise={exercise} targetKey={targetKey}
       instruction={{ count: validCount, unsuccessful }}
       toolbar={{ canEdit: strokes.length > 0 && !busy && !requiresRedraw && !canProceed, onClear, onUndo }}
       canvas={{ strokes, disabled: busy || requiresRedraw || canProceed, onChange: onChangeStrokes,

@@ -2,10 +2,10 @@ import { matchingPair, matchingBoards } from '../../content/characterActivities/
 import { glyphClass, questionRecording, type CharacterQuestion } from '../../content/characterActivities';
 import { getAssessmentSet } from '../../content/characterActivities/checkpoints';
 import { assessRecognition } from '../../ml/recognitionReliability';
-import { isValidWritingResult } from '../../content/writingMastery';
+import { MIN_OCR_CONFIDENCE, writingClassId, validPredictions } from '../../content/writingMastery';
 import type { BayaPrediction } from '../../ml/writingRecognition';
 
-export type Answer = { kind: 'mascot-match-v3'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
+export type Answer = { kind: 'mascot-match-v3'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction; rubric?: 'ocr-floor-v1' } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
 export type Response = { questionId: string; answer: Answer; correct: boolean | null; answeredAt: string };
 export type SetAttempt = {
   version: 1; id: string; profileId: string; activityId: string; setId: string;
@@ -36,8 +36,10 @@ export function evaluateAnswer(q: CharacterQuestion, answer: Answer): boolean | 
     return option.letter === q.correctLetter;
   }
   if (q.type === 'handwriting' && answer.kind === 'writing') {
-    if (assessRecognition([answer.prediction]).status !== 'recognized') throw new Error('Recognition needs another try.');
-    return isValidWritingResult(glyphClass(q.expectedGlyph), [answer.prediction]);
+    const decision = assessRecognition([answer.prediction], glyphClass(q.expectedGlyph));
+    if (decision.status === 'rejected' && decision.reason === 'wrong-character') return false;
+    if (decision.status !== 'recognized') throw new Error('Recognition needs another try.');
+    return decision.accepted;
   }
   throw new Error('Answer type does not match question.');
 }
@@ -57,7 +59,20 @@ export function parseAttempt(value: string, profileId: string): SetAttempt {
     // Retain the original null score when reading those historical submissions.
     const historicalDeferral = ['character-1-q-06', 'character-1-q-10'].includes(r.questionId)
       && r.answer.kind === 'unavailable' && r.answer.reason === 'recording-pending-validation' && r.correct === null;
-    if (r.questionId !== set.questions[i].id || (!historicalDeferral && r.correct !== evaluateAnswer(set.questions[i], r.answer))
+    const question = set.questions[i];
+    // Persisted pre-V4 responses used the original classifier-only rubric.
+    const historicalWriting = question.type === 'handwriting' && r.answer.kind === 'writing' && !r.answer.prediction.shape;
+    // Recorded before the shared OCR floor. Preserve earned scores on resume
+    // without allowing a new low-confidence submission through evaluateAnswer.
+    const priorShape = question.type === 'handwriting' && r.answer.kind === 'writing' &&
+      !r.answer.rubric && r.answer.prediction.shape && r.answer.prediction.probability < MIN_OCR_CONFIDENCE;
+    const correct = priorShape && r.answer.kind === 'writing' && question.type === 'handwriting'
+      ? validPredictions([r.answer.prediction]) && !r.answer.prediction.rejection &&
+        r.answer.prediction.classIndex === writingClassId(glyphClass(question.expectedGlyph)) && r.answer.prediction.shape?.passed === true
+      : historicalWriting && r.answer.kind === 'writing' && question.type === 'handwriting'
+      ? validPredictions([r.answer.prediction]) && r.answer.prediction.probability >= MIN_OCR_CONFIDENCE && r.answer.prediction.classIndex === writingClassId(glyphClass(question.expectedGlyph))
+      : historicalDeferral ? null : evaluateAnswer(question, r.answer);
+    if (r.questionId !== question.id || r.correct !== correct
         || !Number.isFinite(Date.parse(r.answeredAt))) throw new Error('Invalid saved response');
   });
   const current = a.responses[a.cursor]?.answer;

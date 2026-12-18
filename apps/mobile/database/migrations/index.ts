@@ -1,3 +1,4 @@
+import { rewardPolicy } from '../../modules/rewards/policy';
 /**
  * apps/mobile/database/migrations/index.ts
  *
@@ -221,6 +222,22 @@ CREATE TRIGGER achievement_star_grant AFTER INSERT ON learner_achievements WHEN 
  ON CONFLICT(learner_id,kind,source_id) DO NOTHING; END;
 `;
 
+const MIGRATION_008_WORKSPACE_IDENTITY = `-- Preserve every row of ambiguous legacy groups for offline review.
+CREATE TABLE membership_reconciliation_history AS
+SELECT m.* FROM workspace_memberships m
+WHERE EXISTS (SELECT 1 FROM workspace_memberships other WHERE other.learner_profile_id=m.learner_profile_id
+  AND other.workspace_id=m.workspace_id AND other.membership_id<>m.membership_id);
+-- A conflicting cached grant never wins over a revocation.
+DELETE FROM workspace_memberships WHERE membership_id IN (
+  SELECT membership_id FROM (
+    SELECT membership_id,row_number() OVER (PARTITION BY learner_profile_id,workspace_id
+      ORDER BY is_active ASC,coalesce(last_synced_at,joined_at) DESC,membership_id) AS position
+    FROM membership_reconciliation_history
+  ) WHERE position>1
+);
+CREATE UNIQUE INDEX workspace_memberships_owner_workspace ON workspace_memberships(learner_profile_id,workspace_id);
+`;
+
 export const MIGRATIONS: readonly MigrationDefinition[] = [
   {
     version: 1,
@@ -237,4 +254,31 @@ export const MIGRATIONS: readonly MigrationDefinition[] = [
   { version: 5, name: '005_writing_attempts', sql: MIGRATION_005_WRITING_ATTEMPTS },
   { version: 6, name: '006_achievements', sql: MIGRATION_006_ACHIEVEMENTS },
   { version: 7, name: '007_star_wallet', sql: MIGRATION_007_STAR_WALLET },
+  { version: 8, name: '008_workspace_identity', sql: MIGRATION_008_WORKSPACE_IDENTITY },
+  { version: 9, name: '009_word_practice', sql: `
+    CREATE TABLE word_practice_attempts (
+      learner_id TEXT NOT NULL REFERENCES profiles(profile_id) ON DELETE CASCADE,
+      attempt_id TEXT NOT NULL, created_at TEXT NOT NULL, evidence TEXT NOT NULL,
+      PRIMARY KEY (learner_id, attempt_id)
+    );
+    CREATE INDEX word_practice_latest ON word_practice_attempts(learner_id, created_at DESC);
+  ` },
+  { version: 10, name: '010_performance_rewards', sql: `
+CREATE TABLE learner_best_performance (
+ learner_id TEXT NOT NULL REFERENCES profiles(profile_id) ON DELETE CASCADE,
+ activity_id TEXT NOT NULL, percentage REAL NOT NULL CHECK(percentage BETWEEN 0 AND 100),
+ PRIMARY KEY(learner_id,activity_id)
+);
+DROP TRIGGER achievement_star_grant;
+DROP TRIGGER star_funds;
+CREATE TRIGGER coin_funds BEFORE INSERT ON learner_star_transactions
+ WHEN NEW.amount<0 AND COALESCE((SELECT SUM(amount) FROM learner_star_transactions WHERE learner_id=NEW.learner_id),0)+NEW.amount<0
+ BEGIN SELECT RAISE(ABORT,'Insufficient coins'); END;
+CREATE TRIGGER learner_opening_coins AFTER INSERT ON profiles WHEN NEW.role='learner'
+ BEGIN INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,policy_version)
+ VALUES(NEW.profile_id,'achievement','wallet:opening',${rewardPolicy.startingCoins},2); END;
+INSERT INTO learner_star_transactions(learner_id,kind,source_id,amount,policy_version)
+ SELECT profile_id,'achievement','wallet:opening',${rewardPolicy.startingCoins},2 FROM profiles WHERE role='learner'
+ ON CONFLICT(learner_id,kind,source_id) DO NOTHING;
+` },
 ];

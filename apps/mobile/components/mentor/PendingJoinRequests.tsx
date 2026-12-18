@@ -93,6 +93,7 @@ function RequestController({ request, onReviewed }: { request: JoinRequest; onRe
 }
 
 function RequestRow({ request, busy, message, onReview }: { request: JoinRequest; busy: boolean; message: string; onReview: (decision: 'approved' | 'rejected') => void }) {
+  const [help,setHelp]=useState(false);
   const [details, setDetails] = useState(false);
   const [copying, setCopying] = useState(false);
   const [copyError, setCopyError] = useState('');
@@ -121,13 +122,20 @@ function RequestRow({ request, busy, message, onReview }: { request: JoinRequest
         <View style={styles.copy}>
           <Text style={[ws.name, ws.compactName]} verbatim>{name}</Text>
 
+          {Boolean(request.similar?.length) && <>
+            <Text style={ws.name}>Potential duplicate learner</Text>
+            <Text selectable verbatim>{request.learner_code}</Text>
+            {request.similar?.map((person,i)=><Text key={person.code ?? i} selectable verbatim>{person.name} · {person.code}</Text>)}
+            <AppButton compact tone="outlinePrimary" label="Help recover account" accessibilityLabel="Help recover account" onPress={()=>setHelp(true)} />
+            <BayaDialog visible={help} title="Help recover account" description="Ask the learner or guardian to use Forgot password with their private recovery card. A designated mentor can offer temporary access from Active Members after verifying the learner." onDismiss={()=>setHelp(false)} primaryAction={{label:'Done',onPress:()=>setHelp(false)}} />
+          </>}
           <View style={styles.reference}>
             <AppButton density="landscapeCompact" compact fullWidth={false} tone="outlinePrimary" label="Details" accessibilityLabel={`View reference for ${name}`} onPress={() => { setCopyError(''); setDetails(true); }} style={styles.detailButton} />
           </View>
         </View>
       </View>
       <View style={styles.actions}>
-        <AppButton density="landscapeCompact" compact label="Approve" icon="check" iconPosition="leading" accessibilityLabel={`Approve ${name}`} fullWidth={false} disabled={busy} onPress={() => onReview('approved')} style={ws.compactButton} />
+        <AppButton density="landscapeCompact" compact label={request.similar?.length ? "Confirm different learner" : "Approve"} icon="check" iconPosition="leading" accessibilityLabel={`Approve ${name}`} fullWidth={false} disabled={busy} onPress={() => onReview('approved')} style={ws.compactButton} />
         <AppButton density="landscapeCompact" compact label="Reject" accessibilityLabel={`Reject ${name}`} tone="outlinePrimary" fullWidth={false} disabled={busy} onPress={() => onReview('rejected')} style={ws.compactButton} />
       </View>
     </View>

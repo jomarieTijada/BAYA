@@ -1,29 +1,28 @@
 import { Text } from '../../../localization/components';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useLocalization } from '../../../localization/LocalizationProvider';
 import { FontFamily, Spacing } from '../../../constants/theme';
 import { SpeechBubbleTail } from '../../ui/SpeechBubbleTail';
 import { speechBubbleStyles, SpeechBubbleColors } from '../../ui/speechBubbleStyles';
 import { BayaMascot } from '../../branding/BayaMascot';
-import { isValidWritingResult } from '../../../content/writingMastery';
-import { type RecognitionState } from './recognitionPresentation';
+
+import { resolveWritingFeedback, type RecognitionState } from './recognitionPresentation';
 import { RecognitionMatchRow } from './RecognitionMatchRow';
 import { useLoadingEllipsis } from './useLoadingEllipsis';
 
-export function BayaWritingGuide({ recognition, targetClass, mascotSize, dense = false, fillHeight = false, showMascot = true }: { recognition: RecognitionState; targetClass: string; mascotSize: number; dense?: boolean; fillHeight?: boolean; showMascot?: boolean }) {
+export function BayaWritingGuide({ recognition, feedback, targetClass, mascotSize, dense = false, fillHeight = false, showMascot = true, guided = false, assessment = false }: { recognition: RecognitionState; feedback?: string; targetClass: string; mascotSize: number; dense?: boolean; fillHeight?: boolean; showMascot?: boolean; guided?: boolean; assessment?: boolean }) {
   const [guideHeight, setGuideHeight] = useState(0);
   const [bubbleHeight, setBubbleHeight] = useState(0);
   const fittedMascotSize = fillHeight && guideHeight > 0 ? Math.min(mascotSize, Math.max(0, guideHeight - bubbleHeight - 16) / .72) : mascotSize;
   const [bubbleWidth, setBubbleWidth] = useState(0);
   const loadingDots = useLoadingEllipsis(recognition.status === 'analyzing');
-  let result;
-  if (recognition.status === 'success') {
-    result = recognition;
-  } else {
-    result = null;
-  }
-  const top = result?.prediction;
-  const matchesTarget = Boolean(result && isValidWritingResult(targetClass, [result.prediction]));
+  const { text } = useLocalization();
+  const { message, prediction, target } = resolveWritingFeedback(recognition, { targetClass, guided, assessment, feedback });
+  let displayMessage = text(message);
+  if (target) displayMessage = displayMessage.replace('{character}', target);
+  if (recognition.status === 'analyzing') displayMessage += loadingDots;
+  const checked = recognition.status === 'success' || (recognition.status === 'rejected' && recognition.reason === 'wrong-character');
   let density: 'regular' | 'tight' | 'compact';
   if (bubbleWidth > 0 && bubbleWidth < 170) {
     density = 'tight';
@@ -36,52 +35,19 @@ export function BayaWritingGuide({ recognition, targetClass, mascotSize, dense =
   }
 
   return <View style={[styles.root, dense && styles.denseRoot, fillHeight && styles.fillHeight]} testID="baya-writing-guide" onLayout={event => setGuideHeight(event.nativeEvent.layout.height)}>
-    <View accessibilityLiveRegion="polite" onLayout={event => { const width = event.nativeEvent.layout.width; setBubbleHeight(event.nativeEvent.layout.height); if (Math.abs(width - bubbleWidth) > 1) setBubbleWidth(width); }} style={[styles.bubble, dense && styles.denseBubble, result && styles.resultBubble, result && density !== 'regular' && styles.compactResultBubble, result && density === 'tight' && styles.tightResultBubble]} testID="baya-result-bubble">
-      {(() => {
-        if (result && top) {
-          return <View style={[styles.resultContent, density !== 'regular' && styles.compactResultContent]}>
-        <RecognitionMatchRow showGlyph={false} density={density} prediction={top} />
-        <Text style={[styles.status, density !== 'regular' && styles.compactStatus, (() => {
-          if (matchesTarget) {
-            return styles.correctStatus;
-          } else {
-            return styles.retryStatus;
-          }
-        })()]} testID="baya-correctness-message">
-          {(() => {
-            if (matchesTarget) {
-              return 'Mahusay!';
-            } else {
-              return 'Malapit na!';
-            }
-          })()}
+    <View accessibilityLiveRegion="polite" onLayout={event => { const width = event.nativeEvent.layout.width; setBubbleHeight(event.nativeEvent.layout.height); if (Math.abs(width - bubbleWidth) > 1) setBubbleWidth(width); }} style={[styles.bubble, dense && styles.denseBubble, checked && styles.resultBubble, checked && density !== 'regular' && styles.compactResultBubble, checked && density === 'tight' && styles.tightResultBubble]} testID="baya-result-bubble">
+      {prediction ? (
+        <View style={[styles.resultContent, density !== 'regular' && styles.compactResultContent]}>
+          <RecognitionMatchRow showGlyph={false} showConfidence={!assessment} density={density} prediction={prediction} />
+          <Text verbatim style={[styles.status, density !== 'regular' && styles.compactStatus, styles.correctStatus]} testID="baya-correctness-message">
+            {displayMessage}
+          </Text>
+        </View>
+      ) : (
+        <Text verbatim style={[styles.message, dense && styles.denseMessage, checked && styles.retryStatus]} testID={checked ? 'baya-correctness-message' : 'baya-status-message'}>
+          {displayMessage}
         </Text>
-
-      </View>;
-        } else {
-          return <Text style={[styles.message, dense && styles.denseMessage]} testID="baya-status-message">
-        {(() => {
-          if (recognition.status === 'analyzing') {
-            return `Sinusuri ang sulat${loadingDots}`;
-          } else if (recognition.status === 'rejected') {
-            return 'No recognizable Baybayin character detected. Try again.';
-          } else if (recognition.status === 'uncertain') {
-            return 'Your writing is unclear. Try writing the character again.';
-          } else {
-            if (recognition.status === 'empty') {
-              return 'Magsulat muna sa kahon bago suriin.';
-            } else {
-              if (recognition.status === 'error') {
-                return 'Hindi masuri ni BAYA ang sulat. Subukan muli.';
-              } else {
-                return 'Magsulat na!';
-              }
-            }
-          }
-        })()}
-      </Text>;
-        }
-      })()}
+      )}
       {showMascot && <SpeechBubbleTail position="bottom" size={(() => {
         if (dense) {
           return 'landscape';
@@ -90,13 +56,7 @@ export function BayaWritingGuide({ recognition, targetClass, mascotSize, dense =
         }
       })()} />}
     </View>
-    {showMascot && <View testID="baya-writing-mascot" style={[styles.mascot, fillHeight && [styles.fillMascot, { height: fittedMascotSize * .72 }]]}><BayaMascot crop="upperBody" decorative size={fittedMascotSize} state={(() => {
-      if (matchesTarget) {
-        return 'wave';
-      } else {
-        return 'ambient';
-      }
-    })()} /></View>}
+    {showMascot && <View testID="baya-writing-mascot" style={[styles.mascot, fillHeight && [styles.fillMascot, { height: fittedMascotSize * .72 }]]}><BayaMascot crop="upperBody" decorative size={fittedMascotSize} state={prediction ? 'wave' : 'ambient'} /></View>}
   </View>;
 }
 

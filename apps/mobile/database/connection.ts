@@ -17,7 +17,6 @@ let activeOperations = 0;
 let activeTransactions = 0;
 let drainResolvers: (() => void)[] = [];
 let webTransactionQueue: Promise<unknown> = Promise.resolve();
-let isInWebTransaction = false;
 
 type DatabaseCloseListener = () => void;
 const closeListeners = new Set<DatabaseCloseListener>();
@@ -115,16 +114,11 @@ function wrapExpoDatabase(rawDb: SQLite.SQLiteDatabase, internal = false): Datab
           });
           return result;
         }
-        if (isInWebTransaction) return action(wrapExpoDatabase(rawDb, true));
+        if (internal) return action(db);
         await serializeWebTransaction(async () => {
-          isInWebTransaction = true;
-          try {
-            await rawDb.withTransactionAsync(async () => {
-              result = await action(wrapExpoDatabase(rawDb, true));
-            });
-          } finally {
-            isInWebTransaction = false;
-          }
+          await rawDb.withTransactionAsync(async () => {
+            result = await action(wrapExpoDatabase(rawDb, true));
+          });
         });
         return result;
       }, internal, true);

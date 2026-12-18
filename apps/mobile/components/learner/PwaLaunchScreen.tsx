@@ -1,9 +1,10 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, Pressable } from '../../localization/components';
 import { useLocalization } from '../../localization/LocalizationProvider';
 import { Colors, FontFamily } from '../../constants/theme';
 import { BayaLogo } from '../branding/BayaLogo';
+import { AppVersion } from '../branding/AppVersion';
 import { BayaMascot } from '../branding/BayaMascot';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppButton } from '../ui/AppButton';
@@ -35,7 +36,7 @@ export function PwaLaunchScreen({ install, state, onRetry, onContinue }: {
   const compact = availableHeight < 500;
   const logoSize = compact ? 44 : 60;
   const mascotSize = wide
-    ? Math.min(420, width * 0.43, Math.max(64, availableHeight - 60))
+    ? Math.min(420, width * 0.43, Math.max(64, availableHeight - (install ? 76 : 60)))
     : Math.min(300, width * 0.8, Math.max(64, availableHeight * 0.34));
   const failed = ['failed', 'interrupted', 'incomplete'].includes(state.phase);
   const downloading = state.phase === 'downloading';
@@ -44,7 +45,7 @@ export function PwaLaunchScreen({ install, state, onRetry, onContinue }: {
     : state.phase === 'validating' ? 'Getting everything ready…'
       : state.phase === 'verifying' ? 'Checking saved assets…'
         : loadingLabels[state.category || ''] || 'Loading assets…';
-  return <View testID={install ? 'pwa-install-welcome' : 'offline-setup'} style={[s.screen, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8, paddingLeft: insets.left + 16, paddingRight: insets.right + 16 }]}>
+  return <View testID={install ? 'pwa-install-welcome' : 'offline-setup'} style={[s.screen, { maxHeight: height, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8, paddingLeft: insets.left + 16, paddingRight: insets.right + 16 }]}>
     <View style={s.language}>
       {(['en', 'tl'] as const).map(code => <Pressable key={code} accessibilityRole="button"
         accessibilityLabel={code === 'en' ? 'English' : 'Tagalog'} accessibilityState={{ selected: language === code }}
@@ -52,7 +53,7 @@ export function PwaLaunchScreen({ install, state, onRetry, onContinue }: {
         <Text style={s.languageText}>{code === 'en' ? 'English' : 'Tagalog'}</Text>
       </Pressable>)}
     </View>
-    <View style={[s.content, wide && s.wide]}>
+    <ScrollView style={[s.body, wide && { maxWidth: 900 }]} contentContainerStyle={[s.content, wide && s.wide]} bounces={false}>
       <View style={[s.hero, wide && { flex: 1 }]}>
         <BayaMascot size={mascotSize} state="wave" loop />
       </View>
@@ -89,7 +90,8 @@ export function PwaLaunchScreen({ install, state, onRetry, onContinue }: {
             : state.phase === 'validating' ? 'Download complete. Checking your learning tools…' : 'Checking this device before downloading.'}</Text>}
         </>}
       </View>
-    </View>
+    </ScrollView>
+    {install && <AppVersion />}
   </View>;
 }
 
@@ -99,8 +101,9 @@ const s = StyleSheet.create({
   languageButton: { minHeight: 36, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 20 },
   selected: { backgroundColor: '#F8E9D6' },
   languageText: { fontFamily: FontFamily.body, fontSize: 13, color: Colors.textPrimary },
-  content: { width: '100%', maxWidth: 440, gap: 8, flex: 1, minHeight: 0, justifyContent: 'center' },
-  wide: { maxWidth: 900, flexDirection: 'row', alignItems: 'center', gap: 24 },
+  body: { width: '100%', maxWidth: 440, flex: 1, minHeight: 0 },
+  content: { flexGrow: 1, gap: 8, justifyContent: 'center' },
+  wide: { flexDirection: 'row', alignItems: 'center', gap: 24 },
   hero: { alignItems: 'center', minHeight: 0, flexShrink: 1 },
   tagline: { fontFamily: FontFamily.body, fontSize: 13, lineHeight: 18, textAlign: 'center', color: Colors.textPrimary, marginTop: 6, maxWidth: 320 },
   actions: { width: '100%', gap: 8 },

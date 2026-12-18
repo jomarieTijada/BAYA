@@ -25,6 +25,6 @@ export function WritingMasteryIndicator({ count, required = BAYA_WRITING_MASTERY
   </View>;
 }
 const styles = StyleSheet.create({
-  root: { flexDirection: 'row', alignItems: 'center', minWidth: 0, flexShrink: 0, alignSelf: 'flex-start' },
+  root: { flexDirection: 'row', alignItems: 'center', minWidth: 0, flexShrink: 0, alignSelf: 'center' },
   stars: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

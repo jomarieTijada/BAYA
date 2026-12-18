@@ -10,10 +10,11 @@ import { CloudServicesContext,type CloudServices,pendingCloudServices } from '..
 import { progressPreviewServices } from '../../debug/workspaces/progressFixtures';
 const mockPush=jest.fn();
 const mockReplace=jest.fn();
+const mockDismissAll=jest.fn();
 const mockToast=jest.fn();
 jest.mock('../../ui/BayaNotifications',()=>({useBayaToast:()=>mockToast}));
 jest.mock('../../../hooks/useReducedMotionPreference',()=>({useReducedMotionPreference:()=>true}));
-jest.mock('expo-router',()=>({router:{push:(...args:unknown[])=>mockPush(...args),replace:(...args:unknown[])=>mockReplace(...args)},useFocusEffect:(cb:()=>void)=>require('react').useEffect(cb,[cb])}));
+jest.mock('expo-router',()=>({router:{push:(...args:unknown[])=>mockPush(...args),replace:(...args:unknown[])=>mockReplace(...args),dismissAll:()=>mockDismissAll()},useFocusEffect:(cb:()=>void)=>require('react').useEffect(cb,[cb])}));
 jest.mock('react-native-safe-area-context',()=>({SafeAreaView:require('react-native').View,useSafeAreaInsets:()=>({top:0,bottom:0,left:0,right:0})}));
 jest.mock('../../ui/AppIcon',()=>({AppIcon:()=>null}));
 const mount=(node:React.ReactNode,services:CloudServices=progressPreviewServices)=>render(<CloudServicesContext.Provider value={services}>{node}</CloudServicesContext.Provider>,{createNodeMock:()=>({measureInWindow:(cb:(x:number,y:number,w:number,h:number)=>void)=>cb(600,32,48,48),focus:jest.fn()})});
@@ -50,6 +51,7 @@ it.each(['email', 'anonymous', 'local'] as const)('confirms learner logout and p
  fireEvent.press(await screen.findByLabelText('Log Out'));
  fireEvent.press(screen.getByLabelText('YES, LOG OUT', { includeHiddenElements: true }));
  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'));
+ expect(mockDismissAll).toHaveBeenCalledTimes(1);
  expect(signOut).toHaveBeenCalledTimes((() => {
    if (kind === 'email') {
      return 1;
@@ -104,6 +106,9 @@ it('shows topic detail from the service',async()=>{
  await screen.findByText('4 of 9 topics completed · 44%');
  expect(screen.getByText("History and Importance of Baybayin")).toBeTruthy();
  expect(screen.getAllByText('Not completed').length).toBe(5);
+ expect(screen.getByText('4 of 5 topics completed · 80%')).toBeTruthy();
+ expect(screen.getAllByText('100%')).toHaveLength(4);
+ expect(screen.getAllByText('0%')).toHaveLength(5);
 });
 it('opens and toggles options without reloading the dashboard, then navigates with workspace context',async()=>{
  const dashboard=jest.fn(progressPreviewServices.progress.dashboard);

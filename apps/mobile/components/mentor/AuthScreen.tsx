@@ -1,8 +1,9 @@
+import { dashboardForEntry, rememberEntry } from '../../modules/cloud/learnerEntry';
 import { Text } from '../../localization/components';
 import { useBayaToast } from '../ui/BayaNotifications';
 import React, { useEffect, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { AppTextInput } from '../ui/AppTextInput';
 import { AppButton } from './MentorButton';
 import {
@@ -17,7 +18,18 @@ import {
 } from '../../modules/cloud/validation';
 import { useOperation } from '../../modules/cloud/useOperation';
 import { FeatureScreen, Notice, TextAction, s } from './FeatureScreen';
+import { AccountFeedbackDialog } from '../ui/AccountFeedbackDialog';
+import type { FailureCode } from '../../modules/cloud/services';
 import { PasswordField } from './PasswordField';
+export function MentorAuthEntry({ children }: React.PropsWithChildren) {
+  const dashboard = dashboardForEntry();
+  const { reauthenticate } = useLocalSearchParams();
+  if (dashboard && !(dashboard === '/mentor/workspaces' && reauthenticate === '1')) {
+    return <Redirect href={dashboard} />;
+  }
+  return <>{children}</>;
+}
+
 export function AuthScreen({
   mode = 'login',
 }: {
@@ -38,12 +50,13 @@ export function AuthScreen({
   >({});
   const [challenge, setChallenge] = useState<Challenge>();
   const [resetEmail, setResetEmail] = useState<string>();
+  const [accountError, setAccountError] = useState<FailureCode>();
   const register = mode === 'register';
   const set = (key: keyof typeof values) => (value: string) =>
     setValues((current) => ({ ...current, [key]: value }));
-  const outcome = (result: AuthOutcome) => {
+  const outcome = async (result: AuthOutcome) => {
     setValues((current) => ({ ...current, password: '', confirm: '' }));
-    if (result.kind === 'authenticated') { toast('You’re signed in.'); router.replace('/mentor/workspaces'); }
+    if (result.kind === 'authenticated') { await rememberEntry('mentor'); toast('You’re signed in.'); router.replace('/mentor/workspaces'); }
     else if (result.kind === 'otp') { setChallenge(result.challenge); toast('Verification code requested. Check your email.'); }
     else
       op.setMessage(
@@ -100,6 +113,7 @@ export function AuthScreen({
           }
         },
         outcome,
+        setAccountError,
       );
   };
   const email = (
@@ -248,7 +262,10 @@ export function AuthScreen({
       )}
 
       <Notice busy={op.busy} text={op.message} />
-      <AppButton density="landscapeCompact" compact
+      {accountError && <AccountFeedbackDialog code={accountError} learner={false}
+        onDismiss={() => setAccountError(undefined)}
+        onSwitch={toLogin => { setAccountError(undefined); router.replace(toLogin ? '/mentor' : '/mentor/register'); }} />}
+      <AppButton density="heroCompact" compact
         style={s.action}
         accessibilityLabel={
           (() => {

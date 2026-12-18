@@ -25,10 +25,10 @@ type Props = {
  action: (density: Density) => ReactNode;
  progress?: (density: Density) => ReactNode;
  guideTargets?: WritingGuideTargets;
- assessment?: boolean; context?: ReactNode; status?: ReactNode; diagnostic?: ReactNode;
+ showTracingGuide?: boolean; assessment?: boolean; context?: ReactNode; feedback?: string; status?: ReactNode; diagnostic?: ReactNode;
 };
 /** Canonical lesson presentation. Adapters own inference, persistence and progression. */
-export function WritingPracticeLayout({exercise, toolbar, canvas, recognition, phase, action, progress, guideTargets, assessment, context, status, diagnostic}: Props) {
+export function WritingPracticeLayout({exercise, showTracingGuide = false, toolbar, canvas, recognition, phase, action, progress, guideTargets, assessment, context, feedback, status, diagnostic}: Props) {
  const {width,height} = useResponsiveLayout();
  const [available,setAvailable] = useState({width,height});
  const {columns,compact,dense} = getWritingLayout(assessment && width > height ? Math.max(600, available.width) : available.width,available.height);
@@ -50,13 +50,12 @@ export function WritingPracticeLayout({exercise, toolbar, canvas, recognition, p
         }
       })())) }]}>
         <View ref={referenceTarget} collapsable={false} testID="writing-reference-panel" style={[styles.referenceColumn, columns === 1 && styles.stackColumn, columns === 2 && styles.twoColumn]}>
-          {context}
-          <CharacterReferenceCard compact={compact} dense={dense} exercise={exercise} fullHeight={columns === 3} />
+          <CharacterReferenceCard prompt={context} compact={compact} dense={dense} exercise={exercise} fullHeight={columns === 3} />
         </View>
         <View style={[styles.canvasColumn, columns === 1 && styles.stackColumn, columns === 2 && styles.twoColumn]}>
           <View style={[styles.canvasCard, dense && styles.denseCanvasCard, columns === 3 && styles.tallCard]}>
             <WritingToolbar {...toolbar} dense />
-            <WritingCanvas {...canvas} targetRef={canvasTarget} compact={compact} dense={dense} fillHeight={columns === 3} hintImage={getBaybayinTracingGuide(exercise.characterId)} />
+            <WritingCanvas {...canvas} targetRef={canvasTarget} compact={compact} dense={dense} fillHeight={columns === 3} hintImage={showTracingGuide ? getBaybayinTracingGuide(exercise.characterId) : undefined} />
           </View>
         </View>
         <View testID="writing-feedback-panel" style={[styles.feedbackColumn, dense && styles.denseFeedbackColumn, columns === 1 && styles.stackColumn, columns === 2 && styles.rowFullColumn, columns === 3 && { maxHeight: Math.max(0, available.height - ((() => {
@@ -68,7 +67,7 @@ export function WritingPracticeLayout({exercise, toolbar, canvas, recognition, p
         })())) }]}>
           <ConfidenceCard assessment={assessment} dense={dense} embedded guideTargets={guideTargets} phase={phase} action={action({ compact, dense })} progress={progress?.({ compact, dense })}>
           {status}
-          <BayaWritingGuide fillHeight dense={dense} mascotSize={mascotSize} recognition={recognition} targetClass={exercise.characterId} />
+          <BayaWritingGuide assessment={assessment} guided={showTracingGuide} feedback={feedback} fillHeight dense={dense} mascotSize={mascotSize} recognition={recognition} targetClass={exercise.characterId} />
           {diagnostic}
           </ConfidenceCard>
         </View>
