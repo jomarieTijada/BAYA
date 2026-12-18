@@ -1,0 +1,694 @@
+{
+  "offlineRestart": true,
+  "attempts": [
+    {
+      "name": "guided-bata",
+      "questionId": "word-preview/bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "word": "bata",
+      "mode": "guided",
+      "result": {
+        "tokens": [
+          "ba",
+          "ta"
+        ],
+        "unicode": "ᜊᜆ",
+        "defaultReading": "bata",
+        "readings": [
+          "bata"
+        ],
+        "truncated": false,
+        "candidates": [
+          "bata"
+        ],
+        "raw": [
+          {
+            "primary": {
+              "label": "ba",
+              "classIndex": 2,
+              "probability": 0.9994569420814514
+            },
+            "base": {
+              "label": "b",
+              "classIndex": 0,
+              "probability": 0.9994348287582397
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9996439814567566
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.120687335729599,
+              0.08735071122646332,
+              0.8983929753303528,
+              0.8668119311332703
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 2,
+                "probability": 0.9994569420814514
+              },
+              {
+                "classIndex": 4,
+                "probability": 0.00013267906615510583
+              },
+              {
+                "classIndex": 56,
+                "probability": 0.00006615648453589529
+              }
+            ]
+          },
+          {
+            "primary": {
+              "label": "ta",
+              "classIndex": 52,
+              "probability": 0.9999722242355347
+            },
+            "base": {
+              "label": "t",
+              "classIndex": 12,
+              "probability": 0.9999513626098633
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999979734420776
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.10272588580846786,
+              0.1046147495508194,
+              0.8957691788673401,
+              0.8791162371635437
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 52,
+                "probability": 0.9999722242355347
+              },
+              {
+                "classIndex": 54,
+                "probability": 0.000010525763173063751
+              },
+              {
+                "classIndex": 51,
+                "probability": 0.000002007941930060042
+              }
+            ]
+          }
+        ],
+        "status": "recognized",
+        "reasons": [],
+        "processingTimeMs": 1863.6099999547005
+      },
+      "assessment": {
+        "status": "correct",
+        "alignment": {
+          "distance": 0,
+          "similarity": 100,
+          "edits": [
+            {
+              "kind": "match",
+              "expected": "ba",
+              "actual": "ba"
+            },
+            {
+              "kind": "match",
+              "expected": "ta",
+              "actual": "ta"
+            }
+          ]
+        }
+      },
+      "model": "resnet18-v1",
+      "orthographyVersion": "lesson-modern-1",
+      "lexiconVersion": "lesson-examples-1",
+      "segmentationVersion": "guided-1",
+      "hintUsed": false
+    },
+    {
+      "name": "offline-bata",
+      "questionId": "word-preview/bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "word": "bata",
+      "mode": "freehand",
+      "result": {
+        "tokens": [
+          "ba",
+          "ta"
+        ],
+        "unicode": "ᜊᜆ",
+        "defaultReading": "bata",
+        "readings": [
+          "bata"
+        ],
+        "truncated": false,
+        "candidates": [
+          "bata"
+        ],
+        "raw": [
+          {
+            "primary": {
+              "label": "ba",
+              "classIndex": 2,
+              "probability": 0.9995877146720886
+            },
+            "base": {
+              "label": "b",
+              "classIndex": 0,
+              "probability": 0.999550998210907
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9996665120124817
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.12008605152368546,
+              0.08582371473312378,
+              0.9002215266227722,
+              0.866924524307251
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 2,
+                "probability": 0.9995877146720886
+              },
+              {
+                "classIndex": 4,
+                "probability": 0.00010454818402649835
+              },
+              {
+                "classIndex": 52,
+                "probability": 0.00004578620064421557
+              }
+            ]
+          },
+          {
+            "primary": {
+              "label": "ta",
+              "classIndex": 52,
+              "probability": 0.9999707341194153
+            },
+            "base": {
+              "label": "t",
+              "classIndex": 12,
+              "probability": 0.9999538064002991
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999977350234985
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.10234355926513672,
+              0.10422082990407944,
+              0.8938072323799133,
+              0.8769073486328125
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 52,
+                "probability": 0.9999707341194153
+              },
+              {
+                "classIndex": 54,
+                "probability": 0.00001169828374258941
+              },
+              {
+                "classIndex": 51,
+                "probability": 0.0000023157922441896517
+              }
+            ]
+          }
+        ],
+        "status": "recognized",
+        "reasons": [],
+        "processingTimeMs": 146.45000004768372
+      },
+      "assessment": {
+        "status": "correct",
+        "alignment": {
+          "distance": 0,
+          "similarity": 100,
+          "edits": [
+            {
+              "kind": "match",
+              "expected": "ba",
+              "actual": "ba"
+            },
+            {
+              "kind": "match",
+              "expected": "ta",
+              "actual": "ta"
+            }
+          ]
+        }
+      },
+      "model": "resnet18-v1",
+      "orthographyVersion": "lesson-modern-1",
+      "lexiconVersion": "lesson-examples-1",
+      "segmentationVersion": "projection-1",
+      "hintUsed": false
+    },
+    {
+      "name": "different-mata",
+      "questionId": "word-preview/bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "word": "bata",
+      "mode": "freehand",
+      "result": {
+        "tokens": [
+          "ma",
+          "ta"
+        ],
+        "unicode": "ᜋᜆ",
+        "defaultReading": "mata",
+        "readings": [
+          "mata"
+        ],
+        "truncated": false,
+        "candidates": [
+          "mata"
+        ],
+        "raw": [
+          {
+            "primary": {
+              "label": "ma",
+              "classIndex": 27,
+              "probability": 0.9991499185562134
+            },
+            "base": {
+              "label": "m",
+              "classIndex": 6,
+              "probability": 0.9976895451545715
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999938011169434
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.13068869709968567,
+              0.1377989649772644,
+              0.8910391330718994,
+              0.86553555727005
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 27,
+                "probability": 0.9991499185562134
+              },
+              {
+                "classIndex": 52,
+                "probability": 0.0004380025202408433
+              },
+              {
+                "classIndex": 2,
+                "probability": 0.00006240015500225127
+              }
+            ]
+          },
+          {
+            "primary": {
+              "label": "ta",
+              "classIndex": 52,
+              "probability": 0.9999707341194153
+            },
+            "base": {
+              "label": "t",
+              "classIndex": 12,
+              "probability": 0.9999538064002991
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999977350234985
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.10234355926513672,
+              0.10422082990407944,
+              0.8938072323799133,
+              0.8769073486328125
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 52,
+                "probability": 0.9999707341194153
+              },
+              {
+                "classIndex": 54,
+                "probability": 0.00001169828374258941
+              },
+              {
+                "classIndex": 51,
+                "probability": 0.0000023157922441896517
+              }
+            ]
+          }
+        ],
+        "status": "recognized",
+        "reasons": [],
+        "processingTimeMs": 151.7300000190735
+      },
+      "assessment": {
+        "status": "needs-practice",
+        "alignment": {
+          "distance": 1,
+          "similarity": 50,
+          "edits": [
+            {
+              "kind": "substitute",
+              "expected": "ba",
+              "actual": "ma"
+            },
+            {
+              "kind": "match",
+              "expected": "ta",
+              "actual": "ta"
+            }
+          ]
+        }
+      },
+      "model": "resnet18-v1",
+      "orthographyVersion": "lesson-modern-1",
+      "lexiconVersion": "lesson-examples-1",
+      "segmentationVersion": "projection-1",
+      "hintUsed": false
+    },
+    {
+      "name": "missing-ta",
+      "questionId": "word-preview/bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "word": "bata",
+      "mode": "freehand",
+      "result": {
+        "tokens": [
+          "ba"
+        ],
+        "unicode": "ᜊ",
+        "defaultReading": "ba",
+        "readings": [
+          "ba"
+        ],
+        "truncated": false,
+        "candidates": [],
+        "raw": [
+          {
+            "primary": {
+              "label": "ba",
+              "classIndex": 2,
+              "probability": 0.9995384812355042
+            },
+            "base": {
+              "label": "b",
+              "classIndex": 0,
+              "probability": 0.9995009303092957
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.999653160572052
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.12043283134698868,
+              0.08636262267827988,
+              0.9001486897468567,
+              0.8673295974731445
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 2,
+                "probability": 0.9995384812355042
+              },
+              {
+                "classIndex": 4,
+                "probability": 0.00011395996989449486
+              },
+              {
+                "classIndex": 52,
+                "probability": 0.0000518465276400093
+              }
+            ]
+          }
+        ],
+        "status": "recognized",
+        "reasons": [],
+        "processingTimeMs": 41.36500000953674
+      },
+      "assessment": {
+        "status": "needs-practice",
+        "alignment": {
+          "distance": 1,
+          "similarity": 50,
+          "edits": [
+            {
+              "kind": "match",
+              "expected": "ba",
+              "actual": "ba"
+            },
+            {
+              "kind": "delete",
+              "expected": "ta"
+            }
+          ]
+        }
+      },
+      "model": "resnet18-v1",
+      "orthographyVersion": "lesson-modern-1",
+      "lexiconVersion": "lesson-examples-1",
+      "segmentationVersion": "projection-1",
+      "hintUsed": false
+    },
+    {
+      "name": "extra-ta",
+      "questionId": "word-preview/bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "word": "bata",
+      "mode": "freehand",
+      "result": {
+        "tokens": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "unicode": "ᜊᜆᜆ",
+        "defaultReading": "batata",
+        "readings": [
+          "batata"
+        ],
+        "truncated": false,
+        "candidates": [],
+        "raw": [
+          {
+            "primary": {
+              "label": "ba",
+              "classIndex": 2,
+              "probability": 0.9995317459106445
+            },
+            "base": {
+              "label": "b",
+              "classIndex": 0,
+              "probability": 0.9994969964027405
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9996523261070251
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.12031848728656769,
+              0.08646783977746964,
+              0.8993914723396301,
+              0.8675701022148132
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 2,
+                "probability": 0.9995317459106445
+              },
+              {
+                "classIndex": 4,
+                "probability": 0.00011644622281892225
+              },
+              {
+                "classIndex": 52,
+                "probability": 0.00005248026718618348
+              }
+            ]
+          },
+          {
+            "primary": {
+              "label": "ta",
+              "classIndex": 52,
+              "probability": 0.9999715685844421
+            },
+            "base": {
+              "label": "t",
+              "classIndex": 12,
+              "probability": 0.9999549984931946
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999977946281433
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.10221251100301743,
+              0.10394266247749329,
+              0.8937176465988159,
+              0.87691330909729
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 52,
+                "probability": 0.9999715685844421
+              },
+              {
+                "classIndex": 54,
+                "probability": 0.000011437687135185115
+              },
+              {
+                "classIndex": 51,
+                "probability": 0.0000022746016838937066
+              }
+            ]
+          },
+          {
+            "primary": {
+              "label": "ta",
+              "classIndex": 52,
+              "probability": 0.9999740719795227
+            },
+            "base": {
+              "label": "t",
+              "classIndex": 12,
+              "probability": 0.999959409236908
+            },
+            "modifier": {
+              "label": "none",
+              "classIndex": 0,
+              "probability": 0.9999980330467224
+            },
+            "kudlit": null,
+            "bodyBbox": [
+              0.10209060460329056,
+              0.1046857237815857,
+              0.895349383354187,
+              0.8790186643600464
+            ],
+            "consistency": {
+              "baseMatches": true,
+              "modifierMatches": true
+            },
+            "ranked": [
+              {
+                "classIndex": 52,
+                "probability": 0.9999740719795227
+              },
+              {
+                "classIndex": 54,
+                "probability": 0.000010514639143366367
+              },
+              {
+                "classIndex": 51,
+                "probability": 0.0000019151518699800363
+              }
+            ]
+          }
+        ],
+        "status": "recognized",
+        "reasons": [],
+        "processingTimeMs": 323.00999999046326
+      },
+      "assessment": {
+        "status": "needs-practice",
+        "alignment": {
+          "distance": 1,
+          "similarity": 66.66666666666667,
+          "edits": [
+            {
+              "kind": "match",
+              "expected": "ba",
+              "actual": "ba"
+            },
+            {
+              "kind": "insert",
+              "actual": "ta"
+            },
+            {
+              "kind": "match",
+              "expected": "ta",
+              "actual": "ta"
+            }
+          ]
+        }
+      },
+      "model": "resnet18-v1",
+      "orthographyVersion": "lesson-modern-1",
+      "lexiconVersion": "lesson-examples-1",
+      "segmentationVersion": "projection-1",
+      "hintUsed": false
+    }
+  ]
+}

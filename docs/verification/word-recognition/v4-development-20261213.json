@@ -1,0 +1,745 @@
+{
+  "sourceFields": 48,
+  "stats": {
+    "0png": {
+      "ok": 163,
+      "wrongCount": 7,
+      "flag": 8,
+      "silentMiss": 6,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "0hybrid": {
+      "ok": 141,
+      "wrongCount": 28,
+      "flag": 31,
+      "silentMiss": 5,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "noStroke": {
+      "ok": 163,
+      "wrongCount": 7,
+      "flag": 8,
+      "silentMiss": 6,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "raw": {
+      "ok": 164,
+      "wrongCount": 6,
+      "flag": 8,
+      "silentMiss": 5,
+      "examples": [
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ],
+        [
+          "word-00140.png",
+          "ibon",
+          3,
+          2
+        ]
+      ]
+    },
+    "canvas": {
+      "ok": 167,
+      "wrongCount": 3,
+      "flag": 8,
+      "silentMiss": 3,
+      "examples": [
+        [
+          "word-00180.png",
+          "ngayon",
+          3,
+          4
+        ],
+        [
+          "word-00304.png",
+          "lawa",
+          2,
+          3
+        ],
+        [
+          "word-00325.png",
+          "tala",
+          2,
+          1
+        ]
+      ]
+    },
+    "1png": {
+      "ok": 136,
+      "wrongCount": 30,
+      "flag": 38,
+      "silentMiss": 7,
+      "examples": [
+        [
+          "word-00008.png",
+          "ulan",
+          3,
+          4
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00120.png",
+          "sapa",
+          2,
+          1
+        ]
+      ]
+    },
+    "1hybrid": {
+      "ok": 139,
+      "wrongCount": 31,
+      "flag": 38,
+      "silentMiss": 8,
+      "examples": [
+        [
+          "word-00040.png",
+          "nanay",
+          3,
+          2
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00120.png",
+          "sapa",
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "diff": 0,
+  "tap": 33,
+  "rep": 33,
+  "invalid": 0,
+  "one": [
+    4,
+    44
+  ],
+  "two": [
+    4,
+    44
+  ],
+  "backend": "webgpu",
+  "result": {
+    "guided": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 17,
+      "correct": 17,
+      "uncertain": 0,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 0,
+      "n": 48,
+      "ms": [
+        6519,
+        397,
+        265,
+        206,
+        231,
+        141,
+        129,
+        181,
+        109,
+        197,
+        252,
+        295,
+        211,
+        164,
+        150,
+        223,
+        197
+      ],
+      "examples": []
+    },
+    "png": {
+      "exact": 2,
+      "edits": 29,
+      "total": 48,
+      "candidates": 2,
+      "correct": 1,
+      "uncertain": 16,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 40,
+      "n": 46,
+      "ms": [
+        158,
+        471,
+        312,
+        198,
+        394,
+        141,
+        149,
+        214,
+        143,
+        169,
+        266,
+        317,
+        155,
+        166,
+        124,
+        248,
+        228
+      ],
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          [
+            "ho_hu"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape"
+          ],
+          [
+            [
+              "shape",
+              0.4014
+            ]
+          ]
+        ],
+        [
+          "word-00004.png",
+          "ibon",
+          [
+            "wa",
+            "bo_bu",
+            "wa"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape",
+            "shape",
+            "extra-ink"
+          ],
+          [
+            [
+              "shape",
+              0.4477
+            ],
+            [
+              "shape",
+              0.537
+            ],
+            [
+              "extra-ink",
+              0.411
+            ]
+          ]
+        ],
+        [
+          "word-00008.png",
+          "ulan",
+          [
+            "wa",
+            "la",
+            "n"
+          ],
+          "uncertain",
+          [],
+          [
+            "extra-ink",
+            "shape",
+            "shape"
+          ],
+          [
+            [
+              "extra-ink",
+              0.4425
+            ],
+            [
+              "shape",
+              0.4729
+            ],
+            [
+              "shape",
+              0.4954
+            ]
+          ]
+        ],
+        [
+          "word-00012.png",
+          "bata",
+          [
+            "wa",
+            "wa"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape",
+            "extra-ink"
+          ],
+          [
+            [
+              "shape",
+              0.455
+            ],
+            [
+              "extra-ink",
+              0.4773
+            ]
+          ]
+        ]
+      ]
+    },
+    "canvas": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 17,
+      "correct": 16,
+      "uncertain": 1,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 1,
+      "n": 48,
+      "ms": [
+        245,
+        288,
+        220,
+        135,
+        229,
+        101,
+        113,
+        190,
+        166,
+        157,
+        277,
+        244,
+        108,
+        157,
+        113,
+        238,
+        162
+      ],
+      "examples": [
+        [
+          "word-00040.png",
+          "nanay",
+          [
+            "na",
+            "na",
+            "y"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape",
+            null,
+            null
+          ],
+          [
+            [
+              "shape",
+              0.7225
+            ],
+            "pass",
+            "pass"
+          ]
+        ]
+      ]
+    }
+  },
+  "inferenceMs": [
+    36,
+    26,
+    30,
+    25,
+    28,
+    30,
+    33,
+    29,
+    25,
+    33,
+    28,
+    33,
+    24,
+    31,
+    25,
+    26,
+    35,
+    26,
+    30,
+    26,
+    25,
+    24,
+    33,
+    28,
+    32,
+    22,
+    30,
+    26,
+    28,
+    36,
+    24,
+    22,
+    25,
+    24,
+    24,
+    22,
+    30,
+    24,
+    25,
+    29,
+    55,
+    31,
+    33,
+    32,
+    66,
+    69,
+    36,
+    27
+  ],
+  "firstNa": {
+    "extraBranch": false,
+    "missingBranch": false,
+    "extraComponent": false,
+    "attachedEnds": 0,
+    "referenceAttachedEnds": 0,
+    "passed": false,
+    "reason": "shape",
+    "isolatedExtra": false,
+    "isolatedMissing": false,
+    "fusion": 0.7225280901153821,
+    "snn": 0.8460969576443339,
+    "foregroundSSIM": 0.19791844517286078,
+    "dx": -2,
+    "dy": -1,
+    "referenceIndex": 1,
+    "extra_span": 0.38048078138061064,
+    "missing_span": 0.3683790507072844,
+    "extra_fraction": 0.10844079718640094,
+    "missing_fraction": 0.1121751025991792
+  },
+  "controls": [
+    {
+      "name": "missing",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "missing",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "extra",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "extra",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "order",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ta",
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "order",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ta",
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "wrong",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ma",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "wrong",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ma",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "branch",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "ba",
+        "ta"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    },
+    {
+      "name": "branch",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "ba",
+        "ta"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    },
+    {
+      "name": "stray",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "ta"
+      ],
+      "reasons": [
+        "ambiguous-segmentation"
+      ]
+    },
+    {
+      "name": "stray",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "nga",
+        "ba",
+        "ta"
+      ],
+      "reasons": [
+        "wide-component",
+        "shape"
+      ]
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "e_i",
+        "ba",
+        "n"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "e_i",
+        "ba",
+        "n"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "e_i",
+        "be_bi",
+        "n"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "e_i",
+        "be_bi",
+        "n"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "name": "word-00180.png",
+      "expected": [
+        "nga",
+        "yo_yu",
+        "n"
+      ],
+      "groups": 4,
+      "decision": "uncertain",
+      "ids": [
+        "wa",
+        "nga",
+        "yo_yu",
+        "n"
+      ],
+      "reasons": [
+        "extra-ink",
+        "shape",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "word-00304.png",
+      "expected": [
+        "la",
+        "wa"
+      ],
+      "groups": 3,
+      "decision": "uncertain",
+      "ids": [
+        "sa",
+        "la",
+        "wa"
+      ],
+      "reasons": [
+        "shape",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "word-00325.png",
+      "expected": [
+        "ta",
+        "la"
+      ],
+      "groups": 1,
+      "decision": "uncertain",
+      "ids": [
+        "r"
+      ],
+      "reasons": [
+        "missing-ink"
+      ]
+    }
+  ],
+  "verified": 516,
+  "offlineChecks": [
+    {
+      "mode": "guided",
+      "status": "correct"
+    },
+    {
+      "mode": "freehand",
+      "status": "correct"
+    }
+  ]
+}

@@ -1,0 +1,2133 @@
+{
+  "sourceFields": 113,
+  "stats": {
+    "0png": {
+      "ok": 163,
+      "wrongCount": 7,
+      "flag": 8,
+      "silentMiss": 6,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "0hybrid": {
+      "ok": 141,
+      "wrongCount": 28,
+      "flag": 31,
+      "silentMiss": 5,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "noStroke": {
+      "ok": 163,
+      "wrongCount": 7,
+      "flag": 8,
+      "silentMiss": 6,
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          2,
+          1
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ]
+      ]
+    },
+    "raw": {
+      "ok": 164,
+      "wrongCount": 6,
+      "flag": 8,
+      "silentMiss": 5,
+      "examples": [
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00085.png",
+          "dahon",
+          3,
+          2
+        ],
+        [
+          "word-00140.png",
+          "ibon",
+          3,
+          2
+        ]
+      ]
+    },
+    "canvas": {
+      "ok": 170,
+      "wrongCount": 0,
+      "flag": 9,
+      "silentMiss": 0,
+      "examples": []
+    },
+    "1png": {
+      "ok": 136,
+      "wrongCount": 30,
+      "flag": 38,
+      "silentMiss": 7,
+      "examples": [
+        [
+          "word-00008.png",
+          "ulan",
+          3,
+          4
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00120.png",
+          "sapa",
+          2,
+          1
+        ]
+      ]
+    },
+    "1hybrid": {
+      "ok": 139,
+      "wrongCount": 31,
+      "flag": 38,
+      "silentMiss": 8,
+      "examples": [
+        [
+          "word-00040.png",
+          "nanay",
+          3,
+          2
+        ],
+        [
+          "word-00060.png",
+          "watawat",
+          4,
+          3
+        ],
+        [
+          "word-00120.png",
+          "sapa",
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "diff": 0,
+  "tap": 33,
+  "rep": 33,
+  "invalid": 0,
+  "one": [
+    4,
+    44
+  ],
+  "two": [
+    4,
+    44
+  ],
+  "backend": "webgpu",
+  "result": {
+    "guided": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 17,
+      "correct": 17,
+      "uncertain": 0,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 0,
+      "n": 48,
+      "ms": [
+        7811,
+        167,
+        129,
+        106,
+        215,
+        126,
+        145,
+        169,
+        67,
+        113,
+        269,
+        171,
+        253,
+        233,
+        95,
+        322,
+        340
+      ],
+      "examples": []
+    },
+    "png": {
+      "exact": 2,
+      "edits": 29,
+      "total": 48,
+      "candidates": 2,
+      "correct": 1,
+      "uncertain": 16,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 40,
+      "n": 46,
+      "ms": [
+        90,
+        215,
+        209,
+        115,
+        386,
+        143,
+        170,
+        220,
+        74,
+        118,
+        212,
+        177,
+        150,
+        200,
+        138,
+        331,
+        418
+      ],
+      "examples": [
+        [
+          "word-00000.png",
+          "aso",
+          [
+            "ho_hu"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape"
+          ],
+          [
+            [
+              "shape",
+              0.4014
+            ]
+          ]
+        ],
+        [
+          "word-00004.png",
+          "ibon",
+          [
+            "wa",
+            "bo_bu",
+            "wa"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape",
+            "shape",
+            "extra-ink"
+          ],
+          [
+            [
+              "shape",
+              0.4477
+            ],
+            [
+              "shape",
+              0.537
+            ],
+            [
+              "extra-ink",
+              0.411
+            ]
+          ]
+        ],
+        [
+          "word-00008.png",
+          "ulan",
+          [
+            "wa",
+            "la",
+            "n"
+          ],
+          "uncertain",
+          [],
+          [
+            "extra-ink",
+            "shape",
+            "shape"
+          ],
+          [
+            [
+              "extra-ink",
+              0.4425
+            ],
+            [
+              "shape",
+              0.4729
+            ],
+            [
+              "shape",
+              0.4954
+            ]
+          ]
+        ],
+        [
+          "word-00012.png",
+          "bata",
+          [
+            "wa",
+            "wa"
+          ],
+          "uncertain",
+          [],
+          [
+            "shape",
+            "extra-ink"
+          ],
+          [
+            [
+              "shape",
+              0.455
+            ],
+            [
+              "extra-ink",
+              0.4773
+            ]
+          ]
+        ]
+      ]
+    },
+    "canvas": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 17,
+      "correct": 17,
+      "uncertain": 0,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 0,
+      "n": 48,
+      "ms": [
+        92,
+        118,
+        151,
+        72,
+        173,
+        106,
+        105,
+        147,
+        67,
+        122,
+        138,
+        297,
+        94,
+        115,
+        135,
+        336,
+        343
+      ],
+      "examples": []
+    }
+  },
+  "inferenceMs": [
+    76,
+    79,
+    79,
+    81,
+    75,
+    73,
+    71,
+    65,
+    74,
+    60,
+    44,
+    35,
+    56,
+    40,
+    60,
+    56,
+    27,
+    35,
+    61,
+    43,
+    24,
+    29,
+    34,
+    57,
+    45,
+    39,
+    35,
+    22,
+    22,
+    19,
+    17,
+    21,
+    18,
+    21,
+    18,
+    21,
+    17,
+    20,
+    16,
+    18,
+    28,
+    20,
+    21,
+    22,
+    20,
+    23,
+    22,
+    21,
+    19,
+    21,
+    25,
+    23,
+    26,
+    24,
+    21,
+    19,
+    34,
+    19,
+    20,
+    17,
+    24,
+    17,
+    22,
+    18,
+    20,
+    16,
+    24,
+    25,
+    19,
+    17,
+    21,
+    26,
+    21,
+    18,
+    21,
+    24,
+    23,
+    28,
+    30,
+    33,
+    17,
+    23,
+    18,
+    19,
+    17,
+    16,
+    28,
+    22,
+    18,
+    16,
+    17,
+    18,
+    17,
+    17,
+    15,
+    17,
+    18,
+    15,
+    17,
+    20,
+    17,
+    27,
+    17,
+    15,
+    17,
+    18,
+    18,
+    19,
+    20,
+    19,
+    17,
+    19,
+    18
+  ],
+  "firstNa": {
+    "extraBranch": false,
+    "missingBranch": false,
+    "extraComponent": false,
+    "attachedEnds": 0,
+    "referenceAttachedEnds": 3,
+    "passed": true,
+    "reason": "matched",
+    "isolatedExtra": false,
+    "isolatedMissing": false,
+    "fusion": 0.7649917039801115,
+    "snn": 0.941950301202583,
+    "foregroundSSIM": 0.17606621351527965,
+    "dx": -3,
+    "dy": 1,
+    "referenceIndex": 0,
+    "extra_span": 0.45173277498981623,
+    "missing_span": 0.4412783277025964,
+    "extra_fraction": 0.1510521764197175,
+    "missing_fraction": 0.18442521631644004
+  },
+  "controls": [
+    {
+      "name": "missing",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "missing",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "extra",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "extra",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "order",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ta",
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "order",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ta",
+        "ba"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "wrong",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "ma",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "wrong",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "ma",
+        "ta"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "branch",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "ba",
+        "ta"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    },
+    {
+      "name": "branch",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "ba",
+        "na",
+        "ta"
+      ],
+      "reasons": [
+        "overlapping-bodies",
+        "shape"
+      ]
+    },
+    {
+      "name": "stray",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "ta"
+      ],
+      "reasons": [
+        "ambiguous-segmentation"
+      ]
+    },
+    {
+      "name": "stray",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "nga",
+        "ba",
+        "ta"
+      ],
+      "reasons": [
+        "wide-component",
+        "shape"
+      ]
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "guided",
+      "grade": "needs-practice",
+      "ids": [
+        "e_i",
+        "ba",
+        "n"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "freehand",
+      "grade": "needs-practice",
+      "ids": [
+        "e_i",
+        "ba",
+        "n"
+      ],
+      "reasons": []
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "guided",
+      "grade": "uncertain",
+      "ids": [
+        "e_i",
+        "be_bi",
+        "n"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "freehand",
+      "grade": "uncertain",
+      "ids": [
+        "e_i",
+        "be_bi",
+        "n"
+      ],
+      "reasons": [
+        "shape"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "name": "word-00180.png",
+      "expected": [
+        "nga",
+        "yo_yu",
+        "n"
+      ],
+      "groups": 3,
+      "decision": "correct",
+      "ids": [
+        "nga",
+        "yo_yu",
+        "n"
+      ],
+      "reasons": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "word-00304.png",
+      "expected": [
+        "la",
+        "wa"
+      ],
+      "groups": 2,
+      "decision": "correct",
+      "ids": [
+        "la",
+        "wa"
+      ],
+      "reasons": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "word-00325.png",
+      "expected": [
+        "ta",
+        "la"
+      ],
+      "groups": 2,
+      "decision": "uncertain",
+      "ids": [
+        "ta",
+        "la"
+      ],
+      "reasons": [
+        "overlapping-bodies",
+        null,
+        null
+      ]
+    }
+  ],
+  "naAudit": {
+    "match": [
+      4,
+      3
+    ],
+    "angle": -3.3741490053847842,
+    "sx": 141.3092075712687,
+    "sy": 141.21781308254342,
+    "fitMax": 0.0012052211739110304,
+    "originalBox": [
+      0.32009262812409717,
+      0.21439276788613648,
+      0.7627800075232908,
+      0.6839078658255171
+    ],
+    "placedBox": [
+      8.71479,
+      11.7425,
+      70.37198000000001,
+      76.3609
+    ],
+    "groupBox": {
+      "left": 7,
+      "right": 71,
+      "top": 10,
+      "bottom": 77
+    },
+    "centers": [
+      [
+        {
+          "x": 0.5441690956013879,
+          "y": 0.3953963207657803
+        },
+        {
+          "x": 0.5448835231249598,
+          "y": 0.49249953922898965
+        }
+      ],
+      [
+        {
+          "x": 38.76970397849462,
+          "y": 37.10405268817205
+        },
+        {
+          "x": 39.61001676470588,
+          "y": 50.902661764705876
+        }
+      ]
+    ],
+    "trials": {
+      "original": {
+        "points": 162,
+        "aspect": 0.9428607968989088,
+        "extent": 0.4695150979393806,
+        "referenceIndex": 0,
+        "normalizedPen": 7.847900219554352,
+        "ink": 3162.784313725489,
+        "snn": 0.9665005925300024,
+        "foregroundSSIM": 0.17209008525647,
+        "fusion": 0.7762728175791187,
+        "passed": true,
+        "extra_fraction": 0.11752577319587629,
+        "missing_fraction": 0.1391841779975278,
+        "extra_span": 0.3668382647707297,
+        "missing_span": 0.3683790507072844,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "reframe": {
+        "points": 162,
+        "aspect": 0.9428607968989087,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 3,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3164.4235294117657,
+        "snn": 0.8195412889999382,
+        "foregroundSSIM": 0.2654181160698432,
+        "fusion": 0.7261251735174299,
+        "passed": false,
+        "extra_fraction": 0.04822182037371911,
+        "missing_fraction": 0.0505,
+        "extra_span": 0.12655285457072868,
+        "missing_span": 0.13975424859373686,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "scaleOnly": {
+        "points": 162,
+        "aspect": 0.943471005190559,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 3,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3164.725490196079,
+        "snn": 0.8275634889283834,
+        "foregroundSSIM": 0.26409789493653624,
+        "fusion": 0.7298062181983258,
+        "passed": false,
+        "extra_fraction": 0.048323769254001815,
+        "missing_fraction": 0.05075,
+        "extra_span": 0.12655285457072868,
+        "missing_span": 0.13975424859373686,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "rotationOnly": {
+        "points": 162,
+        "aspect": 0.953542710608888,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 1,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3246.5372549019585,
+        "snn": 0.7646726870248419,
+        "foregroundSSIM": 0.20116153716846835,
+        "fusion": 0.682626727804538,
+        "passed": false,
+        "extra_fraction": 0.10554245283018868,
+        "missing_fraction": 0.1094391244870041,
+        "extra_span": 0.38048078138061064,
+        "missing_span": 0.3683790507072844,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "rotationAndScale": {
+        "points": 162,
+        "aspect": 0.954159832108021,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 1,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3247.5019607843124,
+        "snn": 0.7774709071914352,
+        "foregroundSSIM": 0.200843508957389,
+        "fusion": 0.6889463308350648,
+        "passed": false,
+        "extra_fraction": 0.10672169811320754,
+        "missing_fraction": 0.11025991792065663,
+        "extra_span": 0.38048078138061064,
+        "missing_span": 0.3683790507072844,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "allPoints": {
+        "points": 179,
+        "aspect": 0.9526171126629999,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 1,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3245.050980392156,
+        "snn": 0.802264148784977,
+        "foregroundSSIM": 0.2020168170603046,
+        "fusion": 0.7016362786575647,
+        "passed": false,
+        "extra_fraction": 0.1050767414403778,
+        "missing_fraction": 0.10834473324213406,
+        "extra_span": 0.38048078138061064,
+        "missing_span": 0.36233832601589355,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "wordFiltered": {
+        "points": 161,
+        "aspect": 0.9541738885518676,
+        "extent": 0.7462686567164178,
+        "referenceIndex": 1,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3247.0313725490178,
+        "snn": 0.7730751509040499,
+        "foregroundSSIM": 0.20080931143518618,
+        "fusion": 0.6867399033108215,
+        "passed": false,
+        "extra_fraction": 0.10645827189619582,
+        "missing_fraction": 0.11053351573187414,
+        "extra_span": 0.38048078138061064,
+        "missing_span": 0.3683790507072844,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "previous": {
+        "points": 161,
+        "aspect": 0.9541738885518678,
+        "extent": 0.7091571553994731,
+        "referenceIndex": 1,
+        "normalizedPen": 7.847900219554352,
+        "ink": 3256.9372549019586,
+        "snn": 0.8460969576443339,
+        "foregroundSSIM": 0.19791844517286078,
+        "fusion": 0.7225280901153821,
+        "passed": false,
+        "extra_fraction": 0.10844079718640094,
+        "missing_fraction": 0.1121751025991792,
+        "extra_span": 0.38048078138061064,
+        "missing_span": 0.3683790507072844,
+        "extraBranch": false,
+        "missingBranch": false
+      },
+      "production": {
+        "points": 161,
+        "aspect": 0.9541738885518677,
+        "extent": 0.43838805970149247,
+        "referenceIndex": 0,
+        "normalizedPen": 7.847900219554353,
+        "ink": 3233.1921568627445,
+        "snn": 0.941950301202583,
+        "foregroundSSIM": 0.17606621351527965,
+        "fusion": 0.7649917039801115,
+        "passed": true,
+        "extra_fraction": 0.1510521764197175,
+        "missing_fraction": 0.18442521631644004,
+        "extra_span": 0.45173277498981623,
+        "missing_span": 0.4412783277025964,
+        "extraBranch": false,
+        "missingBranch": false
+      }
+    }
+  },
+  "variations": [
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00340.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 128
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00340.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 121
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00349.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 95
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00349.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 166
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00357.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 190
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00357.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 130
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00377.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 184
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00377.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 131
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00396.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 95
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00396.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 100
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00404.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 137
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00404.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 117
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00405.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 125
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00405.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 149
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00408.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 166
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00408.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 170
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00437.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 155
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00437.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 134
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00456.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 166
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00456.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 103
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00460.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 105
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00460.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 175
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00476.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 192
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00476.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 197
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00497.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 286
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00497.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 300
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00508.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "shape"
+      ],
+      "ms": 107
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00508.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "shape"
+      ],
+      "ms": 215
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00521.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 216
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00521.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 206
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00528.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 223
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00528.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 223
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00544.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 230
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00544.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 288
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00556.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 203
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00556.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 176
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00581.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "shape"
+      ],
+      "ms": 280
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00581.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 167
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00585.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 143
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00585.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 129
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00592.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 75
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00592.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 74
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00596.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 89
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00596.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 96
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00609.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 78
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00609.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 74
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00612.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 77
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00612.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 121
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00613.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 157
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00613.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 114
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00633.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 124
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00633.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 120
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00644.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 116
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00644.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 92
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00645.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 96
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00645.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 90
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00653.png",
+      "units": 3,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 148
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00653.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 127
+    },
+    {
+      "cohort": "fresh",
+      "mode": "guided",
+      "image": "word-00661.png",
+      "units": 2,
+      "ordered": null,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 74
+    },
+    {
+      "cohort": "fresh",
+      "mode": "freehand",
+      "image": "word-00661.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 75
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00000.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 76
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00000.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 79
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00004.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 130
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00004.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 138
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00008.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "overlapping-bodies",
+        "extra-ink"
+      ],
+      "ms": 241
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00008.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "extra-ink"
+      ],
+      "ms": 265
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00012.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 173
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00012.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 171
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00016.png",
+      "units": 5,
+      "ordered": false,
+      "edits": 1,
+      "candidate": false,
+      "status": "uncertain",
+      "reasons": [
+        "overlapping-bodies",
+        "missing-ink"
+      ],
+      "ms": 282
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00016.png",
+      "units": 5,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 220
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00020.png",
+      "units": 3,
+      "ordered": false,
+      "edits": 1,
+      "candidate": false,
+      "status": "uncertain",
+      "reasons": [
+        "shape"
+      ],
+      "ms": 95
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00020.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 269
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00024.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 271
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00024.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 148
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00028.png",
+      "units": 4,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 155
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00028.png",
+      "units": 4,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 140
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00032.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 71
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00032.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 110
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00036.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 166
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00036.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 190
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00040.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "overlapping-bodies"
+      ],
+      "ms": 271
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00040.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 259
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00044.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 183
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00044.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 129
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00048.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 83
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00048.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 74
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00052.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 76
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00052.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 73
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00056.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "overlapping-bodies"
+      ],
+      "ms": 90
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00056.png",
+      "units": 2,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 103
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00060.png",
+      "units": 4,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "uncertain",
+      "reasons": [
+        "wide-component"
+      ],
+      "ms": 146
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00060.png",
+      "units": 4,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 158
+    },
+    {
+      "cohort": "narrow",
+      "mode": "freehand",
+      "image": "word-00064.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 118
+    },
+    {
+      "cohort": "wide",
+      "mode": "freehand",
+      "image": "word-00064.png",
+      "units": 3,
+      "ordered": true,
+      "edits": 0,
+      "candidate": true,
+      "status": "correct",
+      "reasons": [],
+      "ms": 103
+    }
+  ],
+  "verified": 516,
+  "offlineChecks": [
+    {
+      "mode": "guided",
+      "status": "correct"
+    },
+    {
+      "mode": "freehand",
+      "status": "correct"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "attempted": true,
+  "verified": true,
+  "format": "LiteRT/TFLite",
+  "samples": 102,
+  "class_agreement": 1.0,
+  "max_logit_error": 2.276897430419922e-05,
+  "max_embedding_l2_error": 4.599052317644237e-06,
+  "decision_agreement": 1.0,
+  "tensor_indices": {
+    "class_logits": 89,
+    "embedding": 95
+  }
+}

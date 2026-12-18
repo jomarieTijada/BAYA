@@ -1,0 +1,108 @@
+import React, { useCallback, useRef, useState } from 'react';
+import { ScrollView, View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { WritingCanvas, type WritingCanvasSize } from '../../components/learner/writing/WritingCanvas';
+import { WritingToolbar } from '../../components/learner/writing/WritingToolbar';
+import { curriculumService } from '../../database/services/curriculumService';
+import { localLearnerService } from '../../database/services/localLearnerService';
+import { useLocalization } from '../../localization/LocalizationProvider';
+import type { StrokeData } from '../../content/writingEngine';
+import { secureId } from '../../modules/secureId';
+import { lessonWords } from '../../modules/wordRecognition/language';
+import { recognizeWord, type WordInput } from '../../modules/wordRecognition/service';
+import { canPractice, latestPractice, savePractice } from '../../modules/wordRecognition/practice';
+import { LearnerPageHeader } from '../../components/learner/LearnerPageHeader';
+import { AppButton } from '../../components/ui/AppButton';
+import { BayaMascot } from '../../components/branding/BayaMascot';
+
+function Button({title,onPress,disabled,primary}:{title:string;onPress:()=>void;disabled?:boolean;primary?:boolean}) {
+  return <AppButton compact fullWidth={false} label={title} accessibilityLabel={title} tone={primary ? 'primary' : 'outlinePrimary'}
+    onPress={onPress} disabled={disabled} />;
+}
+
+export default function WordPractice() {
+  const router = useRouter();
+  const {language} = useLocalization();
+  const copy = (en:string,tl:string) => language === 'tl' ? tl : en;
+  const [owner,setOwner] = useState('');
+  const [index,setIndex] = useState(3);
+  const [mode,setMode] = useState<WordInput['mode']>('guided');
+  const [ink,setInk] = useState<StrokeData[]>([]);
+  const sizes = useRef<WritingCanvasSize[]>([]);
+  const [busy,setBusy] = useState(false);
+  const [feedback,setFeedback] = useState('');
+  const [reading,setReading] = useState('');
+  const [saved,setSaved] = useState(false);
+  const active = useRef<AbortController | null>(null);
+  const word = lessonWords[index];
+  const count = mode === 'guided' ? word.tokens.length : 1;
+  const {width:screenWidth,height:screenHeight} = useWindowDimensions();
+  useFocusEffect(useCallback(() => {
+    const session = new AbortController();
+    active.current = session; setOwner(''); setInk([]); setBusy(false); setFeedback(''); setReading(''); setSaved(false);
+    (async () => {
+      const modules = await curriculumService.getCurriculumModules();
+      const learner = await localLearnerService.getActiveLearner();
+      if (!canPractice(modules) || !learner) { if (!session.signal.aborted) router.replace('/learner/lessons'); return; }
+      const last = await latestPractice(learner.profile_id);
+      if (session.signal.aborted) return;
+      if (last) {
+        const position = lessonWords.findIndex(w => w.word === last.word);
+        if (position >= 0) setIndex(position);
+        setMode(last.mode); setFeedback(last.assessment.status); setReading(last.result.unicode); setSaved(true);
+      }
+      setOwner(learner.profile_id);
+    })().catch(() => { if (!session.signal.aborted) setFeedback('technical-error'); });
+    return () => session.abort();
+  },[router]));
+
+  function reset() { setInk([]); setFeedback(''); setReading(''); setSaved(false); }
+  function change(i:number,value:StrokeData) {
+    setInk(previous => { const next = [...previous]; next[i] = value; return next; });
+    setFeedback(''); setReading(''); setSaved(false);
+  }
+  const checking = useRef(false);
+  async function submit() {
+    if (!owner || checking.current || !active.current) return;
+    const signal = active.current.signal;
+    checking.current = true; setBusy(true);
+    try {
+      const fields = Array.from({length:count},(_,i) => ({strokes:ink[i] ?? [],geometry:sizes.current[i]}));
+      const result = await recognizeWord(mode === 'guided' ? {mode,fields} : {mode,field:fields[0]},signal);
+      if (signal.aborted) return;
+      const assessment = await savePractice(owner,secureId(),word,mode,result);
+      if (signal.aborted) return;
+      setReading([result.unicode,...result.candidates].filter(Boolean).join(' · '));
+      setFeedback(assessment.status); setSaved(true);
+    } catch { if (!signal.aborted) setFeedback('technical-error'); }
+    finally { checking.current = false; if (!signal.aborted) setBusy(false); }
+  }
+  const messages: Record<string,string> = {
+    correct:copy('Great job! You wrote the word.','Magaling! Naisulat mo ang salita.'),
+    'needs-practice':copy('Try again. BAYA read your writing as','Subukan muli. Ito ang nabasa ng BAYA'),
+    uncertain:copy('Let’s try again. You can use the character boxes.','Subukan muli. Maaari mong gamitin ang mga kahon.'),
+    'technical-error':copy('BAYA could not check or save this attempt. Please retry.','Hindi nasuri o naitala ng BAYA ang sagot. Subukan muli.'),
+  };
+  return <ScrollView contentContainerStyle={styles.page}>
+    <LearnerPageHeader title={copy('Word writing','Pagsulat ng salita')} onBack={() => router.replace('/learner/lessons')} />
+    {!!owner && <>
+      <View style={styles.prompt}><BayaMascot size={70} decorative /><Text accessibilityRole="header" style={styles.title}>{copy('Write','Isulat ang')} {word.word.toUpperCase()} {copy('in Baybayin','sa Baybayin')}</Text></View>
+      <Button disabled={busy} title={mode === 'guided' ? copy('Try freehand (experimental)','Subukan ang malayang pagsulat (eksperimento)') : copy('Use character boxes','Gamitin ang mga kahon')}
+        onPress={() => {reset(); setMode(mode === 'guided' ? 'freehand' : 'guided');}} />
+      <View style={styles.fields}>{Array.from({length:count},(_,i) => <View key={mode+i} style={{width:mode === 'guided' ? Math.min(215,screenWidth-48) : '100%'}}>
+        {mode === 'guided' && <Text>{copy('Character','Simbolo')} {i+1}</Text>}
+        <View style={{height:mode === 'guided' ? 160 : Math.max(150,Math.min(240,screenHeight*0.4))}}>
+          <WritingCanvas compact dense fillHeight uniformPen={mode === 'freehand'} disabled={busy} strokes={ink[i] ?? []} onSizeChange={size => {sizes.current[i]=size;}} onChange={value => change(i,value)} />
+        </View>
+        <WritingToolbar dense canEdit={!busy && !!ink[i]?.length} onClear={() => change(i,[])} onUndo={() => change(i,ink[i].slice(0,-1))} />
+      </View>)}</View>
+      <Button primary disabled={busy || saved || !ink.some(s => s?.length)} title={copy('Check my word','Suriin ang salita')} onPress={submit} />
+    </>}
+    {!!feedback && <Text accessibilityLiveRegion="polite">{messages[feedback]} {reading}</Text>}
+    {saved && <View style={styles.fields}><Button title={copy('Try again','Subukan muli')} onPress={reset} />
+      <Button title={copy('Next word','Susunod na salita')} onPress={() => {reset();setIndex((index+1)%lessonWords.length);}} /></View>}
+  </ScrollView>;
+}
+const styles = StyleSheet.create({page:{padding:20,gap:12,backgroundColor:'#FFFCF6',flexGrow:1},
+  prompt:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:12},
+  title:{fontSize:24,fontWeight:'700',color:'#442F23'},fields:{flexDirection:'row',flexWrap:'wrap',gap:8}});

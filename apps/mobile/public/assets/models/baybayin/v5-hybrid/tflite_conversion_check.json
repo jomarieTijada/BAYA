@@ -1,0 +1,22 @@
+{
+  "attempted": true,
+  "verified": true,
+  "format": "LiteRT/TFLite",
+  "samples": 120,
+  "class_agreement": 1.0,
+  "decision_agreement": 1.0,
+  "max_logit_error": 2.5510787963867188e-05,
+  "max_embedding_l2_error": 3.7206693832558813e-06,
+  "tensor_indices": {
+    "class_logits": 89,
+    "embedding": 95
+  },
+  "tensor_names": {
+    "class_logits": "serving_default_output_0_output",
+    "embedding": "serving_default_output_1_output"
+  },
+  "output_positions": {
+    "class_logits": 0,
+    "embedding": 1
+  }
+}

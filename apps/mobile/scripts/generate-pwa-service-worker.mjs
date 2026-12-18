@@ -7,7 +7,8 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputRoot = path.resolve(appRoot, process.env.BAYA_WEB_OUTPUT_DIR ?? 'dist');
 const activeModel = JSON.parse(await readFile(path.join(appRoot, 'ml/bayaActiveModel.json'), 'utf8'));
 const modelPath = activeModel.modelUrl;
-const metadataPaths = [activeModel.labelsUrl, activeModel.contractUrl];
+const modelDirectoryUrl = path.posix.dirname(modelPath) + '/';
+const metadataPaths = Object.keys(activeModel.sha256).map(file => modelDirectoryUrl + file);
 const runtimePaths = activeModel.runtimeFiles.map(name => activeModel.runtimeBaseUrl + name);
 
 function localPath(url) {
@@ -42,29 +43,43 @@ function category(url) {
 }
 
 async function buildServiceWorker() {
-  // Expo copies public research candidates too. Ship only the selected model
-  // and its metadata; preserve all source/research artifacts outside dist.
   const modelDirectory = path.join(outputRoot, 'models/baya');
-  const resolvedOutput = await realpath(outputRoot);
-  const resolvedModels = await realpath(modelDirectory);
-  if (!resolvedModels.startsWith(resolvedOutput + path.sep) || resolvedOutput === await realpath(path.join(appRoot, 'public'))) {
-    throw new Error('Refusing to prune model files outside the export directory.');
+  if (await stat(modelDirectory).then(() => true, error => { if(error.code === "ENOENT") return false; throw error; })) {
+    const resolvedOutput = await realpath(outputRoot);
+    const resolvedModels = await realpath(modelDirectory);
+    if (!resolvedModels.startsWith(resolvedOutput + path.sep) || resolvedOutput === await realpath(path.join(appRoot, 'public'))) {
+      throw new Error('Refusing to prune model files outside the export directory.');
+    }
+    const selectedFiles = new Set([modelPath, ...metadataPaths]);
+    for (const url of await exportedFiles('models/baya')) {
+      if (selectedFiles.has(url)) continue;
+      if (process.argv.includes('--check')) throw new Error(`Unselected model artifact in export: ${url}`);
+      const target = await realpath(path.join(outputRoot, url));
+      if (!target.startsWith(resolvedModels + path.sep)) throw new Error('Model artifact escaped the export directory.');
+      await unlink(target);
+    }
   }
-  const selectedFiles = new Set([modelPath, ...metadataPaths]);
-  for (const url of await exportedFiles('models/baya')) {
-    if (selectedFiles.has(url)) continue;
-    if (process.argv.includes('--check')) throw new Error(`Unselected model artifact in export: ${url}`);
-    const target = await realpath(path.join(outputRoot, url));
-    if (!target.startsWith(resolvedModels + path.sep)) throw new Error('Model artifact escaped the export directory.');
-    await unlink(target);
+  const indexPath = path.join(outputRoot, 'index.html');
+  const html = await readFile(indexPath, 'utf8');
+  // Stamp the export once, before hashing the shell. Local and Netlify builds
+  // use the same Philippine time even when the build machine runs in UTC.
+  if (!html.includes('name="baya-build"')) {
+    if (process.argv.includes('--check')) throw new Error('Web export has no build timestamp.');
+    const buildNumber = new Date().toLocaleString('sv-SE', {
+      timeZone: 'Asia/Manila', dateStyle: 'short', timeStyle: 'medium',
+    }).replace(/[-:]/g, '').replace(' ', '.');
+    await writeFile(indexPath, html.replace('</head>', `<meta name="baya-build" content="${buildNumber}"/></head>`));
   }
-  const html = await readFile(path.join(outputRoot, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => localPath(match[1]));
   const styles = [...html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*\bhref=["']([^"']+)["']/gi)]
     .map(match => localPath(match[1]));
   if (scripts.length === 0) throw new Error('Web export has no entry script to cache.');
 
-  const assets = await exportedFiles('assets');
+  // Historical bundles remain available for rollback. Only the selected
+  // manifest may enter this build's offline package.
+  const selected = new Set(metadataPaths);
+  const assets = (await exportedFiles('assets')).filter(url =>
+    !url.startsWith('/assets/models/baybayin/') || selected.has(url));
   const bundles = await exportedFiles('_expo/static/js/web');
   // Metro emits the exact runtime asset URL into its web modules. Verify those
   // references too: scanning only existing files would hide an omitted export.
@@ -94,6 +109,7 @@ async function buildServiceWorker() {
   const template = await readFile(path.join(appRoot, 'scripts/offline-worker.js'), 'utf8');
   digest.update(await readFile(fileURLToPath(import.meta.url)));
   digest.update(template);
+  digest.update(activeModel.cacheKey);
   for (const url of precache) {
     const file = path.join(outputRoot, (() => {
       if (url === '/') {
@@ -106,6 +122,8 @@ async function buildServiceWorker() {
     const bytes = await readFile(file);
     if (!bytes.length) throw new Error('Empty required asset: ' + url);
     const revision = createHash('sha256').update(bytes).digest('hex');
+    const expected = activeModel.sha256[url.slice(modelDirectoryUrl.length)];
+    if (url.startsWith(modelDirectoryUrl) && revision !== expected) throw Error('Invalid model asset: ' + url);
     digest.update(bytes);
     inventory.push({ id: url.replace(/\.[a-f0-9]{32}(?=\.)/g, ''), url, category: category(url), required: true, sizeBytes: bytes.length, revision, validation: url === '/' ? 'shell-entry-references' : 'sha256-size' });
     // Hosting may add comments/snippets to HTML at response time. Validate the
@@ -113,7 +131,7 @@ async function buildServiceWorker() {
     if (url !== '/') integrity[url] = 'sha256-' + createHash('sha256').update(bytes).digest('base64');
   }
   const cacheName = `baya-pwa-${digest.digest('hex').slice(0, 16)}`;
-  const manifest = { version: cacheName, totalBytes: inventory.reduce((n, a) => n + a.sizeBytes, 0), assets: inventory.map(a => ({ ...a, cache: cacheName })) };
+  const manifest = { version: cacheName, model: activeModel.cacheKey, totalBytes: inventory.reduce((n, a) => n + a.sizeBytes, 0), assets: inventory.map(a => ({ ...a, cache: cacheName })) };
   const source = `/* Generated: do not edit. */
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const MANIFEST = ${JSON.stringify(manifest)};

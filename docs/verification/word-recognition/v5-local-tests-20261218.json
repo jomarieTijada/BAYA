@@ -1,0 +1,419 @@
+{
+  "browser": {
+    "profile": "ocr_snn_ssim_local",
+    "backend": "webgpu",
+    "known": 63,
+    "knownAccepted": 63,
+    "modelMsMedian": 143.2950000166893,
+    "compared": 35,
+    "logitError": 3.4332275390625e-05,
+    "embeddingError": 8.578055646204682e-06,
+    "metricError": 4.030242188646227e-06,
+    "errors": []
+  },
+  "extraReferences": 189,
+  "extraAccepted": 189,
+  "controls": [
+    {
+      "label": "no_class",
+      "passed": false
+    },
+    {
+      "label": "no_class",
+      "passed": false
+    },
+    {
+      "label": "no_class",
+      "passed": false
+    }
+  ],
+  "gap": [
+    "ba",
+    null,
+    "ta"
+  ],
+  "sketches": [
+    {
+      "name": "attached",
+      "target": "ba",
+      "label": "ba",
+      "probability": 0.900650680065155,
+      "accepted": false
+    },
+    {
+      "name": "historical-a",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9999725818634033,
+      "accepted": true
+    },
+    {
+      "name": "historical-b",
+      "target": "b",
+      "label": "b",
+      "probability": 0.9996390342712402,
+      "accepted": true
+    },
+    {
+      "name": "historical-ba",
+      "target": "ba",
+      "label": "ba",
+      "probability": 0.9998031258583069,
+      "accepted": true
+    },
+    {
+      "name": "historical-be_bi",
+      "target": "be_bi",
+      "label": "be_bi",
+      "probability": 0.9997931718826294,
+      "accepted": true
+    },
+    {
+      "name": "historical-e_i",
+      "target": "e_i",
+      "label": "e_i",
+      "probability": 0.9996062517166138,
+      "accepted": true
+    },
+    {
+      "name": "historical-o_u",
+      "target": "o_u",
+      "label": "o_u",
+      "probability": 0.9999691247940063,
+      "accepted": true
+    },
+    {
+      "name": "missing-kudlit",
+      "target": "be_bi",
+      "label": "ba",
+      "probability": 0.9999614953994751,
+      "accepted": false
+    },
+    {
+      "name": "missing-region",
+      "target": "ba",
+      "label": "we_wi",
+      "probability": 0.9792401790618896,
+      "accepted": false
+    },
+    {
+      "name": "mobile-a-clean",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9947305917739868,
+      "accepted": false
+    },
+    {
+      "name": "mobile-a-extra",
+      "target": "a",
+      "label": "no_class",
+      "probability": 0.9999537467956543,
+      "accepted": false
+    },
+    {
+      "name": "mobile-variation-1",
+      "target": "a",
+      "label": "no_class",
+      "probability": 0.9889169931411743,
+      "accepted": false
+    },
+    {
+      "name": "mobile-variation-2",
+      "target": "a",
+      "label": "no_class",
+      "probability": 0.9990243911743164,
+      "accepted": false
+    },
+    {
+      "name": "mobile-variation-3",
+      "target": "a",
+      "label": "no_class",
+      "probability": 0.9984885454177856,
+      "accepted": false
+    },
+    {
+      "name": "mobile-variation-4",
+      "target": "o_u",
+      "label": "no_class",
+      "probability": 0.9663748145103455,
+      "accepted": false
+    },
+    {
+      "name": "mobile-variation-5",
+      "target": "ka",
+      "label": "ke_ki",
+      "probability": 0.41679316759109497,
+      "accepted": false
+    },
+    {
+      "name": "phone-1",
+      "target": "ba",
+      "label": "no_class",
+      "probability": 0.9999923706054688,
+      "accepted": false
+    },
+    {
+      "name": "phone-2",
+      "target": "ba",
+      "label": "no_class",
+      "probability": 0.999981701374054,
+      "accepted": false
+    },
+    {
+      "name": "phone-3",
+      "target": "ba",
+      "label": "no_class",
+      "probability": 0.999478816986084,
+      "accepted": false
+    },
+    {
+      "name": "phone-4",
+      "target": "o_u",
+      "label": "no_class",
+      "probability": 0.9996643662452698,
+      "accepted": false
+    },
+    {
+      "name": "phone-5",
+      "target": "o_u",
+      "label": "no_class",
+      "probability": 0.9985688328742981,
+      "accepted": false
+    },
+    {
+      "name": "phone-6",
+      "target": "o_u",
+      "label": "no_class",
+      "probability": 0.9997639656066895,
+      "accepted": false
+    },
+    {
+      "name": "phone-7",
+      "target": "e_i",
+      "label": "no_class",
+      "probability": 0.9995078444480896,
+      "accepted": false
+    },
+    {
+      "name": "scaled",
+      "target": "ba",
+      "label": "ba",
+      "probability": 0.999927818775177,
+      "accepted": true
+    },
+    {
+      "name": "scribble",
+      "target": "ba",
+      "label": "no_class",
+      "probability": 0.9999939799308777,
+      "accepted": false
+    },
+    {
+      "name": "valid-kudlit",
+      "target": "be_bi",
+      "label": "be_bi",
+      "probability": 0.999994158744812,
+      "accepted": true
+    },
+    {
+      "name": "valid-virama",
+      "target": "b",
+      "label": "b",
+      "probability": 0.9998477101325989,
+      "accepted": true
+    },
+    {
+      "name": "valid-vowel",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9999973177909851,
+      "accepted": true
+    },
+    {
+      "name": "variation-heavier",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9999075531959534,
+      "accepted": true
+    },
+    {
+      "name": "variation-lighter",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9999914169311523,
+      "accepted": true
+    },
+    {
+      "name": "variation-offset",
+      "target": "a",
+      "label": "a",
+      "probability": 0.9999725818634033,
+      "accepted": true
+    },
+    {
+      "name": "variation-proportion",
+      "target": "a",
+      "label": "a",
+      "probability": 0.99995356798172,
+      "accepted": true
+    },
+    {
+      "name": "wrong-character",
+      "target": "a",
+      "label": "ka",
+      "probability": 0.9999755024909973,
+      "accepted": false
+    },
+    {
+      "name": "wrong-kudlit",
+      "target": "be_bi",
+      "label": "bo_bu",
+      "probability": 0.9999765157699585,
+      "accepted": false
+    },
+    {
+      "name": "wrong-virama",
+      "target": "b",
+      "label": "bo_bu",
+      "probability": 0.9999765157699585,
+      "accepted": false
+    }
+  ],
+  "words": {
+    "guided": {
+      "exact": 16,
+      "edits": 1,
+      "total": 48,
+      "candidates": 13,
+      "correct": 13,
+      "uncertain": 4,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 4,
+      "n": 48
+    },
+    "png": {
+      "exact": 2,
+      "edits": 34,
+      "total": 48,
+      "candidates": 0,
+      "correct": 0,
+      "uncertain": 17,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 43,
+      "n": 46
+    },
+    "canvas": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 15,
+      "correct": 15,
+      "uncertain": 2,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 2,
+      "n": 48
+    }
+  },
+  "wordControls": [
+    {
+      "name": "missing",
+      "mode": "guided",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "missing",
+      "mode": "freehand",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "extra",
+      "mode": "guided",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "extra",
+      "mode": "freehand",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "order",
+      "mode": "guided",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "order",
+      "mode": "freehand",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "wrong",
+      "mode": "guided",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "wrong",
+      "mode": "freehand",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "branch",
+      "mode": "guided",
+      "grade": "uncertain"
+    },
+    {
+      "name": "branch",
+      "mode": "freehand",
+      "grade": "uncertain"
+    },
+    {
+      "name": "stray",
+      "mode": "guided",
+      "grade": "uncertain"
+    },
+    {
+      "name": "stray",
+      "mode": "freehand",
+      "grade": "uncertain"
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "guided",
+      "grade": "uncertain"
+    },
+    {
+      "name": "no-kudlit",
+      "mode": "freehand",
+      "grade": "needs-practice"
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "guided",
+      "grade": "uncertain"
+    },
+    {
+      "name": "upper-kudlit",
+      "mode": "freehand",
+      "grade": "uncertain"
+    }
+  ],
+  "offlineChecks": [
+    {
+      "mode": "guided",
+      "status": "correct"
+    },
+    {
+      "mode": "freehand",
+      "status": "correct"
+    }
+  ],
+  "verifiedAssets": 519,
+  "mobileTests": {
+    "passed": 1226,
+    "suites": 102,
+    "typecheck": "pass",
+    "lint": "pass"
+  }
+}

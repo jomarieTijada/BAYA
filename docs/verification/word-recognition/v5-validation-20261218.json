@@ -1,0 +1,1134 @@
+{
+  "counts": {
+    "historical/original": {
+      "n": 12,
+      "V4": 12,
+      "A": 12,
+      "B": 12,
+      "D": 12
+    },
+    "historical/third bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 2,
+      "B": 2,
+      "D": 0
+    },
+    "historical/edits": {
+      "n": 16,
+      "V4": 0,
+      "A": 6,
+      "B": 8,
+      "D": 1
+    },
+    "historical/right bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 1,
+      "B": 2,
+      "D": 0
+    },
+    "historical/missing bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 2,
+      "B": 2,
+      "D": 1
+    },
+    "historical/detached cross": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0
+    },
+    "historical/missing virama": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0
+    },
+    "historical/diagonal branch": {
+      "n": 2,
+      "V4": 0,
+      "A": 1,
+      "B": 1,
+      "D": 0
+    },
+    "historical/misplaced kudlit": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0
+    },
+    "historical/duplicated kudlit": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 1,
+      "D": 0
+    },
+    "check/original": {
+      "n": 63,
+      "V4": 61,
+      "A": 62,
+      "B": 62,
+      "D": 60
+    },
+    "check/crossing": {
+      "n": 63,
+      "V4": 26,
+      "A": 23,
+      "B": 28,
+      "D": 17
+    },
+    "check/detached": {
+      "n": 63,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0
+    },
+    "check/variation": {
+      "n": 63,
+      "V4": 63,
+      "A": 63,
+      "B": 63,
+      "D": 62
+    },
+    "explore/original": {
+      "n": 63,
+      "V4": 62,
+      "A": 60,
+      "B": 60,
+      "D": 60
+    },
+    "explore/crossing": {
+      "n": 63,
+      "V4": 24,
+      "A": 25,
+      "B": 26,
+      "D": 19
+    },
+    "explore/detached": {
+      "n": 63,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0
+    },
+    "explore/variation": {
+      "n": 63,
+      "V4": 63,
+      "A": 62,
+      "B": 61,
+      "D": 62
+    }
+  },
+  "v5MinMedianMax": {
+    "historical/original": {
+      "count": 12,
+      "noClass": 0,
+      "ocr": [
+        0.88996,
+        0.99948,
+        0.99999
+      ],
+      "matchedTarget": 12,
+      "snn": [
+        0.91116,
+        0.94786,
+        0.97275
+      ],
+      "foregroundSSIM": [
+        0.20853,
+        0.29761,
+        0.38539
+      ],
+      "fusion": [
+        0.75771,
+        0.79619,
+        0.83154
+      ],
+      "extra_fraction": [
+        0,
+        0.03688,
+        0.07115
+      ],
+      "missing_fraction": [
+        0.005,
+        0.04238,
+        0.14928
+      ],
+      "extra_span": [
+        0,
+        0.13247,
+        0.25533
+      ],
+      "missing_span": [
+        0.0559,
+        0.11193,
+        0.37302
+      ]
+    },
+    "historical/third bar": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.99927,
+        0.99953,
+        0.99978
+      ],
+      "matchedTarget": 2,
+      "snn": [
+        0.92117,
+        0.92569,
+        0.93021
+      ],
+      "foregroundSSIM": [
+        0.21741,
+        0.23264,
+        0.24786
+      ],
+      "fusion": [
+        0.76494,
+        0.771,
+        0.77707
+      ],
+      "extra_fraction": [
+        0.06729,
+        0.07741,
+        0.08754
+      ],
+      "missing_fraction": [
+        0.01971,
+        0.0517,
+        0.08369
+      ],
+      "extra_span": [
+        0.11057,
+        0.13914,
+        0.16771
+      ],
+      "missing_span": [
+        0.06435,
+        0.18034,
+        0.29633
+      ]
+    },
+    "historical/edits": {
+      "count": 16,
+      "noClass": 2,
+      "ocr": [
+        0.66434,
+        0.99622,
+        0.99984
+      ],
+      "matchedTarget": 10,
+      "snn": [
+        0.71867,
+        0.90585,
+        0.94189
+      ],
+      "foregroundSSIM": [
+        0.1623,
+        0.21716,
+        0.34357
+      ],
+      "fusion": [
+        0.69523,
+        0.75678,
+        0.77913
+      ],
+      "extra_fraction": [
+        0.021,
+        0.08718,
+        0.25391
+      ],
+      "missing_fraction": [
+        0.00231,
+        0.06064,
+        0.18944
+      ],
+      "extra_span": [
+        0.07526,
+        0.15328,
+        0.37212
+      ],
+      "missing_span": [
+        0.03536,
+        0.12725,
+        0.38492
+      ]
+    },
+    "historical/right bar": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.92585,
+        0.96239,
+        0.99892
+      ],
+      "matchedTarget": 2,
+      "snn": [
+        0.86717,
+        0.89055,
+        0.91393
+      ],
+      "foregroundSSIM": [
+        0.19926,
+        0.20576,
+        0.21226
+      ],
+      "fusion": [
+        0.7334,
+        0.74671,
+        0.76003
+      ],
+      "extra_fraction": [
+        0.08683,
+        0.09263,
+        0.09842
+      ],
+      "missing_fraction": [
+        0.01971,
+        0.03859,
+        0.05747
+      ],
+      "extra_span": [
+        0.11057,
+        0.13247,
+        0.15436
+      ],
+      "missing_span": [
+        0.06435,
+        0.09787,
+        0.1314
+      ]
+    },
+    "historical/missing bar": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.96053,
+        0.98008,
+        0.99962
+      ],
+      "matchedTarget": 2,
+      "snn": [
+        0.90965,
+        0.92577,
+        0.94189
+      ],
+      "foregroundSSIM": [
+        0.21691,
+        0.22482,
+        0.23273
+      ],
+      "fusion": [
+        0.75905,
+        0.76909,
+        0.77913
+      ],
+      "extra_fraction": [
+        0.04431,
+        0.0461,
+        0.04789
+      ],
+      "missing_fraction": [
+        0.0284,
+        0.04611,
+        0.06382
+      ],
+      "extra_span": [
+        0.11057,
+        0.13139,
+        0.1522
+      ],
+      "missing_span": [
+        0.06435,
+        0.09373,
+        0.12311
+      ]
+    },
+    "historical/detached cross": {
+      "count": 2,
+      "noClass": 1,
+      "ocr": [
+        0.70013,
+        0.84126,
+        0.98239
+      ],
+      "matchedTarget": 1,
+      "snn": [
+        0.81728,
+        0.81728,
+        0.81728
+      ],
+      "foregroundSSIM": [
+        0.1623,
+        0.1623,
+        0.1623
+      ],
+      "fusion": [
+        0.69921,
+        0.69921,
+        0.69921
+      ],
+      "extra_fraction": [
+        0.25391,
+        0.25391,
+        0.25391
+      ],
+      "missing_fraction": [
+        0.18944,
+        0.18944,
+        0.18944
+      ],
+      "extra_span": [
+        0.29481,
+        0.29481,
+        0.29481
+      ],
+      "missing_span": [
+        0.36061,
+        0.36061,
+        0.36061
+      ]
+    },
+    "historical/missing virama": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.9974,
+        0.99844,
+        0.99948
+      ],
+      "matchedTarget": 0,
+      "snn": null,
+      "foregroundSSIM": null,
+      "fusion": null,
+      "extra_fraction": null,
+      "missing_fraction": null,
+      "extra_span": null,
+      "missing_span": null
+    },
+    "historical/diagonal branch": {
+      "count": 2,
+      "noClass": 1,
+      "ocr": [
+        0.66434,
+        0.82094,
+        0.97754
+      ],
+      "matchedTarget": 1,
+      "snn": [
+        0.90205,
+        0.90205,
+        0.90205
+      ],
+      "foregroundSSIM": [
+        0.2139,
+        0.2139,
+        0.2139
+      ],
+      "fusion": [
+        0.7545,
+        0.7545,
+        0.7545
+      ],
+      "extra_fraction": [
+        0.12739,
+        0.12739,
+        0.12739
+      ],
+      "missing_fraction": [
+        0.11954,
+        0.11954,
+        0.11954
+      ],
+      "extra_span": [
+        0.37128,
+        0.37128,
+        0.37128
+      ],
+      "missing_span": [
+        0.38022,
+        0.38022,
+        0.38022
+      ]
+    },
+    "historical/misplaced kudlit": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.99846,
+        0.99915,
+        0.99984
+      ],
+      "matchedTarget": 0,
+      "snn": null,
+      "foregroundSSIM": null,
+      "fusion": null,
+      "extra_fraction": null,
+      "missing_fraction": null,
+      "extra_span": null,
+      "missing_span": null
+    },
+    "historical/duplicated kudlit": {
+      "count": 2,
+      "noClass": 0,
+      "ocr": [
+        0.94935,
+        0.97219,
+        0.99503
+      ],
+      "matchedTarget": 2,
+      "snn": [
+        0.71867,
+        0.77405,
+        0.82943
+      ],
+      "foregroundSSIM": [
+        0.27027,
+        0.30692,
+        0.34357
+      ],
+      "fusion": [
+        0.69523,
+        0.71375,
+        0.73228
+      ],
+      "extra_fraction": [
+        0.021,
+        0.0867,
+        0.1524
+      ],
+      "missing_fraction": [
+        0.00231,
+        0.08259,
+        0.16288
+      ],
+      "extra_span": [
+        0.07526,
+        0.22369,
+        0.37212
+      ],
+      "missing_span": [
+        0.03536,
+        0.21014,
+        0.38492
+      ]
+    },
+    "check/original": {
+      "count": 63,
+      "noClass": 0,
+      "ocr": [
+        0.73761,
+        0.99958,
+        1.0
+      ],
+      "matchedTarget": 63,
+      "snn": [
+        0.85206,
+        0.94154,
+        0.97587
+      ],
+      "foregroundSSIM": [
+        0.16419,
+        0.28384,
+        0.94454
+      ],
+      "fusion": [
+        0.7458,
+        0.78982,
+        0.96828
+      ],
+      "extra_fraction": [
+        0,
+        0.04379,
+        0.22803
+      ],
+      "missing_fraction": [
+        0,
+        0.05997,
+        0.26547
+      ],
+      "extra_span": [
+        0,
+        0.13492,
+        0.37176
+      ],
+      "missing_span": [
+        0,
+        0.1513,
+        0.34107
+      ]
+    },
+    "check/crossing": {
+      "count": 63,
+      "noClass": 13,
+      "ocr": [
+        0.25813,
+        0.95725,
+        0.99985
+      ],
+      "matchedTarget": 45,
+      "snn": [
+        0.65861,
+        0.87138,
+        0.94538
+      ],
+      "foregroundSSIM": [
+        0.14923,
+        0.23785,
+        0.34299
+      ],
+      "fusion": [
+        0.6273,
+        0.74582,
+        0.79235
+      ],
+      "extra_fraction": [
+        0.03408,
+        0.1607,
+        0.32022
+      ],
+      "missing_fraction": [
+        0,
+        0.08711,
+        0.44251
+      ],
+      "extra_span": [
+        0.09723,
+        0.21696,
+        0.54361
+      ],
+      "missing_span": [
+        0,
+        0.19132,
+        0.61812
+      ]
+    },
+    "check/detached": {
+      "count": 63,
+      "noClass": 61,
+      "ocr": [
+        0.20936,
+        0.98158,
+        0.99973
+      ],
+      "matchedTarget": 2,
+      "snn": [
+        0.69143,
+        0.71298,
+        0.73452
+      ],
+      "foregroundSSIM": [
+        0.18889,
+        0.19585,
+        0.20281
+      ],
+      "fusion": [
+        0.64642,
+        0.65545,
+        0.66448
+      ],
+      "extra_fraction": [
+        0.55833,
+        0.68533,
+        0.81234
+      ],
+      "missing_fraction": [
+        0.69124,
+        0.76225,
+        0.83325
+      ],
+      "extra_span": [
+        0.43414,
+        0.43475,
+        0.43535
+      ],
+      "missing_span": [
+        0.42043,
+        0.59957,
+        0.77872
+      ]
+    },
+    "check/variation": {
+      "count": 63,
+      "noClass": 0,
+      "ocr": [
+        0.90794,
+        0.99981,
+        1
+      ],
+      "matchedTarget": 63,
+      "snn": [
+        0.8468,
+        0.95221,
+        0.98056
+      ],
+      "foregroundSSIM": [
+        0.18296,
+        0.28949,
+        0.53164
+      ],
+      "fusion": [
+        0.74621,
+        0.79717,
+        0.87018
+      ],
+      "extra_fraction": [
+        0,
+        0.051,
+        0.26145
+      ],
+      "missing_fraction": [
+        0,
+        0.05825,
+        0.28874
+      ],
+      "extra_span": [
+        0,
+        0.13005,
+        0.37443
+      ],
+      "missing_span": [
+        0,
+        0.15675,
+        0.36401
+      ]
+    },
+    "explore/original": {
+      "count": 63,
+      "noClass": 1,
+      "ocr": [
+        0.57014,
+        0.99963,
+        0.99999
+      ],
+      "matchedTarget": 62,
+      "snn": [
+        0.86121,
+        0.94128,
+        0.97897
+      ],
+      "foregroundSSIM": [
+        0.14574,
+        0.32003,
+        0.92499
+      ],
+      "fusion": [
+        0.71984,
+        0.79751,
+        0.9579
+      ],
+      "extra_fraction": [
+        0,
+        0.02015,
+        0.25456
+      ],
+      "missing_fraction": [
+        0,
+        0.03263,
+        0.16102
+      ],
+      "extra_span": [
+        0,
+        0.07326,
+        0.4143
+      ],
+      "missing_span": [
+        0,
+        0.12167,
+        0.54672
+      ]
+    },
+    "explore/crossing": {
+      "count": 63,
+      "noClass": 15,
+      "ocr": [
+        0.29421,
+        0.88226,
+        0.99993
+      ],
+      "matchedTarget": 43,
+      "snn": [
+        0.60265,
+        0.86422,
+        0.94082
+      ],
+      "foregroundSSIM": [
+        0.16878,
+        0.26896,
+        0.42305
+      ],
+      "fusion": [
+        0.61478,
+        0.74685,
+        0.80314
+      ],
+      "extra_fraction": [
+        0.01684,
+        0.11938,
+        0.43389
+      ],
+      "missing_fraction": [
+        0,
+        0.06689,
+        0.44747
+      ],
+      "extra_span": [
+        0.0625,
+        0.21287,
+        0.57503
+      ],
+      "missing_span": [
+        0,
+        0.15934,
+        0.59703
+      ]
+    },
+    "explore/detached": {
+      "count": 63,
+      "noClass": 61,
+      "ocr": [
+        0.30247,
+        0.98742,
+        0.99981
+      ],
+      "matchedTarget": 1,
+      "snn": [
+        0.76133,
+        0.76133,
+        0.76133
+      ],
+      "foregroundSSIM": [
+        0.18975,
+        0.18975,
+        0.18975
+      ],
+      "fusion": [
+        0.6781,
+        0.6781,
+        0.6781
+      ],
+      "extra_fraction": [
+        0.87211,
+        0.87211,
+        0.87211
+      ],
+      "missing_fraction": [
+        0.86742,
+        0.86742,
+        0.86742
+      ],
+      "extra_span": [
+        0.51879,
+        0.51879,
+        0.51879
+      ],
+      "missing_span": [
+        0.71704,
+        0.71704,
+        0.71704
+      ]
+    },
+    "explore/variation": {
+      "count": 63,
+      "noClass": 0,
+      "ocr": [
+        0.65069,
+        0.9998,
+        0.99999
+      ],
+      "matchedTarget": 63,
+      "snn": [
+        0.86991,
+        0.9557,
+        0.98074
+      ],
+      "foregroundSSIM": [
+        0.14733,
+        0.29736,
+        0.44677
+      ],
+      "fusion": [
+        0.74448,
+        0.80252,
+        0.8472
+      ],
+      "extra_fraction": [
+        0,
+        0.03605,
+        0.27114
+      ],
+      "missing_fraction": [
+        0,
+        0.04372,
+        0.23313
+      ],
+      "extra_span": [
+        0,
+        0.11057,
+        0.32626
+      ],
+      "missing_span": [
+        0,
+        0.12885,
+        0.57094
+      ]
+    }
+  },
+  "phone": [
+    {
+      "case": "extra-bar",
+      "recorded": 0.9972407817840576,
+      "replay": 0.9972408413887024,
+      "decisions": {
+        "V4": false,
+        "A": true,
+        "B": true,
+        "D": false
+      },
+      "postOcrResearchOnly": false,
+      "best": {
+        "extraBranch": true,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 8,
+        "referenceAttachedEnds": 5,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.775572600790359,
+        "snn": 0.9420169377618185,
+        "foregroundSSIM": 0.21825652763779874,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.35288985533732764,
+        "missing_span": 0.23954709870921,
+        "extra_fraction": 0.17304075235109717,
+        "missing_fraction": 0.11560307383895757
+      },
+      "structure": {
+        "extraBranch": true,
+        "missingBranch": false,
+        "extraComponent": false
+      },
+      "issue": null,
+      "components": [
+        3190
+      ],
+      "referenceComponents": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "irregular",
+      "recorded": 0.9997806549072266,
+      "replay": 0.9997806549072266,
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": true,
+        "D": true
+      },
+      "postOcrResearchOnly": false,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 6,
+        "referenceAttachedEnds": 5,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7911149288111079,
+        "snn": 0.9592521033802683,
+        "foregroundSSIM": 0.2459555084838949,
+        "dx": 0,
+        "dy": 6,
+        "referenceIndex": 1,
+        "extra_span": 0.17376798468072305,
+        "missing_span": 0.12326926827072511,
+        "extra_fraction": 0.10043232457598936,
+        "missing_fraction": 0.07216839291680588
+      },
+      "structure": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false
+      },
+      "issue": null,
+      "components": [
+        3007
+      ],
+      "referenceComponents": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "flat-wave",
+      "recorded": 0.7896687388420105,
+      "replay": 0.7896690368652344,
+      "decisions": {
+        "V4": false,
+        "A": false,
+        "B": false,
+        "D": false
+      },
+      "postOcrResearchOnly": true,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 0,
+        "referenceAttachedEnds": 0,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7548025914857135,
+        "snn": 0.8874681537489354,
+        "foregroundSSIM": 0.24427405844498326,
+        "dx": -3,
+        "dy": -6,
+        "referenceIndex": 2,
+        "extra_span": 0.19615443533094018,
+        "missing_span": 0.2905409824792365,
+        "extra_fraction": 0.14166666666666666,
+        "missing_fraction": 0.21319279156749404
+      },
+      "structure": null,
+      "issue": "lower-wave",
+      "components": [
+        1342,
+        698
+      ],
+      "referenceComponents": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "irregular-ka",
+      "recorded": 0.998444676399231,
+      "replay": 0.998444676399231,
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": true,
+        "D": true
+      },
+      "postOcrResearchOnly": false,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 4,
+        "referenceAttachedEnds": 3,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7774137597174673,
+        "snn": 0.8924301576608006,
+        "foregroundSSIM": 0.3247947235482678,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.19039432764659772,
+        "missing_span": 0.15662455107677084,
+        "extra_fraction": 0.12749615975422426,
+        "missing_fraction": 0.07909407665505226
+      },
+      "structure": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false
+      },
+      "issue": null,
+      "components": [
+        2003,
+        1252
+      ],
+      "referenceComponents": [
+        1,
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "spatialLimits": {
+    "extra_fraction": 0.26254002134471716,
+    "missing_fraction": 0.3426235600148644,
+    "extra_span": 0.5436063028516134,
+    "missing_span": 0.4567634097648366
+  },
+  "grid": {
+    "tested": 2520,
+    "positiveEligible": 1014,
+    "meetBothBySubtype": 0,
+    "numeric": {
+      "settings": [
+        0.74,
+        0.5,
+        null,
+        0
+      ],
+      "explore": [
+        60,
+        62,
+        25,
+        0
+      ],
+      "check": [
+        62,
+        63,
+        23,
+        0
+      ]
+    },
+    "structural": {
+      "settings": [
+        0.7,
+        0.45,
+        null,
+        3
+      ],
+      "explore": [
+        61,
+        61,
+        18,
+        0
+      ],
+      "check": [
+        59,
+        62,
+        17,
+        0
+      ]
+    }
+  },
+  "v5MedianMs": 64.77000001072884,
+  "beforeFloor": {
+    "A": 6,
+    "B": 8
+  }
+}

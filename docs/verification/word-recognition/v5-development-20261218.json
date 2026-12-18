@@ -1,0 +1,2600 @@
+{
+  "scope": "Desktop browser development replay. No new independent phone samples.",
+  "notebookSha256": "fa2ebe5896fecd18c3e2266b6a9a05988d35b0ff91233da5dd20c3a75f19c3da",
+  "modelSha256": "02e783bc84d661b00865672eae5b860fbf2fe0e88755b1c2774deb7bfbbaa470",
+  "A": {
+    "profile": "ocr_snn_ssim",
+    "backend": "webgpu",
+    "known": 63,
+    "knownAccepted": 63,
+    "modelMsMedian": 116.47500002384186,
+    "compared": 35,
+    "logitError": 3.4332275390625e-05,
+    "embeddingError": 8.578055646204682e-06,
+    "metricError": 4.030242188646227e-06,
+    "errors": [],
+    "labels": [
+      {
+        "label": "a",
+        "correct": true,
+        "accepted": true,
+        "ms": 49.685000002384186
+      },
+      {
+        "label": "b",
+        "correct": true,
+        "accepted": true,
+        "ms": 52.15499997138977
+      },
+      {
+        "label": "ba",
+        "correct": true,
+        "accepted": true,
+        "ms": 56.12999999523163
+      },
+      {
+        "label": "be_bi",
+        "correct": true,
+        "accepted": true,
+        "ms": 50.394999980926514
+      },
+      {
+        "label": "bo_bu",
+        "correct": true,
+        "accepted": true,
+        "ms": 48.4549999833107
+      },
+      {
+        "label": "d",
+        "correct": true,
+        "accepted": true,
+        "ms": 73.31999999284744
+      },
+      {
+        "label": "da_ra",
+        "correct": true,
+        "accepted": true,
+        "ms": 86.27999997138977
+      },
+      {
+        "label": "de_di",
+        "correct": true,
+        "accepted": true,
+        "ms": 121.00999999046326
+      },
+      {
+        "label": "do_du",
+        "correct": true,
+        "accepted": true,
+        "ms": 101.85000002384186
+      },
+      {
+        "label": "e_i",
+        "correct": true,
+        "accepted": true,
+        "ms": 58.230000019073486
+      },
+      {
+        "label": "g",
+        "correct": true,
+        "accepted": true,
+        "ms": 72.90500003099442
+      },
+      {
+        "label": "ga",
+        "correct": true,
+        "accepted": true,
+        "ms": 96.90500003099442
+      },
+      {
+        "label": "ge_gi",
+        "correct": true,
+        "accepted": true,
+        "ms": 125.75999999046326
+      },
+      {
+        "label": "go_gu",
+        "correct": true,
+        "accepted": true,
+        "ms": 128.60000002384186
+      },
+      {
+        "label": "h",
+        "correct": true,
+        "accepted": true,
+        "ms": 136.4749999642372
+      },
+      {
+        "label": "ha",
+        "correct": true,
+        "accepted": true,
+        "ms": 148.13999998569489
+      },
+      {
+        "label": "he_hi",
+        "correct": true,
+        "accepted": true,
+        "ms": 120.34499996900558
+      },
+      {
+        "label": "ho_hu",
+        "correct": true,
+        "accepted": true,
+        "ms": 120.56000000238419
+      },
+      {
+        "label": "k",
+        "correct": true,
+        "accepted": true,
+        "ms": 118.18500000238419
+      },
+      {
+        "label": "ka",
+        "correct": true,
+        "accepted": true,
+        "ms": 94.22999995946884
+      },
+      {
+        "label": "ke_ki",
+        "correct": true,
+        "accepted": true,
+        "ms": 91.25
+      },
+      {
+        "label": "ko_ku",
+        "correct": true,
+        "accepted": true,
+        "ms": 107.71499997377396
+      },
+      {
+        "label": "l",
+        "correct": true,
+        "accepted": true,
+        "ms": 109.47000002861023
+      },
+      {
+        "label": "la",
+        "correct": true,
+        "accepted": true,
+        "ms": 105.87999999523163
+      },
+      {
+        "label": "le_li",
+        "correct": true,
+        "accepted": true,
+        "ms": 112.0799999833107
+      },
+      {
+        "label": "lo_lu",
+        "correct": true,
+        "accepted": true,
+        "ms": 116.05000001192093
+      },
+      {
+        "label": "m",
+        "correct": true,
+        "accepted": true,
+        "ms": 128.7950000166893
+      },
+      {
+        "label": "ma",
+        "correct": true,
+        "accepted": true,
+        "ms": 129.99500000476837
+      },
+      {
+        "label": "me_mi",
+        "correct": true,
+        "accepted": true,
+        "ms": 123.08000004291534
+      },
+      {
+        "label": "mo_mu",
+        "correct": true,
+        "accepted": true,
+        "ms": 127.48000001907349
+      },
+      {
+        "label": "n",
+        "correct": true,
+        "accepted": true,
+        "ms": 157.85999995470047
+      },
+      {
+        "label": "na",
+        "correct": true,
+        "accepted": true,
+        "ms": 141.14999997615814
+      },
+      {
+        "label": "ne_ni",
+        "correct": true,
+        "accepted": true,
+        "ms": 125.65500003099442
+      },
+      {
+        "label": "ng",
+        "correct": true,
+        "accepted": true,
+        "ms": 122.09999996423721
+      },
+      {
+        "label": "nga",
+        "correct": true,
+        "accepted": true,
+        "ms": 122.01500004529953
+      },
+      {
+        "label": "nge_ngi",
+        "correct": true,
+        "accepted": true,
+        "ms": 123.72999995946884
+      },
+      {
+        "label": "ngo_ngu",
+        "correct": true,
+        "accepted": true,
+        "ms": 120.17500001192093
+      },
+      {
+        "label": "no_nu",
+        "correct": true,
+        "accepted": true,
+        "ms": 122.08500003814697
+      },
+      {
+        "label": "o_u",
+        "correct": true,
+        "accepted": true,
+        "ms": 78.91500002145767
+      },
+      {
+        "label": "p",
+        "correct": true,
+        "accepted": true,
+        "ms": 124.20999997854233
+      },
+      {
+        "label": "pa",
+        "correct": true,
+        "accepted": true,
+        "ms": 119.7049999833107
+      },
+      {
+        "label": "pe_pi",
+        "correct": true,
+        "accepted": true,
+        "ms": 122.24000000953674
+      },
+      {
+        "label": "po_pu",
+        "correct": true,
+        "accepted": true,
+        "ms": 117.86500000953674
+      },
+      {
+        "label": "r",
+        "correct": true,
+        "accepted": true,
+        "ms": 112.59999996423721
+      },
+      {
+        "label": "ra",
+        "correct": true,
+        "accepted": true,
+        "ms": 112.52000004053116
+      },
+      {
+        "label": "re_ri",
+        "correct": true,
+        "accepted": true,
+        "ms": 118.35500001907349
+      },
+      {
+        "label": "ro_ru",
+        "correct": true,
+        "accepted": true,
+        "ms": 116.47500002384186
+      },
+      {
+        "label": "s",
+        "correct": true,
+        "accepted": true,
+        "ms": 115.56000000238419
+      },
+      {
+        "label": "sa",
+        "correct": true,
+        "accepted": true,
+        "ms": 90.31499999761581
+      },
+      {
+        "label": "se_si",
+        "correct": true,
+        "accepted": true,
+        "ms": 110.26999998092651
+      },
+      {
+        "label": "so_su",
+        "correct": true,
+        "accepted": true,
+        "ms": 118.9099999666214
+      },
+      {
+        "label": "t",
+        "correct": true,
+        "accepted": true,
+        "ms": 112.54000002145767
+      },
+      {
+        "label": "ta",
+        "correct": true,
+        "accepted": true,
+        "ms": 117.93999999761581
+      },
+      {
+        "label": "te_ti",
+        "correct": true,
+        "accepted": true,
+        "ms": 125.64499998092651
+      },
+      {
+        "label": "to_tu",
+        "correct": true,
+        "accepted": true,
+        "ms": 91.8299999833107
+      },
+      {
+        "label": "w",
+        "correct": true,
+        "accepted": true,
+        "ms": 96.9549999833107
+      },
+      {
+        "label": "wa",
+        "correct": true,
+        "accepted": true,
+        "ms": 96.4650000333786
+      },
+      {
+        "label": "we_wi",
+        "correct": true,
+        "accepted": true,
+        "ms": 87.00999999046326
+      },
+      {
+        "label": "wo_wu",
+        "correct": true,
+        "accepted": true,
+        "ms": 96.84999996423721
+      },
+      {
+        "label": "y",
+        "correct": true,
+        "accepted": true,
+        "ms": 123.07000005245209
+      },
+      {
+        "label": "ya",
+        "correct": true,
+        "accepted": true,
+        "ms": 114.02500003576279
+      },
+      {
+        "label": "ye_yi",
+        "correct": true,
+        "accepted": true,
+        "ms": 126.49000000953674
+      },
+      {
+        "label": "yo_yu",
+        "correct": true,
+        "accepted": true,
+        "ms": 135.52999997138977
+      }
+    ],
+    "noClassGap": [
+      "ba",
+      null,
+      "ta"
+    ],
+    "controls": [
+      {
+        "label": "no_class",
+        "passed": false
+      },
+      {
+        "label": "no_class",
+        "passed": false
+      },
+      {
+        "label": "no_class",
+        "passed": false
+      }
+    ],
+    "fixtures": [
+      {
+        "name": "attached",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.900650680065155,
+        "accepted": false,
+        "inkHash": "4afc597bec32f37b392a3df6df7723293134c497c3f5b97868d645be93c9d2b9"
+      },
+      {
+        "name": "historical-a",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999725818634033,
+        "accepted": true,
+        "inkHash": "1ecbcbbc80af7751fcbce797181efa08216cc278cf9da99d07b0c4b23eeaad27"
+      },
+      {
+        "name": "historical-b",
+        "target": "b",
+        "label": "b",
+        "probability": 0.9996390342712402,
+        "accepted": true,
+        "inkHash": "e39bf6e60c1e18902d75b15f93f7ce52ee6d4e36a58edff24dc0438615864353"
+      },
+      {
+        "name": "historical-ba",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.9998031258583069,
+        "accepted": true,
+        "inkHash": "f3d9bac9918791c752f9b806a47060cbc9cb1a7e33873481bf30acabb2150576"
+      },
+      {
+        "name": "historical-be_bi",
+        "target": "be_bi",
+        "label": "be_bi",
+        "probability": 0.9997931718826294,
+        "accepted": true,
+        "inkHash": "0f8c676399b90361ae66c507a7afe273f54d4f71387fb2bdec4be14c53abae91"
+      },
+      {
+        "name": "historical-e_i",
+        "target": "e_i",
+        "label": "e_i",
+        "probability": 0.9996062517166138,
+        "accepted": true,
+        "inkHash": "571468b8b16c80ae52474b70afefd0cdb7c7c91eac8088235b7f28ed6d9ea49c"
+      },
+      {
+        "name": "historical-o_u",
+        "target": "o_u",
+        "label": "o_u",
+        "probability": 0.9999691247940063,
+        "accepted": true,
+        "inkHash": "6b95b9ba52f844a4a58185cd5a36c41b9f4d535f8154c05d1cfb95bf1ae0fdf6"
+      },
+      {
+        "name": "missing-kudlit",
+        "target": "be_bi",
+        "label": "ba",
+        "probability": 0.9999614953994751,
+        "accepted": false,
+        "inkHash": "97a31a75ec90cd92c67d71823d5c08d240eb8334f0a3ac97e3120fb0d53399c4"
+      },
+      {
+        "name": "missing-region",
+        "target": "ba",
+        "label": "we_wi",
+        "probability": 0.9792401790618896,
+        "accepted": false,
+        "inkHash": "dd58d030c9d79505003aea8cf22f23ed640046f9b7ee329bf53e26eb82d05158"
+      },
+      {
+        "name": "mobile-a-clean",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9947305917739868,
+        "accepted": false,
+        "inkHash": "8c0381059ad3f3ac9f5f8da81bfafdac4285abde4d77e260a78458d0f3c0a71e"
+      },
+      {
+        "name": "mobile-a-extra",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9999537467956543,
+        "accepted": false,
+        "inkHash": "9e0e64b06fc74b8f77648acb959e9b934bba63ce631d466996a15d64533b5489"
+      },
+      {
+        "name": "mobile-variation-1",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9889169931411743,
+        "accepted": false,
+        "inkHash": "ea68b60fea0a5460854f48a6cca541baaaef607f073480c2d9ad5fd7bd4d1f37"
+      },
+      {
+        "name": "mobile-variation-2",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9990243911743164,
+        "accepted": false,
+        "inkHash": "687786dff81d78294901f6b0cbbfcbb2cfa55221f0575704d51e1d76303da5c0"
+      },
+      {
+        "name": "mobile-variation-3",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9984885454177856,
+        "accepted": false,
+        "inkHash": "bb9e25f935fd79a4f1a46bcec566a630f435359d588ca87bf875ae365b9b6dc8"
+      },
+      {
+        "name": "mobile-variation-4",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9663748145103455,
+        "accepted": false,
+        "inkHash": "644ca55af8f61188877115fd961c4f9ce4cf10192606e39d46dac4c97202eae1"
+      },
+      {
+        "name": "mobile-variation-5",
+        "target": "ka",
+        "label": "ke_ki",
+        "probability": 0.41679316759109497,
+        "accepted": false,
+        "inkHash": "2017a2d3dea75511f3907f3df34f3d6a3dc7baf118f19c61e6ba1c1d4901b192"
+      },
+      {
+        "name": "phone-1",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.9999923706054688,
+        "accepted": false,
+        "inkHash": "107ab44a29780eee13f56fe2a95148480b344ae0436e4b33fa4ef11703ba807f"
+      },
+      {
+        "name": "phone-2",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.999981701374054,
+        "accepted": false,
+        "inkHash": "c109f4700dedc5bc9875e2b8d8c001ec3ba9ba9634cf95a2bb2690612f01aa77"
+      },
+      {
+        "name": "phone-3",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.999478816986084,
+        "accepted": false,
+        "inkHash": "1a70ea3ec36fd1c8dcb8c7d8783e822bd6633bd477d9e652b537a8cf21acb643"
+      },
+      {
+        "name": "phone-4",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9996643662452698,
+        "accepted": false,
+        "inkHash": "80dc5df8c4ddf441f9cd5de60e135bb153fa8adec6c997535c61238ea17bef38"
+      },
+      {
+        "name": "phone-5",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9985688328742981,
+        "accepted": false,
+        "inkHash": "99731990cc08a749fd7d4900d15d1b8f052585cc3f0af35d1ff58355892f58bb"
+      },
+      {
+        "name": "phone-6",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9997639656066895,
+        "accepted": false,
+        "inkHash": "9bb2d644b9e2087dcf7d76209ecdafcac774ca9d3a31ab387d45d5b5fc317f0d"
+      },
+      {
+        "name": "phone-7",
+        "target": "e_i",
+        "label": "no_class",
+        "probability": 0.9995078444480896,
+        "accepted": false,
+        "inkHash": "679bbbd877539c521beaafd0abb6e7fb0fcfb99e1f6be6fecb38e87a49118f29"
+      },
+      {
+        "name": "scaled",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.999927818775177,
+        "accepted": true,
+        "inkHash": "8e52a7f62a3c0c20de39c2743ff4e8a11860920b134ecacf52b99394854b3616"
+      },
+      {
+        "name": "scribble",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.9999939799308777,
+        "accepted": false,
+        "inkHash": "7dfda62199333ca960b3f0761b95da8c6778ef16747ccc296925390b5042a6f1"
+      },
+      {
+        "name": "valid-kudlit",
+        "target": "be_bi",
+        "label": "be_bi",
+        "probability": 0.999994158744812,
+        "accepted": true,
+        "inkHash": "70522f944c7a15853aa246f829f5cc9df697e6412a9a4876549f035530a428d6"
+      },
+      {
+        "name": "valid-virama",
+        "target": "b",
+        "label": "b",
+        "probability": 0.9998477101325989,
+        "accepted": true,
+        "inkHash": "cac18c3e634d03ad8c8fe8c74d1558854b02d8b33fd7f23c99ab76d6d3ff3170"
+      },
+      {
+        "name": "valid-vowel",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999973177909851,
+        "accepted": true,
+        "inkHash": "bd991c2d6451db90b2f4597272ee5aa5482f933f161d2034747da91664495656"
+      },
+      {
+        "name": "variation-heavier",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999075531959534,
+        "accepted": true,
+        "inkHash": "493bd4b204ca42abc0e1bb07357fba75e1ab4b0e975c35bb6a726abc40a87ff2"
+      },
+      {
+        "name": "variation-lighter",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999914169311523,
+        "accepted": true,
+        "inkHash": "1c294ba87417114add39687e01a73807bae67ff2d9c91b9c7dcd9c43b262d6f3"
+      },
+      {
+        "name": "variation-offset",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999725818634033,
+        "accepted": true,
+        "inkHash": "1ecbcbbc80af7751fcbce797181efa08216cc278cf9da99d07b0c4b23eeaad27"
+      },
+      {
+        "name": "variation-proportion",
+        "target": "a",
+        "label": "a",
+        "probability": 0.99995356798172,
+        "accepted": true,
+        "inkHash": "abb0d81591e4a5160a75fdcc50825454738ba60c0fa2af06b8af822cf303d57a"
+      },
+      {
+        "name": "wrong-character",
+        "target": "a",
+        "label": "ka",
+        "probability": 0.9999755024909973,
+        "accepted": false,
+        "inkHash": "a8b7811d2ea3254e170e088e846c4a476894832c3d06351ee3429c4b1862a2b6"
+      },
+      {
+        "name": "wrong-kudlit",
+        "target": "be_bi",
+        "label": "bo_bu",
+        "probability": 0.9999765157699585,
+        "accepted": false,
+        "inkHash": "73cdb26255b753af1b6afe97852679f859b9a9486d901bc42112065e8e828cef"
+      },
+      {
+        "name": "wrong-virama",
+        "target": "b",
+        "label": "bo_bu",
+        "probability": 0.9999765157699585,
+        "accepted": false,
+        "inkHash": "73cdb26255b753af1b6afe97852679f859b9a9486d901bc42112065e8e828cef"
+      }
+    ],
+    "edits": [
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "original",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "third bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "right bar",
+        "label": "a",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "missing bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "detached cross",
+        "label": "no_class",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "b",
+        "variant": "original",
+        "label": "b",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "b",
+        "variant": "missing virama",
+        "label": "ba",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "ba",
+        "variant": "original",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "ba",
+        "variant": "diagonal branch",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "original",
+        "label": "be_bi",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "misplaced kudlit",
+        "label": "bo_bu",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "duplicated kudlit",
+        "label": "be_bi",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "e_i",
+        "variant": "original",
+        "label": "e_i",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "o_u",
+        "variant": "original",
+        "label": "o_u",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "original",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "third bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "right bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "missing bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "detached cross",
+        "label": "a",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "b",
+        "variant": "original",
+        "label": "b",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "b",
+        "variant": "missing virama",
+        "label": "ba",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "ba",
+        "variant": "original",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "ba",
+        "variant": "diagonal branch",
+        "label": "no_class",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "original",
+        "label": "be_bi",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "misplaced kudlit",
+        "label": "bo_bu",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "duplicated kudlit",
+        "label": "be_bi",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "e_i",
+        "variant": "original",
+        "label": "e_i",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "o_u",
+        "variant": "original",
+        "label": "o_u",
+        "accepted": true
+      }
+    ],
+    "incompleteEiSketch": {
+      "label": "e_i",
+      "accepted": true
+    },
+    "words": {
+      "guided": {
+        "exact": 16,
+        "edits": 1,
+        "total": 48,
+        "candidates": 14,
+        "correct": 14,
+        "uncertain": 3,
+        "wrong": 0,
+        "technical": 0,
+        "failShape": 3,
+        "n": 48,
+        "ms": [
+          8858,
+          259,
+          429,
+          297,
+          677,
+          372,
+          359,
+          391,
+          232,
+          150,
+          290,
+          294,
+          154,
+          187,
+          195,
+          309,
+          320
+        ],
+        "examples": [
+          [
+            "word-00004.png",
+            "ibon",
+            [],
+            "uncertain",
+            [],
+            [
+              null,
+              null,
+              "shape"
+            ],
+            [
+              "pass",
+              "pass",
+              [
+                "shape",
+                0.7271
+              ]
+            ]
+          ],
+          [
+            "word-00024.png",
+            "gatas",
+            [],
+            "uncertain",
+            [],
+            [
+              "shape",
+              null,
+              null
+            ],
+            [
+              [
+                "shape",
+                0.723
+              ],
+              "pass",
+              "pass"
+            ]
+          ],
+          [
+            "word-00048.png",
+            "pana",
+            [],
+            "uncertain",
+            [],
+            [
+              null,
+              "no-class"
+            ],
+            [
+              "pass",
+              "no_class"
+            ]
+          ]
+        ]
+      },
+      "canvas": {
+        "exact": 17,
+        "edits": 0,
+        "total": 48,
+        "candidates": 16,
+        "correct": 16,
+        "uncertain": 1,
+        "wrong": 0,
+        "technical": 0,
+        "failShape": 1,
+        "n": 48,
+        "ms": [
+          122,
+          162,
+          351,
+          237,
+          455,
+          330,
+          281,
+          340,
+          169,
+          109,
+          156,
+          139,
+          137,
+          142,
+          120,
+          342,
+          334
+        ],
+        "examples": [
+          [
+            "word-00024.png",
+            "gatas",
+            [],
+            "uncertain",
+            [],
+            [
+              "shape",
+              null,
+              null
+            ],
+            [
+              [
+                "shape",
+                0.7366
+              ],
+              "pass",
+              "pass"
+            ]
+          ]
+        ]
+      }
+    },
+    "wordControls": [
+      {
+        "name": "missing",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ba"
+        ],
+        "reliable": [
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "missing",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ba"
+        ],
+        "reliable": [
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "extra",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "extra",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "order",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ta",
+          "ba"
+        ],
+        "reliable": [
+          "ta",
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "order",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ta",
+          "ba"
+        ],
+        "reliable": [
+          "ta",
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "wrong",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ma",
+          "ta"
+        ],
+        "reliable": [
+          "ma",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "wrong",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ma",
+          "ta"
+        ],
+        "reliable": [
+          "ma",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "branch",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "ba",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "shape"
+        ]
+      },
+      {
+        "name": "branch",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "overlapping-bodies",
+          "shape"
+        ]
+      },
+      {
+        "name": "stray",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "ambiguous-segmentation"
+        ]
+      },
+      {
+        "name": "stray",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "nga",
+          "ba",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "wide-component"
+        ]
+      },
+      {
+        "name": "no-kudlit",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reliable": [],
+        "reasons": [
+          "shape"
+        ]
+      },
+      {
+        "name": "no-kudlit",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reliable": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "upper-kudlit",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "e_i",
+          "be_bi",
+          "n"
+        ],
+        "reliable": [],
+        "reasons": [
+          "shape",
+          "shape"
+        ]
+      },
+      {
+        "name": "upper-kudlit",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "e_i",
+          "be_bi",
+          "n"
+        ],
+        "reliable": [],
+        "reasons": [
+          "invalid-mark"
+        ]
+      }
+    ],
+    "pairedCoverage": 30,
+    "pairedGrades": {
+      "phone-sketch": "uncertain",
+      "aso": "correct",
+      "ibon": "correct",
+      "ulan": "correct",
+      "bata": "correct",
+      "kaibigan": "correct",
+      "dahon": "correct",
+      "gatas": "uncertain",
+      "halaman": "correct",
+      "lawa": "correct",
+      "mata": "correct",
+      "nanay": "correct",
+      "ngayon": "correct",
+      "pana": "correct",
+      "sapa": "correct",
+      "tala": "correct",
+      "watawat": "correct",
+      "yaman": "correct",
+      "bata-alt": "correct",
+      "close": "correct",
+      "overlap": "uncertain",
+      "branch": "uncertain",
+      "missing-element": "uncertain",
+      "duplicate": "uncertain",
+      "spaced": "correct",
+      "line": "uncertain",
+      "malformed": "uncertain",
+      "reversed": "needs-practice",
+      "mixed-size": "correct",
+      "unknown": null
+    }
+  },
+  "B": {
+    "profile": "ocr_snn_ssim_spatial",
+    "backend": "webgpu",
+    "known": 63,
+    "knownAccepted": 63,
+    "modelMsMedian": 95.97000002861023,
+    "compared": 35,
+    "logitError": 3.4332275390625e-05,
+    "embeddingError": 8.578055646204682e-06,
+    "metricError": 4.030242188646227e-06,
+    "errors": [],
+    "labels": [
+      {
+        "label": "a",
+        "correct": true,
+        "accepted": true,
+        "ms": 80.56499999761581
+      },
+      {
+        "label": "b",
+        "correct": true,
+        "accepted": true,
+        "ms": 98.3299999833107
+      },
+      {
+        "label": "ba",
+        "correct": true,
+        "accepted": true,
+        "ms": 94.81000000238419
+      },
+      {
+        "label": "be_bi",
+        "correct": true,
+        "accepted": true,
+        "ms": 94.51999998092651
+      },
+      {
+        "label": "bo_bu",
+        "correct": true,
+        "accepted": true,
+        "ms": 82.625
+      },
+      {
+        "label": "d",
+        "correct": true,
+        "accepted": true,
+        "ms": 100.68999999761581
+      },
+      {
+        "label": "da_ra",
+        "correct": true,
+        "accepted": true,
+        "ms": 83.52000004053116
+      },
+      {
+        "label": "de_di",
+        "correct": true,
+        "accepted": true,
+        "ms": 96.35500001907349
+      },
+      {
+        "label": "do_du",
+        "correct": true,
+        "accepted": true,
+        "ms": 117.59999996423721
+      },
+      {
+        "label": "e_i",
+        "correct": true,
+        "accepted": true,
+        "ms": 76.33000004291534
+      },
+      {
+        "label": "g",
+        "correct": true,
+        "accepted": true,
+        "ms": 91.41000002622604
+      },
+      {
+        "label": "ga",
+        "correct": true,
+        "accepted": true,
+        "ms": 89.12999999523163
+      },
+      {
+        "label": "ge_gi",
+        "correct": true,
+        "accepted": true,
+        "ms": 99.69499999284744
+      },
+      {
+        "label": "go_gu",
+        "correct": true,
+        "accepted": true,
+        "ms": 114.58000004291534
+      },
+      {
+        "label": "h",
+        "correct": true,
+        "accepted": true,
+        "ms": 106.93999999761581
+      },
+      {
+        "label": "ha",
+        "correct": true,
+        "accepted": true,
+        "ms": 112.03000003099442
+      },
+      {
+        "label": "he_hi",
+        "correct": true,
+        "accepted": true,
+        "ms": 108.49000000953674
+      },
+      {
+        "label": "ho_hu",
+        "correct": true,
+        "accepted": true,
+        "ms": 97.81499999761581
+      },
+      {
+        "label": "k",
+        "correct": true,
+        "accepted": true,
+        "ms": 97.68999999761581
+      },
+      {
+        "label": "ka",
+        "correct": true,
+        "accepted": true,
+        "ms": 90.89999997615814
+      },
+      {
+        "label": "ke_ki",
+        "correct": true,
+        "accepted": true,
+        "ms": 65.68000000715256
+      },
+      {
+        "label": "ko_ku",
+        "correct": true,
+        "accepted": true,
+        "ms": 90.79000002145767
+      },
+      {
+        "label": "l",
+        "correct": true,
+        "accepted": true,
+        "ms": 84.10000002384186
+      },
+      {
+        "label": "la",
+        "correct": true,
+        "accepted": true,
+        "ms": 82.21499997377396
+      },
+      {
+        "label": "le_li",
+        "correct": true,
+        "accepted": true,
+        "ms": 77.875
+      },
+      {
+        "label": "lo_lu",
+        "correct": true,
+        "accepted": true,
+        "ms": 84.00499999523163
+      },
+      {
+        "label": "m",
+        "correct": true,
+        "accepted": true,
+        "ms": 85.50999999046326
+      },
+      {
+        "label": "ma",
+        "correct": true,
+        "accepted": true,
+        "ms": 100.4549999833107
+      },
+      {
+        "label": "me_mi",
+        "correct": true,
+        "accepted": true,
+        "ms": 113.01499998569489
+      },
+      {
+        "label": "mo_mu",
+        "correct": true,
+        "accepted": true,
+        "ms": 114.8299999833107
+      },
+      {
+        "label": "n",
+        "correct": true,
+        "accepted": true,
+        "ms": 117.84499996900558
+      },
+      {
+        "label": "na",
+        "correct": true,
+        "accepted": true,
+        "ms": 133.08500003814697
+      },
+      {
+        "label": "ne_ni",
+        "correct": true,
+        "accepted": true,
+        "ms": 128.9200000166893
+      },
+      {
+        "label": "ng",
+        "correct": true,
+        "accepted": true,
+        "ms": 126.60000002384186
+      },
+      {
+        "label": "nga",
+        "correct": true,
+        "accepted": true,
+        "ms": 122.37000000476837
+      },
+      {
+        "label": "nge_ngi",
+        "correct": true,
+        "accepted": true,
+        "ms": 147.37999999523163
+      },
+      {
+        "label": "ngo_ngu",
+        "correct": true,
+        "accepted": true,
+        "ms": 128.09500002861023
+      },
+      {
+        "label": "no_nu",
+        "correct": true,
+        "accepted": true,
+        "ms": 123.65499997138977
+      },
+      {
+        "label": "o_u",
+        "correct": true,
+        "accepted": true,
+        "ms": 95.97000002861023
+      },
+      {
+        "label": "p",
+        "correct": true,
+        "accepted": true,
+        "ms": 103.40499997138977
+      },
+      {
+        "label": "pa",
+        "correct": true,
+        "accepted": true,
+        "ms": 123.17500001192093
+      },
+      {
+        "label": "pe_pi",
+        "correct": true,
+        "accepted": true,
+        "ms": 106.01999998092651
+      },
+      {
+        "label": "po_pu",
+        "correct": true,
+        "accepted": true,
+        "ms": 95.2399999499321
+      },
+      {
+        "label": "r",
+        "correct": true,
+        "accepted": true,
+        "ms": 93.34500002861023
+      },
+      {
+        "label": "ra",
+        "correct": true,
+        "accepted": true,
+        "ms": 87.61500000953674
+      },
+      {
+        "label": "re_ri",
+        "correct": true,
+        "accepted": true,
+        "ms": 85.14999997615814
+      },
+      {
+        "label": "ro_ru",
+        "correct": true,
+        "accepted": true,
+        "ms": 80.90499997138977
+      },
+      {
+        "label": "s",
+        "correct": true,
+        "accepted": true,
+        "ms": 94.48500001430511
+      },
+      {
+        "label": "sa",
+        "correct": true,
+        "accepted": true,
+        "ms": 115.125
+      },
+      {
+        "label": "se_si",
+        "correct": true,
+        "accepted": true,
+        "ms": 94.43000000715256
+      },
+      {
+        "label": "so_su",
+        "correct": true,
+        "accepted": true,
+        "ms": 81.56499999761581
+      },
+      {
+        "label": "t",
+        "correct": true,
+        "accepted": true,
+        "ms": 87.6700000166893
+      },
+      {
+        "label": "ta",
+        "correct": true,
+        "accepted": true,
+        "ms": 93.21999996900558
+      },
+      {
+        "label": "te_ti",
+        "correct": true,
+        "accepted": true,
+        "ms": 84.00999999046326
+      },
+      {
+        "label": "to_tu",
+        "correct": true,
+        "accepted": true,
+        "ms": 75.99500000476837
+      },
+      {
+        "label": "w",
+        "correct": true,
+        "accepted": true,
+        "ms": 90.81000000238419
+      },
+      {
+        "label": "wa",
+        "correct": true,
+        "accepted": true,
+        "ms": 98.81000000238419
+      },
+      {
+        "label": "we_wi",
+        "correct": true,
+        "accepted": true,
+        "ms": 62.405000030994415
+      },
+      {
+        "label": "wo_wu",
+        "correct": true,
+        "accepted": true,
+        "ms": 75.5100000500679
+      },
+      {
+        "label": "y",
+        "correct": true,
+        "accepted": true,
+        "ms": 109.24000000953674
+      },
+      {
+        "label": "ya",
+        "correct": true,
+        "accepted": true,
+        "ms": 106.92500001192093
+      },
+      {
+        "label": "ye_yi",
+        "correct": true,
+        "accepted": true,
+        "ms": 110.16499996185303
+      },
+      {
+        "label": "yo_yu",
+        "correct": true,
+        "accepted": true,
+        "ms": 104.06499999761581
+      }
+    ],
+    "noClassGap": [
+      "ba",
+      null,
+      "ta"
+    ],
+    "controls": [
+      {
+        "label": "no_class",
+        "passed": false
+      },
+      {
+        "label": "no_class",
+        "passed": false
+      },
+      {
+        "label": "no_class",
+        "passed": false
+      }
+    ],
+    "fixtures": [
+      {
+        "name": "attached",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.900650680065155,
+        "accepted": false,
+        "inkHash": "4afc597bec32f37b392a3df6df7723293134c497c3f5b97868d645be93c9d2b9"
+      },
+      {
+        "name": "historical-a",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999725818634033,
+        "accepted": true,
+        "inkHash": "1ecbcbbc80af7751fcbce797181efa08216cc278cf9da99d07b0c4b23eeaad27"
+      },
+      {
+        "name": "historical-b",
+        "target": "b",
+        "label": "b",
+        "probability": 0.9996390342712402,
+        "accepted": true,
+        "inkHash": "e39bf6e60c1e18902d75b15f93f7ce52ee6d4e36a58edff24dc0438615864353"
+      },
+      {
+        "name": "historical-ba",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.9998031258583069,
+        "accepted": true,
+        "inkHash": "f3d9bac9918791c752f9b806a47060cbc9cb1a7e33873481bf30acabb2150576"
+      },
+      {
+        "name": "historical-be_bi",
+        "target": "be_bi",
+        "label": "be_bi",
+        "probability": 0.9997931718826294,
+        "accepted": true,
+        "inkHash": "0f8c676399b90361ae66c507a7afe273f54d4f71387fb2bdec4be14c53abae91"
+      },
+      {
+        "name": "historical-e_i",
+        "target": "e_i",
+        "label": "e_i",
+        "probability": 0.9996062517166138,
+        "accepted": true,
+        "inkHash": "571468b8b16c80ae52474b70afefd0cdb7c7c91eac8088235b7f28ed6d9ea49c"
+      },
+      {
+        "name": "historical-o_u",
+        "target": "o_u",
+        "label": "o_u",
+        "probability": 0.9999691247940063,
+        "accepted": true,
+        "inkHash": "6b95b9ba52f844a4a58185cd5a36c41b9f4d535f8154c05d1cfb95bf1ae0fdf6"
+      },
+      {
+        "name": "missing-kudlit",
+        "target": "be_bi",
+        "label": "ba",
+        "probability": 0.9999614953994751,
+        "accepted": false,
+        "inkHash": "97a31a75ec90cd92c67d71823d5c08d240eb8334f0a3ac97e3120fb0d53399c4"
+      },
+      {
+        "name": "missing-region",
+        "target": "ba",
+        "label": "we_wi",
+        "probability": 0.9792401790618896,
+        "accepted": false,
+        "inkHash": "dd58d030c9d79505003aea8cf22f23ed640046f9b7ee329bf53e26eb82d05158"
+      },
+      {
+        "name": "mobile-a-clean",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9947305917739868,
+        "accepted": false,
+        "inkHash": "8c0381059ad3f3ac9f5f8da81bfafdac4285abde4d77e260a78458d0f3c0a71e"
+      },
+      {
+        "name": "mobile-a-extra",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9999537467956543,
+        "accepted": false,
+        "inkHash": "9e0e64b06fc74b8f77648acb959e9b934bba63ce631d466996a15d64533b5489"
+      },
+      {
+        "name": "mobile-variation-1",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9889169931411743,
+        "accepted": false,
+        "inkHash": "ea68b60fea0a5460854f48a6cca541baaaef607f073480c2d9ad5fd7bd4d1f37"
+      },
+      {
+        "name": "mobile-variation-2",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9990243911743164,
+        "accepted": false,
+        "inkHash": "687786dff81d78294901f6b0cbbfcbb2cfa55221f0575704d51e1d76303da5c0"
+      },
+      {
+        "name": "mobile-variation-3",
+        "target": "a",
+        "label": "no_class",
+        "probability": 0.9984885454177856,
+        "accepted": false,
+        "inkHash": "bb9e25f935fd79a4f1a46bcec566a630f435359d588ca87bf875ae365b9b6dc8"
+      },
+      {
+        "name": "mobile-variation-4",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9663748145103455,
+        "accepted": false,
+        "inkHash": "644ca55af8f61188877115fd961c4f9ce4cf10192606e39d46dac4c97202eae1"
+      },
+      {
+        "name": "mobile-variation-5",
+        "target": "ka",
+        "label": "ke_ki",
+        "probability": 0.41679316759109497,
+        "accepted": false,
+        "inkHash": "2017a2d3dea75511f3907f3df34f3d6a3dc7baf118f19c61e6ba1c1d4901b192"
+      },
+      {
+        "name": "phone-1",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.9999923706054688,
+        "accepted": false,
+        "inkHash": "107ab44a29780eee13f56fe2a95148480b344ae0436e4b33fa4ef11703ba807f"
+      },
+      {
+        "name": "phone-2",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.999981701374054,
+        "accepted": false,
+        "inkHash": "c109f4700dedc5bc9875e2b8d8c001ec3ba9ba9634cf95a2bb2690612f01aa77"
+      },
+      {
+        "name": "phone-3",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.999478816986084,
+        "accepted": false,
+        "inkHash": "1a70ea3ec36fd1c8dcb8c7d8783e822bd6633bd477d9e652b537a8cf21acb643"
+      },
+      {
+        "name": "phone-4",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9996643662452698,
+        "accepted": false,
+        "inkHash": "80dc5df8c4ddf441f9cd5de60e135bb153fa8adec6c997535c61238ea17bef38"
+      },
+      {
+        "name": "phone-5",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9985688328742981,
+        "accepted": false,
+        "inkHash": "99731990cc08a749fd7d4900d15d1b8f052585cc3f0af35d1ff58355892f58bb"
+      },
+      {
+        "name": "phone-6",
+        "target": "o_u",
+        "label": "no_class",
+        "probability": 0.9997639656066895,
+        "accepted": false,
+        "inkHash": "9bb2d644b9e2087dcf7d76209ecdafcac774ca9d3a31ab387d45d5b5fc317f0d"
+      },
+      {
+        "name": "phone-7",
+        "target": "e_i",
+        "label": "no_class",
+        "probability": 0.9995078444480896,
+        "accepted": false,
+        "inkHash": "679bbbd877539c521beaafd0abb6e7fb0fcfb99e1f6be6fecb38e87a49118f29"
+      },
+      {
+        "name": "scaled",
+        "target": "ba",
+        "label": "ba",
+        "probability": 0.999927818775177,
+        "accepted": true,
+        "inkHash": "8e52a7f62a3c0c20de39c2743ff4e8a11860920b134ecacf52b99394854b3616"
+      },
+      {
+        "name": "scribble",
+        "target": "ba",
+        "label": "no_class",
+        "probability": 0.9999939799308777,
+        "accepted": false,
+        "inkHash": "7dfda62199333ca960b3f0761b95da8c6778ef16747ccc296925390b5042a6f1"
+      },
+      {
+        "name": "valid-kudlit",
+        "target": "be_bi",
+        "label": "be_bi",
+        "probability": 0.999994158744812,
+        "accepted": true,
+        "inkHash": "70522f944c7a15853aa246f829f5cc9df697e6412a9a4876549f035530a428d6"
+      },
+      {
+        "name": "valid-virama",
+        "target": "b",
+        "label": "b",
+        "probability": 0.9998477101325989,
+        "accepted": true,
+        "inkHash": "cac18c3e634d03ad8c8fe8c74d1558854b02d8b33fd7f23c99ab76d6d3ff3170"
+      },
+      {
+        "name": "valid-vowel",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999973177909851,
+        "accepted": true,
+        "inkHash": "bd991c2d6451db90b2f4597272ee5aa5482f933f161d2034747da91664495656"
+      },
+      {
+        "name": "variation-heavier",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999075531959534,
+        "accepted": true,
+        "inkHash": "493bd4b204ca42abc0e1bb07357fba75e1ab4b0e975c35bb6a726abc40a87ff2"
+      },
+      {
+        "name": "variation-lighter",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999914169311523,
+        "accepted": true,
+        "inkHash": "1c294ba87417114add39687e01a73807bae67ff2d9c91b9c7dcd9c43b262d6f3"
+      },
+      {
+        "name": "variation-offset",
+        "target": "a",
+        "label": "a",
+        "probability": 0.9999725818634033,
+        "accepted": true,
+        "inkHash": "1ecbcbbc80af7751fcbce797181efa08216cc278cf9da99d07b0c4b23eeaad27"
+      },
+      {
+        "name": "variation-proportion",
+        "target": "a",
+        "label": "a",
+        "probability": 0.99995356798172,
+        "accepted": true,
+        "inkHash": "abb0d81591e4a5160a75fdcc50825454738ba60c0fa2af06b8af822cf303d57a"
+      },
+      {
+        "name": "wrong-character",
+        "target": "a",
+        "label": "ka",
+        "probability": 0.9999755024909973,
+        "accepted": false,
+        "inkHash": "a8b7811d2ea3254e170e088e846c4a476894832c3d06351ee3429c4b1862a2b6"
+      },
+      {
+        "name": "wrong-kudlit",
+        "target": "be_bi",
+        "label": "bo_bu",
+        "probability": 0.9999765157699585,
+        "accepted": false,
+        "inkHash": "73cdb26255b753af1b6afe97852679f859b9a9486d901bc42112065e8e828cef"
+      },
+      {
+        "name": "wrong-virama",
+        "target": "b",
+        "label": "bo_bu",
+        "probability": 0.9999765157699585,
+        "accepted": false,
+        "inkHash": "73cdb26255b753af1b6afe97852679f859b9a9486d901bc42112065e8e828cef"
+      }
+    ],
+    "edits": [
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "original",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "third bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "right bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "missing bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "a",
+        "variant": "detached cross",
+        "label": "no_class",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "b",
+        "variant": "original",
+        "label": "b",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "b",
+        "variant": "missing virama",
+        "label": "ba",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "ba",
+        "variant": "original",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "ba",
+        "variant": "diagonal branch",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "original",
+        "label": "be_bi",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "misplaced kudlit",
+        "label": "bo_bu",
+        "accepted": false
+      },
+      {
+        "sample": 1,
+        "target": "be_bi",
+        "variant": "duplicated kudlit",
+        "label": "be_bi",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "e_i",
+        "variant": "original",
+        "label": "e_i",
+        "accepted": true
+      },
+      {
+        "sample": 1,
+        "target": "o_u",
+        "variant": "original",
+        "label": "o_u",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "original",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "third bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "right bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "missing bar",
+        "label": "a",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "a",
+        "variant": "detached cross",
+        "label": "a",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "b",
+        "variant": "original",
+        "label": "b",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "b",
+        "variant": "missing virama",
+        "label": "ba",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "ba",
+        "variant": "original",
+        "label": "ba",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "ba",
+        "variant": "diagonal branch",
+        "label": "no_class",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "original",
+        "label": "be_bi",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "misplaced kudlit",
+        "label": "bo_bu",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "be_bi",
+        "variant": "duplicated kudlit",
+        "label": "be_bi",
+        "accepted": false
+      },
+      {
+        "sample": 2,
+        "target": "e_i",
+        "variant": "original",
+        "label": "e_i",
+        "accepted": true
+      },
+      {
+        "sample": 2,
+        "target": "o_u",
+        "variant": "original",
+        "label": "o_u",
+        "accepted": true
+      }
+    ],
+    "incompleteEiSketch": {
+      "label": "e_i",
+      "accepted": true
+    },
+    "words": {
+      "guided": {
+        "exact": 16,
+        "edits": 1,
+        "total": 48,
+        "candidates": 16,
+        "correct": 16,
+        "uncertain": 1,
+        "wrong": 0,
+        "technical": 0,
+        "failShape": 1,
+        "n": 48,
+        "ms": [
+          8966,
+          408,
+          336,
+          220,
+          667,
+          436,
+          404,
+          588,
+          279,
+          174,
+          348,
+          390,
+          183,
+          237,
+          165,
+          385,
+          389
+        ],
+        "examples": [
+          [
+            "word-00048.png",
+            "pana",
+            [],
+            "uncertain",
+            [],
+            [
+              null,
+              "no-class"
+            ],
+            [
+              "pass",
+              "no_class"
+            ]
+          ]
+        ]
+      },
+      "canvas": {
+        "exact": 17,
+        "edits": 0,
+        "total": 48,
+        "candidates": 16,
+        "correct": 16,
+        "uncertain": 1,
+        "wrong": 0,
+        "technical": 0,
+        "failShape": 1,
+        "n": 48,
+        "ms": [
+          180,
+          270,
+          262,
+          140,
+          593,
+          346,
+          336,
+          445,
+          222,
+          172,
+          235,
+          204,
+          141,
+          263,
+          129,
+          361,
+          236
+        ],
+        "examples": [
+          [
+            "word-00036.png",
+            "mata",
+            [],
+            "uncertain",
+            [],
+            [
+              null,
+              "shape"
+            ],
+            [
+              "pass",
+              [
+                "shape",
+                0.7963
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "wordControls": [
+      {
+        "name": "missing",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ba"
+        ],
+        "reliable": [
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "missing",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ba"
+        ],
+        "reliable": [
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "extra",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "extra",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "order",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ta",
+          "ba"
+        ],
+        "reliable": [
+          "ta",
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "order",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ta",
+          "ba"
+        ],
+        "reliable": [
+          "ta",
+          "ba"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "wrong",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "ma",
+          "ta"
+        ],
+        "reliable": [
+          "ma",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "wrong",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "ma",
+          "ta"
+        ],
+        "reliable": [
+          "ma",
+          "ta"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "branch",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "ba",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "shape"
+        ]
+      },
+      {
+        "name": "branch",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "ba",
+          "ta",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "overlapping-bodies",
+          "shape"
+        ]
+      },
+      {
+        "name": "stray",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "ambiguous-segmentation"
+        ]
+      },
+      {
+        "name": "stray",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "nga",
+          "ba",
+          "ta"
+        ],
+        "reliable": [],
+        "reasons": [
+          "wide-component",
+          "shape"
+        ]
+      },
+      {
+        "name": "no-kudlit",
+        "mode": "guided",
+        "grade": "needs-practice",
+        "ids": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reliable": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "no-kudlit",
+        "mode": "freehand",
+        "grade": "needs-practice",
+        "ids": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reliable": [
+          "e_i",
+          "ba",
+          "n"
+        ],
+        "reasons": []
+      },
+      {
+        "name": "upper-kudlit",
+        "mode": "guided",
+        "grade": "uncertain",
+        "ids": [
+          "e_i",
+          "be_bi",
+          "n"
+        ],
+        "reliable": [],
+        "reasons": [
+          "shape"
+        ]
+      },
+      {
+        "name": "upper-kudlit",
+        "mode": "freehand",
+        "grade": "uncertain",
+        "ids": [
+          "e_i",
+          "be_bi",
+          "n"
+        ],
+        "reliable": [],
+        "reasons": [
+          "invalid-mark"
+        ]
+      }
+    ],
+    "pairedCoverage": 30,
+    "pairedGrades": {
+      "phone-sketch": "uncertain",
+      "aso": "correct",
+      "ibon": "correct",
+      "ulan": "correct",
+      "bata": "correct",
+      "kaibigan": "correct",
+      "dahon": "correct",
+      "gatas": "correct",
+      "halaman": "correct",
+      "lawa": "correct",
+      "mata": "uncertain",
+      "nanay": "correct",
+      "ngayon": "correct",
+      "pana": "correct",
+      "sapa": "correct",
+      "tala": "correct",
+      "watawat": "correct",
+      "yaman": "correct",
+      "bata-alt": "correct",
+      "close": "correct",
+      "overlap": "uncertain",
+      "branch": "uncertain",
+      "missing-element": "uncertain",
+      "duplicate": "uncertain",
+      "spaced": "correct",
+      "line": "uncertain",
+      "malformed": "uncertain",
+      "reversed": "needs-practice",
+      "mixed-size": "correct",
+      "unknown": null
+    }
+  },
+  "offline": {
+    "assets": 519,
+    "checks": [
+      {
+        "mode": "guided",
+        "status": "correct"
+      },
+      {
+        "mode": "freehand",
+        "status": "correct"
+      }
+    ]
+  },
+  "emulation": {
+    "physical": false,
+    "guided": "correct",
+    "whole": "correct",
+    "freeOffline": true,
+    "longAttempt": {
+      "assessment": "correct",
+      "strokes": 17,
+      "tokens": [
+        "ka",
+        "e_i",
+        "be_bi",
+        "ga",
+        "n"
+      ],
+      "reasons": []
+    },
+    "downloadsVerified": true,
+    "attempts": 5
+  },
+  "rollback": {
+    "referenceClassesAccepted": 63,
+    "originalsAccepted": 12,
+    "editsAccepted": 0,
+    "incompleteEiAccepted": false
+  }
+}

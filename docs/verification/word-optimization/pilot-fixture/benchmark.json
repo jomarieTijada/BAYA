@@ -1,0 +1,650 @@
+{
+  "source": "synthetic",
+  "hardware": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "backend": "webgpu",
+  "results": [
+    {
+      "split": "validation",
+      "image": "word-00002.png",
+      "word": "ulan",
+      "expected": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "mode": "oracle",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "status": "recognized",
+      "defaultReading": "olan",
+      "candidates": [
+        "ulan"
+      ],
+      "boxes": [],
+      "reasons": [],
+      "ms": 388.4850000143051,
+      "predictions": [
+        {
+          "label": "o_u",
+          "classIndex": 38,
+          "probability": 0.9999884366989136
+        },
+        {
+          "label": "la",
+          "classIndex": 23,
+          "probability": 0.9999836683273315
+        },
+        {
+          "label": "n",
+          "classIndex": 30,
+          "probability": 0.9999993443489075
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "validation",
+      "image": "word-00002.png",
+      "word": "ulan",
+      "expected": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "mode": "centroid",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "status": "recognized",
+      "defaultReading": "olan",
+      "candidates": [
+        "ulan"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 647,
+          "left": 6,
+          "right": 51,
+          "top": 31,
+          "bottom": 89,
+          "cx": 34.5177743431221,
+          "cy": 59.420401854714065
+        },
+        {
+          "id": 1,
+          "area": 752,
+          "left": 69,
+          "right": 124,
+          "top": 27,
+          "bottom": 82,
+          "cx": 94.70212765957447,
+          "cy": 47.8218085106383
+        },
+        {
+          "left": 142,
+          "right": 188,
+          "top": 31,
+          "bottom": 85
+        }
+      ],
+      "reasons": [],
+      "ms": 378.72500002384186,
+      "predictions": [
+        {
+          "label": "o_u",
+          "classIndex": 38,
+          "probability": 0.9999884366989136
+        },
+        {
+          "label": "la",
+          "classIndex": 23,
+          "probability": 0.9999836683273315
+        },
+        {
+          "label": "n",
+          "classIndex": 30,
+          "probability": 0.9999993443489075
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "validation",
+      "image": "word-00002.png",
+      "word": "ulan",
+      "expected": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "mode": "projection",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "status": "recognized",
+      "defaultReading": "olan",
+      "candidates": [
+        "ulan"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 647,
+          "left": 6,
+          "right": 51,
+          "top": 31,
+          "bottom": 89,
+          "cx": 34.5177743431221,
+          "cy": 59.420401854714065
+        },
+        {
+          "id": 1,
+          "area": 752,
+          "left": 69,
+          "right": 124,
+          "top": 27,
+          "bottom": 82,
+          "cx": 94.70212765957447,
+          "cy": 47.8218085106383
+        },
+        {
+          "left": 142,
+          "right": 188,
+          "top": 31,
+          "bottom": 85
+        }
+      ],
+      "reasons": [],
+      "ms": 310.6050000190735,
+      "predictions": [
+        {
+          "label": "o_u",
+          "classIndex": 38,
+          "probability": 0.9999884366989136
+        },
+        {
+          "label": "la",
+          "classIndex": 23,
+          "probability": 0.9999836683273315
+        },
+        {
+          "label": "n",
+          "classIndex": 30,
+          "probability": 0.9999993443489075
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "validation",
+      "image": "word-00002.png",
+      "word": "ulan",
+      "expected": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "mode": "hybrid",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "status": "recognized",
+      "defaultReading": "olan",
+      "candidates": [
+        "ulan"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 647,
+          "left": 6,
+          "right": 51,
+          "top": 31,
+          "bottom": 89,
+          "cx": 34.5177743431221,
+          "cy": 59.420401854714065
+        },
+        {
+          "id": 1,
+          "area": 752,
+          "left": 69,
+          "right": 124,
+          "top": 27,
+          "bottom": 82,
+          "cx": 94.70212765957447,
+          "cy": 47.8218085106383
+        },
+        {
+          "left": 142,
+          "right": 188,
+          "top": 31,
+          "bottom": 85
+        }
+      ],
+      "reasons": [],
+      "ms": 231.52999997138977,
+      "predictions": [
+        {
+          "label": "o_u",
+          "classIndex": 38,
+          "probability": 0.9999884366989136
+        },
+        {
+          "label": "la",
+          "classIndex": 23,
+          "probability": 0.9999836683273315
+        },
+        {
+          "label": "n",
+          "classIndex": 30,
+          "probability": 0.9999993443489075
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "validation",
+      "image": "word-00002.png",
+      "word": "ulan",
+      "expected": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "mode": "refined",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "status": "recognized",
+      "defaultReading": "olan",
+      "candidates": [
+        "ulan"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 647,
+          "left": 6,
+          "right": 51,
+          "top": 31,
+          "bottom": 89,
+          "cx": 34.5177743431221,
+          "cy": 59.420401854714065
+        },
+        {
+          "id": 1,
+          "area": 752,
+          "left": 69,
+          "right": 124,
+          "top": 27,
+          "bottom": 82,
+          "cx": 94.70212765957447,
+          "cy": 47.8218085106383
+        },
+        {
+          "left": 142,
+          "right": 188,
+          "top": 31,
+          "bottom": 85
+        }
+      ],
+      "reasons": [],
+      "ms": 228.20499992370605,
+      "predictions": [
+        {
+          "label": "o_u",
+          "classIndex": 38,
+          "probability": 0.9999884366989136
+        },
+        {
+          "label": "la",
+          "classIndex": 23,
+          "probability": 0.9999836683273315
+        },
+        {
+          "label": "n",
+          "classIndex": 30,
+          "probability": 0.9999993443489075
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "o_u",
+        "la",
+        "n"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "test",
+      "image": "word-00003.png",
+      "word": "bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "mode": "oracle",
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "status": "recognized",
+      "defaultReading": "bata",
+      "candidates": [
+        "bata"
+      ],
+      "boxes": [],
+      "reasons": [],
+      "ms": 180.7149999141693,
+      "predictions": [
+        {
+          "label": "ba",
+          "classIndex": 2,
+          "probability": 0.9949924945831299
+        },
+        {
+          "label": "ta",
+          "classIndex": 52,
+          "probability": 0.9999551773071289
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "ba",
+        "ta"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "test",
+      "image": "word-00003.png",
+      "word": "bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "mode": "centroid",
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "status": "recognized",
+      "defaultReading": "bata",
+      "candidates": [
+        "bata"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 1189,
+          "left": 6,
+          "right": 67,
+          "top": 26,
+          "bottom": 88,
+          "cx": 39.086627417998315,
+          "cy": 60.084945332211944
+        },
+        {
+          "id": 1,
+          "area": 393,
+          "left": 72,
+          "right": 124,
+          "top": 24,
+          "bottom": 69,
+          "cx": 91.91857506361323,
+          "cy": 45.56234096692112
+        }
+      ],
+      "reasons": [],
+      "ms": 111.72499990463257,
+      "predictions": [
+        {
+          "label": "ba",
+          "classIndex": 2,
+          "probability": 0.9949924945831299
+        },
+        {
+          "label": "ta",
+          "classIndex": 52,
+          "probability": 0.9999551773071289
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "ba",
+        "ta"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "test",
+      "image": "word-00003.png",
+      "word": "bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "mode": "projection",
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "status": "recognized",
+      "defaultReading": "bata",
+      "candidates": [
+        "bata"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 1189,
+          "left": 6,
+          "right": 67,
+          "top": 26,
+          "bottom": 88,
+          "cx": 39.086627417998315,
+          "cy": 60.084945332211944
+        },
+        {
+          "id": 1,
+          "area": 393,
+          "left": 72,
+          "right": 124,
+          "top": 24,
+          "bottom": 69,
+          "cx": 91.91857506361323,
+          "cy": 45.56234096692112
+        }
+      ],
+      "reasons": [],
+      "ms": 174.5,
+      "predictions": [
+        {
+          "label": "ba",
+          "classIndex": 2,
+          "probability": 0.9949924945831299
+        },
+        {
+          "label": "ta",
+          "classIndex": 52,
+          "probability": 0.9999551773071289
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "ba",
+        "ta"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "test",
+      "image": "word-00003.png",
+      "word": "bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "mode": "hybrid",
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "status": "recognized",
+      "defaultReading": "bata",
+      "candidates": [
+        "bata"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 1189,
+          "left": 6,
+          "right": 67,
+          "top": 26,
+          "bottom": 88,
+          "cx": 39.086627417998315,
+          "cy": 60.084945332211944
+        },
+        {
+          "id": 1,
+          "area": 393,
+          "left": 72,
+          "right": 124,
+          "top": 24,
+          "bottom": 69,
+          "cx": 91.91857506361323,
+          "cy": 45.56234096692112
+        }
+      ],
+      "reasons": [],
+      "ms": 142.5199999809265,
+      "predictions": [
+        {
+          "label": "ba",
+          "classIndex": 2,
+          "probability": 0.9949924945831299
+        },
+        {
+          "label": "ta",
+          "classIndex": 52,
+          "probability": 0.9999551773071289
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "ba",
+        "ta"
+      ],
+      "segmented": true
+    },
+    {
+      "split": "test",
+      "image": "word-00003.png",
+      "word": "bata",
+      "expected": [
+        "ba",
+        "ta"
+      ],
+      "mode": "refined",
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "status": "recognized",
+      "defaultReading": "bata",
+      "candidates": [
+        "bata"
+      ],
+      "boxes": [
+        {
+          "id": 2,
+          "area": 1189,
+          "left": 6,
+          "right": 67,
+          "top": 26,
+          "bottom": 88,
+          "cx": 39.086627417998315,
+          "cy": 60.084945332211944
+        },
+        {
+          "id": 1,
+          "area": 393,
+          "left": 72,
+          "right": 124,
+          "top": 24,
+          "bottom": 69,
+          "cx": 91.91857506361323,
+          "cy": 45.56234096692112
+        }
+      ],
+      "reasons": [],
+      "ms": 118.27999997138977,
+      "predictions": [
+        {
+          "label": "ba",
+          "classIndex": 2,
+          "probability": 0.9949924945831299
+        },
+        {
+          "label": "ta",
+          "classIndex": 52,
+          "probability": 0.9999551773071289
+        }
+      ],
+      "distance": 0,
+      "assessment": "correct",
+      "promptedTokens": [
+        "ba",
+        "ta"
+      ],
+      "segmented": true
+    }
+  ]
+}

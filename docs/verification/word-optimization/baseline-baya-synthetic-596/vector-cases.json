@@ -1,0 +1,1970 @@
+[
+  {
+    "expected": [
+      "be_bi",
+      "bo_bu"
+    ],
+    "method": "centroid",
+    "groups": [
+      {
+        "body": {
+          "id": 3,
+          "area": 947,
+          "left": 34,
+          "right": 124,
+          "top": 53,
+          "bottom": 137,
+          "cx": 79.18268215417106,
+          "cy": 99.83843717001056
+        },
+        "box": {
+          "left": 34,
+          "right": 124,
+          "top": 27,
+          "bottom": 137
+        },
+        "members": [
+          3,
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 1,
+          "area": 1070,
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 121,
+          "cx": 242.7289719626168,
+          "cy": 79.82056074766355
+        },
+        "box": {
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 136
+        },
+        "members": [
+          1,
+          4
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1070,
+        "left": 190,
+        "right": 288,
+        "top": 22,
+        "bottom": 121,
+        "cx": 242.7289719626168,
+        "cy": 79.82056074766355
+      },
+      {
+        "id": 2,
+        "area": 11,
+        "left": 75,
+        "right": 79,
+        "top": 27,
+        "bottom": 29,
+        "cx": 77,
+        "cy": 28
+      },
+      {
+        "id": 3,
+        "area": 947,
+        "left": 34,
+        "right": 124,
+        "top": 53,
+        "bottom": 137,
+        "cx": 79.18268215417106,
+        "cy": 99.83843717001056
+      },
+      {
+        "id": 4,
+        "area": 32,
+        "left": 241,
+        "right": 247,
+        "top": 130,
+        "bottom": 136,
+        "cx": 244.40625,
+        "cy": 133
+      }
+    ],
+    "result": {
+      "tokens": [
+        "we_wi",
+        "bo_bu"
+      ],
+      "unicode": "ᜏᜒᜊᜓ",
+      "defaultReading": "webo",
+      "readings": [
+        "webo",
+        "webu",
+        "wibo",
+        "wibu"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "we_wi",
+            "classIndex": 57,
+            "probability": 0.4735645353794098
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.8844775557518005
+          },
+          "modifier": {
+            "label": "above",
+            "classIndex": 1,
+            "probability": 0.9971250295639038
+          },
+          "kudlit": [
+            0.49156486988067627,
+            0.2422645092010498
+          ],
+          "bodyBbox": [
+            0.23389454185962677,
+            0.2658885717391968,
+            0.8066179156303406,
+            0.8668978214263916
+          ],
+          "consistency": {
+            "baseMatches": false,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 57,
+              "probability": 0.4735645353794098
+            },
+            {
+              "classIndex": 3,
+              "probability": 0.4713801145553589
+            },
+            {
+              "classIndex": 32,
+              "probability": 0.009963017888367176
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "bo_bu",
+            "classIndex": 4,
+            "probability": 0.9997172951698303
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9998326301574707
+          },
+          "modifier": {
+            "label": "below",
+            "classIndex": 2,
+            "probability": 0.9999854564666748
+          },
+          "kudlit": [
+            0.535630464553833,
+            0.8649457693099976
+          ],
+          "bodyBbox": [
+            0.20116442441940308,
+            0.12475983798503876,
+            0.8399205803871155,
+            0.7818125486373901
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 4,
+              "probability": 0.9997172951698303
+            },
+            {
+              "classIndex": 8,
+              "probability": 0.0001206394299515523
+            },
+            {
+              "classIndex": 37,
+              "probability": 0.00005401179441832937
+            }
+          ]
+        }
+      ],
+      "status": "uncertain",
+      "reasons": [],
+      "processingTimeMs": 100.71499997377396
+    },
+    "ms": 103.51500004529953
+  },
+  {
+    "expected": [
+      "be_bi",
+      "bo_bu"
+    ],
+    "method": "projection",
+    "groups": [
+      {
+        "body": {
+          "id": 3,
+          "area": 947,
+          "left": 34,
+          "right": 124,
+          "top": 53,
+          "bottom": 137,
+          "cx": 79.18268215417106,
+          "cy": 99.83843717001056
+        },
+        "box": {
+          "left": 34,
+          "right": 124,
+          "top": 27,
+          "bottom": 137
+        },
+        "members": [
+          3,
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 1,
+          "area": 1070,
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 121,
+          "cx": 242.7289719626168,
+          "cy": 79.82056074766355
+        },
+        "box": {
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 136
+        },
+        "members": [
+          1,
+          4
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1070,
+        "left": 190,
+        "right": 288,
+        "top": 22,
+        "bottom": 121,
+        "cx": 242.7289719626168,
+        "cy": 79.82056074766355
+      },
+      {
+        "id": 2,
+        "area": 11,
+        "left": 75,
+        "right": 79,
+        "top": 27,
+        "bottom": 29,
+        "cx": 77,
+        "cy": 28
+      },
+      {
+        "id": 3,
+        "area": 947,
+        "left": 34,
+        "right": 124,
+        "top": 53,
+        "bottom": 137,
+        "cx": 79.18268215417106,
+        "cy": 99.83843717001056
+      },
+      {
+        "id": 4,
+        "area": 32,
+        "left": 241,
+        "right": 247,
+        "top": 130,
+        "bottom": 136,
+        "cx": 244.40625,
+        "cy": 133
+      }
+    ],
+    "result": {
+      "tokens": [
+        "we_wi",
+        "bo_bu"
+      ],
+      "unicode": "ᜏᜒᜊᜓ",
+      "defaultReading": "webo",
+      "readings": [
+        "webo",
+        "webu",
+        "wibo",
+        "wibu"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "we_wi",
+            "classIndex": 57,
+            "probability": 0.4735645353794098
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.8844775557518005
+          },
+          "modifier": {
+            "label": "above",
+            "classIndex": 1,
+            "probability": 0.9971250295639038
+          },
+          "kudlit": [
+            0.49156486988067627,
+            0.2422645092010498
+          ],
+          "bodyBbox": [
+            0.23389454185962677,
+            0.2658885717391968,
+            0.8066179156303406,
+            0.8668978214263916
+          ],
+          "consistency": {
+            "baseMatches": false,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 57,
+              "probability": 0.4735645353794098
+            },
+            {
+              "classIndex": 3,
+              "probability": 0.4713801145553589
+            },
+            {
+              "classIndex": 32,
+              "probability": 0.009963017888367176
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "bo_bu",
+            "classIndex": 4,
+            "probability": 0.9997172951698303
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9998326301574707
+          },
+          "modifier": {
+            "label": "below",
+            "classIndex": 2,
+            "probability": 0.9999854564666748
+          },
+          "kudlit": [
+            0.535630464553833,
+            0.8649457693099976
+          ],
+          "bodyBbox": [
+            0.20116442441940308,
+            0.12475983798503876,
+            0.8399205803871155,
+            0.7818125486373901
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 4,
+              "probability": 0.9997172951698303
+            },
+            {
+              "classIndex": 8,
+              "probability": 0.0001206394299515523
+            },
+            {
+              "classIndex": 37,
+              "probability": 0.00005401179441832937
+            }
+          ]
+        }
+      ],
+      "status": "uncertain",
+      "reasons": [],
+      "processingTimeMs": 129.90499997138977
+    },
+    "ms": 133.14500004053116
+  },
+  {
+    "expected": [
+      "be_bi",
+      "bo_bu"
+    ],
+    "method": "hybrid",
+    "groups": [
+      {
+        "body": {
+          "id": 3,
+          "area": 947,
+          "left": 34,
+          "right": 124,
+          "top": 53,
+          "bottom": 137,
+          "cx": 79.18268215417106,
+          "cy": 99.83843717001056
+        },
+        "box": {
+          "left": 34,
+          "right": 124,
+          "top": 27,
+          "bottom": 137
+        },
+        "members": [
+          3,
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 1,
+          "area": 1070,
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 121,
+          "cx": 242.7289719626168,
+          "cy": 79.82056074766355
+        },
+        "box": {
+          "left": 190,
+          "right": 288,
+          "top": 22,
+          "bottom": 136
+        },
+        "members": [
+          1,
+          4
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1070,
+        "left": 190,
+        "right": 288,
+        "top": 22,
+        "bottom": 121,
+        "cx": 242.7289719626168,
+        "cy": 79.82056074766355
+      },
+      {
+        "id": 2,
+        "area": 11,
+        "left": 75,
+        "right": 79,
+        "top": 27,
+        "bottom": 29,
+        "cx": 77,
+        "cy": 28
+      },
+      {
+        "id": 3,
+        "area": 947,
+        "left": 34,
+        "right": 124,
+        "top": 53,
+        "bottom": 137,
+        "cx": 79.18268215417106,
+        "cy": 99.83843717001056
+      },
+      {
+        "id": 4,
+        "area": 32,
+        "left": 241,
+        "right": 247,
+        "top": 130,
+        "bottom": 136,
+        "cx": 244.40625,
+        "cy": 133
+      }
+    ],
+    "result": {
+      "tokens": [
+        "we_wi",
+        "bo_bu"
+      ],
+      "unicode": "ᜏᜒᜊᜓ",
+      "defaultReading": "webo",
+      "readings": [
+        "webo",
+        "webu",
+        "wibo",
+        "wibu"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "we_wi",
+            "classIndex": 57,
+            "probability": 0.4735645353794098
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.8844775557518005
+          },
+          "modifier": {
+            "label": "above",
+            "classIndex": 1,
+            "probability": 0.9971250295639038
+          },
+          "kudlit": [
+            0.49156486988067627,
+            0.2422645092010498
+          ],
+          "bodyBbox": [
+            0.23389454185962677,
+            0.2658885717391968,
+            0.8066179156303406,
+            0.8668978214263916
+          ],
+          "consistency": {
+            "baseMatches": false,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 57,
+              "probability": 0.4735645353794098
+            },
+            {
+              "classIndex": 3,
+              "probability": 0.4713801145553589
+            },
+            {
+              "classIndex": 32,
+              "probability": 0.009963017888367176
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "bo_bu",
+            "classIndex": 4,
+            "probability": 0.9997172951698303
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9998326301574707
+          },
+          "modifier": {
+            "label": "below",
+            "classIndex": 2,
+            "probability": 0.9999854564666748
+          },
+          "kudlit": [
+            0.535630464553833,
+            0.8649457693099976
+          ],
+          "bodyBbox": [
+            0.20116442441940308,
+            0.12475983798503876,
+            0.8399205803871155,
+            0.7818125486373901
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 4,
+              "probability": 0.9997172951698303
+            },
+            {
+              "classIndex": 8,
+              "probability": 0.0001206394299515523
+            },
+            {
+              "classIndex": 37,
+              "probability": 0.00005401179441832937
+            }
+          ]
+        }
+      ],
+      "status": "uncertain",
+      "reasons": [],
+      "processingTimeMs": 81.33999997377396
+    },
+    "ms": 84.14499998092651
+  },
+  {
+    "expected": [
+      "ba",
+      "ta"
+    ],
+    "method": "centroid",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "unicode": "ᜊᜆ",
+      "defaultReading": "bata",
+      "readings": [
+        "bata"
+      ],
+      "truncated": false,
+      "candidates": [
+        "bata"
+      ],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 110.06999999284744
+    },
+    "ms": 118.75999999046326
+  },
+  {
+    "expected": [
+      "ba",
+      "ta"
+    ],
+    "method": "projection",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "unicode": "ᜊᜆ",
+      "defaultReading": "bata",
+      "readings": [
+        "bata"
+      ],
+      "truncated": false,
+      "candidates": [
+        "bata"
+      ],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 91.75
+    },
+    "ms": 98.8299999833107
+  },
+  {
+    "expected": [
+      "ba",
+      "ta"
+    ],
+    "method": "hybrid",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta"
+      ],
+      "unicode": "ᜊᜆ",
+      "defaultReading": "bata",
+      "readings": [
+        "bata"
+      ],
+      "truncated": false,
+      "candidates": [
+        "bata"
+      ],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 153.04000002145767
+    },
+    "ms": 158.9399999976158
+  },
+  {
+    "expected": [
+      "ba",
+      "ta",
+      "ta"
+    ],
+    "method": "centroid",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          3
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      },
+      {
+        "id": 3,
+        "area": 812,
+        "left": 341,
+        "right": 458,
+        "top": 23,
+        "bottom": 135,
+        "cx": 385.88793103448273,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "unicode": "ᜊᜆᜆ",
+      "defaultReading": "batata",
+      "readings": [
+        "batata"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 133.10000002384186
+    },
+    "ms": 138.41500002145767
+  },
+  {
+    "expected": [
+      "ba",
+      "ta",
+      "ta"
+    ],
+    "method": "projection",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          3
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      },
+      {
+        "id": 3,
+        "area": 812,
+        "left": 341,
+        "right": 458,
+        "top": 23,
+        "bottom": 135,
+        "cx": 385.88793103448273,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "unicode": "ᜊᜆᜆ",
+      "defaultReading": "batata",
+      "readings": [
+        "batata"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 193.65500003099442
+    },
+    "ms": 202.74500000476837
+  },
+  {
+    "expected": [
+      "ba",
+      "ta",
+      "ta"
+    ],
+    "method": "hybrid",
+    "groups": [
+      {
+        "body": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "box": {
+          "id": 1,
+          "area": 1282,
+          "left": 22,
+          "right": 136,
+          "top": 22,
+          "bottom": 137,
+          "cx": 80.97815912636506,
+          "cy": 85.54056162246489
+        },
+        "members": [
+          1
+        ]
+      },
+      {
+        "body": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 2,
+          "area": 812,
+          "left": 181,
+          "right": 298,
+          "top": 23,
+          "bottom": 135,
+          "cx": 225.88793103448276,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          2
+        ]
+      },
+      {
+        "body": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "box": {
+          "id": 3,
+          "area": 812,
+          "left": 341,
+          "right": 458,
+          "top": 23,
+          "bottom": 135,
+          "cx": 385.88793103448273,
+          "cy": 77.57512315270937
+        },
+        "members": [
+          3
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": 1,
+        "area": 1282,
+        "left": 22,
+        "right": 136,
+        "top": 22,
+        "bottom": 137,
+        "cx": 80.97815912636506,
+        "cy": 85.54056162246489
+      },
+      {
+        "id": 2,
+        "area": 812,
+        "left": 181,
+        "right": 298,
+        "top": 23,
+        "bottom": 135,
+        "cx": 225.88793103448276,
+        "cy": 77.57512315270937
+      },
+      {
+        "id": 3,
+        "area": 812,
+        "left": 341,
+        "right": 458,
+        "top": 23,
+        "bottom": 135,
+        "cx": 385.88793103448273,
+        "cy": 77.57512315270937
+      }
+    ],
+    "result": {
+      "tokens": [
+        "ba",
+        "ta",
+        "ta"
+      ],
+      "unicode": "ᜊᜆᜆ",
+      "defaultReading": "batata",
+      "readings": [
+        "batata"
+      ],
+      "truncated": false,
+      "candidates": [],
+      "raw": [
+        {
+          "primary": {
+            "label": "ba",
+            "classIndex": 2,
+            "probability": 0.9991195201873779
+          },
+          "base": {
+            "label": "b",
+            "classIndex": 0,
+            "probability": 0.9990523457527161
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.999562680721283
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.12010783702135086,
+            0.08926456421613693,
+            0.8956702947616577,
+            0.8663500547409058
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 2,
+              "probability": 0.9991195201873779
+            },
+            {
+              "classIndex": 4,
+              "probability": 0.00019993715977761894
+            },
+            {
+              "classIndex": 56,
+              "probability": 0.0001274271053262055
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        },
+        {
+          "primary": {
+            "label": "ta",
+            "classIndex": 52,
+            "probability": 0.9999668598175049
+          },
+          "base": {
+            "label": "t",
+            "classIndex": 12,
+            "probability": 0.9999392628669739
+          },
+          "modifier": {
+            "label": "none",
+            "classIndex": 0,
+            "probability": 0.9999977946281433
+          },
+          "kudlit": null,
+          "bodyBbox": [
+            0.10274311155080795,
+            0.10738901793956757,
+            0.8918880224227905,
+            0.8771173357963562
+          ],
+          "consistency": {
+            "baseMatches": true,
+            "modifierMatches": true
+          },
+          "ranked": [
+            {
+              "classIndex": 52,
+              "probability": 0.9999668598175049
+            },
+            {
+              "classIndex": 54,
+              "probability": 0.000011910931789316237
+            },
+            {
+              "classIndex": 27,
+              "probability": 0.0000022751955839339644
+            }
+          ]
+        }
+      ],
+      "status": "recognized",
+      "reasons": [],
+      "processingTimeMs": 237.13499999046326
+    },
+    "ms": 243.27499997615814
+  }
+]

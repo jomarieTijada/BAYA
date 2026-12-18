@@ -26,7 +26,10 @@ export async function runBayaBenchmark(): Promise<never> {
   throw unsupported();
 }
 
-export async function runBayaSpatialInference(_imageData: Float32Array): Promise<import('./bayaOutputs').SpatialRecognition> {
+export async function runHybridInference(_imageData: Float32Array): Promise<{probabilities:Float32Array;embedding:Float32Array}> {
   throw unsupported();
 }
 export async function disposeBayaModel(): Promise<void> {}
+
+// Historical replay scripts use this export.
+export { runHybridInference as runV4Inference };

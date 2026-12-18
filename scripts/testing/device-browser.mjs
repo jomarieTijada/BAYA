@@ -6,7 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 /** Uses a fresh localhost origin; never clears Chrome data or reuses a personal tab. */
 export async function openTestBrowser(port, options = {}) {
-  const serial = process.env.BAYA_ANDROID_SERIAL;
+  const serial = options.serial ?? process.env.BAYA_ANDROID_SERIAL;
   const url = `http://127.0.0.1:${port}/`;
   let debug, chrome, forward, profile;
   const adb = (...args) => execFileSync('adb', ['-s', serial, ...args], { encoding: 'utf8', windowsHide: true }).trim();

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { BAYA_MODEL_CONFIG as activeModel } from '../../ml/bayaModelConfig';
@@ -24,14 +24,14 @@ function generate(...args: string[]) {
 
 beforeEach(() => {
   outputRoot = mkdtempSync(path.join(tmpdir(), 'baya-pwa-test-'));
-  write('index.html', '<script src="/_expo/static/js/web/entry-test.js" defer></script>');
+  write('index.html', '<head></head><script src="/_expo/static/js/web/entry-test.js" defer></script>');
   write('manifest.json', '{}');
   write('favicon.ico', 'icon');
   write('icon-192.png', 'icon');
   write('icon-512.png', 'icon');
-  write(`models/baya/${model}`, 'active model bytes');
-  write(activeModel.labelsUrl.slice(1), 'production labels');
-  write(activeModel.contractUrl.slice(1), 'production contract');
+  const directory = path.dirname(model);
+  cpSync(path.resolve(__dirname,'../../public',directory),path.join(outputRoot,directory),{recursive:true});
+  write('assets/models/baybayin/inactive/unused.tflite','inactive');
   write('models/baya/unselected.onnx', 'unselected bytes');
   write('models/baya/old-version/old.tflite', 'stale version');
   for (const file of activeModel.runtimeFiles) write(activeModel.runtimeBaseUrl.slice(1) + file, 'runtime bytes');
@@ -54,7 +54,7 @@ afterEach(() => {
 it('exports and precaches only the active model, LiteRT WASM, and app shell', () => {
   generate();
   const worker = readFileSync(path.join(outputRoot, 'sw.js'), 'utf8');
-  expect(worker).toContain(`/models/baya/${model}`);
+  expect(worker).toContain(`/${model}`);
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_internal.js');
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_internal.wasm');
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_compat_internal.wasm');
@@ -65,6 +65,8 @@ it('exports and precaches only the active model, LiteRT WASM, and app shell', ()
   expect(worker).toContain('/assets/reference.png');
   expect(worker).toContain('/assets/assets/audio/baya/baya-a-ba.test.m4a');
   expect(worker).not.toContain('unselected.onnx');
+  expect(worker).not.toContain('unused.tflite');
+  expect(worker).toContain(activeModel.cacheKey);
   expect(existsSync(path.join(outputRoot, 'models/baya/unselected.onnx'))).toBe(false);
   expect(existsSync(path.join(outputRoot, 'models/baya/old-version/old.tflite'))).toBe(false);
   expect(worker).not.toContain('lesson.mp4');

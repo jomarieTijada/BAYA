@@ -2,6 +2,9 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
+// Expo inlines the web preview switch. Never reuse transformed modules across
+// preview and ordinary builds, even when exporting them to different folders.
+config.cacheVersion = `${config.cacheVersion}-word-preview-${process.env.EXPO_PUBLIC_BAYA_WORD_PREVIEW === '1' ? 'on' : 'off'}`;
 config.transformer.assetPlugins = [
   ...(config.transformer.assetPlugins ?? []),
   require.resolve('./scripts/export-font-path.cjs'),

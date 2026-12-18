@@ -1,0 +1,20 @@
+{
+  "version": "baya-v5-noclass-ocr-only",
+  "no_class_label": "no_class",
+  "selected_policy": {
+    "threshold": null,
+    "spatial_limits": null,
+    "positive_n": 630,
+    "negative_n": 5964,
+    "positive_acceptance": 1.0,
+    "negative_acceptance": 0.5585177733065056,
+    "macro_negative_acceptance": 0.3388962923477849,
+    "worst_negative_acceptance": 0.9507936507936507,
+    "structural_ocr_match_n": 3331,
+    "structural_ocr_match_false_acceptance": 1.0,
+    "balanced_score": 0.8305518538261075,
+    "targets_met": false
+  },
+  "decision": "known top-1 class equals target; No Class always retries",
+  "approved_for_production": false
+}

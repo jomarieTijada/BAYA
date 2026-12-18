@@ -8,6 +8,10 @@
   command = "npm run export:web --workspace=apps/mobile"
   publish = "apps/mobile/dist"
 
+# V5 remains a development candidate pending independent mobile evaluation.
+[context.production]
+  command = "node apps/mobile/scripts/select-model.mjs v4 && npm run export:web --workspace=apps/mobile"
+
 [build.environment]
   NODE_VERSION = "22"
   # Public client configuration only. Database access is enforced by Supabase RLS.
@@ -76,7 +80,7 @@
 
 # Versioned LiteRT model assets
 [[headers]]
-  for = "/models/baya/resnet18-v1/*.tflite"
+  for = "/assets/models/baybayin/*.tflite"
   [headers.values]
     Content-Type = "application/octet-stream"
     Cache-Control = "public, max-age=31536000, immutable"
@@ -105,7 +109,7 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/models/baya/resnet18-v1/*.json"
+  for = "/assets/models/baybayin/*.json"
   [headers.values]
     Content-Type = "application/json; charset=utf-8"
     Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,61 @@
+{
+  "baya-synthetic-596": {
+    "compositions": 2040,
+    "words": 17,
+    "splits": {
+      "train": 1020,
+      "validation": 510,
+      "test": 510
+    },
+    "sourceImages": {
+      "train": 1037,
+      "validation": 253,
+      "test": 254
+    },
+    "crossSplitHashes": 0,
+    "sessions": {
+      "train": [],
+      "validation": [],
+      "test": []
+    },
+    "manifestSha256": "908e301b0c2005d8f4edc88a86aab4239ba889fbce3a35622d78586f6ff6ec7c"
+  },
+  "baya-word-paired-596": {
+    "compositions": 680,
+    "words": 17,
+    "splits": {
+      "train": 340,
+      "validation": 170,
+      "test": 170
+    },
+    "sourceImages": {
+      "train": 600,
+      "validation": 189,
+      "test": 190
+    },
+    "crossSplitHashes": 0,
+    "sessions": {
+      "train": [
+        "session_00",
+        "session_02",
+        "session_03",
+        "session_05",
+        "session_06",
+        "session_07",
+        "session_09",
+        "session_10",
+        "session_11",
+        "session_13"
+      ],
+      "validation": [
+        "session_04",
+        "session_12"
+      ],
+      "test": [
+        "session_01",
+        "session_08"
+      ]
+    },
+    "manifestSha256": "8d7f0677725878f9658c156e64c4bc9861c09443f21dbe3fef7b9e77d705b6e9"
+  }
+}

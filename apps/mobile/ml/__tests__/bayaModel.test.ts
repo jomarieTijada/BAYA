@@ -17,23 +17,23 @@ function setup(gpu = true) {
     delete: jest.fn(function (this: { deleted: boolean }) { this.deleted = true; }),
     getInputDetails: jest.fn(() => config.logicalInputs.map(v => ({ ...v, shape: Int32Array.from(v.shape) }))),
     getOutputDetails: jest.fn(() => config.outputs.map(v => ({ ...v, shape: Int32Array.from(v.shape) }))),
-    run: jest.fn(async () => config.outputs.map(v => new Tensor(new Float32Array(v.shape[1]).fill(.5), v.shape))),
+    run: jest.fn(async () => config.outputs.map(v => new Tensor(new Float32Array(v.shape[1]).fill(v.head === "embedding" ? .125 : .5), v.shape))),
   });
   const models: ReturnType<typeof makeModel>[] = [];
   const rt = { Tensor, loadLiteRt: jest.fn(async () => undefined), isWebGPUSupported: () => gpu,
     loadAndCompile: jest.fn(async (_bytes: Uint8Array, options: { accelerator: string }) => { const model = makeModel(options.accelerator); models.push(model); return model; }) };
   jest.doMock('@litertjs/core', () => rt);
   Object.defineProperty(global, 'window', { configurable: true, value: {} });
-  const service: typeof import('../bayaModel.web') = require('../bayaModel.web');
+  const service: typeof import('../bayaModel.web') = jest.requireActual('../bayaModel.web');
   return { rt, service, models, tensors };
 }
 const input = () => new Float32Array(76800);
-it('initializes once, validates five outputs and disposes temporary tensors', async () => {
+it('initializes once, validates two outputs and disposes temporary tensors', async () => {
   const { rt, service, tensors } = setup();
   await Promise.all([service.preloadBayaModel(), service.preloadBayaModel()]);
-  const result = await service.runBayaSpatialInference(input());
+  const result = await service.runV4Inference(input());
   expect(rt.loadLiteRt).toHaveBeenCalledTimes(1); expect(rt.loadAndCompile).toHaveBeenCalledTimes(1);
-  expect(result.probabilities).toHaveLength(63); expect(result.base.label).toBe('b');
+  expect(result.probabilities).toHaveLength(config.classCount); expect(result.embedding).toHaveLength(64);
   expect(tensors.every(t => t.deleted)).toBe(true);
   await service.disposeBayaModel();
 });
@@ -51,7 +51,7 @@ it('falls back after GPU compilation failure', async () => {
 it('falls back after GPU execution failure and cleans up both models', async () => {
   const { service, models, tensors } = setup(); await service.preloadBayaModel();
   models[0].run.mockRejectedValueOnce(new Error('device lost'));
-  await service.runBayaSpatialInference(input());
+  await service.runV4Inference(input());
   expect(models[0].delete).toHaveBeenCalled(); expect((await service.getBayaModel()).backend).toBe('wasm');
   expect(tensors.every(t => t.deleted)).toBe(true);
 });
@@ -65,7 +65,7 @@ it('maps by verified tensor identity even when runtime outputs are reordered', a
   const details = models[0].getOutputDetails(); const run = models[0].run.getMockImplementation()!;
   models[0].getOutputDetails.mockReturnValue([...details].reverse());
   models[0].run.mockImplementation(async () => (await run()).reverse());
-  expect((await service.runBayaSpatialInference(input())).probabilities).toHaveLength(63);
+  expect((await service.runV4Inference(input())).probabilities).toHaveLength(config.classCount);
 });
 it('serializes concurrent inference and waits for work before cleanup', async () => {
   const { service, models } = setup(false); await service.preloadBayaModel();
@@ -80,7 +80,7 @@ it('rejects invalid input and frees tensors after malformed outputs', async () =
   await service.preloadBayaModel(); models[0].run.mockResolvedValueOnce([]);
   await expect(service.runBayaInference(input())).rejects.toMatchObject({ code: 'INFERENCE_FAILED' });
   expect(tensors.every(t => t.deleted)).toBe(true); expect(models[0].delete).toHaveBeenCalled();
-  await expect(service.runBayaInference(input())).resolves.toHaveLength(63);
+  await expect(service.runBayaInference(input())).resolves.toHaveLength(config.classCount);
 });
 
 it('verifies download integrity before compilation and recovers after a failed download', async () => {

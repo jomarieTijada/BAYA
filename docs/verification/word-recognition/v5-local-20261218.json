@@ -1,0 +1,1627 @@
+{
+  "proxyErrors": {
+    "explore": {
+      "V4": {
+        "falseAccepts": 170,
+        "negativeN": 313,
+        "far": 0.5431309904153354,
+        "falseRejects": 5,
+        "positiveN": 214,
+        "frr": 0.02336448598130841
+      },
+      "A": {
+        "falseAccepts": 166,
+        "negativeN": 313,
+        "far": 0.5303514376996805,
+        "falseRejects": 6,
+        "positiveN": 214,
+        "frr": 0.028037383177570093
+      },
+      "B": {
+        "falseAccepts": 170,
+        "negativeN": 313,
+        "far": 0.5431309904153354,
+        "falseRejects": 5,
+        "positiveN": 214,
+        "frr": 0.02336448598130841
+      },
+      "D": {
+        "falseAccepts": 152,
+        "negativeN": 313,
+        "far": 0.48562300319488816,
+        "falseRejects": 11,
+        "positiveN": 214,
+        "frr": 0.0514018691588785
+      },
+      "local": {
+        "falseAccepts": 95,
+        "negativeN": 313,
+        "far": 0.3035143769968051,
+        "falseRejects": 10,
+        "positiveN": 214,
+        "frr": 0.04672897196261682
+      }
+    },
+    "check": {
+      "V4": {
+        "falseAccepts": 174,
+        "negativeN": 320,
+        "far": 0.54375,
+        "falseRejects": 14,
+        "positiveN": 214,
+        "frr": 0.06542056074766354
+      },
+      "A": {
+        "falseAccepts": 162,
+        "negativeN": 320,
+        "far": 0.50625,
+        "falseRejects": 11,
+        "positiveN": 214,
+        "frr": 0.0514018691588785
+      },
+      "B": {
+        "falseAccepts": 174,
+        "negativeN": 320,
+        "far": 0.54375,
+        "falseRejects": 12,
+        "positiveN": 214,
+        "frr": 0.056074766355140186
+      },
+      "D": {
+        "falseAccepts": 145,
+        "negativeN": 320,
+        "far": 0.453125,
+        "falseRejects": 20,
+        "positiveN": 214,
+        "frr": 0.09345794392523364
+      },
+      "local": {
+        "falseAccepts": 96,
+        "negativeN": 320,
+        "far": 0.3,
+        "falseRejects": 20,
+        "positiveN": 214,
+        "frr": 0.09345794392523364
+      }
+    },
+    "eval": {
+      "V4": {
+        "falseAccepts": 177,
+        "negativeN": 332,
+        "far": 0.5331325301204819,
+        "falseRejects": 8,
+        "positiveN": 214,
+        "frr": 0.037383177570093455
+      },
+      "A": {
+        "falseAccepts": 189,
+        "negativeN": 332,
+        "far": 0.5692771084337349,
+        "falseRejects": 5,
+        "positiveN": 214,
+        "frr": 0.02336448598130841
+      },
+      "B": {
+        "falseAccepts": 201,
+        "negativeN": 332,
+        "far": 0.6054216867469879,
+        "falseRejects": 4,
+        "positiveN": 214,
+        "frr": 0.018691588785046728
+      },
+      "D": {
+        "falseAccepts": 165,
+        "negativeN": 332,
+        "far": 0.49698795180722893,
+        "falseRejects": 11,
+        "positiveN": 214,
+        "frr": 0.0514018691588785
+      },
+      "local": {
+        "falseAccepts": 113,
+        "negativeN": 332,
+        "far": 0.34036144578313254,
+        "falseRejects": 11,
+        "positiveN": 214,
+        "frr": 0.0514018691588785
+      }
+    }
+  },
+  "bundle": "v5-hybrid-c70c19bbb2a96594",
+  "profiles": {
+    "V4": "v4-a227ad6ae589926f",
+    "D": "v5-hybrid-478a507a96c44a36",
+    "local": "v5-hybrid-c70c19bbb2a96594"
+  },
+  "notes": [
+    "A and B recomputed from D template metrics",
+    "Development TRAIN stress proxies, no independent labels",
+    "explore and check informed selection, eval was replayed after freezing",
+    "Counts are acceptances except noClass, which counts predictions"
+  ],
+  "accepted": {
+    "check/compressed-0.2": {
+      "n": 30,
+      "V4": 13,
+      "A": 11,
+      "B": 16,
+      "D": 9,
+      "local": 0,
+      "noClass": 0
+    },
+    "check/compressed-0.4": {
+      "n": 30,
+      "V4": 27,
+      "A": 29,
+      "B": 30,
+      "D": 28,
+      "local": 9,
+      "noClass": 0
+    },
+    "check/crossing": {
+      "n": 63,
+      "V4": 24,
+      "A": 16,
+      "B": 19,
+      "D": 11,
+      "local": 11,
+      "noClass": 18
+    },
+    "check/curve-original": {
+      "n": 25,
+      "V4": 25,
+      "A": 25,
+      "B": 25,
+      "D": 25,
+      "local": 25,
+      "noClass": 0
+    },
+    "check/cut": {
+      "n": 63,
+      "V4": 51,
+      "A": 50,
+      "B": 53,
+      "D": 44,
+      "local": 27,
+      "noClass": 2
+    },
+    "check/flat": {
+      "n": 43,
+      "V4": 32,
+      "A": 31,
+      "B": 34,
+      "D": 29,
+      "local": 28,
+      "noClass": 1
+    },
+    "check/misplaced": {
+      "n": 28,
+      "V4": 1,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 1
+    },
+    "check/negative": {
+      "n": 320,
+      "V4": 174,
+      "A": 162,
+      "B": 174,
+      "D": 145,
+      "local": 96,
+      "noClass": 26
+    },
+    "check/original": {
+      "n": 63,
+      "V4": 61,
+      "A": 56,
+      "B": 58,
+      "D": 56,
+      "local": 56,
+      "noClass": 1
+    },
+    "check/positive": {
+      "n": 214,
+      "V4": 200,
+      "A": 203,
+      "B": 202,
+      "D": 194,
+      "local": 194,
+      "noClass": 2
+    },
+    "check/touch-gap": {
+      "n": 63,
+      "V4": 53,
+      "A": 61,
+      "B": 59,
+      "D": 54,
+      "local": 54,
+      "noClass": 0
+    },
+    "check/truncated": {
+      "n": 63,
+      "V4": 26,
+      "A": 25,
+      "B": 22,
+      "D": 24,
+      "local": 21,
+      "noClass": 4
+    },
+    "check/variation": {
+      "n": 63,
+      "V4": 61,
+      "A": 61,
+      "B": 60,
+      "D": 59,
+      "local": 59,
+      "noClass": 1
+    },
+    "eval/compressed-0.2": {
+      "n": 33,
+      "V4": 13,
+      "A": 16,
+      "B": 19,
+      "D": 10,
+      "local": 2,
+      "noClass": 0
+    },
+    "eval/compressed-0.4": {
+      "n": 33,
+      "V4": 21,
+      "A": 28,
+      "B": 31,
+      "D": 21,
+      "local": 9,
+      "noClass": 0
+    },
+    "eval/crossing": {
+      "n": 63,
+      "V4": 26,
+      "A": 22,
+      "B": 23,
+      "D": 18,
+      "local": 18,
+      "noClass": 13
+    },
+    "eval/curve-original": {
+      "n": 25,
+      "V4": 23,
+      "A": 24,
+      "B": 24,
+      "D": 23,
+      "local": 22,
+      "noClass": 0
+    },
+    "eval/cut": {
+      "n": 63,
+      "V4": 54,
+      "A": 54,
+      "B": 58,
+      "D": 51,
+      "local": 25,
+      "noClass": 1
+    },
+    "eval/flat": {
+      "n": 47,
+      "V4": 38,
+      "A": 40,
+      "B": 42,
+      "D": 37,
+      "local": 35,
+      "noClass": 0
+    },
+    "eval/misplaced": {
+      "n": 30,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 1
+    },
+    "eval/negative": {
+      "n": 332,
+      "V4": 177,
+      "A": 189,
+      "B": 201,
+      "D": 165,
+      "local": 113,
+      "noClass": 18
+    },
+    "eval/original": {
+      "n": 63,
+      "V4": 63,
+      "A": 62,
+      "B": 62,
+      "D": 61,
+      "local": 61,
+      "noClass": 1
+    },
+    "eval/positive": {
+      "n": 214,
+      "V4": 206,
+      "A": 209,
+      "B": 210,
+      "D": 203,
+      "local": 203,
+      "noClass": 1
+    },
+    "eval/touch-gap": {
+      "n": 63,
+      "V4": 58,
+      "A": 61,
+      "B": 62,
+      "D": 58,
+      "local": 59,
+      "noClass": 0
+    },
+    "eval/truncated": {
+      "n": 63,
+      "V4": 25,
+      "A": 29,
+      "B": 28,
+      "D": 28,
+      "local": 24,
+      "noClass": 3
+    },
+    "eval/variation": {
+      "n": 63,
+      "V4": 62,
+      "A": 62,
+      "B": 62,
+      "D": 61,
+      "local": 61,
+      "noClass": 0
+    },
+    "explore/compressed-0.2": {
+      "n": 30,
+      "V4": 12,
+      "A": 10,
+      "B": 10,
+      "D": 10,
+      "local": 0,
+      "noClass": 0
+    },
+    "explore/compressed-0.4": {
+      "n": 30,
+      "V4": 20,
+      "A": 26,
+      "B": 24,
+      "D": 25,
+      "local": 7,
+      "noClass": 0
+    },
+    "explore/crossing": {
+      "n": 63,
+      "V4": 27,
+      "A": 24,
+      "B": 30,
+      "D": 16,
+      "local": 16,
+      "noClass": 12
+    },
+    "explore/curve-original": {
+      "n": 25,
+      "V4": 23,
+      "A": 24,
+      "B": 24,
+      "D": 23,
+      "local": 23,
+      "noClass": 0
+    },
+    "explore/cut": {
+      "n": 63,
+      "V4": 57,
+      "A": 57,
+      "B": 58,
+      "D": 54,
+      "local": 28,
+      "noClass": 1
+    },
+    "explore/flat": {
+      "n": 34,
+      "V4": 29,
+      "A": 26,
+      "B": 29,
+      "D": 24,
+      "local": 24,
+      "noClass": 0
+    },
+    "explore/misplaced": {
+      "n": 30,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    },
+    "explore/negative": {
+      "n": 313,
+      "V4": 170,
+      "A": 166,
+      "B": 170,
+      "D": 152,
+      "local": 95,
+      "noClass": 21
+    },
+    "explore/original": {
+      "n": 63,
+      "V4": 63,
+      "A": 60,
+      "B": 61,
+      "D": 60,
+      "local": 60,
+      "noClass": 2
+    },
+    "explore/positive": {
+      "n": 214,
+      "V4": 209,
+      "A": 208,
+      "B": 209,
+      "D": 203,
+      "local": 204,
+      "noClass": 4
+    },
+    "explore/touch-gap": {
+      "n": 63,
+      "V4": 60,
+      "A": 62,
+      "B": 62,
+      "D": 58,
+      "local": 59,
+      "noClass": 1
+    },
+    "explore/truncated": {
+      "n": 63,
+      "V4": 25,
+      "A": 23,
+      "B": 19,
+      "D": 23,
+      "local": 20,
+      "noClass": 8
+    },
+    "explore/variation": {
+      "n": 63,
+      "V4": 63,
+      "A": 62,
+      "B": 62,
+      "D": 62,
+      "local": 62,
+      "noClass": 1
+    },
+    "historical/detached cross": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 1
+    },
+    "historical/diagonal branch": {
+      "n": 2,
+      "V4": 0,
+      "A": 1,
+      "B": 1,
+      "D": 0,
+      "local": 0,
+      "noClass": 1
+    },
+    "historical/duplicated kudlit": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 1,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    },
+    "historical/edits": {
+      "n": 16,
+      "V4": 0,
+      "A": 6,
+      "B": 8,
+      "D": 1,
+      "local": 1,
+      "noClass": 2
+    },
+    "historical/misplaced kudlit": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    },
+    "historical/missing bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 2,
+      "B": 2,
+      "D": 1,
+      "local": 1,
+      "noClass": 0
+    },
+    "historical/missing virama": {
+      "n": 2,
+      "V4": 0,
+      "A": 0,
+      "B": 0,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    },
+    "historical/original": {
+      "n": 12,
+      "V4": 12,
+      "A": 12,
+      "B": 12,
+      "D": 12,
+      "local": 12,
+      "noClass": 0
+    },
+    "historical/right bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 1,
+      "B": 2,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    },
+    "historical/third bar": {
+      "n": 2,
+      "V4": 0,
+      "A": 2,
+      "B": 2,
+      "D": 0,
+      "local": 0,
+      "noClass": 0
+    }
+  },
+  "additionalVetoesOnDPasses": {
+    "check/broken": {
+      "cut": 17
+    },
+    "check/depth-3.5-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 27,
+      "curve-original": 3
+    },
+    "check/below-all-3.5-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 19,
+      "curve-original": 1
+    },
+    "check/depth-3.5-4": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 16,
+      "curve-original": 1
+    },
+    "check/below-all-3.5-4": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 16,
+      "curve-original": 1
+    },
+    "check/depth-7-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 27,
+      "curve-original": 1
+    },
+    "check/below-all-7-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 19
+    },
+    "check/depth-7-4": {
+      "flat": 1,
+      "compressed-0.2": 8,
+      "compressed-0.4": 14
+    },
+    "check/below-all-7-4": {
+      "flat": 1,
+      "compressed-0.2": 8,
+      "compressed-0.4": 14
+    },
+    "check/depth-10.5-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 25,
+      "curve-original": 1
+    },
+    "check/below-all-10.5-3": {
+      "flat": 1,
+      "compressed-0.2": 9,
+      "compressed-0.4": 17
+    },
+    "check/depth-10.5-4": {
+      "flat": 1,
+      "compressed-0.2": 6,
+      "compressed-0.4": 14
+    },
+    "check/below-all-10.5-4": {
+      "flat": 1,
+      "compressed-0.2": 6,
+      "compressed-0.4": 14
+    },
+    "check/fraction": {
+      "truncated": 3
+    },
+    "check/span": {
+      "truncated": 2,
+      "variation": 1,
+      "touch-gap": 1
+    },
+    "explore/broken": {
+      "cut": 26
+    },
+    "explore/span": {
+      "truncated": 4
+    },
+    "explore/fraction": {
+      "truncated": 3,
+      "compressed-0.2": 2,
+      "compressed-0.4": 1
+    },
+    "explore/depth-3.5-3": {
+      "curve-original": 4,
+      "compressed-0.2": 10,
+      "compressed-0.4": 25
+    },
+    "explore/below-all-3.5-3": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 18,
+      "curve-original": 2
+    },
+    "explore/depth-3.5-4": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 17,
+      "curve-original": 1
+    },
+    "explore/below-all-3.5-4": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 17,
+      "curve-original": 1
+    },
+    "explore/depth-7-3": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 25
+    },
+    "explore/below-all-7-3": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 18
+    },
+    "explore/depth-7-4": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 15
+    },
+    "explore/below-all-7-4": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 15
+    },
+    "explore/depth-10.5-3": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 24
+    },
+    "explore/below-all-10.5-3": {
+      "compressed-0.2": 10,
+      "compressed-0.4": 17
+    },
+    "explore/depth-10.5-4": {
+      "compressed-0.2": 9,
+      "compressed-0.4": 14
+    },
+    "explore/below-all-10.5-4": {
+      "compressed-0.2": 9,
+      "compressed-0.4": 14
+    }
+  },
+  "examples": [
+    {
+      "case": "tall-a",
+      "source": "screenshot approximation",
+      "target": "a",
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": true,
+        "D": true,
+        "local": true,
+        "noClass": false
+      },
+      "ocr": 0.9952965974807739,
+      "references": [
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 6,
+          "referenceAttachedEnds": 6,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7505695969937385,
+          "snn": 0.9190875745664415,
+          "foregroundSSIM": 0.16410323884207084,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 0,
+          "extra_span": 0.7364664367776714,
+          "missing_span": 0.7396156096243507,
+          "extra_fraction": 0.31069085295252796,
+          "missing_fraction": 0.4837432852700028
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": true,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 6,
+          "referenceAttachedEnds": 5,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7531474450076184,
+          "snn": 0.9248323942668232,
+          "foregroundSSIM": 0.1629249914968273,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 1,
+          "extra_span": 0.19970681635838072,
+          "missing_span": 0.3518922065064812,
+          "extra_fraction": 0.12890775762253956,
+          "missing_fraction": 0.2716338122285332
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 6,
+          "referenceAttachedEnds": 6,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.749527332942893,
+          "snn": 0.9295768835547182,
+          "foregroundSSIM": 0.1389555646621355,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 2,
+          "extra_span": 0.6876136269737533,
+          "missing_span": 0.7504165509901817,
+          "extra_fraction": 0.1979930528753377,
+          "missing_fraction": 0.439746835443038
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 6,
+          "referenceAttachedEnds": 6,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.749613555717247,
+          "snn": 0.9160420965131905,
+          "foregroundSSIM": 0.16637002984260685,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 3,
+          "extra_span": 0.743986306997649,
+          "missing_span": 0.710880835653909,
+          "extra_fraction": 0.32883056734851407,
+          "missing_fraction": 0.44130042143287174
+        }
+      ],
+      "prediction": "a",
+      "parts": [
+        [
+          21,
+          20,
+          139,
+          139
+        ]
+      ],
+      "ends": 6,
+      "branches": 5,
+      "junctions": 2,
+      "best": {
+        "extraBranch": true,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 6,
+        "referenceAttachedEnds": 5,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7531474450076184,
+        "snn": 0.9248323942668232,
+        "foregroundSSIM": 0.1629249914968273,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.19970681635838072,
+        "missing_span": 0.3518922065064812,
+        "extra_fraction": 0.12890775762253956,
+        "missing_fraction": 0.2716338122285332,
+        "profilePassed": true,
+        "structure": {
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false
+        }
+      },
+      "residualPixels": {
+        "extra": [
+          232,
+          84,
+          18
+        ],
+        "missing": [
+          739,
+          40,
+          34
+        ]
+      },
+      "local": {
+        "broken": false,
+        "depthLoss": 0,
+        "depthVotes": 0,
+        "flattened": false,
+        "excessiveInk": false,
+        "deficientInk": false
+      },
+      "localDecision": "matched"
+    },
+    {
+      "case": "extended-wave",
+      "source": "screenshot approximation",
+      "target": "e_i",
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": true,
+        "D": true,
+        "local": false,
+        "noClass": false
+      },
+      "ocr": 0.9728050827980042,
+      "references": [
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 12.275862068965518
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7639437493993082,
+          "snn": 0.9117648840837684,
+          "foregroundSSIM": 0.232245229429696,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 0,
+          "extra_span": 0.2043472840533977,
+          "missing_span": 0.2908097531032961,
+          "extra_fraction": 0.13921001926782273,
+          "missing_fraction": 0.29075342465753423
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 14.241379310344827
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7646367739693083,
+          "snn": 0.9060087876332754,
+          "foregroundSSIM": 0.24652952061068203,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 1,
+          "extra_span": 0.15774286830154954,
+          "missing_span": 0.3343019780079083,
+          "extra_fraction": 0.1430635838150289,
+          "missing_fraction": 0.24087329992841805
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 4.818965517241381
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7522195431840824,
+          "snn": 0.9127802694690876,
+          "foregroundSSIM": 0.18331763379815436,
+          "dx": -6,
+          "dy": 0,
+          "referenceIndex": 2,
+          "extra_span": 0.26376184807511494,
+          "missing_span": 0.2910782755548754,
+          "extra_fraction": 0.14932562620423892,
+          "missing_fraction": 0.300918055083305
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 13.327586206896552
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7633991671160868,
+          "snn": 0.9129950395762433,
+          "foregroundSSIM": 0.2276065893118607,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 3,
+          "extra_span": 0.0795495128834866,
+          "missing_span": 0.3207047902666874,
+          "extra_fraction": 0.038053949903660886,
+          "missing_fraction": 0.2376425855513308
+        }
+      ],
+      "prediction": "e_i",
+      "parts": [
+        [
+          20,
+          44,
+          101,
+          78
+        ],
+        [
+          24,
+          98,
+          139,
+          116
+        ]
+      ],
+      "ends": 4,
+      "branches": 0,
+      "junctions": 0,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 0,
+        "referenceAttachedEnds": 0,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7646367739693083,
+        "snn": 0.9060087876332754,
+        "foregroundSSIM": 0.24652952061068203,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.15774286830154954,
+        "missing_span": 0.3343019780079083,
+        "extra_fraction": 0.1430635838150289,
+        "missing_fraction": 0.24087329992841805,
+        "profilePassed": true,
+        "structure": {
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false
+        }
+      },
+      "residualPixels": {
+        "extra": [
+          41,
+          57,
+          199
+        ],
+        "missing": [
+          518,
+          11,
+          144
+        ]
+      },
+      "local": {
+        "broken": false,
+        "depthLoss": 4.818965517241381,
+        "depthVotes": 3,
+        "flattened": true,
+        "excessiveInk": false,
+        "deficientInk": false
+      },
+      "localDecision": "shape"
+    },
+    {
+      "case": "changed-curve",
+      "source": "screenshot approximation",
+      "target": "e_i",
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": true,
+        "D": true,
+        "local": false,
+        "noClass": false
+      },
+      "ocr": 0.9482311010360718,
+      "references": [
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 14.074766355140184
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7497515203768075,
+          "snn": 0.878772622577792,
+          "foregroundSSIM": 0.241460836351646,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 0,
+          "extra_span": 0.2867517436738615,
+          "missing_span": 0.4610195901477507,
+          "extra_fraction": 0.2274661508704062,
+          "missing_fraction": 0.29897260273972603
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 9.35514018691589
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": false,
+          "reason": "shape",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7326928369235136,
+          "snn": 0.874948957792883,
+          "foregroundSSIM": 0.18087343210828857,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 1,
+          "extra_span": 0.2152396919715321,
+          "missing_span": 0.389360453179313,
+          "extra_fraction": 0.23056092843326886,
+          "missing_fraction": 0.2777380100214746
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 12.074766355140184
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.746197437947395,
+          "snn": 0.8784496291272565,
+          "foregroundSSIM": 0.227890493535067,
+          "dx": -2,
+          "dy": -2,
+          "referenceIndex": 2,
+          "extra_span": 0.31825942641185034,
+          "missing_span": 0.46237329345454203,
+          "extra_fraction": 0.22437137330754353,
+          "missing_fraction": 0.2713362801768106
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 8.635514018691588
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": false,
+          "reason": "shape",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7389455044186112,
+          "snn": 0.8726410225536765,
+          "foregroundSSIM": 0.21049997256709166,
+          "dx": -3,
+          "dy": 2,
+          "referenceIndex": 3,
+          "extra_span": 0.2553337276976937,
+          "missing_span": 0.4250459533979827,
+          "extra_fraction": 0.23404255319148937,
+          "missing_fraction": 0.32160963244613433
+        }
+      ],
+      "prediction": "e_i",
+      "parts": [
+        [
+          20,
+          30,
+          126,
+          59
+        ],
+        [
+          27,
+          93,
+          140,
+          130
+        ]
+      ],
+      "ends": 4,
+      "branches": 0,
+      "junctions": 0,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 0,
+        "referenceAttachedEnds": 0,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7497515203768075,
+        "snn": 0.878772622577792,
+        "foregroundSSIM": 0.241460836351646,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 0,
+        "extra_span": 0.2867517436738615,
+        "missing_span": 0.4610195901477507,
+        "extra_fraction": 0.2274661508704062,
+        "missing_fraction": 0.29897260273972603,
+        "profilePassed": true,
+        "structure": {
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false
+        }
+      },
+      "residualPixels": {
+        "extra": [
+          381,
+          49,
+          158
+        ],
+        "missing": [
+          115,
+          685,
+          73
+        ]
+      },
+      "local": {
+        "broken": false,
+        "depthLoss": 8.635514018691588,
+        "depthVotes": 4,
+        "flattened": true,
+        "excessiveInk": false,
+        "deficientInk": false
+      },
+      "localDecision": "shape"
+    },
+    {
+      "case": "open-middle",
+      "source": "screenshot approximation",
+      "target": "o_u",
+      "decisions": {
+        "V4": true,
+        "A": true,
+        "B": false,
+        "D": true,
+        "local": false,
+        "noClass": false
+      },
+      "ocr": 0.9998509883880615,
+      "references": [
+        {
+          "local": {
+            "broken": true,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 3,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7440307130356174,
+          "snn": 0.9155271243498939,
+          "foregroundSSIM": 0.1450686034426816,
+          "dx": -6,
+          "dy": 6,
+          "referenceIndex": 0,
+          "extra_span": 0.325,
+          "missing_span": 0.4472572665703711,
+          "extra_fraction": 0.44750211685012703,
+          "missing_fraction": 0.479023646071701
+        },
+        {
+          "local": {
+            "broken": true,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7637286192312289,
+          "snn": 0.9210124461854595,
+          "foregroundSSIM": 0.21288958455399673,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 1,
+          "extra_span": 0.3049718224688963,
+          "missing_span": 0.2522554508826321,
+          "extra_fraction": 0.3348856900931414,
+          "missing_fraction": 0.24618320610687022
+        },
+        {
+          "local": {
+            "broken": true,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7586628687105847,
+          "snn": 0.913906023534706,
+          "foregroundSSIM": 0.20683942777292694,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 2,
+          "extra_span": 0.3140586131600278,
+          "missing_span": 0.22114757516192665,
+          "extra_fraction": 0.35647756138865366,
+          "missing_fraction": 0.1793103448275862
+        },
+        {
+          "local": {
+            "broken": true,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 3,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7495721946730294,
+          "snn": 0.9244291674129801,
+          "foregroundSSIM": 0.1494304438661575,
+          "dx": -6,
+          "dy": 6,
+          "referenceIndex": 3,
+          "extra_span": 0.229809703885628,
+          "missing_span": 0.4380799727218764,
+          "extra_fraction": 0.3052497883149873,
+          "missing_fraction": 0.33346183500385507
+        }
+      ],
+      "prediction": "o_u",
+      "parts": [
+        [
+          41,
+          20,
+          105,
+          72
+        ],
+        [
+          30,
+          95,
+          129,
+          139
+        ]
+      ],
+      "ends": 4,
+      "branches": 0,
+      "junctions": 0,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 0,
+        "referenceAttachedEnds": 0,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7637286192312289,
+        "snn": 0.9210124461854595,
+        "foregroundSSIM": 0.21288958455399673,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.3049718224688963,
+        "missing_span": 0.2522554508826321,
+        "extra_fraction": 0.3348856900931414,
+        "missing_fraction": 0.24618320610687022,
+        "profilePassed": true,
+        "structure": {
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false
+        }
+      },
+      "residualPixels": {
+        "extra": [
+          135,
+          133,
+          523
+        ],
+        "missing": [
+          103,
+          313,
+          100
+        ]
+      },
+      "local": {
+        "broken": true,
+        "depthLoss": 0,
+        "depthVotes": 0,
+        "flattened": false,
+        "excessiveInk": true,
+        "deficientInk": false
+      },
+      "localDecision": "missing-ink"
+    },
+    {
+      "case": "stepped-middle",
+      "source": "screenshot approximation",
+      "target": "o_u",
+      "decisions": {
+        "V4": false,
+        "A": true,
+        "B": false,
+        "D": true,
+        "local": false,
+        "noClass": false
+      },
+      "ocr": 0.9978795051574707,
+      "references": [
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 3,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7471305835248996,
+          "snn": 0.920180390429469,
+          "foregroundSSIM": 0.14816155324066038,
+          "dx": -6,
+          "dy": 3,
+          "referenceIndex": 0,
+          "extra_span": 0.45590740562092213,
+          "missing_span": 0.42815921396134876,
+          "extra_fraction": 0.4845360824742268,
+          "missing_fraction": 0.43897787948131195
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7503876258118061,
+          "snn": 0.9120465789844933,
+          "foregroundSSIM": 0.17745734527823806,
+          "dx": 0,
+          "dy": 0,
+          "referenceIndex": 1,
+          "extra_span": 0.3275143126643475,
+          "missing_span": 0.23922074011255798,
+          "extra_fraction": 0.3864070255822833,
+          "missing_fraction": 0.2609732824427481
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 0,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.7502202578468429,
+          "snn": 0.9131865520531386,
+          "foregroundSSIM": 0.1745079272810945,
+          "dx": -5,
+          "dy": 6,
+          "referenceIndex": 2,
+          "extra_span": 0.3527237764880615,
+          "missing_span": 0.2571630076430123,
+          "extra_fraction": 0.42038946162657503,
+          "missing_fraction": 0.23819628647214855
+        },
+        {
+          "local": {
+            "broken": false,
+            "depthLoss": 0
+          },
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false,
+          "attachedEnds": 0,
+          "referenceAttachedEnds": 3,
+          "passed": true,
+          "reason": "matched",
+          "isolatedExtra": false,
+          "isolatedMissing": false,
+          "fusion": 0.747050668104593,
+          "snn": 0.9153207792248388,
+          "foregroundSSIM": 0.15756111396869402,
+          "dx": -6,
+          "dy": 2,
+          "referenceIndex": 3,
+          "extra_span": 0.4204257514710535,
+          "missing_span": 0.3545463650920708,
+          "extra_fraction": 0.3558610156548301,
+          "missing_fraction": 0.29953739398612184
+        }
+      ],
+      "prediction": "o_u",
+      "parts": [
+        [
+          36,
+          20,
+          124,
+          139
+        ]
+      ],
+      "ends": 2,
+      "branches": 0,
+      "junctions": 0,
+      "best": {
+        "extraBranch": false,
+        "missingBranch": false,
+        "extraComponent": false,
+        "attachedEnds": 0,
+        "referenceAttachedEnds": 0,
+        "passed": true,
+        "reason": "matched",
+        "isolatedExtra": false,
+        "isolatedMissing": false,
+        "fusion": 0.7503876258118061,
+        "snn": 0.9120465789844933,
+        "foregroundSSIM": 0.17745734527823806,
+        "dx": 0,
+        "dy": 0,
+        "referenceIndex": 1,
+        "extra_span": 0.3275143126643475,
+        "missing_span": 0.23922074011255798,
+        "extra_fraction": 0.3864070255822833,
+        "missing_fraction": 0.2609732824427481,
+        "profilePassed": true,
+        "structure": {
+          "extraBranch": false,
+          "missingBranch": false,
+          "extraComponent": false
+        }
+      },
+      "residualPixels": {
+        "extra": [
+          194,
+          468,
+          350
+        ],
+        "missing": [
+          146,
+          246,
+          155
+        ]
+      },
+      "local": {
+        "broken": false,
+        "depthLoss": 0,
+        "depthVotes": 0,
+        "flattened": false,
+        "excessiveInk": true,
+        "deficientInk": false
+      },
+      "localDecision": "extra-ink"
+    }
+  ]
+}

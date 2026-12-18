@@ -1,0 +1,34 @@
+{
+  "oracle": {
+    "words": 17,
+    "aligned": 17,
+    "rawExact": 1,
+    "edits": 31,
+    "tokens": 48,
+    "medianMs": 275.6299999952316
+  },
+  "centroid": {
+    "words": 17,
+    "aligned": 9,
+    "rawExact": 0,
+    "edits": 41,
+    "tokens": 48,
+    "medianMs": 285.8700000047684
+  },
+  "projection": {
+    "words": 17,
+    "aligned": 14,
+    "rawExact": 0,
+    "edits": 34,
+    "tokens": 48,
+    "medianMs": 262.4850000143051
+  },
+  "hybrid": {
+    "words": 17,
+    "aligned": 14,
+    "rawExact": 1,
+    "edits": 34,
+    "tokens": 48,
+    "medianMs": 284.93499994277954
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "approved_for_production": false,
+  "historical_test_reuse": true,
+  "writer_disjoint_from_supplied_ids": false,
+  "writer_overlap_observed": false,
+  "unreviewed_positive_labels_allowed": true,
+  "reviewed_positive_counts": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "synthetic_structural_cases_are_proxies": true,
+  "validation_proxy_targets_met": true,
+  "regression_positive_acceptance": 0.9904761904761905,
+  "regression_negative_acceptance": 0.008083935328517372,
+  "regression_worst_negative_subtype_acceptance": 0.05396825396825397,
+  "genuine_new_learner_test": "not run",
+  "app_offline_parity": "not run",
+  "regression_structural_ocr_match_n": 3078,
+  "regression_structural_ocr_match_false_acceptance": 0.014944769330734242,
+  "word_benchmark_run": false,
+  "conversion": {
+    "attempted": true,
+    "verified": true,
+    "format": "LiteRT/TFLite",
+    "samples": 102,
+    "class_agreement": 1.0,
+    "max_logit_error": 2.276897430419922e-05,
+    "max_embedding_l2_error": 4.599052317644237e-06,
+    "decision_agreement": 1.0,
+    "tensor_indices": {
+      "class_logits": 89,
+      "embedding": 95
+    }
+  }
+}

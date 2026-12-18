@@ -3,8 +3,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIST_DIR = path.resolve('apps/mobile/dist');
-const PORT = 5055;
+const DIST_DIR = path.resolve(process.env.BAYA_WEB_OUTPUT_DIR || 'apps/mobile/dist');
+const PORT = Number(process.env.BAYA_QA_PORT || 5055);
 
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -21,6 +21,7 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   // Add Cross-Origin Isolation headers for WebAssembly / OPFS
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');

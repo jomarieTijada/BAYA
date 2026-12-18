@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { preprocessBayaImage, preprocessBayaImageWithTransform, modelPointToSource } from '../bayaPreprocessing';
+import { preprocessBayaImage, preprocessBayaImageWithTransform, modelPointToSource } from '../../../../experiments/spatial-v2/preprocessing';
 import reference from './fixtures/resnet18-spatial-v1/reference.json';
 const root = path.resolve(__dirname, 'fixtures/resnet18-spatial-v1');
 const image = (width = 80, height = 50) => ({ width, height, data: new Uint8ClampedArray(width * height * 4).fill(255) });

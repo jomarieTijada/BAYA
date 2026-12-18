@@ -1,0 +1,144 @@
+{
+  "runtime": {
+    "runtime": "@litertjs/core",
+    "runtimeVersion": "2.6.0",
+    "runtimeBaseUrl": "/litert/2.6.0/",
+    "runtimeFiles": [
+      "litert_wasm_internal.js",
+      "litert_wasm_internal.wasm",
+      "litert_wasm_compat_internal.js",
+      "litert_wasm_compat_internal.wasm"
+    ]
+  },
+  "models": {
+    "v4": {
+      "directory": "public/assets/models/baybayin",
+      "model": "BAYA_ResNet18_Siamese.tflite",
+      "modelVersion": "baya-v4-snn-ssim-spatial",
+      "architecture": "shared ResNet18 with classification and contrastively trained embedding heads",
+      "classCount": 63,
+      "profiles": [
+        "v4"
+      ],
+      "logicalInputs": [
+        {
+          "name": "args_0",
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "head": "class_logits",
+          "name": "output_0",
+          "dtype": "float32",
+          "shape": [
+            1,
+            63
+          ],
+          "tensorIndex": 89
+        },
+        {
+          "head": "embedding",
+          "name": "output_1",
+          "dtype": "float32",
+          "shape": [
+            1,
+            64
+          ],
+          "tensorIndex": 95
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v4.sha256.json"
+    },
+    "v5-hybrid": {
+      "directory": "public/assets/models/baybayin/v5-hybrid",
+      "model": "BAYA_model_v5.tflite",
+      "modelVersion": "baya-v5-noclass-snn-ssim-spatial",
+      "architecture": "shared ResNet18 with classification and contrastively trained embedding heads",
+      "classCount": 64,
+      "profiles": [
+        "ocr_snn_ssim",
+        "ocr_snn_ssim_spatial",
+        "ocr_snn_ssim_structure",
+        "ocr_snn_ssim_local"
+      ],
+      "logicalInputs": [
+        {
+          "name": "args_0",
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "head": "class_logits",
+          "name": "output_0",
+          "dtype": "float32",
+          "shape": [
+            1,
+            64
+          ],
+          "tensorIndex": 89
+        },
+        {
+          "head": "embedding",
+          "name": "output_1",
+          "dtype": "float32",
+          "shape": [
+            1,
+            64
+          ],
+          "tensorIndex": 95
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v5-hybrid.sha256.json"
+    },
+    "v5-resnet18-only": {
+      "directory": "model-bundles/v5-resnet18-only",
+      "model": "BAYA_ResNet18_NoClass.tflite",
+      "modelVersion": "baya-v5-noclass-ocr-only",
+      "architecture": "ResNet18 classifier only",
+      "classCount": 64,
+      "profiles": [],
+      "logicalInputs": [
+        {
+          "name": "args_0",
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "head": "class_logits",
+          "name": "output_0",
+          "dtype": "float32",
+          "shape": [
+            1,
+            64
+          ],
+          "tensorIndex": 84
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v5-resnet18-only.sha256.json"
+    }
+  }
+}

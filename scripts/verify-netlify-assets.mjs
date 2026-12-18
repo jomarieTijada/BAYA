@@ -8,11 +8,12 @@ const DIST_DIR = path.resolve('apps/mobile/dist');
 const PORT = 5099;
 const activeModel = JSON.parse(fs.readFileSync('apps/mobile/ml/bayaActiveModel.json', 'utf8'));
 const publicRoot = 'apps/mobile/public';
-const serviceWorker = fs.readFileSync(path.join(DIST_DIR, 'sw.js'), 'utf8');
-const precache = JSON.parse(serviceWorker.match(/const PRECACHE_URLS = (\[[^\n]+\]);/)[1]);
-const intended = [activeModel.modelUrl, activeModel.labelsUrl, activeModel.contractUrl];
+const manifest = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'offline-manifest.json'), 'utf8'));
+const precache = manifest.assets.map(asset => asset.url);
+const prefix = path.posix.dirname(activeModel.modelUrl) + '/';
+const intended = Object.keys(activeModel.sha256).map(file => prefix + file);
 if (intended.some(url => !precache.includes(url))) throw new Error('Production ML asset missing from PWA precache');
-if (precache.some(url => url.startsWith('/models/baya/') && !intended.includes(url))) throw new Error('Unexpected ML asset precached');
+if (precache.some(url => (url.startsWith('/models/baya/') || url.startsWith('/assets/models/baybayin/')) && !intended.includes(url))) throw new Error('Unexpected ML asset precached');
 const MIME_MAP = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -61,7 +62,7 @@ const server = http.createServer((req, res) => {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     } else if (urlPath === '/' || urlPath === '/index.html') {
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-    } else if (urlPath.startsWith('/models/')) {
+    } else if (urlPath.startsWith(prefix) && ['.json','.tflite'].includes(ext)) {
       contentType = ext === '.json' ? 'application/json; charset=utf-8' : 'application/octet-stream';
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     } else if (urlPath.startsWith('/litert/') && ext === '.wasm') {
@@ -100,7 +101,7 @@ const testUrls = [
   ...[...intended, ...precache.filter(url => url.startsWith(activeModel.runtimeBaseUrl))].map(url => {
     const bytes = fs.readFileSync(path.join(publicRoot, url));
     return { url, expectStatus: 200, expectType: MIME_MAP[path.extname(url)].split(';')[0], expectBinary: !url.endsWith('.json'), expectedSize: bytes.length,
-      expectedHash: activeModel.sha256[path.basename(url)] ?? createHash('sha256').update(bytes).digest('hex') };
+      expectedHash: activeModel.sha256[url.slice(prefix.length)] ?? createHash('sha256').update(bytes).digest('hex') };
   }),
 ];
 

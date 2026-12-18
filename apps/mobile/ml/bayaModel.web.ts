@@ -2,7 +2,7 @@ import * as liteRtRuntime from '@litertjs/core';
 import type { CompiledModel, Tensor, TensorDetails } from '@litertjs/core';
 import { BayaModelError } from './BayaModelError';
 import { BAYA_MODEL_CONFIG as config } from './bayaModelConfig';
-import { decodeSpatialHeads, type SpatialHeads, type SpatialRecognition } from './bayaOutputs';
+import { softmax } from './bayaOutputs';
 
 type Runtime = typeof import('@litertjs/core');
 type LoadedModel = { runtime: Runtime; model: CompiledModel; backend: 'webgpu' | 'wasm'; runtimeInitializationMs: number; fallbackReason?: string };
@@ -22,7 +22,7 @@ function runtime(): Promise<Runtime> {
     if (typeof window === 'undefined') throw new BayaModelError('UNSUPPORTED_PLATFORM', 'BAYA recognition requires a browser.');
     const rt = liteRtRuntime;
     const started = performance.now();
-    await rt.loadLiteRt(config.runtimeBaseUrl);
+    await (rt.getGlobalLiteRtPromise?.() ?? rt.loadLiteRt(config.runtimeBaseUrl));
     runtimeInitializationMs = performance.now() - started;
     return rt;
   })().catch(cause => { runtimePromise = null; throw new BayaModelError('MODEL_LOAD_FAILED', 'Could not initialize the local LiteRT runtime. Reconnect and retry.', cause); });
@@ -34,7 +34,7 @@ export function validateModelMetadata(model: Pick<CompiledModel, 'getInputDetail
     actual.name === expected.name && actual.dtype === expected.dtype
     && Array.from(actual.shape).join(',') === expected.shape.join(',');
   const inputs = model.getInputDetails(), outputs = model.getOutputDetails();
-  if (inputs.length !== 1 || !matches(inputs[0], config.logicalInputs[0]) || outputs.length !== 5
+  if (inputs.length !== 1 || !matches(inputs[0], config.logicalInputs[0]) || outputs.length !== config.outputs.length
     || !config.outputs.every(expected => outputs.some(actual => matches(actual, expected)))) {
     throw new BayaModelError('MODEL_CONTRACT_INVALID', 'LiteRT input/output metadata differs from the verified ResNet18 contract.');
   }
@@ -72,13 +72,16 @@ function load(): Promise<LoadedModel> {
 export function getBayaModel() { return exclusive(load); }
 export function preloadBayaModel(): Promise<void> { return exclusive(async () => { await load(); }); }
 
-async function execute(loaded: LoadedModel, data: Float32Array): Promise<SpatialRecognition> {
+async function execute(loaded: LoadedModel, data: Float32Array): Promise<{logits:Float32Array;probabilities:Float32Array;embedding:Float32Array}> {
   const input = new loaded.runtime.Tensor(data, config.logicalInputs[0].shape);
   let outputs: Tensor[] = [];
   try {
     outputs = await loaded.model.run(input);
+
+    // LiteRT exposes signature names. V5 head sizes are identical and
+    // backends may enumerate the two outputs in different orders.
     const details = loaded.model.getOutputDetails();
-    const heads = {} as SpatialHeads;
+    const heads = {} as Record<string,Float32Array>;
     for (const expected of config.outputs) {
       const index = details.findIndex(detail => detail.name === expected.name);
       const tensor = outputs[index];
@@ -86,16 +89,19 @@ async function execute(loaded: LoadedModel, data: Float32Array): Promise<Spatial
         throw new BayaModelError('INFERENCE_FAILED', `Invalid runtime tensor for ${expected.head}.`);
       }
       const cpu = await tensor.moveTo('wasm');
-      try { heads[expected.head as keyof SpatialHeads] = new Float32Array(cpu.toTypedArray() as Float32Array); }
+      try { heads[expected.head] = new Float32Array(cpu.toTypedArray() as Float32Array); }
       finally { if (!cpu.deleted) cpu.delete(); }
     }
-    return decodeSpatialHeads(heads);
+    const embedding=heads.embedding;
+    if(!embedding.every(Number.isFinite) || Math.abs(Math.hypot(...embedding)-1)>0.001)
+      throw new BayaModelError('INFERENCE_FAILED','Invalid unit embedding.');
+    return {logits:heads.class_logits, probabilities:softmax(heads.class_logits),embedding};
   } finally {
     input.delete();
     outputs.forEach(tensor => { if (!tensor.deleted) tensor.delete(); });
   }
 }
-export function runBayaSpatialInference(imageData: Float32Array): Promise<SpatialRecognition> {
+export function runHybridInference(imageData: Float32Array): Promise<{logits:Float32Array;probabilities:Float32Array;embedding:Float32Array}> {
   if (!(imageData instanceof Float32Array) || imageData.length !== 3 * 160 * 160 || !imageData.every(Number.isFinite)) {
     return Promise.reject(new BayaModelError('INVALID_INPUT', 'Expected a finite float32 [1,3,160,160] image.'));
   }
@@ -122,7 +128,7 @@ export function runBayaSpatialInference(imageData: Float32Array): Promise<Spatia
   });
 }
 export async function runBayaInference(imageData: Float32Array): Promise<Float32Array> {
-  return (await runBayaSpatialInference(imageData)).probabilities;
+  return (await runHybridInference(imageData)).probabilities;
 }
 /** Shared session survives screen changes; explicit cleanup waits for in-flight work. */
 export function disposeBayaModel(): Promise<void> {
@@ -134,7 +140,7 @@ export function disposeBayaModel(): Promise<void> {
 export async function runBayaSmokeTest() {
   if (!__DEV__) throw new BayaModelError('INFERENCE_FAILED', 'Diagnostics are development-only.');
   const first = await getBayaModel();
-  const output = await runBayaSpatialInference(new Float32Array(3 * 160 * 160));
+  const output = await runHybridInference(new Float32Array(3 * 160 * 160));
   return { modelUrl: config.modelUrl, runtimeVersion: config.runtimeVersion, executionProvider: first.backend,
     inputs: first.model.getInputDetails(), outputs: first.model.getOutputDetails(),
     probabilitySum: output.probabilities.reduce((a, b) => a + b, 0), sameSessionReused: first === await getBayaModel(), sessionCreations: creations };
@@ -143,9 +149,12 @@ export async function runBayaBenchmark() {
   if (!__DEV__) throw new BayaModelError('INFERENCE_FAILED', 'Diagnostics are development-only.');
   const input = new Float32Array(3 * 160 * 160), times: number[] = [];
   const start = performance.now(); const loaded = await getBayaModel(); const loadMs = performance.now() - start;
-  const first = performance.now(); await runBayaSpatialInference(input); const firstInferenceMs = performance.now() - first;
-  for (let i = 0; i < 60; i++) { const t = performance.now(); await runBayaSpatialInference(input); times.push(performance.now() - t); }
+  const first = performance.now(); await runHybridInference(input); const firstInferenceMs = performance.now() - first;
+  for (let i = 0; i < 60; i++) { const t = performance.now(); await runHybridInference(input); times.push(performance.now() - t); }
   times.sort((a, b) => a - b);
   return { loadMs, firstInferenceMs, medianMs: (times[29] + times[30]) / 2, p95Ms: times[56], p99Ms: times[59], timedRuns: times.length,
     executionProvider: loaded.backend, fallbackReason: loaded.fallbackReason, runtimeVersion: config.runtimeVersion };
 }
+
+// Historical replay scripts use this export.
+export { runHybridInference as runV4Inference };

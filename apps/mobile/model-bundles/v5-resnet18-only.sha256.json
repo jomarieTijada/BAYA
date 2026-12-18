@@ -1,0 +1,8 @@
+{
+  "BAYA_ResNet18_NoClass.tflite": "9016c882f3b407a9b33b7a32430efce3a06bb4f1952f3e242cf64c931c89acea",
+  "labels.json": "970360227015f242ab16dad14b46b82e08f8d9bb2fb1a9c70c51da51140a7bf0",
+  "preprocessing.json": "1cdf65ae8f4d8a2d41b354485655a42b277fd85060806400b667334f3f4732f8",
+  "recognition_policy.json": "4cabd06d19b8e834f2c0e5ff876685e72f718006d4915482b53d15ffad02dfca",
+  "RELEASE_STATUS.json": "6656eeca805cb2b3fde6796f569680a7e353be38d35ae03b6d98ec862dbc5fba",
+  "tflite_conversion_check.json": "6b229703250eb518ec1f496351586b10c5a5150edd2f548d01fcb723085911e4"
+}

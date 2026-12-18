@@ -1,4 +1,4 @@
-import { decodeSpatialHeads, expectedAuxiliary, softmax, type SpatialHeads } from '../bayaOutputs';
+import { decodeSpatialHeads, expectedAuxiliary, softmax, type SpatialHeads } from '../../../../experiments/spatial-v2/outputs';
 import { BAYA_CLASS_LABELS, BAYA_BASE_LABELS, BAYA_MODIFIER_LABELS } from '../bayaClassLabels';
 
 function heads(label = 'be_bi'): SpatialHeads {

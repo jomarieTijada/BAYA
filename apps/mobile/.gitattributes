@@ -1,0 +1,3 @@
+# Release integrity checks cover the exact exported bytes, including JSON line endings.
+public/assets/models/baybayin/** -text
+model-bundles/v5-resnet18-only/** -text

@@ -1,0 +1,177 @@
+{
+  "physical": false,
+  "guided": "correct",
+  "whole": "correct",
+  "free": true,
+  "attempts": 4,
+  "layouts": [
+    {
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          331,
+          132,
+          145
+        ],
+        [
+          172,
+          331,
+          132,
+          145
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite BATA in Baybayin\nCharacter 1\nCharacter 2\nCheck my word\nNext word"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          305,
+          132,
+          145
+        ],
+        [
+          172,
+          305,
+          132,
+          145
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite BATA in Baybayin\nCharacter 1\nAdd the missing character.\nCharacter 2\nCheck my word\nNext word\nCheck box 1"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          248,
+          132,
+          145
+        ],
+        [
+          172,
+          248,
+          132,
+          145
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite BATA in Baybayin\nCharacter 1\nCharacter 2\nCheck my word\nNext word\nGreat work! You wrote the word.\nᜊᜆ"
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "fields": [
+        [
+          24,
+          344,
+          342,
+          240
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite BATA in Baybayin\nCheck my word\nNext word\nGreat work! You wrote the word.\nᜊᜆ"
+    },
+    {
+      "language": "en",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "fields": [
+        [
+          16,
+          117,
+          812,
+          156
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite a Baybayin word\nRead my writing\nᜊᜆ  bata"
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          202,
+          132,
+          145
+        ],
+        [
+          172,
+          202,
+          132,
+          145
+        ],
+        [
+          16,
+          432,
+          132,
+          145
+        ],
+        [
+          172,
+          432,
+          132,
+          145
+        ],
+        [
+          94,
+          662,
+          132,
+          145
+        ]
+      ],
+      "text": "Word writing\nPreview · No scores\nCharacter boxes\nWhole word\nWrite freely\nWrite KAIBIGAN in Baybayin\nCharacter 1\nCharacter 2\nCharacter 3\nCharacter 4\nCharacter 5\nCheck my word\nNext word"
+    },
+    {
+      "language": "tl",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          308,
+          288,
+          227.1875
+        ]
+      ],
+      "text": "Pagsulat ng salita\nPaunang subok · Walang puntos\nMga kahon\nBuong salita\nMalayang pagsulat\nIsulat ang BATA sa Baybayin\nSuriin ang salita\nSusunod na salita"
+    },
+    {
+      "language": "tl",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "fields": [
+        [
+          16,
+          249,
+          132,
+          145
+        ],
+        [
+          172,
+          249,
+          132,
+          145
+        ]
+      ],
+      "text": "Pagsulat ng salita\nPaunang subok · Walang puntos\nMga kahon\nBuong salita\nMalayang pagsulat\nIsulat ang BATA sa Baybayin\nSimbolo 1\nIdagdag ang kulang na simbolo.\nSimbolo 2\nSuriin ang salita\nSusunod na salita\nSuriin ang kahon 1"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "version": "baya-v4-snn-ssim-spatial",
+  "proposed_method": "ocr_snn_ssim_spatial",
+  "selected_policy": {
+    "threshold": 0.74,
+    "spatial_limits": {
+      "extra_fraction": 0.2940243257535695,
+      "missing_fraction": 0.3878016960208741,
+      "extra_span": 0.5753056252984148,
+      "missing_span": 0.5119280344931306
+    },
+    "positive_n": 630,
+    "negative_n": 5814,
+    "positive_acceptance": 0.9952380952380953,
+    "negative_acceptance": 0.004299965600275198,
+    "macro_negative_acceptance": 0.004418384269130537,
+    "worst_negative_acceptance": 0.025396825396825397,
+    "structural_ocr_match_n": 3071,
+    "structural_ocr_match_false_acceptance": 0.0081406707912732,
+    "balanced_score": 0.9954098554844824,
+    "targets_met": true
+  },
+  "validation_metrics": {
+    "ocr_only": {
+      "threshold": null,
+      "spatial_limits": null,
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 1.0,
+      "negative_acceptance": 0.5282077743378053,
+      "macro_negative_acceptance": 0.4943022980336414,
+      "worst_negative_acceptance": 0.9492063492063492,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 1.0,
+      "balanced_score": 0.7528488509831793,
+      "targets_met": false
+    },
+    "ocr_ssim": {
+      "threshold": 0.62,
+      "spatial_limits": null,
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 0.9079365079365079,
+      "negative_acceptance": 0.27588579291365667,
+      "macro_negative_acceptance": 0.26054489457474533,
+      "worst_negative_acceptance": 0.5111111111111111,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 0.5223054379680886,
+      "balanced_score": 0.8236958066808813,
+      "targets_met": false
+    },
+    "ocr_snn": {
+      "threshold": 0.86,
+      "spatial_limits": null,
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 0.9952380952380953,
+      "negative_acceptance": 0.004815961472308222,
+      "macro_negative_acceptance": 0.004894574745321014,
+      "worst_negative_acceptance": 0.03492063492063492,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 0.009117551286225985,
+      "balanced_score": 0.9951717602463871,
+      "targets_met": true
+    },
+    "ocr_snn_ssim": {
+      "threshold": 0.76,
+      "spatial_limits": null,
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 0.9952380952380953,
+      "negative_acceptance": 0.003611971104231166,
+      "macro_negative_acceptance": 0.0037834636342099033,
+      "worst_negative_acceptance": 0.022222222222222223,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 0.006838163464669489,
+      "balanced_score": 0.9957273158019426,
+      "targets_met": true
+    },
+    "ocr_spatial": {
+      "threshold": null,
+      "spatial_limits": {
+        "extra_fraction": 0.09494799811609153,
+        "missing_fraction": 0.0945523733589439,
+        "extra_span": 0.26263748503080137,
+        "missing_span": 0.2881107642904027
+      },
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 0.9031746031746032,
+      "negative_acceptance": 0.14619883040935672,
+      "macro_negative_acceptance": 0.1400521203506278,
+      "worst_negative_acceptance": 0.3238095238095238,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 0.2767828069032888,
+      "balanced_score": 0.8815612414119877,
+      "targets_met": false
+    },
+    "ocr_snn_ssim_spatial": {
+      "threshold": 0.74,
+      "spatial_limits": {
+        "extra_fraction": 0.183,
+        "missing_fraction": 0.3878016960208741,
+        "extra_span": 0.5753056252984148,
+        "missing_span": 0.5119280344931306
+      },
+      "positive_n": 630,
+      "negative_n": 5814,
+      "positive_acceptance": 0.9952380952380953,
+      "negative_acceptance": 0.004299965600275198,
+      "macro_negative_acceptance": 0.004418384269130537,
+      "worst_negative_acceptance": 0.025396825396825397,
+      "structural_ocr_match_n": 3071,
+      "structural_ocr_match_false_acceptance": 0.0081406707912732,
+      "balanced_score": 0.9954098554844824,
+      "targets_met": true
+    }
+  },
+  "required_ocr_target_match": true,
+  "fusion_weights": {
+    "snn": 0.5,
+    "foreground_ssim_mapped": 0.5
+  },
+  "snn_score": "1 - euclidean_distance(unit_embeddings)/2",
+  "ssim_score": "(foreground_ssim+1)/2",
+  "ssim_sigma": 1.5,
+  "ssim_radius": 5,
+  "ssim_region_size": 11,
+  "ssim_k1": 0.01,
+  "ssim_k2": 0.03,
+  "ssim_data_range": 1.0,
+  "spatial": {
+    "ink_threshold_uint8": 30,
+    "tolerance_px": 7,
+    "alignment_limit_px": 6,
+    "alignment": "zero or rounded ink centroid translation clipped per axis; reject clipped ink; choose min(max(extra_fraction,missing_fraction), sum of fractions, L1 translation); zero first on ties",
+    "distance": "Euclidean nearest foreground pixel, unmatched if distance > tolerance",
+    "fraction": "unmatched learner / all learner ink; unmatched reference / all reference ink",
+    "span": "maximum hypot(component bbox width, component bbox height)/image_size; 8-connected residual components; empty=0",
+    "ssim_reference": "same aligned reference; SNN uses original reference embedding"
+  },
+  "decision": "OCR target match AND at least one SINGLE reference meeting fusion threshold and every spatial maximum",
+  "app_validation": {
+    "revision": "connected-branches-v2",
+    "decision": "Require the selected policy and target match. Reject an extra branch, extra component or missing repeated branch when all target references corroborate that defect.",
+    "historical_metrics": "Existing validation metrics describe the research export and exclude the app structural checks."
+  },
+  "approved_for_production": false
+}

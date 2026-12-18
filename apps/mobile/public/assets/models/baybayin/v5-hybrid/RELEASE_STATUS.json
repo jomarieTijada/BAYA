@@ -1,0 +1,43 @@
+{
+  "approved_for_production": false,
+  "variant": "NoClass_SNN_SSIM",
+  "class_count": 64,
+  "no_class_index": 63,
+  "synthetic_unknowns_are_proxies": true,
+  "unknown_by_evidence": {
+    "synthetic_proxy": {
+      "n": 150,
+      "no_class_recall": 1.0,
+      "any_known_false_acceptance": 0.0
+    }
+  },
+  "historical_test_reuse": true,
+  "writer_disjoint_from_supplied_ids": false,
+  "unreviewed_positive_labels_allowed": true,
+  "regression_positive_acceptance": 0.9904761904761905,
+  "regression_negative_acceptance": 0.009725016767270288,
+  "genuine_new_learner_test": "not run",
+  "app_offline_parity": "not run",
+  "conversion": {
+    "attempted": true,
+    "verified": true,
+    "format": "LiteRT/TFLite",
+    "samples": 120,
+    "class_agreement": 1.0,
+    "decision_agreement": 1.0,
+    "max_logit_error": 2.5510787963867188e-05,
+    "max_embedding_l2_error": 3.7206693832558813e-06,
+    "tensor_indices": {
+      "class_logits": 89,
+      "embedding": 95
+    },
+    "tensor_names": {
+      "class_logits": "serving_default_output_0_output",
+      "embedding": "serving_default_output_1_output"
+    },
+    "output_positions": {
+      "class_logits": 0,
+      "embedding": 1
+    }
+  }
+}
