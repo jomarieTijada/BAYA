@@ -1,0 +1,272 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-S9JIR1",
+  "checks": [
+    {
+      "name": "Verified package ready and uncached request failed",
+      "status": "Passed"
+    },
+    {
+      "name": "Prerequisite fixture completed through the topic service",
+      "status": "Passed"
+    },
+    {
+      "name": "25 canvas submissions, writing credit, saved assistance and detailed summary",
+      "status": "Passed",
+      "transactions": [
+        {
+          "id": 1,
+          "kind": "topic",
+          "source_id": "topic-1-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 2,
+          "kind": "achievement",
+          "source_id": "first_step",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 3,
+          "kind": "achievement",
+          "source_id": "time_traveler",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 4,
+          "kind": "topic",
+          "source_id": "topic-1-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 5,
+          "kind": "achievement",
+          "source_id": "script_sleuth",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 6,
+          "kind": "topic",
+          "source_id": "topic-1-3",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 7,
+          "kind": "achievement",
+          "source_id": "seventeen_stars",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 8,
+          "kind": "topic",
+          "source_id": "topic-1-4",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 9,
+          "kind": "topic",
+          "source_id": "topic-1-5",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 10,
+          "kind": "module",
+          "source_id": "module-1",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 11,
+          "kind": "achievement",
+          "source_id": "heritage_keeper",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 12,
+          "kind": "topic",
+          "source_id": "topic-2-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 13,
+          "kind": "achievement",
+          "source_id": "vowel_voyager",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 14,
+          "kind": "topic",
+          "source_id": "topic-2-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 15,
+          "kind": "module",
+          "source_id": "module-2",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 16,
+          "kind": "achievement",
+          "source_id": "consonant_companion",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 17,
+          "kind": "achievement",
+          "source_id": "character_champion",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 18,
+          "kind": "topic",
+          "source_id": "topic-kudlit-upper",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 19,
+          "kind": "achievement",
+          "source_id": "kudlit_climber",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 20,
+          "kind": "topic",
+          "source_id": "topic-kudlit-lower",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 21,
+          "kind": "module",
+          "source_id": "module-kudlit",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 22,
+          "kind": "achievement",
+          "source_id": "kudlit_diver",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 23,
+          "kind": "achievement",
+          "source_id": "kudlit_explorer",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 24,
+          "kind": "topic",
+          "source_id": "topic-3-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 25,
+          "kind": "achievement",
+          "source_id": "writing_pathfinder",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 26,
+          "kind": "topic",
+          "source_id": "topic-3-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 27,
+          "kind": "module",
+          "source_id": "module-3",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 28,
+          "kind": "achievement",
+          "source_id": "writing_foundation",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 29,
+          "kind": "hint",
+          "source_id": "575c781bbe34f051abc05277225d9f38:character-4-q-01",
+          "amount": -2,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 30,
+          "kind": "achievement",
+          "source_id": "first_stroke",
+          "amount": 1,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 31,
+          "kind": "writing",
+          "source_id": "character-4-q-06",
+          "amount": 1,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 32,
+          "kind": "achievement",
+          "source_id": "first_recognition",
+          "amount": 1,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 33,
+          "kind": "checkpoint",
+          "source_id": "checkpoint-v1-topic-3-2",
+          "amount": 3,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 34,
+          "kind": "achievement",
+          "source_id": "checkpoint_clearer",
+          "amount": 1,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        },
+        {
+          "id": 35,
+          "kind": "achievement",
+          "source_id": "offline_adventurer",
+          "amount": 3,
+          "attempt_id": "575c781bbe34f051abc05277225d9f38"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "writing-hint.png",
+    "writing-feedback.png",
+    "writing-completion.png",
+    "writing-summary.png"
+  ]
+}

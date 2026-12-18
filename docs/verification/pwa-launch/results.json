@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Browser welcome does not start full asset preparation",
+    "Approved Bayani waving frames animate in install welcome",
+    "Install prompt invoked only by button; dismissal/installation event do not download full package in browser",
+    "Optional browser use remains available without automatic package download",
+    "Installed-mode launch downloads/verifies actual package and automatically enters app without a second completion screen",
+    "Returning installed-mode launch verifies silently without repeating setup",
+    "Offline returning launch keeps existing package and skips setup",
+    "Returning readiness hint never bypasses missing-file detection; actual missing resource is repaired"
+  ],
+  "errors": [],
+  "installedMode": "Simulated standalone display mode; native installation prompt not automated"
+}

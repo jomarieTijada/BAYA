@@ -1,0 +1,11 @@
+{
+  "fonts": [
+    {
+      "family": "ionicons",
+      "status": "error"
+    }
+  ],
+  "resources": [
+    "http://127.0.0.1:5055/learner/assets/fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf"
+  ]
+}

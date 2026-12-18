@@ -1,0 +1,593 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-4bUSbA",
+  "checks": [
+    {
+      "name": "Verified package ready and uncached request failed",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-1-1",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-1-2",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-1-3",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-1-4",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-1-5",
+      "status": "Passed"
+    },
+    {
+      "name": "Topic reward topic-2-1",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline redemption and restored assistance",
+      "status": "Passed",
+      "debits": [
+        {
+          "id": 14,
+          "kind": "hint",
+          "source_id": "fc783de908110173d240f0bdadd24b2b:character-2-q-01",
+          "amount": -2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        }
+      ]
+    },
+    {
+      "name": "Completed real attempt 1",
+      "status": "Passed",
+      "rows": [
+        {
+          "id": 1,
+          "kind": "topic",
+          "source_id": "topic-1-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 2,
+          "kind": "achievement",
+          "source_id": "first_step",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 3,
+          "kind": "achievement",
+          "source_id": "time_traveler",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 4,
+          "kind": "topic",
+          "source_id": "topic-1-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 5,
+          "kind": "achievement",
+          "source_id": "script_sleuth",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 6,
+          "kind": "topic",
+          "source_id": "topic-1-3",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 7,
+          "kind": "achievement",
+          "source_id": "seventeen_stars",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 8,
+          "kind": "topic",
+          "source_id": "topic-1-4",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 9,
+          "kind": "topic",
+          "source_id": "topic-1-5",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 10,
+          "kind": "module",
+          "source_id": "module-1",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 11,
+          "kind": "achievement",
+          "source_id": "heritage_keeper",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 12,
+          "kind": "topic",
+          "source_id": "topic-2-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 13,
+          "kind": "achievement",
+          "source_id": "vowel_voyager",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 14,
+          "kind": "hint",
+          "source_id": "fc783de908110173d240f0bdadd24b2b:character-2-q-01",
+          "amount": -2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 15,
+          "kind": "matching",
+          "source_id": "character-2-q-03",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 16,
+          "kind": "achievement",
+          "source_id": "pair_pioneer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 17,
+          "kind": "checkpoint",
+          "source_id": "checkpoint-v1-topic-2-1",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 18,
+          "kind": "achievement",
+          "source_id": "checkpoint_clearer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 19,
+          "kind": "achievement",
+          "source_id": "welcome_back_learner",
+          "amount": 2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 20,
+          "kind": "achievement",
+          "source_id": "offline_adventurer",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        }
+      ]
+    },
+    {
+      "name": "Completed real attempt 2",
+      "status": "Passed",
+      "rows": [
+        {
+          "id": 1,
+          "kind": "topic",
+          "source_id": "topic-1-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 2,
+          "kind": "achievement",
+          "source_id": "first_step",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 3,
+          "kind": "achievement",
+          "source_id": "time_traveler",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 4,
+          "kind": "topic",
+          "source_id": "topic-1-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 5,
+          "kind": "achievement",
+          "source_id": "script_sleuth",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 6,
+          "kind": "topic",
+          "source_id": "topic-1-3",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 7,
+          "kind": "achievement",
+          "source_id": "seventeen_stars",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 8,
+          "kind": "topic",
+          "source_id": "topic-1-4",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 9,
+          "kind": "topic",
+          "source_id": "topic-1-5",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 10,
+          "kind": "module",
+          "source_id": "module-1",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 11,
+          "kind": "achievement",
+          "source_id": "heritage_keeper",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 12,
+          "kind": "topic",
+          "source_id": "topic-2-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 13,
+          "kind": "achievement",
+          "source_id": "vowel_voyager",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 14,
+          "kind": "hint",
+          "source_id": "fc783de908110173d240f0bdadd24b2b:character-2-q-01",
+          "amount": -2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 15,
+          "kind": "matching",
+          "source_id": "character-2-q-03",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 16,
+          "kind": "achievement",
+          "source_id": "pair_pioneer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 17,
+          "kind": "checkpoint",
+          "source_id": "checkpoint-v1-topic-2-1",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 18,
+          "kind": "achievement",
+          "source_id": "checkpoint_clearer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 19,
+          "kind": "achievement",
+          "source_id": "welcome_back_learner",
+          "amount": 2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 20,
+          "kind": "achievement",
+          "source_id": "offline_adventurer",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 21,
+          "kind": "matching",
+          "source_id": "character-2-q-02",
+          "amount": 1,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        },
+        {
+          "id": 22,
+          "kind": "achievement",
+          "source_id": "second_chance_champion",
+          "amount": 2,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        },
+        {
+          "id": 23,
+          "kind": "achievement",
+          "source_id": "practice_makes_progress",
+          "amount": 3,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        }
+      ]
+    },
+    {
+      "name": "Historical review restores the first assisted attempt",
+      "status": "Passed"
+    },
+    {
+      "name": "Completed real attempt 3",
+      "status": "Passed",
+      "rows": [
+        {
+          "id": 1,
+          "kind": "topic",
+          "source_id": "topic-1-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 2,
+          "kind": "achievement",
+          "source_id": "first_step",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 3,
+          "kind": "achievement",
+          "source_id": "time_traveler",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 4,
+          "kind": "topic",
+          "source_id": "topic-1-2",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 5,
+          "kind": "achievement",
+          "source_id": "script_sleuth",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 6,
+          "kind": "topic",
+          "source_id": "topic-1-3",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 7,
+          "kind": "achievement",
+          "source_id": "seventeen_stars",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 8,
+          "kind": "topic",
+          "source_id": "topic-1-4",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 9,
+          "kind": "topic",
+          "source_id": "topic-1-5",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 10,
+          "kind": "module",
+          "source_id": "module-1",
+          "amount": 5,
+          "attempt_id": null
+        },
+        {
+          "id": 11,
+          "kind": "achievement",
+          "source_id": "heritage_keeper",
+          "amount": 3,
+          "attempt_id": null
+        },
+        {
+          "id": 12,
+          "kind": "topic",
+          "source_id": "topic-2-1",
+          "amount": 2,
+          "attempt_id": null
+        },
+        {
+          "id": 13,
+          "kind": "achievement",
+          "source_id": "vowel_voyager",
+          "amount": 1,
+          "attempt_id": null
+        },
+        {
+          "id": 14,
+          "kind": "hint",
+          "source_id": "fc783de908110173d240f0bdadd24b2b:character-2-q-01",
+          "amount": -2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 15,
+          "kind": "matching",
+          "source_id": "character-2-q-03",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 16,
+          "kind": "achievement",
+          "source_id": "pair_pioneer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 17,
+          "kind": "checkpoint",
+          "source_id": "checkpoint-v1-topic-2-1",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 18,
+          "kind": "achievement",
+          "source_id": "checkpoint_clearer",
+          "amount": 1,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 19,
+          "kind": "achievement",
+          "source_id": "welcome_back_learner",
+          "amount": 2,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 20,
+          "kind": "achievement",
+          "source_id": "offline_adventurer",
+          "amount": 3,
+          "attempt_id": "fc783de908110173d240f0bdadd24b2b"
+        },
+        {
+          "id": 21,
+          "kind": "matching",
+          "source_id": "character-2-q-02",
+          "amount": 1,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        },
+        {
+          "id": 22,
+          "kind": "achievement",
+          "source_id": "second_chance_champion",
+          "amount": 2,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        },
+        {
+          "id": 23,
+          "kind": "achievement",
+          "source_id": "practice_makes_progress",
+          "amount": 3,
+          "attempt_id": "3c889eb23ae86f0abda84bd148d85bb3"
+        },
+        {
+          "id": 24,
+          "kind": "matching",
+          "source_id": "character-2-q-01",
+          "amount": 1,
+          "attempt_id": "2407e5b1313bb90f55bea7f2686b1526"
+        },
+        {
+          "id": 25,
+          "kind": "achievement",
+          "source_id": "triple_connection",
+          "amount": 2,
+          "attempt_id": "2407e5b1313bb90f55bea7f2686b1526"
+        },
+        {
+          "id": 26,
+          "kind": "achievement",
+          "source_id": "perfect_pairboard",
+          "amount": 3,
+          "attempt_id": "2407e5b1313bb90f55bea7f2686b1526"
+        }
+      ]
+    },
+    {
+      "name": "Wallet history survives offline reload and review",
+      "status": "Passed",
+      "balance": 47
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-wallet.png",
+    "wallet-history.png",
+    "matching.png",
+    "hint-confirmation.png",
+    "matching-clue.png",
+    "rating-1-frame-0.png",
+    "rating-1-frame-1.png",
+    "rating-1-frame-2.png",
+    "completion-1.png",
+    "detail-1.png",
+    "rating-2-frame-0.png",
+    "rating-2-frame-1.png",
+    "rating-2-frame-2.png",
+    "completion-2.png",
+    "detail-2.png",
+    "rating-3-frame-0.png",
+    "rating-3-frame-1.png",
+    "rating-3-frame-2.png",
+    "completion-3.png",
+    "detail-3.png",
+    "historical-attempt.png",
+    "completion-320x568.png",
+    "completion-360x800.png",
+    "completion-390x844.png",
+    "completion-430x932.png",
+    "completion-768x1024.png",
+    "completion-844x390.png",
+    "completion-1024x768.png",
+    "completion-1280x800.png",
+    "completion-1440x900.png",
+    "achievement-stars.png",
+    "offline-wallet-final.png",
+    "cold-restart-wallet.png"
+  ]
+}

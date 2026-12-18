@@ -1,0 +1,33 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-GB9FAb",
+  "checks": [
+    {
+      "name": "Production assets prepared, network disabled",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline route reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline tap matching reaches completion summary and saves responses",
+      "status": "Passed"
+    },
+    {
+      "name": "Completed matching result persists after offline reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Approved audio plays and matching scores offline",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "correct-feedback.png",
+    "summary.png",
+    "offline-audio.png",
+    "audio-summary.png"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-NMINnf",
+  "checks": [
+    {
+      "name": "Full process restart: pending set completed offline with honest scored metrics",
+      "status": "Passed"
+    },
+    {
+      "name": "Backdrop click cannot activate underlying question or navigation",
+      "status": "Passed"
+    },
+    {
+      "name": "Summary and new-attempt Retry remain operational after offline restart",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "offline-restart-completion.png",
+    "offline-restart-summary.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-kQfzQ4",
+  "checks": [
+    {
+      "name": "Return context restores keyboard focus to the owning assessment",
+      "status": "Passed"
+    },
+    {
+      "name": "150 percent checkpoint text stress retains wrapping and reachable controls",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "tagalog-text-150-percent.png"
+  ]
+}

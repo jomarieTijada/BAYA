@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "name": "Full browser process restart offline restores prior writing result",
+      "status": "Passed"
+    },
+    {
+      "name": "Keyboard Enter selects an answer with visible selected state",
+      "status": "Passed"
+    },
+    {
+      "name": "Visual multiple choice scored and saved offline",
+      "status": "Passed"
+    },
+    {
+      "name": "Writing layout 320x568",
+      "status": "Passed",
+      "width": 273,
+      "height": 220,
+      "scroll": 320,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 360x800",
+      "status": "Passed",
+      "width": 313,
+      "height": 220,
+      "scroll": 360,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 390x844",
+      "status": "Passed",
+      "width": 358,
+      "height": 246.890625,
+      "scroll": 390,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 430x932",
+      "status": "Passed",
+      "width": 398,
+      "height": 274.46875,
+      "scroll": 430,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 768x1024",
+      "status": "Passed",
+      "width": 721,
+      "height": 497.234375,
+      "scroll": 768,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 844x390",
+      "status": "Passed",
+      "width": 728,
+      "height": 502.0625,
+      "scroll": 844,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 1024x768",
+      "status": "Passed",
+      "width": 728,
+      "height": 502.0625,
+      "scroll": 1024,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 1280x800",
+      "status": "Passed",
+      "width": 728,
+      "height": 502.0625,
+      "scroll": 1280,
+      "underline": "KI"
+    },
+    {
+      "name": "Writing layout 1440x900",
+      "status": "Passed",
+      "width": 728,
+      "height": 502.0625,
+      "scroll": 1440,
+      "underline": "KI"
+    },
+    {
+      "name": "Accessibility tree captured (not a screen-reader listening test)",
+      "status": "Passed",
+      "nodes": 80
+    }
+  ],
+  "errors": []
+}

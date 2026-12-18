@@ -1,0 +1,19 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBayani — BAYA’s illustrated learning companion.\nMeet BAYA!\nYour Baybayin Learning Adventure Begins Here\nMabuhay! Welcome to BAYA! Are you ready to discover Baybayin?\nMeet Bayani, your friendly learning companion! Curious and cheerful, Bayani joins you through lessons, writing activities, and new discoveries.\nTogether, you will explore Baybayin characters, practice writing, and learn about our Filipino heritage. Come along—our learning adventure is about to begin!\nPrevious\nNext",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-1vr29t4\" style=\"font-size: 43.5px; line-height: 52.5px;\" data-qa-font=\"29px\" data-qa-line=\"35px\">Meet BAYA!</h1></div>",
+  "progress": "20",
+  "online": true,
+  "viewport": [
+    320,
+    568
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-000.956fac3348b6d2a4aa7638dc48f7217e.png",
+      "alt": "",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

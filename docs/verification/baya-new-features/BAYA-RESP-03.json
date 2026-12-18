@@ -1,0 +1,31 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBaybayin Buhayin ↗\nEducational materials\nGINHAWA Baybayin Creativity Workshops ↗\nArtwork\nSpecial Thanks\nMa'am Mini Gavino\nFor guidance and support in the development and review of BAYA’s educational content.\nFor everyone who shares the gift of learning.\nA Journey Made Possible Together\nWith Gratitude and Appreciation\nEvery meaningful learning journey is made more special by people who share their knowledge and inspire others.\nThe BAYA team thanks Buhayin Baybayin and Ginhawa Baybayin Creativity Workshops for their contribution to the appreciation and promotion of Baybayin.\nWe extend our special thanks to Ma’am Mini Gavino for her valuable guidance, knowledge, and support in developing and reviewing BAYA’s educational content. Maraming salamat po!\nOur Baybayin journey is just beginning!\nPrevious\nFinish Reading",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-1vr29t4\" style=\"font-size: 29px; line-height: 35px;\">A Journey Made Possible Together</h1></div>",
+  "progress": "100",
+  "online": true,
+  "viewport": [
+    844,
+    390
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+      "alt": "Eagle close-up with stylized Baybayin lettering, supplied for Buhayin Baybayin.",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+      "alt": "Colorful circular artwork with stars, leaves, flowers and flowing water, supplied for GINHAWA Baybayin Creativity Workshops.",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+      "alt": "Ms. Mini Gavino",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

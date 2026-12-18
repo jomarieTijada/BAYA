@@ -1,0 +1,99 @@
+
+> mobile@1.0.0 test
+> jest --runInBand --silent
+
+PASS components/learner/writing/__tests__/WritingPracticeScreen.recognition.test.tsx (13.715 s)
+PASS components/learner/story/__tests__/StorybookTopicScreen.test.tsx
+PASS ml/__tests__/bayaPreprocessing.test.ts (10.153 s)
+PASS components/learner/activity/__tests__/ActivityScreen.test.tsx
+PASS components/learner/settings/__tests__/SettingsScreen.test.tsx
+PASS components/learner/lessons/__tests__/curriculumScreens.test.tsx
+PASS components/learner/activity/__tests__/Topic12StorybookScreen.test.tsx
+PASS components/landing/__tests__/storybookIntroduction.test.tsx
+PASS components/mentor/__tests__/flows.test.tsx
+PASS components/learner/characterActivities/__tests__/QuestionScreen.test.tsx
+PASS components/landing/__tests__/MascotOrigin.test.tsx
+PASS components/learner/writing/__tests__/WritingHelpGuide.test.tsx
+PASS components/progress/__tests__/progress.test.tsx
+PASS components/mentor/__tests__/joinApproval.test.tsx
+PASS scripts/__tests__/pwaCache.test.ts
+PASS components/learner/characters/__tests__/CharacterTopicScreen.test.tsx
+PASS components/layout/__tests__/LandscapeGuard.test.tsx
+PASS components/learner/characters/__tests__/CharacterViewer.test.tsx
+PASS components/learner/characterActivities/__tests__/AssessmentResults.test.tsx
+PASS components/learner/__tests__/ProfileSetupForm.test.tsx
+PASS components/learner/home/__tests__/LearnerHomeScreen.test.tsx
+PASS components/learner/characterActivities/__tests__/TopicCheckpoint.test.tsx
+PASS components/mentor/__tests__/activeMembers.test.tsx
+PASS components/landing/__tests__/LandingHero.test.tsx
+PASS components/progress/__tests__/ResultsSummaryTable.test.tsx
+PASS components/media/__tests__/media.test.tsx
+PASS components/learner/characterActivities/__tests__/AssessmentRoute.test.tsx
+PASS components/landing/__tests__/storybookGreeting.test.tsx
+PASS components/ui/cards/__tests__/BaseCard.test.tsx
+PASS components/learner/writing/__tests__/BayaWritingGuide.test.tsx
+PASS components/learner/writing/__tests__/ConfidenceCard.test.tsx
+PASS components/learner/writing/__tests__/WritingCanvas.test.tsx
+PASS components/learner/writing/__tests__/WritingNavigation.test.tsx
+PASS components/ui/__tests__/BayaNotifications.test.tsx
+PASS components/learner/writing/__tests__/WritingMasteryIndicator.test.tsx
+PASS components/landing/__tests__/RolePlaceholderScreen.test.tsx
+PASS localization/__tests__/LocalizationProvider.test.tsx
+PASS components/ui/__tests__/SwipeHint.test.tsx
+PASS components/learner/story/__tests__/VideoCreditLink.test.tsx
+PASS components/learner/lessons/__tests__/LessonJourney.test.tsx
+(node:2788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS database/__tests__/database.test.ts
+PASS ml/__tests__/bayaModel.test.ts
+PASS components/landing/__tests__/RoleButton.test.tsx
+PASS database/__tests__/characterActivityService.test.ts
+PASS components/learner/writing/__tests__/WritingInstructions.test.tsx
+PASS components/landing/__tests__/useStorybookTurn.test.ts
+PASS database/debug/__tests__/databaseInspector.test.ts
+PASS database/__tests__/curriculumService.test.ts
+PASS modules/characterActivities/__tests__/curriculum.test.ts
+PASS database/__tests__/activityResume.test.ts
+PASS database/__tests__/concurrencyAndLifecycle.test.ts
+PASS content/__tests__/characterActivities.test.ts
+PASS modules/progress/__tests__/localProgressSnapshot.test.ts
+PASS database/__tests__/ownership.test.ts
+PASS database/__tests__/activityContentService.test.ts
+PASS components/learner/lessons/__tests__/FloatingSwipeHint.test.tsx
+PASS components/layout/__tests__/orientationPolicy.test.ts
+PASS hooks/__tests__/useDialogBack.test.tsx
+PASS hooks/__tests__/useReducedMotionPreference.test.tsx
+PASS components/debug/__tests__/DebugDatabaseRoute.test.tsx
+PASS localization/__tests__/useLocalizedAlert.test.ts
+PASS scripts/__tests__/litertLogging.test.ts
+PASS content/__tests__/moduleOneCompliance.test.ts
+PASS modules/cloud/__tests__/supabaseAdapter.test.ts
+PASS content/__tests__/writingMastery.test.ts
+PASS components/learner/writing/__tests__/recognitionPresentation.test.ts
+PASS ml/__tests__/activeModelContract.test.ts
+PASS localization/__tests__/core.test.ts
+PASS modules/audio/__tests__/controller.test.ts
+PASS ml/__tests__/bayaOutputs.test.ts
+PASS database/__tests__/connection.test.ts
+PASS modules/progress/__tests__/supabaseProgress.test.ts
+PASS ml/__tests__/writingRecognitionPhases.test.ts
+PASS components/learner/activity/__tests__/Topic13StorybookScreen.test.tsx
+PASS components/learner/lessons/__tests__/lessonData.test.ts
+PASS modules/audio/__tests__/pronunciationMapping.test.ts
+PASS ml/__tests__/recognitionReliability.test.ts
+PASS ml/__tests__/bayaRuntimeDiagnostics.test.ts
+PASS components/ui/__tests__/menuPosition.test.ts
+PASS content/__tests__/writingCanvasValidation.test.ts
+PASS content/__tests__/baybayinIntroduction.test.ts
+PASS modules/cloud/__tests__/learnerEmailAuth.test.ts
+PASS content/__tests__/parseActivity.test.ts
+PASS content/__tests__/writingEngine.test.ts
+PASS database/__tests__/pwaServiceWorker.test.ts
+PASS content/__tests__/baybayinCharactersData.test.ts
+PASS components/media/__tests__/initialVideoSeek.test.ts
+PASS components/learner/writing/__tests__/writingLayout.test.ts
+
+Test Suites: 88 passed, 88 total
+Tests:       979 passed, 979 total
+Snapshots:   0 total
+Time:        202.786 s

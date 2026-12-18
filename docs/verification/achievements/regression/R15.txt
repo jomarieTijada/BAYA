@@ -1,0 +1,17 @@
+DOCX Character Level content character-1-q-06 exactly matches the source table and answer key
+Error: expect(received).toBeUndefined()
+
+Received: {"baseCharacterId": "da_ra", "category": "syllable", "characterId": "de_di", "codec": "aac", "durationMs": 4480, "id": "baya-e-dere", "label": "De / Re", "language": "fil-PH", "sha256": "4d692024f791cd01b34bbfcfded2355ac57ed0b085ee06f34ee162a7e4bccb20", "source": 1, "sourcePath": "e/DeRe.m4a", "sourceSha256": "e5b3190c4e22900d1a75934263f34a37f2ae980d1380320fa01dfb0695647a34", "syllableId": "dere", "version": "1419ed35a17bfe8f619f2b3d51d103825ac71b07cbfedc1e12c067af1725165e"}
+    at Object.toBeUndefined (C:\BAYA\apps\mobile\content\__tests__\characterActivities.test.ts:23:77)
+    at Promise.then.completed (C:\BAYA\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn (C:\BAYA\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\BAYA\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\BAYA\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\BAYA\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\BAYA\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\BAYA\node_modules\jest-runner\build\runTest.js:444:34)

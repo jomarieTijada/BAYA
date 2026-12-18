@@ -1,0 +1,20 @@
+{
+  "local_retest_date": "2026-11-18",
+  "cache_version": "baya-pwa-a522c977ea9f7850",
+  "url": "http://127.0.0.1:5055",
+  "live_deployment_updated": false,
+  "live_baseline": {
+    "Passed": 62,
+    "Failed": 2,
+    "Blocked": 6
+  },
+  "local_retests": {
+    "Passed": 15,
+    "Failed": 0,
+    "Blocked": 0
+  },
+  "word_tables": 17,
+  "word_pages": 34,
+  "automated_tests": 58,
+  "visual_qa": "Pages 2\u201328 unchanged from reviewed baseline; updated page 1 and new pages 29\u201334 visually reviewed."
+}

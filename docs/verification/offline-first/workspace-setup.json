@@ -1,0 +1,15 @@
+{
+  "mentorVerified": true,
+  "workspace": {
+    "status": "active",
+    "created_at": "2026-11-20T02:29:02.720303+00:00",
+    "learnerCount": 0,
+    "workspace_id": "3249234a-0ce9-497e-995d-673ce89cb33e",
+    "workspace_code": "BAYA-ED432A7A063E",
+    "workspace_name": "BAYA Offline QA 2026-11-20",
+    "mentor_profile_id": "57db96d4-46bf-4835-8828-fc65edb6f947"
+  },
+  "joinStatus": "request_submitted",
+  "approved": "approved",
+  "learnerProfileId": "a3eaa500-aa11-483c-a5e9-1af2b17e3ae8"
+}

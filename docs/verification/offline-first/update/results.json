@@ -1,0 +1,19 @@
+[
+  {
+    "status": "Passed",
+    "fixture": "Actual exported app and worker with controlled cache-version names; stale-shell failure injection, not a public deployment",
+    "initial": [
+      "baya-pwa-update-fixture-1"
+    ],
+    "afterFailure": [
+      "baya-pwa-update-fixture-1"
+    ],
+    "beforeClose": [
+      "baya-pwa-update-fixture-1",
+      "baya-pwa-update-fixture-3"
+    ],
+    "afterClose": [
+      "baya-pwa-update-fixture-3"
+    ]
+  }
+]

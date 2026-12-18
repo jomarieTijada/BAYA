@@ -1,0 +1,31 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBaybayin Buhayin ↗\nMga kagamitang pang-edukasyon\nGINHAWA Baybayin Creativity Workshops ↗\nLarawang-sining\nNatatanging Pasasalamat\nMa'am Mini Gavino\nPara sa paggabay at suporta sa pagbuo at pagsusuri ng nilalamang pang-edukasyon ng BAYA.\nPara sa lahat ng nagbabahagi ng kaalaman.\nIsang Paglalakbay na Binuo Nang Sama-sama\nMay Pasasalamat at Pagpapahalaga\nMas nagiging makabuluhan ang pagkatuto dahil sa mga taong nagbabahagi ng kaalaman at inspirasyon.\nNagpapasalamat ang pangkat ng BAYA sa Buhayin Baybayin at Ginhawa Baybayin Creativity Workshops para sa kanilang ambag sa pagpapahalaga at pagtataguyod (promotion) ng Baybayin.\nNatatanging pasasalamat kay Ma’am Mini Gavino sa kaniyang paggabay, kaalaman, at suporta sa pagbuo at pagsusuri ng nilalamang pang-edukasyon ng BAYA. Maraming salamat po!\nNagsisimula pa lamang ang ating paglalakbay sa Baybayin!\nBumalik\nTapusin ang Pagbasa",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Isang Paglalakbay na Binuo Nang Sama-sama</h1></div>",
+  "progress": "100",
+  "online": true,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+      "alt": "Malapitang larawan ng agila na may Baybayin, ibinigay para sa Buhayin Baybayin.",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+      "alt": "Makulay na bilog na sining (art) na may mga bituin, dahon, bulaklak at tubig, ibinigay para sa GINHAWA Baybayin Creativity Workshops.",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+      "alt": "Ms. Mini Gavino",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

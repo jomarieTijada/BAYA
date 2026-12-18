@@ -1,0 +1,11 @@
+
+> mobile@1.0.0 test
+> jest --runInBand BaseCard useDialogBack --silent
+
+PASS components/ui/cards/__tests__/BaseCard.test.tsx
+PASS hooks/__tests__/useDialogBack.test.tsx
+
+Test Suites: 2 passed, 2 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        4.42 s

@@ -1,0 +1,22 @@
+{
+  "physical": true,
+  "passed": [
+    "Created a password account with a permanent BAYA ID through onboarding",
+    "Joined with workspace code alone under the original learner UUID without another identity field",
+    "Registered without email and issued a private card",
+    "Five concurrent joins returned one pending request",
+    "Original offline UUID owns the mentor-approved membership",
+    "Completed six curriculum topics through the activity screens",
+    "Completed matching assessment and redeemed a hint",
+    "Persisted a handwriting result from actual on-device inference",
+    "Switched between Tagalog and English on the recovery and backup screens",
+    "Server acknowledged wallet and progress before storage removal",
+    "Removed dedicated origin storage and verified empty SQLite and learner state",
+    "Signed in with original BAYA ID and password after complete storage loss",
+    "Restored acknowledged outcomes and hint contents, excluded offline-only work",
+    "Recovered original UUID, matching history, Stars, hint, unlocks and original workspace",
+    "Redownloaded offline assets and validated SQLite, inference and media separately",
+    "Completed another topic after recovery while offline",
+    "Independent session recovers the same UUID and both sessions observe mentor revocation"
+  ]
+}

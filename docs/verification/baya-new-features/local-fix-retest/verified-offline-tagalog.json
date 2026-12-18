@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:5055/learner/settings",
+  "text": "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBayani — ang kaibigan sa pagkatuto ng BAYA na hango sa agilang Pilipino.\nKilalanin ang BAYA!\nDito Nagsisimula ang Iyong Pag-aaral ng Baybayin\nMabuhay! Maligayang pagdating sa BAYA! Handa ka na bang tuklasin ang Baybayin?\nKilalanin si Bayani, ang iyong kaibigan sa pagkatuto! Mausisa (curious) at masayahin siya. Sasamahan ka niya sa mga aralin, pagsasanay sa pagsulat, at bagong pagtuklas.\nSama-sama nating tuklasin ang mga titik ng Baybayin, magsanay sa pagsulat, at kilalanin ang ating pamanang (heritage) Pilipino. Halika na—magsisimula na ang ating paglalakbay!\nBumalik\nSusunod",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Kilalanin ang BAYA!</h1></div>",
+  "progress": "20",
+  "online": false,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "http://127.0.0.1:5055/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "alt": "",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

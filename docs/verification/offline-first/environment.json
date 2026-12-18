@@ -1,0 +1,7 @@
+{
+  "environment": "Local production export plus explicitly identified real Supabase tests",
+  "platform": "Windows",
+  "date": "2026-11-20T10:36:45.7612410+08:00",
+  "chromeVersion": "158.0.8127.36",
+  "physicalDevice": false
+}

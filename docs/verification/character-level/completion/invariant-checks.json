@@ -1,0 +1,8 @@
+{
+  "apps/mobile/content/characterActivities/questions.json": true,
+  "apps/mobile/content/characterActivities/index.ts": true,
+  "apps/mobile/modules/characterActivities/assessment.ts": true,
+  "apps/mobile/database/services/characterActivityService.ts": true,
+  "apps/mobile/modules/audio/pronunciationMapping.ts": true,
+  "apps/mobile/ml/writingRecognition.ts": true
+}

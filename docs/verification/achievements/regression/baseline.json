@@ -1,0 +1,116 @@
+[
+  {
+    "failureId": "R01",
+    "suite": "components/learner/writing/__tests__/WritingPracticeScreen.recognition.test.tsx",
+    "test": "Module 3 single-action BAYA recognition runs one inference and shows only the top prediction with correctness separate from confidence",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R02",
+    "suite": "components/learner/writing/__tests__/WritingPracticeScreen.recognition.test.tsx",
+    "test": "Module 3 single-action BAYA recognition opening help preserves strokes, accepted progress, and pending saves",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R03",
+    "suite": "components/learner/writing/__tests__/WritingPracticeScreen.recognition.test.tsx",
+    "test": "Module 3 single-action BAYA recognition blocks even captured clear, undo and retry handlers during inference",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R04",
+    "suite": "components/learner/story/__tests__/StorybookTopicScreen.test.tsx",
+    "test": "Approved storybooks with a separate introductory slide uses the shared learner header controls and opens Settings",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R05",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "CharacterViewer shows one contextual swipe hint only while the selector overflows",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R06",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "CharacterViewer renders the approved ka word and target emphasis with a subordinate guide",
+    "reproducedOnBaseline": false
+  },
+  {
+    "failureId": "R07",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "CharacterViewer renders the approved nga word and target emphasis with a subordinate guide",
+    "reproducedOnBaseline": false
+  },
+  {
+    "failureId": "R08",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "CharacterViewer renders the approved ya word and target emphasis with a subordinate guide",
+    "reproducedOnBaseline": false
+  },
+  {
+    "failureId": "R09",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "CharacterViewer plays the mapped recording and releases it when the character changes",
+    "reproducedOnBaseline": false
+  },
+  {
+    "failureId": "R10",
+    "suite": "components/learner/characters/__tests__/CharacterViewer.test.tsx",
+    "test": "Base-only and separate kudlit instruction retains upper variant illustrations and verified recordings in its own topic",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R11",
+    "suite": "components/learner/home/__tests__/LearnerHomeScreen.test.tsx",
+    "test": "Learner Home \u2014 English copy consistency LearnerHeader navigates from Language & BAYA Story and closes the menu",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R12",
+    "suite": "database/__tests__/characterActivityService.test.ts",
+    "test": "Character assessment SQLite persistence lets learners reach valid questions after withheld audio without false completion",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R13",
+    "suite": "components/ui/__tests__/SwipeHint.test.tsx",
+    "test": "demonstrates the gesture twice, then stays static across rerenders and boundaries without intercepting touch",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R14",
+    "suite": "content/__tests__/characterActivities.test.ts",
+    "test": "DOCX Character Level content resolves content and reports exactly the two withheld D/R recordings",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R15",
+    "suite": "content/__tests__/characterActivities.test.ts",
+    "test": "DOCX Character Level content character-1-q-06 exactly matches the source table and answer key",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R16",
+    "suite": "content/__tests__/characterActivities.test.ts",
+    "test": "DOCX Character Level content character-1-q-10 exactly matches the source table and answer key",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R17",
+    "suite": "modules/characterActivities/matching.test.ts",
+    "test": "matching source integrity only the two known pending recordings fail source validation",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R18",
+    "suite": "modules/characterActivities/matching.test.ts",
+    "test": "provisional matching state and scoring pending audio is null, never incorrect",
+    "reproducedOnBaseline": true
+  },
+  {
+    "failureId": "R19",
+    "suite": "modules/characterActivities/__tests__/curriculum.test.ts",
+    "test": "placements reflect actual target glyphs and writing concepts, with valid illustrations",
+    "reproducedOnBaseline": true
+  }
+]

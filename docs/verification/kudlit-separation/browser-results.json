@@ -1,0 +1,334 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-XGYaKi",
+  "checks": [
+    {
+      "name": "Direct Kudlit URL blocked for fresh learner",
+      "status": "Passed"
+    },
+    {
+      "name": "Mixed quiz locked before base instruction",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ba",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ka",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording da_ra",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ga",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ha",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording la",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ma",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording na",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording nga",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording pa",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording sa",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ta",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording wa",
+      "status": "Passed"
+    },
+    {
+      "name": "Base illustration and offline recording ya",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 320x568",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 360x800",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 390x844",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 430x932",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 768x1024",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 844x390",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 1024x768",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 1280x800",
+      "status": "Passed"
+    },
+    {
+      "name": "Base-only layout 1440x900",
+      "status": "Passed"
+    },
+    {
+      "name": "Base completion unlocks Kudlit without awarding its completion",
+      "status": "Passed"
+    },
+    {
+      "name": "Historical assessment retained; mixed quiz still locked after base topics",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ba",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ka",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation da_ra",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ga",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ha",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation la",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ma",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation na",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation nga",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation pa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation sa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ta",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation wa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained upper variation ya",
+      "status": "Passed"
+    },
+    {
+      "name": "Upper kudlit alone does not unlock mixed quizzes",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ba",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ka",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation da_ra",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ga",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ha",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation la",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ma",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation na",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation nga",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation pa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation sa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ta",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation wa",
+      "status": "Passed"
+    },
+    {
+      "name": "Retained lower variation ya",
+      "status": "Passed"
+    },
+    {
+      "name": "Mixed quiz available after both Kudlit topics 1",
+      "status": "Passed"
+    },
+    {
+      "name": "Mixed quiz available after both Kudlit topics 2",
+      "status": "Passed"
+    },
+    {
+      "name": "Mixed quiz available after both Kudlit topics 3",
+      "status": "Passed"
+    },
+    {
+      "name": "Writing checkpoint still requires its own writing topics",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "base-before-offline.png",
+    "base-320x568.png",
+    "base-360x800.png",
+    "base-390x844.png",
+    "base-430x932.png",
+    "base-768x1024.png",
+    "base-844x390.png",
+    "base-1024x768.png",
+    "base-1280x800.png",
+    "base-1440x900.png",
+    "base-complete-kudlit-unlocked.png",
+    "kudlit-upper.png",
+    "kudlit-upper-320x568.png",
+    "kudlit-upper-360x800.png",
+    "kudlit-upper-390x844.png",
+    "kudlit-upper-430x932.png",
+    "kudlit-upper-768x1024.png",
+    "kudlit-upper-844x390.png",
+    "kudlit-upper-1024x768.png",
+    "kudlit-upper-1280x800.png",
+    "kudlit-upper-1440x900.png",
+    "kudlit-lower.png",
+    "kudlit-lower-320x568.png",
+    "kudlit-lower-360x800.png",
+    "kudlit-lower-390x844.png",
+    "kudlit-lower-430x932.png",
+    "kudlit-lower-768x1024.png",
+    "kudlit-lower-844x390.png",
+    "kudlit-lower-1024x768.png",
+    "kudlit-lower-1280x800.png",
+    "kudlit-lower-1440x900.png",
+    "kudlit-complete-assessments-unlocked.png",
+    "kudlit-tagalog.png"
+  ],
+  "completed": [
+    "topic-1-1",
+    "topic-1-2",
+    "topic-1-3",
+    "topic-1-4",
+    "topic-1-5",
+    "topic-2-1",
+    "topic-2-2",
+    "topic-kudlit-lower",
+    "topic-kudlit-upper"
+  ],
+  "attempts": [
+    {
+      "version": 1,
+      "id": "a618056d10a0290bb361111d8474ceca",
+      "profileId": "1afd08a1-5cd3-4c57-8003-7c31ab676993",
+      "activityId": "character-2",
+      "setId": "character-2-set-1",
+      "startedAt": "2026-11-22T10:13:24.625Z",
+      "updatedAt": "2026-11-22T10:13:24.625Z",
+      "cursor": 0,
+      "responses": [],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "641f600260f1d38b2b653874f1510020",
+      "profileId": "1afd08a1-5cd3-4c57-8003-7c31ab676993",
+      "activityId": "character-1",
+      "setId": "character-1-set-1",
+      "startedAt": "2026-11-22T10:14:09.897Z",
+      "updatedAt": "2026-11-22T10:14:09.897Z",
+      "cursor": 0,
+      "responses": [],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "8126a6db891acf232de45660ae050492",
+      "profileId": "1afd08a1-5cd3-4c57-8003-7c31ab676993",
+      "activityId": "character-3",
+      "setId": "character-3-set-1",
+      "startedAt": "2026-11-22T10:14:10.784Z",
+      "updatedAt": "2026-11-22T10:14:10.784Z",
+      "cursor": 0,
+      "responses": [],
+      "failures": [],
+      "syncState": "local-only"
+    }
+  ]
+}

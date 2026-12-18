@@ -1,0 +1,296 @@
+[
+  {
+    "screen": "empty",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nChoose Workspace\nSelect a workspace to manage learner progress.\nNo Workspace Created Yet\nCreate a workspace to start managing learner progress and activities.\nCREATE WORKSPACE",
+    "inputs": []
+  },
+  {
+    "screen": "create",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nCREATE WORKSPACE\nCreate a workspace for your learners.\nWORKSPACE NAME*\nLEARNER CAPACITY*\nMaximum number of active learners.\nA workspace code is generated after creation.\nCREATE WORKSPACE",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      },
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "progress-detail",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nLearner Progress\nSynchronized topic completion\nJomarie\n4 of 9 topics completed · 44%\nLast synchronized: Just now\nIntroduction to Baybayin\nHistory and Importance of Baybayin\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nBaybayin: A Syllabary\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nThe 17 Characters of Baybayin\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nDifferent Letters, One Character?\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nWhat About Da and Ra?\nNot completed\nBaybayin Characters\nThe Vowels\nNot completed\nBaybayin Characters\nMeet the Consonants\nNot completed\nWriting Baybayin\nVowels\nNot completed\nWriting Baybayin\nConsonants\nNot completed",
+    "inputs": []
+  },
+  {
+    "screen": "empty",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nChoose Workspace\nSelect a workspace to manage learner progress.\nNo Workspace Created Yet\nCreate a workspace to start managing learner progress and activities.\nCREATE WORKSPACE",
+    "inputs": []
+  },
+  {
+    "screen": "create",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nCREATE WORKSPACE\nCreate a workspace for your learners.\nWORKSPACE NAME*\nLEARNER CAPACITY*\nMaximum number of active learners.\nA workspace code is generated after creation.\nCREATE WORKSPACE",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      },
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "progress-detail",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nLearner Progress\nSynchronized topic completion\nJomarie\n4 of 9 topics completed · 44%\nLast synchronized: Just now\nIntroduction to Baybayin\nHistory and Importance of Baybayin\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nBaybayin: A Syllabary\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nThe 17 Characters of Baybayin\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nDifferent Letters, One Character?\n✓ Completed · 11/25/2026\nIntroduction to Baybayin\nWhat About Da and Ra?\nNot completed\nBaybayin Characters\nThe Vowels\nNot completed\nBaybayin Characters\nMeet the Consonants\nNot completed\nWriting Baybayin\nVowels\nNot completed\nWriting Baybayin\nConsonants\nNot completed",
+    "inputs": []
+  },
+  {
+    "screen": "mentor-settings",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.",
+    "inputs": []
+  },
+  {
+    "screen": "login",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMENTOR LOGIN\nAccess your workspaces and learner progress.\nEMAIL ADDRESS*\nPASSWORD*\nForgot Password?\nLOG IN\nDon’t have a mentor account? Create Account",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      },
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "register",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nCREATE MENTOR ACCOUNT\nSet up your mentor account for managing learner workspaces.\nFULL NAME*\nEMAIL ADDRESS*\nPASSWORD*\nCONFIRM PASSWORD*\nCREATE ACCOUNT\nAlready have a mentor account? Log in",
+    "inputs": [
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "otp",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nVERIFY YOUR EMAIL\nEnter the verification code sent to mentor@example.test.\nVERIFICATION CODE*\nYou can request another code in 1:00.\nVERIFY\nResend code",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "list",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nChoose Workspace\nSelect a workspace to manage learner progress.\nMY WORKSPACES · 2 Active\nCREATE WORKSPACE\nBaybayin Workshop A\n● Active\nCODE: BAYA-7K2P\n3 Learners\nManage workspace\nENTER\nBeginner Baybayin Group\n● Active\nCODE: BAYA-4M8Q\n8 Learners\nManage workspace\nENTER",
+    "inputs": []
+  },
+  {
+    "screen": "mentor-settings",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.",
+    "inputs": []
+  },
+  {
+    "screen": "login",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMENTOR LOGIN\nAccess your workspaces and learner progress.\nEMAIL ADDRESS*\nPASSWORD*\nForgot Password?\nLOG IN\nDon’t have a mentor account? Create Account",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      },
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "register",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nCREATE MENTOR ACCOUNT\nSet up your mentor account for managing learner workspaces.\nFULL NAME*\nEMAIL ADDRESS*\nPASSWORD*\nCONFIRM PASSWORD*\nCREATE ACCOUNT\nAlready have a mentor account? Log in",
+    "inputs": [
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      },
+      {
+        "width": 189,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "otp",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nVERIFY YOUR EMAIL\nEnter the verification code sent to mentor@example.test.\nVERIFICATION CODE*\nYou can request another code in 1:00.\nVERIFY\nResend code",
+    "inputs": [
+      {
+        "width": 386,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "list",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nChoose Workspace\nSelect a workspace to manage learner progress.\nMY WORKSPACES · 2 Active\nCREATE WORKSPACE\nBaybayin Workshop A\n● Active\nCODE: BAYA-7K2P\n3 Learners\nManage workspace\nENTER\nBeginner Baybayin Group\n● Active\nCODE: BAYA-4M8Q\n8 Learners\nManage workspace\nENTER",
+    "inputs": []
+  },
+  {
+    "screen": "dashboard",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMentor Dashboard\nMonitor your workspace and learner progress.\nBaybayin Workshop A\n3 learners · Last sync: Just now\nID: BAYA-7K2P\nLearner Results Summary\nLearner\nTopics\nProgress\nLast sync\nDetails\nJomarie\n4 / 9\n44%\nJust now\nView\nCarlo\n6 / 9\n67%\nJust now\nView\nMia\n3 / 9\n33%\nYesterday\nView",
+    "inputs": []
+  },
+  {
+    "screen": "manage",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nWORKSPACE SETTINGS\nManage your workspace and learner access.\nBaybayin Workshop A\nActive\nWORKSPACE CODE\nBAYA-7K2P\nCOPY\nShare this code with your learners, then review their requests below.\nJoin requests\nOnline workspace services are not available yet. Please try again later.\nActive Members\nManage access for learners in this workspace.\n1 Active\nSample Learner\nActive\nRemove\nWorkspace details\nChoose a name your learners will recognize.\nWORKSPACE NAME\nLEARNER CAPACITY*\nSAVE CHANGES\nPause this workspace\nArchiving pauses joining and progress access. Existing progress is retained.\nArchive workspace",
+    "inputs": [
+      {
+        "width": 272.515625,
+        "height": 40
+      },
+      {
+        "width": 272.515625,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "dashboard",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMentor Dashboard\nMonitor your workspace and learner progress.\nBaybayin Workshop A\n3 learners · Last sync: Just now\nID: BAYA-7K2P\nLearner Results Summary\nLearner\nTopics\nProgress\nLast sync\nDetails\nJomarie\n4 / 9\n44%\nJust now\nView\nCarlo\n6 / 9\n67%\nJust now\nView\nMia\n3 / 9\n33%\nYesterday\nView",
+    "inputs": []
+  },
+  {
+    "screen": "manage",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nWORKSPACE SETTINGS\nManage your workspace and learner access.\nBaybayin Workshop A\nActive\nWORKSPACE CODE\nBAYA-7K2P\nCOPY\nShare this code with your learners, then review their requests below.\nJoin requests\nOnline workspace services are not available yet. Please try again later.\nActive Members\nManage access for learners in this workspace.\n1 Active\nSample Learner\nActive\nRemove\nWorkspace details\nChoose a name your learners will recognize.\nWORKSPACE NAME\nLEARNER CAPACITY*\nSAVE CHANGES\nPause this workspace\nArchiving pauses joining and progress access. Existing progress is retained.\nArchive workspace",
+    "inputs": [
+      {
+        "width": 358.359375,
+        "height": 40
+      },
+      {
+        "width": 358.359375,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "screen": "settings-connected",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "verticalOverflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nSettings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nOffline preparation is incomplete. Connect to finish downloading learning materials.\nWorkspace & Sync\nConnected\nWORKSPACE\nBaybayin Workshop A\nWORKSPACE CODE\nBAYA-7K2P\nLast Synchronized:\nJust now\nSYNC NOW\nOnly synchronized learning progress is visible to your mentor.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nLOG OUT",
+    "inputs": []
+  },
+  {
+    "screen": "join",
+    "width": 667,
+    "height": 375,
+    "overflow": false,
+    "verticalOverflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMY WORKSPACES\nLearn together with your mentor.\nJOIN WORKSPACE\nBaybayin Workshop A\nBAYA-7K2P\nJoined",
+    "inputs": []
+  },
+  {
+    "screen": "settings-connected",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "verticalOverflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nSettings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nOffline preparation is incomplete. Connect to finish downloading learning materials.\nWorkspace & Sync\nConnected\nWORKSPACE\nBaybayin Workshop A\nWORKSPACE CODE\nBAYA-7K2P\nLast Synchronized:\nJust now\nSYNC NOW\nOnly synchronized learning progress is visible to your mentor.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nLOG OUT",
+    "inputs": []
+  },
+  {
+    "screen": "join",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "verticalOverflow": false,
+    "text": "DEVELOPMENT PREVIEW · TEST DATA ONLY\nMY WORKSPACES\nLearn together with your mentor.\nJOIN WORKSPACE\nBaybayin Workshop A\nBAYA-7K2P\nJoined",
+    "inputs": []
+  }
+]

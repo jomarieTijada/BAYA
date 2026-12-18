@@ -1,0 +1,19 @@
+Approved storybooks with a separate introductory slide uses the shared learner header controls and opens Settings
+Error: expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+Expected: "/learner/settings"
+
+Number of calls: 0
+    at Object.toHaveBeenCalledWith (C:\BAYA\apps\mobile\components\learner\story\__tests__\StorybookTopicScreen.test.tsx:401:22)
+    at Promise.then.completed (C:\BAYA\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn (C:\BAYA\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\BAYA\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\BAYA\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\BAYA\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\BAYA\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\BAYA\node_modules\jest-runner\build\runTest.js:444:34)

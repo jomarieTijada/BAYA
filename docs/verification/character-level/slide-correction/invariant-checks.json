@@ -1,0 +1,29 @@
+{
+  "apps/mobile/content/characterActivities/questions.json": {
+    "unchanged": true,
+    "sha256": "ac2fc0f73fe3b0610c82c23dede7864a6b20a4cf7cf262b491b34b414dec6281"
+  },
+  "apps/mobile/content/characterActivities/index.ts": {
+    "unchanged": true,
+    "sha256": "b4553dd86164a9201386a44d6e9c4c6e3fcaa890616facf3de763583d191ec39"
+  },
+  "apps/mobile/modules/characterActivities/assessment.ts": {
+    "unchanged": true,
+    "sha256": "22d9ec051c080c2c10dac030e871ce96932fffbee1684913eb188d2a2775da10"
+  },
+  "apps/mobile/database/services/characterActivityService.ts": {
+    "unchanged": true,
+    "sha256": "24bc716e570614696a73a2e95e02905558737ce7c8099ecad05f71ce085e4676"
+  },
+  "apps/mobile/modules/audio/pronunciationMapping.ts": {
+    "unchanged": true,
+    "sha256": "64917cee7d7d993230951eb96dd16d08078bffbaefd2700903937bd51444f41c"
+  },
+  "apps/mobile/ml/writingRecognition.ts": {
+    "unchanged": true,
+    "sha256": "ae27a618f5fa19993569dbfc046e975ecf68da1b63a44f06fd70712ca1b9afea"
+  },
+  "lessonInferencePersistenceAndProgression": {
+    "unchanged": true
+  }
+}

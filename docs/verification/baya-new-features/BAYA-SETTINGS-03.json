@@ -1,0 +1,11 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.",
+  "focus": "<button aria-label=\"Read BAYA’s Story\" role=\"button\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-42olwf r-1867qdf r-d045u9 r-18u37iz r-1ssbvtb r-1pl7oy7 r-xyw6el\" data-testid=\"storybook-settings-trigger\" type=\"button\"><svg height=\"24\" viewBox=\"0 0 512 512\" width=\"24\" aria-hidden=\"true\" tabindex=\"-1\"><path d=\"M42 399Q48 400 71 399Q145 396 188 380Q205 374 220.5 363.5Q236 353 239 348Q240 345 240.0 173.5Q240 2 239 1Q236 -1 229 5Q193 35 125 44Q102 47 67 48Q41 48 36 50Q24 55 19 68L17 73V225V377L19 382Q26 397 42 399ZM447 400Q447 400 447 400Q455 400 460 400Q483 401 493 382Q493 382 495 377V224V71L493 66Q487 55 476 50Q471 48 446 48Q412 47 387 44Q316 35 283 5Q277 -1 274 1Q272 2 272.0 173.5Q272 345 273 348Q276 353 290.5 363.0Q305 373 321 379Q368 398 447 400Z\" fill=\"#F76D22\" transfor",
+  "online": true,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": []
+}

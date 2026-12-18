@@ -1,0 +1,162 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-eBp0uv",
+  "checks": [
+    {
+      "name": "setup 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "settings 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "lessons 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "history 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "syllabary 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "characters 568x320",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "setup 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "settings 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "lessons 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "history 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "syllabary 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "characters 667x375",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "setup 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "settings 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "lessons 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "history 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "syllabary 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "characters 844x390",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "setup 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "settings 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "lessons 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "history 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "syllabary 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "characters 1280x800",
+      "status": "Passed",
+      "overflows": []
+    },
+    {
+      "name": "Independent learner confirmation fits",
+      "status": "Passed",
+      "dialog": {
+        "bottom": 320,
+        "overflows": 0
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "setup-568x320.png",
+    "settings-568x320.png",
+    "lessons-568x320.png",
+    "history-568x320.png",
+    "syllabary-568x320.png",
+    "characters-568x320.png",
+    "setup-667x375.png",
+    "settings-667x375.png",
+    "lessons-667x375.png",
+    "history-667x375.png",
+    "syllabary-667x375.png",
+    "characters-667x375.png",
+    "setup-844x390.png",
+    "settings-844x390.png",
+    "lessons-844x390.png",
+    "history-844x390.png",
+    "syllabary-844x390.png",
+    "characters-844x390.png",
+    "setup-1280x800.png",
+    "settings-1280x800.png",
+    "lessons-1280x800.png",
+    "history-1280x800.png",
+    "syllabary-1280x800.png",
+    "characters-1280x800.png",
+    "confirmation-568x320.png"
+  ]
+}

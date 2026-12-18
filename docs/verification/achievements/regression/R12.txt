@@ -1,0 +1,7 @@
+Character assessment SQLite persistence lets learners reach valid questions after withheld audio without false completion
+Error: Available questions cannot be deferred.
+    at evaluateAnswer (C:\BAYA\apps\mobile\modules\characterActivities\assessment.ts:22:11)
+    at C:\BAYA\apps\mobile\database\services\characterActivityService.ts:74:69
+    at Generator.next (<anonymous>)
+    at asyncGeneratorStep (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:3:17)
+    at _next (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:17:9)

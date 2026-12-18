@@ -1,0 +1,31 @@
+{
+  "url": "http://127.0.0.1:5055/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBa\nNo kudlit\nBe / Bi\nKudlit above\nBo / Bu\nKudlit below\nLessons and topics: Baybayin Buhayin\nDiscovering Baybayin\nA Beautiful Part of Our Filipino Heritage\nNow let’s meet the writing system at the heart of our journey. Baybayin is one of the traditional scripts used in parts of the Philippines.\nMany characters represent syllables. Ba has an a sound. A mark called a kudlit above a consonant changes its vowel to e or i; below, it changes the vowel to o or u.\nBy learning Baybayin, we can discover another way our ancestors expressed language. Every character has something new to teach us. Are you ready to discover them with Bayani?\nPrevious\nNext",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Discovering Baybayin</h1></div>",
+  "progress": "80",
+  "online": false,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+      "alt": "Ba: No kudlit",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+      "alt": "Be / Bi: Kudlit above",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+      "alt": "Bo / Bu: Kudlit below",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

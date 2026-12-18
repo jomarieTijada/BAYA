@@ -1,0 +1,32 @@
+{
+  "physical": false,
+  "passed": [
+    "Installed isolated desktop PWA",
+    "Sign in reachable at all nine requested viewport sizes",
+    "Created a password account with a permanent BAYA ID through onboarding",
+    "Joined with workspace code alone under the original learner UUID without another identity field",
+    "Registered without email and issued a private card",
+    "Five concurrent joins returned one pending request",
+    "Approve Recovery QA reachable at all nine requested viewport sizes",
+    "Original offline UUID owns the mentor-approved membership",
+    "Completed six curriculum topics through the activity screens",
+    "Completed matching assessment and redeemed a hint",
+    "Persisted a handwriting result from actual on-device inference",
+    "Back up now reachable at all nine requested viewport sizes",
+    "Switched between Tagalog and English on the recovery and backup screens",
+    "Server acknowledged wallet and progress before storage removal",
+    "Uninstalled isolated desktop PWA",
+    "Reinstalled desktop PWA on empty storage",
+    "Removed dedicated origin storage and verified empty SQLite and learner state",
+    "Masked recovery inputs fit at all nine requested viewport sizes",
+    "Signed in with original BAYA ID and password after complete storage loss",
+    "Restored acknowledged outcomes and hint contents, excluded offline-only work",
+    "Recovered original UUID, matching history, Stars, hint, unlocks and original workspace",
+    "Redownloaded offline assets and validated SQLite, inference and media separately",
+    "Completed another topic after recovery while offline",
+    "Recovered on a second clean browser profile and isolated a second same-name local learner",
+    "Verified-email learner recovered original profile and legacy synchronized topic through emailed OTP",
+    "Fresh ID sign-in after removal preserves the learner and excludes revoked access",
+    "Independent session recovers the same UUID and both sessions observe mentor revocation"
+  ]
+}

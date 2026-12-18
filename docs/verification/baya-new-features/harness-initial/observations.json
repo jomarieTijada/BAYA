@@ -1,0 +1,271 @@
+[
+  {
+    "id": "BAYA-FIRST-01",
+    "description": "Automatic first launch",
+    "steps": [
+      "Open the exact deployed URL in a new isolated Chrome profile.",
+      "Observe the welcome screen."
+    ],
+    "expected": "The storybook opens automatically.",
+    "actual": "A storybook dialog appeared automatically on the welcome screen.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-01.json",
+      "screenshots/BAYA-FIRST-01.png"
+    ],
+    "time": "2026-11-17T13:56:01.484Z"
+  },
+  {
+    "id": "BAYA-FIRST-02",
+    "description": "Correct starting page",
+    "steps": [
+      "Inspect the automatically opened storybook."
+    ],
+    "expected": "Page 1 displays Meet BAYA!.",
+    "actual": "The introduction displayed Meet BAYA! with progress 20 (Page 1 of 5).",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-02.json",
+      "screenshots/BAYA-FIRST-02.png"
+    ],
+    "time": "2026-11-17T13:56:01.610Z"
+  },
+  {
+    "id": "BAYA-FIRST-03",
+    "description": "Single introduction dialog",
+    "steps": [
+      "Inspect the dialog count and focused element after initialization."
+    ],
+    "expected": "One dialog opens and receives focus.",
+    "actual": "One storybook dialog was present; the focus location was captured.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-03.json",
+      "screenshots/BAYA-FIRST-03.png"
+    ],
+    "time": "2026-11-17T13:56:01.753Z"
+  },
+  {
+    "id": "BAYA-PERSIST-04",
+    "description": "Reload before acknowledgement",
+    "steps": [
+      "Select Next.",
+      "Reload without dismissing the introduction."
+    ],
+    "expected": "The unacknowledged introduction reopens at Page 1.",
+    "actual": "After a reload before dismissal, the introduction reopened at Page 1.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-04.json",
+      "screenshots/BAYA-PERSIST-04.png"
+    ],
+    "time": "2026-11-17T13:56:03.764Z"
+  },
+  {
+    "id": "BAYA-PERSIST-01",
+    "description": "Finish Reading acknowledgement",
+    "steps": [
+      "Advance through all five pages.",
+      "Select Finish Reading.",
+      "Reload the welcome screen."
+    ],
+    "expected": "The book closes and stays acknowledged after reload.",
+    "actual": "Finish Reading closed the dialog; it remained absent after reload.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-01.json",
+      "screenshots/BAYA-PERSIST-01.png"
+    ],
+    "time": "2026-11-17T13:56:08.248Z"
+  },
+  {
+    "id": "BAYA-FIRST-04",
+    "description": "Returning user launch",
+    "steps": [
+      "Reload the acknowledged welcome screen again."
+    ],
+    "expected": "The introduction does not reopen.",
+    "actual": "A subsequent welcome-screen reload did not reopen the introduction.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-04.json",
+      "screenshots/BAYA-FIRST-04.png"
+    ],
+    "time": "2026-11-17T13:56:09.739Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-01",
+    "description": "Settings replay entry",
+    "steps": [
+      "Open /learner/settings.",
+      "Inspect the storybook option."
+    ],
+    "expected": "Settings exposes a clearly labeled replay option.",
+    "actual": "The learner Settings screen exposed the storybook replay entry.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-01.json",
+      "screenshots/BAYA-SETTINGS-01.png"
+    ],
+    "time": "2026-11-17T13:56:11.463Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-02",
+    "description": "Settings replay starts at Page 1",
+    "steps": [
+      "Select the storybook replay entry."
+    ],
+    "expected": "The five-page storybook opens at Page 1.",
+    "actual": "Execution was interrupted: Error: {\"code\":-32000,\"message\":\"Object reference chain is too long\"}",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-SETTINGS-02.json",
+      "screenshots/BAYA-SETTINGS-02.png"
+    ],
+    "time": "2026-11-17T13:56:11.713Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-03",
+    "description": "Close replay to Settings",
+    "steps": [
+      "Close the replay using its close control."
+    ],
+    "expected": "The previous Settings context remains open.",
+    "actual": "Closing replay left the learner Settings screen open.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-03.json",
+      "screenshots/BAYA-SETTINGS-03.png"
+    ],
+    "time": "2026-11-17T13:56:12.121Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-04",
+    "description": "Repeat Settings replay",
+    "steps": [
+      "Open and close replay three times."
+    ],
+    "expected": "Each opening shows one dialog at Page 1.",
+    "actual": "Execution was interrupted: Error: {\"code\":-32000,\"message\":\"Object reference chain is too long\"}",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-SETTINGS-04.json",
+      "screenshots/BAYA-SETTINGS-04.png"
+    ],
+    "time": "2026-11-17T13:56:12.285Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-05",
+    "description": "Learner and mentor Settings access",
+    "steps": [
+      "Open /mentor/settings while signed out.",
+      "Inspect availability of replay.",
+      "Compare with learner Settings."
+    ],
+    "expected": "Replay is available in each intended role without bypassing authorization.",
+    "actual": "Execution was interrupted: Error: {\"code\":-32000,\"message\":\"Object reference chain is too long\"}",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-SETTINGS-05.json",
+      "screenshots/BAYA-SETTINGS-05.png"
+    ],
+    "time": "2026-11-17T13:56:13.808Z"
+  },
+  {
+    "id": "BAYA-PERSIST-05",
+    "description": "Acknowledgement survives navigation",
+    "steps": [
+      "Close replay.",
+      "Visit learner Settings and return to the welcome screen."
+    ],
+    "expected": "The introduction remains acknowledged.",
+    "actual": "The introduction remained absent after Settings navigation and return to welcome.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-05.json",
+      "screenshots/BAYA-PERSIST-05.png"
+    ],
+    "time": "2026-11-17T13:56:16.263Z"
+  },
+  {
+    "id": "BAYA-LANG-01",
+    "description": "English to Tagalog",
+    "steps": [
+      "Open learner Settings in English.",
+      "Select Tagalog.",
+      "Inspect visible labels."
+    ],
+    "expected": "Settings labels change to Tagalog and the route remains open.",
+    "actual": "Tagalog was selected; the resulting Settings labels and route were captured.",
+    "status": "Failed",
+    "evidence": [
+      "BAYA-LANG-01.json",
+      "screenshots/BAYA-LANG-01.png"
+    ],
+    "time": "2026-11-17T13:56:19.047Z"
+  },
+  {
+    "id": "BAYA-LANG-04",
+    "description": "Language persistence",
+    "steps": [
+      "With Tagalog selected, navigate to welcome.",
+      "Reload and return to learner Settings."
+    ],
+    "expected": "The selected language survives navigation and reload.",
+    "actual": "Tagalog remained selected after navigation and a new page load.",
+    "status": "Failed",
+    "evidence": [
+      "BAYA-LANG-04.json",
+      "screenshots/BAYA-LANG-04.png"
+    ],
+    "time": "2026-11-17T13:56:21.107Z"
+  },
+  {
+    "id": "BAYA-LANG-03",
+    "description": "Tagalog storybook consistency",
+    "steps": [
+      "Select Tagalog in Settings.",
+      "Open replay and read all five pages."
+    ],
+    "expected": "All five pages show localized titles, body text and navigation; intentional bilingual glosses remain allowed.",
+    "actual": "Execution was interrupted: Error: {\"code\":-32000,\"message\":\"Object reference chain is too long\"}",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-LANG-03.json",
+      "screenshots/BAYA-LANG-03.png"
+    ],
+    "time": "2026-11-17T13:56:21.330Z"
+  },
+  {
+    "id": "BAYA-LANG-02",
+    "description": "Tagalog to English",
+    "steps": [
+      "Close the storybook.",
+      "Select English in Settings."
+    ],
+    "expected": "Settings content returns to English.",
+    "actual": "English became selected and the Language label was displayed.",
+    "status": "Failed",
+    "evidence": [
+      "BAYA-LANG-02.json",
+      "screenshots/BAYA-LANG-02.png"
+    ],
+    "time": "2026-11-17T13:56:23.039Z"
+  },
+  {
+    "id": "BAYA-LANG-05",
+    "description": "Language switching preserves Settings state",
+    "steps": [
+      "On learner Settings, switch Tagalog then English.",
+      "Check route and replay availability."
+    ],
+    "expected": "The current Settings route and available controls remain intact.",
+    "actual": "Both language changes retained the learner Settings route and replay control. Learner records were not used for this state-preservation case.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-LANG-05.json",
+      "screenshots/BAYA-LANG-05.png"
+    ],
+    "time": "2026-11-17T13:56:23.638Z"
+  }
+]

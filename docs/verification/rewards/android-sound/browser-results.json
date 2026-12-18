@@ -1,0 +1,31 @@
+{
+  "physical": true,
+  "checks": [
+    {
+      "name": "Verified package ready and uncached request failed",
+      "status": "Passed"
+    },
+    {
+      "name": "Replayed downloaded approved sound twice without debit",
+      "status": "Passed"
+    },
+    {
+      "name": "Double confirmation and overlapping redemptions return one saved sound hint",
+      "status": "Passed",
+      "hint": {
+        "level": "answer-revealed",
+        "en": "Look for this pair: BA → ᜊ",
+        "tl": "Hanapin ang pares na ito: BA → ᜊ"
+      }
+    },
+    {
+      "name": "Completed assisted sound match with a physical touch drag",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "sound-hint.png",
+    "physical-drag.png"
+  ]
+}

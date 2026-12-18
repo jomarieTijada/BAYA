@@ -1,0 +1,12 @@
+{
+  "elapsedMs": 6,
+  "controller": true,
+  "registrations": [
+    {
+      "active": "activated"
+    }
+  ],
+  "caches": [
+    "baya-pwa-a522c977ea9f7850"
+  ]
+}

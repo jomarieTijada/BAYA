@@ -1,0 +1,164 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-JzApsq",
+  "checks": [
+    {
+      "name": "Quiz fits 320",
+      "status": "Passed",
+      "height": 503,
+      "content": 503
+    },
+    {
+      "name": "Quiz fits 360",
+      "status": "Passed",
+      "height": 735,
+      "content": 735
+    },
+    {
+      "name": "Quiz fits 390",
+      "status": "Passed",
+      "height": 779,
+      "content": 779
+    },
+    {
+      "name": "Quiz fits 430",
+      "status": "Passed",
+      "height": 867,
+      "content": 867
+    },
+    {
+      "name": "Quiz fits 768",
+      "status": "Passed",
+      "height": 959,
+      "content": 959
+    },
+    {
+      "name": "Quiz fits 844",
+      "status": "Passed",
+      "height": 325,
+      "content": 325
+    },
+    {
+      "name": "Quiz fits 667",
+      "status": "Passed",
+      "height": 310,
+      "content": 310
+    },
+    {
+      "name": "Quiz fits 568",
+      "status": "Passed",
+      "height": 255,
+      "content": 303
+    },
+    {
+      "name": "Quiz fits 1024",
+      "status": "Passed",
+      "height": 703,
+      "content": 703
+    },
+    {
+      "name": "Quiz fits 1280",
+      "status": "Passed",
+      "height": 735,
+      "content": 735
+    },
+    {
+      "name": "Quiz fits 1440",
+      "status": "Passed",
+      "height": 835,
+      "content": 835
+    },
+    {
+      "name": "Submitted board resumes after reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Pair scores reach completion summary",
+      "status": "Passed"
+    },
+    {
+      "name": "Retry creates a fresh matching attempt",
+      "status": "Passed"
+    },
+    {
+      "name": "Invalid drop changes no matches",
+      "status": "Passed"
+    },
+    {
+      "name": "Mouse drag creates a provisional match",
+      "status": "Passed"
+    },
+    {
+      "name": "Emulated touch drag creates a provisional match",
+      "status": "Passed"
+    },
+    {
+      "name": "Keyboard source/target activation",
+      "status": "Passed"
+    },
+    {
+      "name": "Mixed matching board scores one of three",
+      "status": "Passed"
+    },
+    {
+      "name": "Completed topic-2-2 with approved audio and pending notices",
+      "status": "Passed"
+    },
+    {
+      "name": "Completed topic-kudlit-upper with approved audio and pending notices",
+      "status": "Passed"
+    },
+    {
+      "name": "Completed topic-kudlit-lower with approved audio and pending notices",
+      "status": "Passed"
+    },
+    {
+      "name": "Tagalog matching interface",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "quiz-320.png",
+    "instructions-320.png",
+    "quiz-360.png",
+    "instructions-360.png",
+    "quiz-390.png",
+    "instructions-390.png",
+    "quiz-430.png",
+    "instructions-430.png",
+    "quiz-768.png",
+    "instructions-768.png",
+    "quiz-844.png",
+    "instructions-844.png",
+    "quiz-667.png",
+    "instructions-667.png",
+    "quiz-568.png",
+    "instructions-568.png",
+    "quiz-1024.png",
+    "instructions-1024.png",
+    "quiz-1280.png",
+    "instructions-1280.png",
+    "quiz-1440.png",
+    "instructions-1440.png",
+    "provisional.png",
+    "correct-feedback.png",
+    "summary.png",
+    "mouse-dragging.png",
+    "mouse-dragging.png",
+    "touch-dragging.png",
+    "incorrect-feedback.png",
+    "topic-2-2.png",
+    "audio-matching.png",
+    "audio-matching.png",
+    "topic-kudlit-upper.png",
+    "audio-matching.png",
+    "audio-matching.png",
+    "audio-matching.png",
+    "topic-kudlit-lower.png",
+    "audio-matching.png",
+    "audio-matching.png",
+    "audio-matching.png",
+    "tagalog.png"
+  ]
+}

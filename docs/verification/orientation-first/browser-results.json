@@ -1,0 +1,29 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-OP3z3Y",
+  "checks": [
+    {
+      "name": "Fresh portrait phone shows rotation warning before Meet BAYA",
+      "status": "Passed"
+    },
+    {
+      "name": "Rotating reveals the welcome story automatically",
+      "status": "Passed"
+    },
+    {
+      "name": "Portrait rotation hides the modal behind the warning",
+      "status": "Passed"
+    },
+    {
+      "name": "Rotating back preserves the current story page",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "portrait-warning-first.png",
+    "landscape-meet-baya.png",
+    "portrait-mid-story.png",
+    "landscape-resumed-story.png"
+  ]
+}

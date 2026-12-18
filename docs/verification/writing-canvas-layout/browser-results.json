@@ -1,0 +1,46 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-ZRfZjT",
+  "checks": [
+    {
+      "name": "Writing layout 844",
+      "status": "Passed",
+      "height": 338,
+      "content": 338,
+      "scrollRequired": false
+    },
+    {
+      "name": "Writing layout 667",
+      "status": "Passed",
+      "height": 323,
+      "content": 323,
+      "scrollRequired": false
+    },
+    {
+      "name": "Writing layout 568",
+      "status": "Passed",
+      "height": 268,
+      "content": 268,
+      "scrollRequired": false
+    },
+    {
+      "name": "Writing layout 1280",
+      "status": "Passed",
+      "height": 712,
+      "content": 712,
+      "scrollRequired": false
+    },
+    {
+      "name": "Pointer stroke preserves smooth samples, canvas coordinates and release endpoint",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "quiz-844.png",
+    "quiz-667.png",
+    "quiz-568.png",
+    "quiz-1280.png",
+    "smooth-pointer-stroke.png"
+  ]
+}

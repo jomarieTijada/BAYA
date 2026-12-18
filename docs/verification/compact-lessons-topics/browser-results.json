@@ -1,0 +1,177 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-2Sw5Zb",
+  "checks": [
+    {
+      "name": "Lesson geometry 844",
+      "status": "Passed",
+      "height": 290,
+      "content": 290,
+      "cards": [
+        {
+          "id": "lesson-card-module-1",
+          "height": 238
+        },
+        {
+          "id": "lesson-card-module-2",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-kudlit",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-3",
+          "height": 158
+        }
+      ]
+    },
+    {
+      "name": "Floating topic arrows 844",
+      "status": "Passed",
+      "position": "absolute",
+      "pageHeight": 338,
+      "buttons": [
+        {
+          "label": "Back to the introduction",
+          "text": ""
+        },
+        {
+          "label": "Next topic",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "Lesson geometry 667",
+      "status": "Passed",
+      "height": 275,
+      "content": 275,
+      "cards": [
+        {
+          "id": "lesson-card-module-1",
+          "height": 202
+        },
+        {
+          "id": "lesson-card-module-2",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-kudlit",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-3",
+          "height": 146
+        }
+      ]
+    },
+    {
+      "name": "Floating topic arrows 667",
+      "status": "Passed",
+      "position": "absolute",
+      "pageHeight": 323,
+      "buttons": [
+        {
+          "label": "Back to the introduction",
+          "text": ""
+        },
+        {
+          "label": "Next topic",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "Lesson geometry 568",
+      "status": "Passed",
+      "height": 220,
+      "content": 220,
+      "cards": [
+        {
+          "id": "lesson-card-module-1",
+          "height": 202
+        },
+        {
+          "id": "lesson-card-module-2",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-kudlit",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-3",
+          "height": 146
+        }
+      ]
+    },
+    {
+      "name": "Floating topic arrows 568",
+      "status": "Passed",
+      "position": "absolute",
+      "pageHeight": 268,
+      "buttons": [
+        {
+          "label": "Back to the introduction",
+          "text": ""
+        },
+        {
+          "label": "Next topic",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "Lesson geometry 1280",
+      "status": "Passed",
+      "height": 640,
+      "content": 640,
+      "cards": [
+        {
+          "id": "lesson-card-module-1",
+          "height": 462
+        },
+        {
+          "id": "lesson-card-module-2",
+          "height": 342
+        },
+        {
+          "id": "lesson-card-module-kudlit",
+          "height": 342
+        },
+        {
+          "id": "lesson-card-module-3",
+          "height": 288
+        }
+      ]
+    },
+    {
+      "name": "Floating topic arrows 1280",
+      "status": "Passed",
+      "position": "absolute",
+      "pageHeight": 712,
+      "buttons": [
+        {
+          "label": "Back to the introduction",
+          "text": ""
+        },
+        {
+          "label": "Next topic",
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "lessons-844.png",
+    "topic-844.png",
+    "lessons-667.png",
+    "topic-667.png",
+    "lessons-568.png",
+    "topic-568.png",
+    "lessons-1280.png",
+    "topic-1280.png"
+  ]
+}

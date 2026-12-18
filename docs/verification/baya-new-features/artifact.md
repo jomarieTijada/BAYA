@@ -1,0 +1,3 @@
+Reference: C:\Users\jomsa\Downloads\CHAP_3_draft_2 102626 (LATEST).docx
+SHA256: a2525e885cc6d50a5fbffde69e6ce6d39b4ef5e7310afd0b25f6876830eddbdb
+Letter portrait 8.5 x 11 inches. Margins left 1.5, right 1 inch. Six columns: Test Case ID, Description, Steps, Expected Results, Actual Results, Status. Captions above, introductory and discussion paragraphs; five cases per logical table. Source uses manually split continuation tables. New insert uses repeating column headings and continuation captions, preserving readable table widths. Source final caption is Table 17. Historical source content is not reused as current results.

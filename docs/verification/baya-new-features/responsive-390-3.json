@@ -1,0 +1,37 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\n\nDiscover\nMeet a character\n\nLearn\nListen to its sound\n\nPractice\nTry writing it\n\nGrow\nKeep exploring\nFonts and art assets: Ms. Mini Gavino\nThe Story of BAYA\nLearning Baybayin, One Character at a Time\nEvery great learning journey begins with a little curiosity. BAYA was created to help young learners discover Baybayin in a fun, interactive, and meaningful way.\nThrough guided lessons, handwriting practice, quizzes, and engaging activities, learners explore characters and try what they have learned.\nAnd throughout this journey, Bayani is here to encourage you to keep discovering, practicing, and growing!\nPrevious\nNext",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-1vr29t4\" style=\"font-size: 29px; line-height: 35px;\">The Story of BAYA</h1></div>",
+  "progress": "60",
+  "online": true,
+  "viewport": [
+    390,
+    844
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+      "alt": "Baybayin a",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+      "alt": "Baybayin ba",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+      "alt": "Baybayin ka",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+      "alt": "Baybayin ma",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

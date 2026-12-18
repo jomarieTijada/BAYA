@@ -1,0 +1,11 @@
+{
+  "url": "chrome-error://chromewebdata/",
+  "text": "Press space to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nRunning Windows Network Diagnostics\nERR_INTERNET_DISCONNECTED",
+  "focus": "<body class=\"neterror\" style=\"font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 75%\">\n  <div id=\"content\"><!---->\n    <div id=\"main-frame-error\" class=\"interstitial-wrapper \">\n      <div id=\"main-content\">\n        <div class=\"icon icon-offline\" style=\"visibility: hidden;\"></div>\n        <div id=\"main-message\">\n          <h1>\n            <span>Press space to play</span>\n          </h1>\n          <!--?lit$182407125$-->\n            <p>No internet</p>\n          \n\n          <!--?lit$182407125$-->\n            <div id=\"suggestions-list\">\n              <p><!--?lit$182407125$-->Try:</p>\n              <ul class=\"\">\n                <!--?lit$182407125$--><!---->\n                  <li>Checking the network cables, modem, and router</li>\n                <!----><!---->\n                  <li>Reconnec",
+  "online": false,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": []
+}

@@ -1,0 +1,169 @@
+[
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBayani — BAYA’s illustrated learning companion.\nMeet BAYA!\nYour Baybayin Learning Adventure Begins Here\nMabuhay! Welcome to BAYA! Are you ready to discover Baybayin?\nMeet Bayani, your friendly learning companion! Curious and cheerful, Bayani joins you through lessons, writing activities, and new discoveries.\nTogether, you will explore Baybayin characters, practice writing, and learn about our Filipino heritage. Come along—our learning adventure is about to begin!\nPrevious\nNext",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Meet BAYA!</h1></div>",
+    "progress": "20",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+        "alt": "",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBayani — Philippine Eagle Chick No. 32\nHistorical source: Philippine Eagle Foundation\nRead Bayani’s Story ↗\nThe Story Behind Bayani\nMeet the Real Philippine Eagle Who Inspired BAYA\nOur illustrated companion was inspired by a real Philippine eagle named Bayani. This chick hatched on December 5, 2025, at the National Bird Breeding Sanctuary in Davao City. Bayani means “hero” in Filipino.\nHis mother is Dakila and his father is Sinag. His grandmother, LDI, was rescued years ago. Bayani’s birth is a hopeful step in the Philippine Eagle Foundation’s work to protect these critically endangered birds—birds at great risk of disappearing.\nInspired by his story, the researchers shortened Bayani to BAYA for this learning app. Our illustrated Bayani now joins you on a different adventure: discovering Baybayin!\nPrevious\nNext",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">The Story Behind Bayani</h1></div>",
+    "progress": "40",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+        "alt": "Photographic collage supplied for Bayani’s story: a downy eagle chick in front of two other eagle photographs.",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\n\nDiscover\nMeet a character\n\nLearn\nListen to its sound\n\nPractice\nTry writing it\n\nGrow\nKeep exploring\nFonts and art assets: Ms. Mini Gavino\nThe Story of BAYA\nLearning Baybayin, One Character at a Time\nEvery great learning journey begins with a little curiosity. BAYA was created to help young learners discover Baybayin in a fun, interactive, and meaningful way.\nThrough guided lessons, handwriting practice, quizzes, and engaging activities, learners explore characters and try what they have learned.\nAnd throughout this journey, Bayani is here to encourage you to keep discovering, practicing, and growing!\nPrevious\nNext",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">The Story of BAYA</h1></div>",
+    "progress": "60",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+        "alt": "Baybayin a",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+        "alt": "Baybayin ba",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+        "alt": "Baybayin ka",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+        "alt": "Baybayin ma",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBa\nNo kudlit\nBe / Bi\nKudlit above\nBo / Bu\nKudlit below\nLessons and topics: Baybayin Buhayin\nDiscovering Baybayin\nA Beautiful Part of Our Filipino Heritage\nNow let’s meet the writing system at the heart of our journey. Baybayin is one of the traditional scripts used in parts of the Philippines.\nMany characters represent syllables. Ba has an a sound. A mark called a kudlit above a consonant changes its vowel to e or i; below, it changes the vowel to o or u.\nBy learning Baybayin, we can discover another way our ancestors expressed language. Every character has something new to teach us. Are you ready to discover them with Bayani?\nPrevious\nNext",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Discovering Baybayin</h1></div>",
+    "progress": "80",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+        "alt": "Ba: No kudlit",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+        "alt": "Be / Bi: Kudlit above",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+        "alt": "Bo / Bu: Kudlit below",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBaybayin Buhayin ↗\nEducational materials\nGINHAWA Baybayin Creativity Workshops ↗\nArtwork\nSpecial Thanks\nMa'am Mini Gavino\nFor guidance and support in the development and review of BAYA’s educational content.\nFor everyone who shares the gift of learning.\nA Journey Made Possible Together\nWith Gratitude and Appreciation\nEvery meaningful learning journey is made more special by people who share their knowledge and inspire others.\nThe BAYA team thanks Buhayin Baybayin and Ginhawa Baybayin Creativity Workshops for their contribution to the appreciation and promotion of Baybayin.\nWe extend our special thanks to Ma’am Mini Gavino for her valuable guidance, knowledge, and support in developing and reviewing BAYA’s educational content. Maraming salamat po!\nOur Baybayin journey is just beginning!\nPrevious\nFinish Reading",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">A Journey Made Possible Together</h1></div>",
+    "progress": "100",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+        "alt": "Eagle close-up with stylized Baybayin lettering, supplied for Buhayin Baybayin.",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+        "alt": "Colorful circular artwork with stars, leaves, flowers and flowing water, supplied for GINHAWA Baybayin Creativity Workshops.",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+        "alt": "Ms. Mini Gavino",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/learner/settings",
+    "text": "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBayani — ang kaibigan sa pagkatuto ng BAYA na hango sa agilang Pilipino.\nKilalanin ang BAYA!\nDito Nagsisimula ang Iyong Pag-aaral ng Baybayin\nMabuhay! Maligayang pagdating sa BAYA! Handa ka na bang tuklasin ang Baybayin?\nKilalanin si Bayani, ang iyong kaibigan sa pagkatuto! Mausisa (curious) at masayahin siya. Sasamahan ka niya sa mga aralin, pagsasanay sa pagsulat, at bagong pagtuklas.\nSama-sama nating tuklasin ang mga titik ng Baybayin, magsanay sa pagsulat, at kilalanin ang ating pamanang (heritage) Pilipino. Halika na—magsisimula na ang ating paglalakbay!\nBumalik\nSusunod",
+    "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Kilalanin ang BAYA!</h1></div>",
+    "progress": "20",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:5055/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+        "alt": "",
+        "label": null,
+        "loaded": true
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:5055/",
+    "text": "B\nA\nY\nA\nMabuhay! Sabay tayong matuto ng Baybayin!\nMAG-AARAL\nMENTOR",
+    "focus": "<body>\n    <noscript>\n      You need to enable JavaScript to run this app.\n    </noscript>\n    <!-- The root element for your Expo app. -->\n    <div id=\"root\"><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx\" style=\"background-color: rgb(251, 246, 234); flex: 1 1 0%;\"><div class=\"css-g5y9jx r-13awgt0 r-ifefl9\"><div class=\"css-g5y9jx r-13awgt0 r-ifefl9 r-105ug2t\"><div style=\"position: absolute; inset: 0px; pointer-events: none; visibility: hidden;\"></div><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx r-13awgt0 r-1p0dtai r-1d2f490 r-u8s1d r-zchlnj r-ipm5af\" style=\"background-color: rgb(242, 242, 242); display: flex;\"><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx\" style=\"background-color: rgb(251, 246, 234); flex: 1 1 0%;\"><div class=\"css-g5y9jx r-1m4mbyb r-13awgt",
+    "online": false,
+    "viewport": [
+      1280,
+      800
+    ],
+    "images": []
+  }
+]

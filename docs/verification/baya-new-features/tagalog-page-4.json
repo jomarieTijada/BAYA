@@ -1,0 +1,31 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBa\nWalang kudlit (vowel mark)\nBe / Bi\nKudlit (vowel mark) sa itaas\nBo / Bu\nKudlit (vowel mark) sa ibaba\nMga aralin at paksa: Baybayin Buhayin\nTuklasin ang Baybayin\nMagandang Bahagi ng Ating Pamanang (heritage) Pilipino\nKilalanin naman natin ang Baybayin, ang paksa ng ating paglalakbay. Isa ito sa mga tradisyonal na paraan ng pagsulat sa ilang bahagi ng Pilipinas.\nMaraming titik nito ang kumakatawan sa pantig (syllable). May tunog na a ang Ba. Ang kudlit (vowel mark) sa itaas ng katinig (consonant) ay nagpapalit ng patinig (vowel) sa e o i; sa ibaba naman, sa o o u.\nSa pag-aaral ng Baybayin, nakikilala natin ang isang paraan ng pagpapahayag (expression) ng ating mga ninuno (ancestors). Handa ka na bang tumuklas kasama si Bayani?\nBumalik\nSusunod",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Tuklasin ang Baybayin</h1></div>",
+  "progress": "80",
+  "online": true,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+      "alt": "Ba: Walang kudlit (vowel mark)",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+      "alt": "Be / Bi: Kudlit (vowel mark) sa itaas",
+      "label": null,
+      "loaded": true
+    },
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+      "alt": "Bo / Bu: Kudlit (vowel mark) sa ibaba",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

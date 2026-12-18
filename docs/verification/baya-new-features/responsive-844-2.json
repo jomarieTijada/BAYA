@@ -1,0 +1,19 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBayani — Philippine Eagle Chick No. 32\nHistorical source: Philippine Eagle Foundation\nRead Bayani’s Story ↗\nThe Story Behind Bayani\nMeet the Real Philippine Eagle Who Inspired BAYA\nOur illustrated companion was inspired by a real Philippine eagle named Bayani. This chick hatched on December 5, 2025, at the National Bird Breeding Sanctuary in Davao City. Bayani means “hero” in Filipino.\nHis mother is Dakila and his father is Sinag. His grandmother, LDI, was rescued years ago. Bayani’s birth is a hopeful step in the Philippine Eagle Foundation’s work to protect these critically endangered birds—birds at great risk of disappearing.\nInspired by his story, the researchers shortened Bayani to BAYA for this learning app. Our illustrated Bayani now joins you on a different adventure: discovering Baybayin!\nPrevious\nNext",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-1vr29t4\" style=\"font-size: 29px; line-height: 35px;\">The Story Behind Bayani</h1></div>",
+  "progress": "40",
+  "online": true,
+  "viewport": [
+    844,
+    390
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+      "alt": "Photographic collage supplied for Bayani’s story: a downy eagle chick in front of two other eagle photographs.",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

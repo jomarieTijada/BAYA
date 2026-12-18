@@ -1,0 +1,135 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-ieiByQ",
+  "checks": [
+    {
+      "name": "Aligned label-only checkpoints 844x390",
+      "status": "Passed",
+      "rows": [
+        {
+          "text": "Quiz: Vowels",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Basic Consonants",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Upper Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.01275634765625,
+          "locked": "true"
+        },
+        {
+          "text": "Quiz: Lower Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.01274108886719,
+          "locked": "true"
+        },
+        {
+          "text": "Activity: Consonant Writing",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": "true"
+        }
+      ]
+    },
+    {
+      "name": "Aligned label-only checkpoints 390x844",
+      "status": "Passed",
+      "rows": [
+        {
+          "text": "Quiz: Vowels",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Basic Consonants",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Upper Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.000152587890625,
+          "locked": "true"
+        },
+        {
+          "text": "Quiz: Lower Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.000152587890625,
+          "locked": "true"
+        },
+        {
+          "text": "Activity: Consonant Writing",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": "true"
+        }
+      ]
+    },
+    {
+      "name": "Aligned label-only checkpoints 2048x921",
+      "status": "Passed",
+      "rows": [
+        {
+          "text": "Quiz: Vowels",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Basic Consonants",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": null
+        },
+        {
+          "text": "Quiz: Upper Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.0072021484375,
+          "locked": "true"
+        },
+        {
+          "text": "Quiz: Lower Kudlit",
+          "left": 0,
+          "right": 0,
+          "height": 44.0072021484375,
+          "locked": "true"
+        },
+        {
+          "text": "Activity: Consonant Writing",
+          "left": 0,
+          "right": 0,
+          "height": 44,
+          "locked": "true"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "aligned-844x390.png",
+    "aligned-390x844.png",
+    "aligned-2048x921.png"
+  ]
+}

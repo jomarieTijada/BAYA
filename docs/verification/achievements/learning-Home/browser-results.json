@@ -1,0 +1,27 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-vQDiVu",
+  "checks": [
+    {
+      "name": "SQLite unlock baya_story_explorer",
+      "status": "Passed",
+      "learner_id": "302889c3-5d1d-461e-8a27-239770f4b8d4",
+      "achievement_id": "baya_story_explorer",
+      "unlocked_at": "2026-11-27T12:08:30.358Z",
+      "definition_version": 1,
+      "unlock_source": "reconciled",
+      "evidence_reference": "{\"condition\":{\"type\":\"metric\",\"metric\":\"story\",\"minimum\":1},\"current\":1,\"target\":1,\"topicIds\":[],\"assessmentAttemptIds\":[],\"eventKeys\":[\"story:five-pages-v1\"]}",
+      "notified": 0
+    },
+    {
+      "name": "Home isolation after changing active QA learner",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "storybook-final.png",
+    "home-first-learner.png",
+    "home-second-learner.png"
+  ]
+}

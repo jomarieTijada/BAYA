@@ -1,0 +1,2074 @@
+[
+  {
+    "id": "BAYA-FIRST-01",
+    "description": "Automatic first launch",
+    "steps": [
+      "Open the exact deployed URL in a new isolated Chrome profile.",
+      "Observe the welcome screen."
+    ],
+    "expected": "The storybook opens automatically.",
+    "actual": "A storybook dialog appeared automatically on the welcome screen.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-01.json",
+      "screenshots/BAYA-FIRST-01.png"
+    ],
+    "time": "2026-11-17T13:57:08.663Z"
+  },
+  {
+    "id": "BAYA-FIRST-02",
+    "description": "Correct starting page",
+    "steps": [
+      "Inspect the automatically opened storybook."
+    ],
+    "expected": "Page 1 displays Meet BAYA!.",
+    "actual": "The introduction displayed Meet BAYA! with progress 20 (Page 1 of 5).",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-02.json",
+      "screenshots/BAYA-FIRST-02.png"
+    ],
+    "time": "2026-11-17T13:57:08.795Z"
+  },
+  {
+    "id": "BAYA-FIRST-03",
+    "description": "Single introduction dialog",
+    "steps": [
+      "Inspect the dialog count and focused element after initialization."
+    ],
+    "expected": "One dialog opens and receives focus.",
+    "actual": "One storybook dialog was present; the focus location was captured.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-03.json",
+      "screenshots/BAYA-FIRST-03.png"
+    ],
+    "time": "2026-11-17T13:57:08.911Z"
+  },
+  {
+    "id": "BAYA-PERSIST-04",
+    "description": "Reload before acknowledgement",
+    "steps": [
+      "Select Next.",
+      "Reload without dismissing the introduction."
+    ],
+    "expected": "The unacknowledged introduction reopens at Page 1.",
+    "actual": "After a reload before dismissal, the introduction reopened at Page 1.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-04.json",
+      "screenshots/BAYA-PERSIST-04.png"
+    ],
+    "time": "2026-11-17T13:57:10.757Z"
+  },
+  {
+    "id": "BAYA-PERSIST-01",
+    "description": "Finish Reading acknowledgement",
+    "steps": [
+      "Advance through all five pages.",
+      "Select Finish Reading.",
+      "Reload the welcome screen."
+    ],
+    "expected": "The book closes and stays acknowledged after reload.",
+    "actual": "Finish Reading closed the dialog; it remained absent after reload.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-01.json",
+      "screenshots/BAYA-PERSIST-01.png"
+    ],
+    "time": "2026-11-17T13:57:15.021Z"
+  },
+  {
+    "id": "BAYA-FIRST-04",
+    "description": "Returning user launch",
+    "steps": [
+      "Reload the acknowledged welcome screen again."
+    ],
+    "expected": "The introduction does not reopen.",
+    "actual": "A subsequent welcome-screen reload did not reopen the introduction.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-04.json",
+      "screenshots/BAYA-FIRST-04.png"
+    ],
+    "time": "2026-11-17T13:57:16.140Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-01",
+    "description": "Settings replay entry",
+    "steps": [
+      "Open /learner/settings.",
+      "Inspect the storybook option."
+    ],
+    "expected": "Settings exposes a clearly labeled replay option.",
+    "actual": "The learner Settings screen exposed the storybook replay entry.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-01.json",
+      "screenshots/BAYA-SETTINGS-01.png"
+    ],
+    "time": "2026-11-17T13:57:17.463Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-02",
+    "description": "Settings replay starts at Page 1",
+    "steps": [
+      "Select the storybook replay entry."
+    ],
+    "expected": "The five-page storybook opens at Page 1.",
+    "actual": "Selecting the Settings replay entry opened Page 1.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-02.json",
+      "screenshots/BAYA-SETTINGS-02.png"
+    ],
+    "time": "2026-11-17T13:57:17.988Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-03",
+    "description": "Close replay to Settings",
+    "steps": [
+      "Close the replay using its close control."
+    ],
+    "expected": "The previous Settings context remains open.",
+    "actual": "Closing replay left the learner Settings screen open.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-03.json",
+      "screenshots/BAYA-SETTINGS-03.png"
+    ],
+    "time": "2026-11-17T13:57:18.380Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-04",
+    "description": "Repeat Settings replay",
+    "steps": [
+      "Open and close replay three times."
+    ],
+    "expected": "Each opening shows one dialog at Page 1.",
+    "actual": "Three replay cycles completed; dialog count and starting page were checked on each cycle.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-04.json",
+      "screenshots/BAYA-SETTINGS-04.png"
+    ],
+    "time": "2026-11-17T13:57:20.055Z"
+  },
+  {
+    "id": "BAYA-SETTINGS-05",
+    "description": "Learner and mentor Settings access",
+    "steps": [
+      "Open /mentor/settings while signed out.",
+      "Inspect availability of replay.",
+      "Compare with learner Settings."
+    ],
+    "expected": "Replay is available in each intended role without bypassing authorization.",
+    "actual": "The mentor Settings route exposed replay while signed out and opened Page 1; authenticated workspace permissions were not exercised.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-SETTINGS-05.json",
+      "screenshots/BAYA-SETTINGS-05.png"
+    ],
+    "time": "2026-11-17T13:57:21.903Z"
+  },
+  {
+    "id": "BAYA-PERSIST-05",
+    "description": "Acknowledgement survives navigation",
+    "steps": [
+      "Close replay.",
+      "Visit learner Settings and return to the welcome screen."
+    ],
+    "expected": "The introduction remains acknowledged.",
+    "actual": "The introduction remained absent after Settings navigation and return to welcome.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-05.json",
+      "screenshots/BAYA-PERSIST-05.png"
+    ],
+    "time": "2026-11-17T13:57:24.325Z"
+  },
+  {
+    "id": "BAYA-LANG-01",
+    "description": "English to Tagalog",
+    "steps": [
+      "Open learner Settings in English.",
+      "Select Tagalog.",
+      "Inspect visible labels."
+    ],
+    "expected": "Settings labels change to Tagalog and the route remains open.",
+    "actual": "Tagalog was selected; the resulting Settings labels and route were captured.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-LANG-01.json",
+      "screenshots/BAYA-LANG-01.png"
+    ],
+    "time": "2026-11-17T13:57:27.057Z"
+  },
+  {
+    "id": "BAYA-LANG-04",
+    "description": "Language persistence",
+    "steps": [
+      "With Tagalog selected, navigate to welcome.",
+      "Reload and return to learner Settings."
+    ],
+    "expected": "The selected language survives navigation and reload.",
+    "actual": "Tagalog remained selected after navigation and a new page load.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-LANG-04.json",
+      "screenshots/BAYA-LANG-04.png"
+    ],
+    "time": "2026-11-17T13:57:29.133Z"
+  },
+  {
+    "id": "BAYA-LANG-03",
+    "description": "Tagalog storybook consistency",
+    "steps": [
+      "Select Tagalog in Settings.",
+      "Open replay and read all five pages."
+    ],
+    "expected": "All five pages show localized titles, body text and navigation; intentional bilingual glosses remain allowed.",
+    "actual": "All five Tagalog pages were captured with localized story text and navigation. Parenthetical English learning glosses and organization names remained intentionally bilingual.",
+    "status": "Passed",
+    "detail": [
+      "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBayani — ang kaibigan sa pagkatuto ng BAYA na hango sa agilang Pilipino.\nKilalanin ang BAYA!\nDito Nagsisimula ang Iyong Pag-aaral ng Baybayin\nMabuhay! Maligayang pagdating sa BAYA! Handa ka na bang tuklasin ang Baybayin?\nKilalanin si Bayani, ang iyong kaibigan sa pagkatuto! Mausisa (curious) at masayahin siya. Sasamahan ka niya sa mga aralin, pagsasanay sa pagsulat, at bagong pagtuklas.\nSama-sama nating tuklasin ang mga titik ng Baybayin, magsanay sa pagsulat, at kilalanin ang ating pamanang (heritage) Pilipino. Halika na—magsisimula na ang ating paglalakbay!\nBumalik\nSusunod",
+      "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBayani — Philippine Eagle Chick No. 32\nSanggunian (reference) ng kasaysayan: Philippine Eagle Foundation\nBasahin ang Kuwento ni Bayani ↗\nAng Kuwento ni Bayani\nKilalanin ang Tunay na Agilang Pilipino na Nagbigay-Inspirasyon sa BAYA\nIsang tunay na agilang Pilipino na si Bayani ang inspirasyon ng ating iginuhit na kaibigan. Napisa siya noong Disyembre 5, 2025, sa National Bird Breeding Sanctuary sa Davao City. Ang kaniyang pangalan ay nangangahulugang “bayani.”\nSi Dakila ang kaniyang ina at si Sinag ang kaniyang ama. Ang lola niyang si LDI ay nasagip maraming taon na ang nakalipas. Ang pagsilang ni Bayani ay nagbibigay ng pag-asa sa Philippine Eagle Foundation sa pangangalaga sa mga agilang nanganganib nang tuluyang mawala.\nDahil sa kaniyang kuwento, pinaikli ng mga mananaliksik (researchers) ang Bayani bilang BAYA para sa app na ito. Kasama mo naman ang ating iginuhit na Bayani sa pagtuklas ng Baybayin!\nBumalik\nSusunod",
+      "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nTumuklas\nKilalanin ang titik\n\nMatuto\nPakinggan ang tunog\n\nMagsanay\nSubukang isulat\n\nLumago\nPatuloy na tumuklas\nMga font at larawang-sining: Ms. Mini Gavino\nAng Kuwento ng BAYA\nPag-aaral ng Baybayin, Paisa-isang Titik\nNagsisimula sa pagkamausisa (curiosity) ang bawat paglalakbay sa pagkatuto. Nilikha ang BAYA upang maging masaya, interaktibo, at makabuluhan ang pagtuklas ng Baybayin.\nSa mga aralin, pagsasanay sa pagsulat, pagsusulit, at gawain, natutuklasan ng mga bata ang mga titik at nasusubukan ang kanilang natutuhan.\nKasama mo si Bayani upang hikayatin kang patuloy na tumuklas, magsanay, at matuto!\nBumalik\nSusunod",
+      "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBa\nWalang kudlit (vowel mark)\nBe / Bi\nKudlit (vowel mark) sa itaas\nBo / Bu\nKudlit (vowel mark) sa ibaba\nMga aralin at paksa: Baybayin Buhayin\nTuklasin ang Baybayin\nMagandang Bahagi ng Ating Pamanang (heritage) Pilipino\nKilalanin naman natin ang Baybayin, ang paksa ng ating paglalakbay. Isa ito sa mga tradisyonal na paraan ng pagsulat sa ilang bahagi ng Pilipinas.\nMaraming titik nito ang kumakatawan sa pantig (syllable). May tunog na a ang Ba. Ang kudlit (vowel mark) sa itaas ng katinig (consonant) ay nagpapalit ng patinig (vowel) sa e o i; sa ibaba naman, sa o o u.\nSa pag-aaral ng Baybayin, nakikilala natin ang isang paraan ng pagpapahayag (expression) ng ating mga ninuno (ancestors). Handa ka na bang tumuklas kasama si Bayani?\nBumalik\nSusunod",
+      "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBaybayin Buhayin ↗\nMga kagamitang pang-edukasyon\nGINHAWA Baybayin Creativity Workshops ↗\nLarawang-sining\nNatatanging Pasasalamat\nMa'am Mini Gavino\nPara sa paggabay at suporta sa pagbuo at pagsusuri ng nilalamang pang-edukasyon ng BAYA.\nPara sa lahat ng nagbabahagi ng kaalaman.\nIsang Paglalakbay na Binuo Nang Sama-sama\nMay Pasasalamat at Pagpapahalaga\nMas nagiging makabuluhan ang pagkatuto dahil sa mga taong nagbabahagi ng kaalaman at inspirasyon.\nNagpapasalamat ang pangkat ng BAYA sa Buhayin Baybayin at Ginhawa Baybayin Creativity Workshops para sa kanilang ambag sa pagpapahalaga at pagtataguyod (promotion) ng Baybayin.\nNatatanging pasasalamat kay Ma’am Mini Gavino sa kaniyang paggabay, kaalaman, at suporta sa pagbuo at pagsusuri ng nilalamang pang-edukasyon ng BAYA. Maraming salamat po!\nNagsisimula pa lamang ang ating paglalakbay sa Baybayin!\nBumalik\nTapusin ang Pagbasa"
+    ],
+    "evidence": [
+      "BAYA-LANG-03.json",
+      "screenshots/BAYA-LANG-03.png"
+    ],
+    "time": "2026-11-17T13:57:32.682Z"
+  },
+  {
+    "id": "BAYA-LANG-02",
+    "description": "Tagalog to English",
+    "steps": [
+      "Close the storybook.",
+      "Select English in Settings."
+    ],
+    "expected": "Settings content returns to English.",
+    "actual": "English became selected and the Language label was displayed.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-LANG-02.json",
+      "screenshots/BAYA-LANG-02.png"
+    ],
+    "time": "2026-11-17T13:57:34.396Z"
+  },
+  {
+    "id": "BAYA-LANG-05",
+    "description": "Language switching preserves Settings state",
+    "steps": [
+      "On learner Settings, switch Tagalog then English.",
+      "Check route and replay availability."
+    ],
+    "expected": "The current Settings route and available controls remain intact.",
+    "actual": "Both language changes retained the learner Settings route and replay control. Learner records were not used for this state-preservation case.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-LANG-05.json",
+      "screenshots/BAYA-LANG-05.png"
+    ],
+    "time": "2026-11-17T13:57:35.008Z"
+  },
+  {
+    "id": "BAYA-CONTENT-01",
+    "description": "Page 1 content",
+    "steps": [
+      "Open English replay from Settings.",
+      "Use Next to reach Page 1.",
+      "Inspect the title and story text."
+    ],
+    "expected": "Page 1 matches the repository storybook text and required topic.",
+    "actual": "Page 1 displayed Meet BAYA!. Its complete text was recorded. Historical accuracy and educational approval require independent subject-matter review.",
+    "status": "Passed",
+    "detail": "The Story Behind BAYA\nBayani — BAYA’s illustrated learning companion.\nMeet BAYA!\nYour Baybayin Learning Adventure Begins Here\nMabuhay! Welcome to BAYA! Are you ready to discover Baybayin?\nMeet Bayani, your friendly learning companion! Curious and cheerful, Bayani joins you through lessons, writing activities, and new discoveries.\nTogether, you will explore Baybayin characters, practice writing, and learn about our Filipino heritage. Come along—our learning adventure is about to begin!\nPrevious\nNext",
+    "evidence": [
+      "BAYA-CONTENT-01.json",
+      "screenshots/BAYA-CONTENT-01.png"
+    ],
+    "time": "2026-11-17T13:57:35.411Z"
+  },
+  {
+    "id": "BAYA-ASSET-01",
+    "description": "Page 1 visual assets",
+    "steps": [
+      "View storybook Page 1.",
+      "Inspect rendered imagery, labels and available source links."
+    ],
+    "expected": "The intended local imagery loads with meaningful labels; source links appear where specified.",
+    "actual": "1 image(s) loaded on Page 1. Their URLs, labels and the rendered page were captured; publication permission was not assessed.",
+    "status": "Passed",
+    "detail": [
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+        "alt": "",
+        "label": null,
+        "loaded": true
+      }
+    ],
+    "evidence": [
+      "BAYA-ASSET-01.json",
+      "screenshots/BAYA-ASSET-01.png"
+    ],
+    "time": "2026-11-17T13:57:35.519Z"
+  },
+  {
+    "id": "BAYA-CONTENT-02",
+    "description": "Page 2 content",
+    "steps": [
+      "Open English replay from Settings.",
+      "Use Next to reach Page 2.",
+      "Inspect the title and story text."
+    ],
+    "expected": "Page 2 matches the repository storybook text and required topic.",
+    "actual": "Page 2 displayed The Story Behind Bayani. Its complete text was recorded. Historical accuracy and educational approval require independent subject-matter review.",
+    "status": "Passed",
+    "detail": "The Story Behind BAYA\nBayani — Philippine Eagle Chick No. 32\nHistorical source: Philippine Eagle Foundation\nRead Bayani’s Story ↗\nThe Story Behind Bayani\nMeet the Real Philippine Eagle Who Inspired BAYA\nOur illustrated companion was inspired by a real Philippine eagle named Bayani. This chick hatched on December 5, 2025, at the National Bird Breeding Sanctuary in Davao City. Bayani means “hero” in Filipino.\nHis mother is Dakila and his father is Sinag. His grandmother, LDI, was rescued years ago. Bayani’s birth is a hopeful step in the Philippine Eagle Foundation’s work to protect these critically endangered birds—birds at great risk of disappearing.\nInspired by his story, the researchers shortened Bayani to BAYA for this learning app. Our illustrated Bayani now joins you on a different adventure: discovering Baybayin!\nPrevious\nNext",
+    "evidence": [
+      "BAYA-CONTENT-02.json",
+      "screenshots/BAYA-CONTENT-02.png"
+    ],
+    "time": "2026-11-17T13:57:36.320Z"
+  },
+  {
+    "id": "BAYA-ASSET-02",
+    "description": "Page 2 visual assets",
+    "steps": [
+      "View storybook Page 2.",
+      "Inspect rendered imagery, labels and available source links."
+    ],
+    "expected": "The intended local imagery loads with meaningful labels; source links appear where specified.",
+    "actual": "1 image(s) loaded on Page 2. Their URLs, labels and the rendered page were captured; publication permission was not assessed.",
+    "status": "Passed",
+    "detail": [
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+        "alt": "Photographic collage supplied for Bayani’s story: a downy eagle chick in front of two other eagle photographs.",
+        "label": null,
+        "loaded": true
+      }
+    ],
+    "evidence": [
+      "BAYA-ASSET-02.json",
+      "screenshots/BAYA-ASSET-02.png"
+    ],
+    "time": "2026-11-17T13:57:36.471Z"
+  },
+  {
+    "id": "BAYA-CONTENT-03",
+    "description": "Page 3 content",
+    "steps": [
+      "Open English replay from Settings.",
+      "Use Next to reach Page 3.",
+      "Inspect the title and story text."
+    ],
+    "expected": "Page 3 matches the repository storybook text and required topic.",
+    "actual": "Page 3 displayed The Story of BAYA. Its complete text was recorded. Historical accuracy and educational approval require independent subject-matter review.",
+    "status": "Passed",
+    "detail": "The Story Behind BAYA\nDiscover\nMeet a character\n\nLearn\nListen to its sound\n\nPractice\nTry writing it\n\nGrow\nKeep exploring\nFonts and art assets: Ms. Mini Gavino\nThe Story of BAYA\nLearning Baybayin, One Character at a Time\nEvery great learning journey begins with a little curiosity. BAYA was created to help young learners discover Baybayin in a fun, interactive, and meaningful way.\nThrough guided lessons, handwriting practice, quizzes, and engaging activities, learners explore characters and try what they have learned.\nAnd throughout this journey, Bayani is here to encourage you to keep discovering, practicing, and growing!\nPrevious\nNext",
+    "evidence": [
+      "BAYA-CONTENT-03.json",
+      "screenshots/BAYA-CONTENT-03.png"
+    ],
+    "time": "2026-11-17T13:57:37.179Z"
+  },
+  {
+    "id": "BAYA-ASSET-03",
+    "description": "Page 3 visual assets",
+    "steps": [
+      "View storybook Page 3.",
+      "Inspect rendered imagery, labels and available source links."
+    ],
+    "expected": "The intended local imagery loads with meaningful labels; source links appear where specified.",
+    "actual": "4 image(s) loaded on Page 3. Their URLs, labels and the rendered page were captured; publication permission was not assessed.",
+    "status": "Passed",
+    "detail": [
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+        "alt": "Baybayin a",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+        "alt": "Baybayin ba",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+        "alt": "Baybayin ka",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+        "alt": "Baybayin ma",
+        "label": null,
+        "loaded": true
+      }
+    ],
+    "evidence": [
+      "BAYA-ASSET-03.json",
+      "screenshots/BAYA-ASSET-03.png"
+    ],
+    "time": "2026-11-17T13:57:37.258Z"
+  },
+  {
+    "id": "BAYA-CONTENT-04",
+    "description": "Page 4 content",
+    "steps": [
+      "Open English replay from Settings.",
+      "Use Next to reach Page 4.",
+      "Inspect the title and story text."
+    ],
+    "expected": "Page 4 matches the repository storybook text and required topic.",
+    "actual": "Page 4 displayed Discovering Baybayin. Its complete text was recorded. Historical accuracy and educational approval require independent subject-matter review.",
+    "status": "Passed",
+    "detail": "The Story Behind BAYA\nBa\nNo kudlit\nBe / Bi\nKudlit above\nBo / Bu\nKudlit below\nLessons and topics: Baybayin Buhayin\nDiscovering Baybayin\nA Beautiful Part of Our Filipino Heritage\nNow let’s meet the writing system at the heart of our journey. Baybayin is one of the traditional scripts used in parts of the Philippines.\nMany characters represent syllables. Ba has an a sound. A mark called a kudlit above a consonant changes its vowel to e or i; below, it changes the vowel to o or u.\nBy learning Baybayin, we can discover another way our ancestors expressed language. Every character has something new to teach us. Are you ready to discover them with Bayani?\nPrevious\nNext",
+    "evidence": [
+      "BAYA-CONTENT-04.json",
+      "screenshots/BAYA-CONTENT-04.png"
+    ],
+    "time": "2026-11-17T13:57:37.967Z"
+  },
+  {
+    "id": "BAYA-ASSET-04",
+    "description": "Page 4 visual assets",
+    "steps": [
+      "View storybook Page 4.",
+      "Inspect rendered imagery, labels and available source links."
+    ],
+    "expected": "The intended local imagery loads with meaningful labels; source links appear where specified.",
+    "actual": "3 image(s) loaded on Page 4. Their URLs, labels and the rendered page were captured; publication permission was not assessed.",
+    "status": "Passed",
+    "detail": [
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+        "alt": "Ba: No kudlit",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+        "alt": "Be / Bi: Kudlit above",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+        "alt": "Bo / Bu: Kudlit below",
+        "label": null,
+        "loaded": true
+      }
+    ],
+    "evidence": [
+      "BAYA-ASSET-04.json",
+      "screenshots/BAYA-ASSET-04.png"
+    ],
+    "time": "2026-11-17T13:57:38.066Z"
+  },
+  {
+    "id": "BAYA-CONTENT-05",
+    "description": "Page 5 content",
+    "steps": [
+      "Open English replay from Settings.",
+      "Use Next to reach Page 5.",
+      "Inspect the title and story text."
+    ],
+    "expected": "Page 5 matches the repository storybook text and required topic.",
+    "actual": "Page 5 displayed A Journey Made Possible Together. Its complete text was recorded. Historical accuracy and educational approval require independent subject-matter review.",
+    "status": "Passed",
+    "detail": "The Story Behind BAYA\nBaybayin Buhayin ↗\nEducational materials\nGINHAWA Baybayin Creativity Workshops ↗\nArtwork\nSpecial Thanks\nMa'am Mini Gavino\nFor guidance and support in the development and review of BAYA’s educational content.\nFor everyone who shares the gift of learning.\nA Journey Made Possible Together\nWith Gratitude and Appreciation\nEvery meaningful learning journey is made more special by people who share their knowledge and inspire others.\nThe BAYA team thanks Buhayin Baybayin and Ginhawa Baybayin Creativity Workshops for their contribution to the appreciation and promotion of Baybayin.\nWe extend our special thanks to Ma’am Mini Gavino for her valuable guidance, knowledge, and support in developing and reviewing BAYA’s educational content. Maraming salamat po!\nOur Baybayin journey is just beginning!\nPrevious\nFinish Reading",
+    "evidence": [
+      "BAYA-CONTENT-05.json",
+      "screenshots/BAYA-CONTENT-05.png"
+    ],
+    "time": "2026-11-17T13:57:38.825Z"
+  },
+  {
+    "id": "BAYA-ASSET-05",
+    "description": "Page 5 visual assets",
+    "steps": [
+      "View storybook Page 5.",
+      "Inspect rendered imagery, labels and available source links."
+    ],
+    "expected": "The intended local imagery loads with meaningful labels; source links appear where specified.",
+    "actual": "3 image(s) loaded on Page 5. Their URLs, labels and the rendered page were captured; publication permission was not assessed.",
+    "status": "Passed",
+    "detail": [
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+        "alt": "Eagle close-up with stylized Baybayin lettering, supplied for Buhayin Baybayin.",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+        "alt": "Colorful circular artwork with stars, leaves, flowers and flowing water, supplied for GINHAWA Baybayin Creativity Workshops.",
+        "label": null,
+        "loaded": true
+      },
+      {
+        "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+        "alt": "Ms. Mini Gavino",
+        "label": null,
+        "loaded": true
+      }
+    ],
+    "evidence": [
+      "BAYA-ASSET-05.json",
+      "screenshots/BAYA-ASSET-05.png"
+    ],
+    "time": "2026-11-17T13:57:38.959Z"
+  },
+  {
+    "id": "BAYA-NAV-01",
+    "description": "Next page navigation",
+    "steps": [
+      "At Page 1 select Next once."
+    ],
+    "expected": "The page advances once to Page 2.",
+    "actual": "One Next activation advanced the progress indicator to 40 (Page 2).",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-NAV-01.json",
+      "screenshots/BAYA-NAV-01.png"
+    ],
+    "time": "2026-11-17T13:57:40.265Z"
+  },
+  {
+    "id": "BAYA-NAV-02",
+    "description": "Previous page navigation",
+    "steps": [
+      "At Page 2 select Previous once."
+    ],
+    "expected": "The page returns once to Page 1.",
+    "actual": "One Previous activation returned the progress indicator to 20 (Page 1).",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-NAV-02.json",
+      "screenshots/BAYA-NAV-02.png"
+    ],
+    "time": "2026-11-17T13:57:40.973Z"
+  },
+  {
+    "id": "BAYA-NAV-03",
+    "description": "Forward and reverse transitions",
+    "steps": [
+      "Activate Next and capture a transition frame.",
+      "Activate Previous and capture a reverse frame."
+    ],
+    "expected": "Both turns commit the intended page with readable, nonmirrored settled content.",
+    "actual": "Forward and reverse transition frames were captured; the sequence returned to Page 1. Sampled frames do not establish absence of every transient visual artifact.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-NAV-03.json",
+      "screenshots/BAYA-NAV-03.png"
+    ],
+    "time": "2026-11-17T13:57:42.917Z"
+  },
+  {
+    "id": "BAYA-NAV-04",
+    "description": "Rapid navigation input",
+    "steps": [
+      "At Page 1 issue twelve rapid Next activations.",
+      "Wait for the transition to settle."
+    ],
+    "expected": "The transition lock commits only one page.",
+    "actual": "Twelve rapid activations settled at Page 2; no multi-page jump was observed.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-NAV-04.json",
+      "screenshots/BAYA-NAV-04.png"
+    ],
+    "time": "2026-11-17T13:57:43.903Z"
+  },
+  {
+    "id": "BAYA-NAV-05",
+    "description": "Close during a turn",
+    "steps": [
+      "Activate Next and immediately close the story.",
+      "Reopen from Settings."
+    ],
+    "expected": "Closing cancels the turn; replay starts cleanly at Page 1.",
+    "actual": "Closing during a turn and reopening produced Page 1 without a stale turn.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-NAV-05.json",
+      "screenshots/BAYA-NAV-05.png"
+    ],
+    "time": "2026-11-17T13:57:45.293Z"
+  },
+  {
+    "id": "BAYA-MASCOT-01",
+    "description": "Initial mascot pose",
+    "steps": [
+      "Open Page 1 and inspect the first available mascot frame."
+    ],
+    "expected": "The mascot has a loaded resting image before greeting.",
+    "actual": "The initial sampled mascot frame loaded; the frame URL was recorded.",
+    "status": "Passed",
+    "detail": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+    "evidence": [
+      "BAYA-MASCOT-01.json",
+      "screenshots/BAYA-MASCOT-01.png"
+    ],
+    "time": "2026-11-17T13:57:45.932Z"
+  },
+  {
+    "id": "BAYA-MASCOT-02",
+    "description": "Greeting animation",
+    "steps": [
+      "Reopen Page 1.",
+      "Sample the mascot frame repeatedly for 2.4 seconds."
+    ],
+    "expected": "The greeting changes frames and includes the supplied wave.",
+    "actual": "The greeting was sampled at twelve points; 8 distinct frame URLs were observed.",
+    "status": "Passed",
+    "detail": [
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-000.956fac3348b6d2a4aa7638dc48f7217e.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-003.eb4e61e1750a15b9e944e6e179be59ba.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-006.1996f98788299af83719d19dd73d0e8c.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-011.6446c458cc5552a30212ccb5a75abd6c.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-014.16022fbe7021930ba40eb766dddb935f.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-017.c82286b837b3431fd791a5199c1ab607.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/expressions/wave/frame-022.654ff223ef105d3cebe6fbf9e9375b7b.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png"
+    ],
+    "evidence": [
+      "BAYA-MASCOT-02.json",
+      "screenshots/BAYA-MASCOT-02.png"
+    ],
+    "time": "2026-11-17T13:57:49.263Z"
+  },
+  {
+    "id": "BAYA-MASCOT-03",
+    "description": "Return to original pose",
+    "steps": [
+      "Wait after the greeting.",
+      "Compare the final image with the initial resting frame."
+    ],
+    "expected": "The animation returns to its initial image and stops.",
+    "actual": "The final mascot image was compared with the first sampled frame.",
+    "status": "Passed",
+    "detail": {
+      "first": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "final": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png"
+    },
+    "evidence": [
+      "BAYA-MASCOT-03.json",
+      "screenshots/BAYA-MASCOT-03.png"
+    ],
+    "time": "2026-11-17T13:57:50.163Z"
+  },
+  {
+    "id": "BAYA-MASCOT-04",
+    "description": "Mascot visual integrity",
+    "steps": [
+      "Inspect the four captured greeting frames."
+    ],
+    "expected": "Sampled frames display an intact mascot without missing body parts.",
+    "actual": "Four greeting frames were captured for visual review; a frame sequence alone was not treated as a visual-integrity pass.",
+    "status": "Not Executed",
+    "evidence": [
+      "BAYA-MASCOT-04.json",
+      "screenshots/BAYA-MASCOT-04.png"
+    ],
+    "time": "2026-11-17T13:57:50.244Z"
+  },
+  {
+    "id": "BAYA-MASCOT-05",
+    "description": "Reduced motion fallback",
+    "steps": [
+      "Enable prefers-reduced-motion in browser emulation.",
+      "Reopen Page 1 and sample the mascot twice."
+    ],
+    "expected": "The mascot remains static in reduced-motion mode.",
+    "actual": "The mascot image remained unchanged during a 1.3-second reduced-motion sample.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-MASCOT-05.json",
+      "screenshots/BAYA-MASCOT-05.png"
+    ],
+    "time": "2026-11-17T13:57:52.178Z"
+  },
+  {
+    "id": "BAYA-RESP-01",
+    "description": "Desktop",
+    "steps": [
+      "Resize the isolated browser viewport to 1280 × 800.",
+      "Open replay and inspect all five pages."
+    ],
+    "expected": "Images load; content scrolls without horizontal overflow and footer controls stay in view.",
+    "actual": "All five pages were checked at 1280 × 800. Layout measurements and screenshots were recorded. This was browser emulation, not physical-device testing.",
+    "status": "Passed",
+    "detail": [
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 1191,
+            "y": 27,
+            "right": 1235,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 49,
+            "y": 725,
+            "right": 149.90625,
+            "bottom": 773,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 1160.921875,
+            "y": 725,
+            "right": 1231,
+            "bottom": 773,
+            "height": 48
+          }
+        ],
+        "w": 1280,
+        "h": 800
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 1191,
+            "y": 27,
+            "right": 1235,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 49,
+            "y": 725,
+            "right": 149.90625,
+            "bottom": 773,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 1160.921875,
+            "y": 725,
+            "right": 1231,
+            "bottom": 773,
+            "height": 48
+          }
+        ],
+        "w": 1280,
+        "h": 800
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 1191,
+            "y": 27,
+            "right": 1235,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 49,
+            "y": 725,
+            "right": 149.90625,
+            "bottom": 773,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 1160.921875,
+            "y": 725,
+            "right": 1231,
+            "bottom": 773,
+            "height": 48
+          }
+        ],
+        "w": 1280,
+        "h": 800
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 1191,
+            "y": 27,
+            "right": 1235,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 49,
+            "y": 725,
+            "right": 149.90625,
+            "bottom": 773,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 1160.921875,
+            "y": 725,
+            "right": 1231,
+            "bottom": 773,
+            "height": 48
+          }
+        ],
+        "w": 1280,
+        "h": 800
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 1191,
+            "y": 27,
+            "right": 1235,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 49,
+            "y": 725,
+            "right": 149.90625,
+            "bottom": 773,
+            "height": 48
+          },
+          {
+            "label": "Finish Reading",
+            "x": 1084.015625,
+            "y": 725,
+            "right": 1231,
+            "bottom": 773,
+            "height": 48
+          }
+        ],
+        "w": 1280,
+        "h": 800
+      }
+    ],
+    "evidence": [
+      "BAYA-RESP-01.json",
+      "screenshots/BAYA-RESP-01.png"
+    ],
+    "time": "2026-11-17T13:57:56.344Z"
+  },
+  {
+    "id": "BAYA-RESP-02",
+    "description": "Mobile portrait emulation",
+    "steps": [
+      "Resize the isolated browser viewport to 390 × 844.",
+      "Open replay and inspect all five pages."
+    ],
+    "expected": "Images load; content scrolls without horizontal overflow and footer controls stay in view.",
+    "actual": "All five pages were checked at 390 × 844. Layout measurements and screenshots were recorded. This was browser emulation, not physical-device testing.",
+    "status": "Passed",
+    "detail": [
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 309,
+            "y": 27,
+            "right": 353,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 769,
+            "right": 123.90625,
+            "bottom": 817,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 296.921875,
+            "y": 769,
+            "right": 367,
+            "bottom": 817,
+            "height": 48
+          }
+        ],
+        "w": 390,
+        "h": 844
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 309,
+            "y": 27,
+            "right": 353,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 769,
+            "right": 123.90625,
+            "bottom": 817,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 296.921875,
+            "y": 769,
+            "right": 367,
+            "bottom": 817,
+            "height": 48
+          }
+        ],
+        "w": 390,
+        "h": 844
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 309,
+            "y": 27,
+            "right": 353,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 769,
+            "right": 123.90625,
+            "bottom": 817,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 296.921875,
+            "y": 769,
+            "right": 367,
+            "bottom": 817,
+            "height": 48
+          }
+        ],
+        "w": 390,
+        "h": 844
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 309,
+            "y": 27,
+            "right": 353,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 769,
+            "right": 123.90625,
+            "bottom": 817,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 296.921875,
+            "y": 769,
+            "right": 367,
+            "bottom": 817,
+            "height": 48
+          }
+        ],
+        "w": 390,
+        "h": 844
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 309,
+            "y": 27,
+            "right": 353,
+            "bottom": 71,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 769,
+            "right": 123.90625,
+            "bottom": 817,
+            "height": 48
+          },
+          {
+            "label": "Finish Reading",
+            "x": 236.28125,
+            "y": 769,
+            "right": 367,
+            "bottom": 817,
+            "height": 48
+          }
+        ],
+        "w": 390,
+        "h": 844
+      }
+    ],
+    "evidence": [
+      "BAYA-RESP-02.json",
+      "screenshots/BAYA-RESP-02.png"
+    ],
+    "time": "2026-11-17T13:58:00.459Z"
+  },
+  {
+    "id": "BAYA-RESP-03",
+    "description": "Mobile landscape emulation",
+    "steps": [
+      "Resize the isolated browser viewport to 844 × 390.",
+      "Open replay and inspect all five pages."
+    ],
+    "expected": "Images load; content scrolls without horizontal overflow and footer controls stay in view.",
+    "actual": "All five pages were checked at 844 × 390. Layout measurements and screenshots were recorded. This was browser emulation, not physical-device testing.",
+    "status": "Passed",
+    "detail": [
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 763,
+            "y": 19,
+            "right": 807,
+            "bottom": 63,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 41,
+            "y": 315,
+            "right": 141.90625,
+            "bottom": 363,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 732.921875,
+            "y": 315,
+            "right": 803,
+            "bottom": 363,
+            "height": 48
+          }
+        ],
+        "w": 844,
+        "h": 390
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 763,
+            "y": 19,
+            "right": 807,
+            "bottom": 63,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 41,
+            "y": 315,
+            "right": 141.90625,
+            "bottom": 363,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 732.921875,
+            "y": 315,
+            "right": 803,
+            "bottom": 363,
+            "height": 48
+          }
+        ],
+        "w": 844,
+        "h": 390
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 763,
+            "y": 19,
+            "right": 807,
+            "bottom": 63,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 41,
+            "y": 315,
+            "right": 141.90625,
+            "bottom": 363,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 732.921875,
+            "y": 315,
+            "right": 803,
+            "bottom": 363,
+            "height": 48
+          }
+        ],
+        "w": 844,
+        "h": 390
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 763,
+            "y": 19,
+            "right": 807,
+            "bottom": 63,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 41,
+            "y": 315,
+            "right": 141.90625,
+            "bottom": 363,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 732.921875,
+            "y": 315,
+            "right": 803,
+            "bottom": 363,
+            "height": 48
+          }
+        ],
+        "w": 844,
+        "h": 390
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "row",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 763,
+            "y": 19,
+            "right": 807,
+            "bottom": 63,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 41,
+            "y": 315,
+            "right": 141.90625,
+            "bottom": 363,
+            "height": 48
+          },
+          {
+            "label": "Finish Reading",
+            "x": 656.015625,
+            "y": 315,
+            "right": 803,
+            "bottom": 363,
+            "height": 48
+          }
+        ],
+        "w": 844,
+        "h": 390
+      }
+    ],
+    "evidence": [
+      "BAYA-RESP-03.json",
+      "screenshots/BAYA-RESP-03.png"
+    ],
+    "time": "2026-11-17T13:58:04.505Z"
+  },
+  {
+    "id": "BAYA-RESP-04",
+    "description": "Tablet emulation",
+    "steps": [
+      "Resize the isolated browser viewport to 768 × 1024.",
+      "Open replay and inspect all five pages."
+    ],
+    "expected": "Images load; content scrolls without horizontal overflow and footer controls stay in view.",
+    "actual": "All five pages were checked at 768 × 1024. Layout measurements and screenshots were recorded. This was browser emulation, not physical-device testing.",
+    "status": "Passed",
+    "detail": [
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 687,
+            "y": 117,
+            "right": 731,
+            "bottom": 161,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 859,
+            "right": 123.90625,
+            "bottom": 907,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 674.921875,
+            "y": 859,
+            "right": 745,
+            "bottom": 907,
+            "height": 48
+          }
+        ],
+        "w": 768,
+        "h": 1024
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 687,
+            "y": 117,
+            "right": 731,
+            "bottom": 161,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 859,
+            "right": 123.90625,
+            "bottom": 907,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 674.921875,
+            "y": 859,
+            "right": 745,
+            "bottom": 907,
+            "height": 48
+          }
+        ],
+        "w": 768,
+        "h": 1024
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 687,
+            "y": 117,
+            "right": 731,
+            "bottom": 161,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 859,
+            "right": 123.90625,
+            "bottom": 907,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 674.921875,
+            "y": 859,
+            "right": 745,
+            "bottom": 907,
+            "height": 48
+          }
+        ],
+        "w": 768,
+        "h": 1024
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 687,
+            "y": 117,
+            "right": 731,
+            "bottom": 161,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 859,
+            "right": 123.90625,
+            "bottom": 907,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 674.921875,
+            "y": 859,
+            "right": 745,
+            "bottom": 907,
+            "height": 48
+          }
+        ],
+        "w": 768,
+        "h": 1024
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 687,
+            "y": 117,
+            "right": 731,
+            "bottom": 161,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 859,
+            "right": 123.90625,
+            "bottom": 907,
+            "height": 48
+          },
+          {
+            "label": "Finish Reading",
+            "x": 598.015625,
+            "y": 859,
+            "right": 745,
+            "bottom": 907,
+            "height": 48
+          }
+        ],
+        "w": 768,
+        "h": 1024
+      }
+    ],
+    "evidence": [
+      "BAYA-RESP-04.json",
+      "screenshots/BAYA-RESP-04.png"
+    ],
+    "time": "2026-11-17T13:58:08.734Z"
+  },
+  {
+    "id": "BAYA-RESP-05",
+    "description": "Small screen and enlarged text",
+    "steps": [
+      "Resize the isolated browser viewport to 320 × 568.",
+      "Open replay and inspect all five pages.",
+      "Enlarge story text to 150% and repeat the layout check."
+    ],
+    "expected": "Images load; content scrolls without horizontal overflow and footer controls stay in view.",
+    "actual": "All five pages were checked at 320 × 568 with 150% story text. Layout measurements and screenshots were recorded. This was browser emulation, not physical-device testing.",
+    "status": "Failed",
+    "detail": [
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 239,
+            "y": 36,
+            "right": 283,
+            "bottom": 80,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 493,
+            "right": 127.109375,
+            "bottom": 541,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 210.5,
+            "y": 493,
+            "right": 297,
+            "bottom": 541,
+            "height": 48
+          }
+        ],
+        "w": 320,
+        "h": 568
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 239,
+            "y": 75.5,
+            "right": 283,
+            "bottom": 119.5,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 493,
+            "right": 127.109375,
+            "bottom": 541,
+            "height": 48
+          },
+          {
+            "label": "Next",
+            "x": 192.890625,
+            "y": 493,
+            "right": 297,
+            "bottom": 541,
+            "height": 48
+          }
+        ],
+        "w": 320,
+        "h": 568
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 247.328125,
+            "y": 145,
+            "right": 291.328125,
+            "bottom": 189,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 476,
+            "right": 127.109375,
+            "bottom": 541,
+            "height": 65
+          },
+          {
+            "label": "Next",
+            "x": 192.890625,
+            "y": 476,
+            "right": 297,
+            "bottom": 541,
+            "height": 65
+          }
+        ],
+        "w": 320,
+        "h": 568
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 345.5,
+            "y": 217,
+            "right": 389.5,
+            "bottom": 261,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 493,
+            "right": 127.109375,
+            "bottom": 587,
+            "height": 94
+          },
+          {
+            "label": "Next",
+            "x": 192.890625,
+            "y": 493,
+            "right": 297,
+            "bottom": 587,
+            "height": 94
+          }
+        ],
+        "w": 320,
+        "h": 568
+      },
+      {
+        "overflow": false,
+        "images": true,
+        "direction": "column",
+        "controls": [
+          {
+            "label": "Close the story",
+            "x": 492.75,
+            "y": 321,
+            "right": 536.75,
+            "bottom": 365,
+            "height": 44
+          },
+          {
+            "label": "Previous",
+            "x": 23,
+            "y": 767,
+            "right": 127.109375,
+            "bottom": 905,
+            "height": 138
+          },
+          {
+            "label": "Finish Reading",
+            "x": 192.890625,
+            "y": 701,
+            "right": 297,
+            "bottom": 971,
+            "height": 270
+          }
+        ],
+        "w": 320,
+        "h": 568
+      }
+    ],
+    "evidence": [
+      "BAYA-RESP-05.json",
+      "screenshots/BAYA-RESP-05.png"
+    ],
+    "time": "2026-11-17T13:58:12.666Z"
+  },
+  {
+    "id": "BAYA-A11Y-01",
+    "description": "Keyboard interaction",
+    "steps": [
+      "Focus the Settings storybook control.",
+      "Press Enter, then Tab repeatedly."
+    ],
+    "expected": "Enter opens the dialog and keyboard focus stays within its controls.",
+    "actual": "Enter opened replay and ten Tab movements were checked for dialog containment.",
+    "status": "Passed",
+    "detail": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "evidence": [
+      "BAYA-A11Y-01.json",
+      "screenshots/BAYA-A11Y-01.png"
+    ],
+    "time": "2026-11-17T13:58:15.326Z"
+  },
+  {
+    "id": "BAYA-A11Y-02",
+    "description": "Dialog opening focus",
+    "steps": [
+      "Close and reopen replay.",
+      "Inspect the focused element and modal semantics."
+    ],
+    "expected": "Opening moves focus into a named dialog.",
+    "actual": "The dialog role and focused element were inspected after opening.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-A11Y-02.json",
+      "screenshots/BAYA-A11Y-02.png"
+    ],
+    "time": "2026-11-17T13:58:15.965Z"
+  },
+  {
+    "id": "BAYA-A11Y-03",
+    "description": "Page semantics",
+    "steps": [
+      "Inspect the accessibility tree.",
+      "Advance to Page 2 and inspect progress text and heading."
+    ],
+    "expected": "The dialog has a name, headings and updated page information.",
+    "actual": "The accessibility tree was saved; Page 2 exposed updated progress and heading semantics. Screen-reader speech was not tested.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-A11Y-03.json",
+      "screenshots/BAYA-A11Y-03.png"
+    ],
+    "time": "2026-11-17T13:58:16.769Z"
+  },
+  {
+    "id": "BAYA-A11Y-04",
+    "description": "Focus restoration",
+    "steps": [
+      "Press Escape while replay is open."
+    ],
+    "expected": "Replay closes and focus returns to its Settings trigger.",
+    "actual": "Escape closed replay; the resulting focus target was recorded.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-A11Y-04.json",
+      "screenshots/BAYA-A11Y-04.png"
+    ],
+    "time": "2026-11-17T13:58:17.039Z"
+  },
+  {
+    "id": "BAYA-A11Y-05",
+    "description": "Image alternatives and controls",
+    "steps": [
+      "Open each storybook page.",
+      "Inspect image alternatives, named controls and source links."
+    ],
+    "expected": "Meaningful images and controls expose accessible names; controls provide 44px targets.",
+    "actual": "Image alternatives, button names, target heights and source-link names were inspected across five pages. This limited check does not establish full WCAG compliance.",
+    "status": "Passed",
+    "detail": [
+      {
+        "images": [
+          {
+            "name": "Bayani, a friendly eagle wearing glasses and a woven hat.",
+            "role": null
+          }
+        ],
+        "buttons": [
+          {
+            "name": "Close the story",
+            "h": 44
+          },
+          {
+            "name": "Previous",
+            "h": 48
+          },
+          {
+            "name": "Next",
+            "h": 48
+          }
+        ],
+        "links": []
+      },
+      {
+        "images": [
+          {
+            "name": "Photographic collage supplied for Bayani’s story: a downy eagle chick in front of two other eagle photographs.",
+            "role": null
+          }
+        ],
+        "buttons": [
+          {
+            "name": "Close the story",
+            "h": 44
+          },
+          {
+            "name": "Previous",
+            "h": 48
+          },
+          {
+            "name": "Next",
+            "h": 48
+          }
+        ],
+        "links": [
+          {
+            "name": "Read Bayani’s Story",
+            "url": "https://www.philippineeaglefoundation.org/post/princess-maasim-from-near-tragedy-to-conservation-legacy"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "name": "Baybayin a",
+            "role": null
+          },
+          {
+            "name": "Baybayin ba",
+            "role": null
+          },
+          {
+            "name": "Baybayin ka",
+            "role": null
+          },
+          {
+            "name": "Baybayin ma",
+            "role": null
+          }
+        ],
+        "buttons": [
+          {
+            "name": "Close the story",
+            "h": 44
+          },
+          {
+            "name": "Previous",
+            "h": 48
+          },
+          {
+            "name": "Next",
+            "h": 48
+          }
+        ],
+        "links": []
+      },
+      {
+        "images": [
+          {
+            "name": "Ba: No kudlit",
+            "role": null
+          },
+          {
+            "name": "Be / Bi: Kudlit above",
+            "role": null
+          },
+          {
+            "name": "Bo / Bu: Kudlit below",
+            "role": null
+          }
+        ],
+        "buttons": [
+          {
+            "name": "Close the story",
+            "h": 44
+          },
+          {
+            "name": "Previous",
+            "h": 48
+          },
+          {
+            "name": "Next",
+            "h": 48
+          }
+        ],
+        "links": []
+      },
+      {
+        "images": [
+          {
+            "name": "Eagle close-up with stylized Baybayin lettering, supplied for Buhayin Baybayin.",
+            "role": null
+          },
+          {
+            "name": "Colorful circular artwork with stars, leaves, flowers and flowing water, supplied for GINHAWA Baybayin Creativity Workshops.",
+            "role": null
+          },
+          {
+            "name": "Ms. Mini Gavino",
+            "role": null
+          }
+        ],
+        "buttons": [
+          {
+            "name": "Close the story",
+            "h": 44
+          },
+          {
+            "name": "Previous",
+            "h": 48
+          },
+          {
+            "name": "Finish Reading",
+            "h": 48
+          }
+        ],
+        "links": [
+          {
+            "name": "Baybayin Buhayin",
+            "url": "https://www.facebook.com/baybayinbuhayin/"
+          },
+          {
+            "name": "GINHAWA Baybayin Creativity Workshops",
+            "url": "https://ginhawa.net/programs.html"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      "BAYA-A11Y-05.json",
+      "screenshots/BAYA-A11Y-05.png"
+    ],
+    "time": "2026-11-17T13:58:19.840Z"
+  },
+  {
+    "id": "BAYA-OFFLINE-01",
+    "description": "Online cache preparation",
+    "steps": [
+      "Visit all storybook pages online.",
+      "Wait for the service worker and inspect cache entries."
+    ],
+    "expected": "The service worker controls the page and caches local app assets.",
+    "actual": "Execution was interrupted: Error: Timeout !!navigator.serviceWorker.controller",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-OFFLINE-01.json",
+      "screenshots/BAYA-OFFLINE-01.png"
+    ],
+    "time": "2026-11-17T13:59:22.676Z"
+  },
+  {
+    "id": "BAYA-OFFLINE-02",
+    "description": "Offline replay opening",
+    "steps": [
+      "Disable network in the isolated browser.",
+      "Reload learner Settings and open replay."
+    ],
+    "expected": "Cached replay opens offline.",
+    "actual": "Execution was interrupted: Error: Timeout document.querySelector('[role=button],[role=radio]')!==null",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-OFFLINE-02.json",
+      "screenshots/BAYA-OFFLINE-02.png"
+    ],
+    "time": "2026-11-17T13:59:44.070Z"
+  },
+  {
+    "id": "BAYA-OFFLINE-03",
+    "description": "Offline five-page navigation",
+    "steps": [
+      "While offline, advance through all five pages."
+    ],
+    "expected": "Every page remains navigable with loaded local images.",
+    "actual": "Execution was interrupted: Error: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":146,\"scriptId\":\"7\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"7\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":146},{\"functionName\":\"\",\"scriptId\":\"7\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":570}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of null (reading 'scrollWidth')\\n    at <anonymous>:1:147\\n    at <anonymous>:1:571\",\"objectId\":\"-3879014873839628658.1.2\"}}",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-OFFLINE-03.json",
+      "screenshots/BAYA-OFFLINE-03.png"
+    ],
+    "time": "2026-11-17T13:59:44.131Z"
+  },
+  {
+    "id": "BAYA-OFFLINE-04",
+    "description": "Offline language and Settings",
+    "steps": [
+      "Close replay while offline.",
+      "Select Tagalog in Settings and reopen replay."
+    ],
+    "expected": "Offline Settings and localized storybook content remain available.",
+    "actual": "Execution was interrupted: Error: Timeout document.querySelector('[role=button],[role=radio]')!==null",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-OFFLINE-04.json",
+      "screenshots/BAYA-OFFLINE-04.png"
+    ],
+    "time": "2026-11-17T14:00:05.256Z"
+  },
+  {
+    "id": "BAYA-OFFLINE-05",
+    "description": "Offline reload retains acknowledgement",
+    "steps": [
+      "Close replay and reload welcome while offline."
+    ],
+    "expected": "Welcome reloads without repeating the acknowledged introduction.",
+    "actual": "Execution was interrupted: Error: Timeout document.querySelector('[role=button],[role=radio]')!==null",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-OFFLINE-05.json",
+      "screenshots/BAYA-OFFLINE-05.png"
+    ],
+    "time": "2026-11-17T14:00:26.841Z"
+  },
+  {
+    "id": "BAYA-ROLE-01",
+    "description": "Learner role selection",
+    "steps": [
+      "On welcome select LEARNER."
+    ],
+    "expected": "The intended learner setup or home flow opens.",
+    "actual": "The learner control navigated to /learner/setup.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-ROLE-01.json",
+      "screenshots/BAYA-ROLE-01.png"
+    ],
+    "time": "2026-11-17T14:00:30.214Z"
+  },
+  {
+    "id": "BAYA-ROLE-02",
+    "description": "Mentor role selection",
+    "steps": [
+      "Return to welcome and select MENTOR."
+    ],
+    "expected": "The mentor flow opens.",
+    "actual": "The mentor control navigated to /mentor.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-ROLE-02.json",
+      "screenshots/BAYA-ROLE-02.png"
+    ],
+    "time": "2026-11-17T14:00:32.013Z"
+  },
+  {
+    "id": "BAYA-ROLE-03",
+    "description": "Acknowledged introduction permits role selection",
+    "steps": [
+      "After introduction acknowledgement, return to welcome.",
+      "Select LEARNER again."
+    ],
+    "expected": "Role selection remains available without introduction interference.",
+    "actual": "Learner navigation remained available after introduction acknowledgement.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-ROLE-03.json",
+      "screenshots/BAYA-ROLE-03.png"
+    ],
+    "time": "2026-11-17T14:00:33.764Z"
+  },
+  {
+    "id": "BAYA-ROLE-04",
+    "description": "Representative learner lesson",
+    "steps": [
+      "Open /learner/activities/topic-1-1.",
+      "Inspect the lesson content."
+    ],
+    "expected": "The Baybayin introduction lesson renders its content.",
+    "actual": "The learner lesson route rendered the captured screen; its full visible text was retained.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-ROLE-04.json",
+      "screenshots/BAYA-ROLE-04.png"
+    ],
+    "time": "2026-11-17T14:00:35.066Z"
+  },
+  {
+    "id": "BAYA-ROLE-05",
+    "description": "Authenticated mentor workspace",
+    "steps": [
+      "Use an authorized mentor test account.",
+      "Open its workspace and refresh learner progress."
+    ],
+    "expected": "The authorized workspace shows its own synchronized records.",
+    "actual": "No authorized mentor test credentials or workspace were supplied. Authenticated workspace actions were not attempted.",
+    "status": "Blocked",
+    "evidence": [
+      "BAYA-ROLE-05.json",
+      "screenshots/BAYA-ROLE-05.png"
+    ],
+    "time": "2026-11-17T14:00:35.169Z"
+  },
+  {
+    "id": "BAYA-FIRST-05",
+    "description": "Separate fresh installation context",
+    "steps": [
+      "Open the deployment in a second isolated Chrome profile."
+    ],
+    "expected": "The introduction appears independently in the new context.",
+    "actual": "A second isolated browser profile automatically opened Page 1.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-FIRST-05.json",
+      "screenshots/BAYA-FIRST-05.png"
+    ],
+    "time": "2026-11-17T14:00:38.291Z"
+  },
+  {
+    "id": "BAYA-PERSIST-02",
+    "description": "Close button acknowledgement",
+    "steps": [
+      "Close the first-launch storybook with its close control.",
+      "Reload welcome."
+    ],
+    "expected": "Close dismisses and acknowledges the introduction.",
+    "actual": "Closing the introduction persisted across a welcome-screen reload.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-02.json",
+      "screenshots/BAYA-PERSIST-02.png"
+    ],
+    "time": "2026-11-17T14:00:40.120Z"
+  },
+  {
+    "id": "BAYA-PERSIST-03",
+    "description": "Escape acknowledgement",
+    "steps": [
+      "Press Escape on the automatic introduction.",
+      "Reload welcome."
+    ],
+    "expected": "Escape dismisses and acknowledges the introduction.",
+    "actual": "Escape dismissed the introduction; its acknowledged state was checked after reload.",
+    "status": "Passed",
+    "evidence": [
+      "BAYA-PERSIST-03.json",
+      "screenshots/BAYA-PERSIST-03.png"
+    ],
+    "time": "2026-11-17T14:00:45.384Z"
+  }
+]

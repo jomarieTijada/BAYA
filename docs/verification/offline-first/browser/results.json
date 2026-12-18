@@ -1,0 +1,111 @@
+[
+  {
+    "id": "A1",
+    "route": "/learner/home",
+    "status": "Passed",
+    "ms": 1187,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nOffline audit isolated learner\nIndependent Learner\nBaybayin Learner\n0/20\nEXP\nLVL 1\nBEGIN INTRODUCTION TO BAYBAYIN\nHistory and Importance of Baybayin\nTopic 1 of 5\nBegin\nTODAY'S GOAL\nDaily Progress\nComplete 3 activities\nLessons\nVALUES ADVENTURE\nAdventures Locked\nComplete Baybayin Basics to unlock values stories.\nLocked\nRECENT ACHIEVEMENT\nNo achievements yet\nComplete lessons to earn your first achievement.\nNone Yet\nHome\nLessons\nAchievements\nProfile"
+  },
+  {
+    "id": "A2",
+    "route": "/learner/lessons",
+    "status": "Passed",
+    "ms": 1506,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nBaybayin Basics\nLearn the foundation before starting your adventures.\n1\nIntroduction to Baybayin\n1. History and Importance of Baybayin\n2. Baybayin: A Syllabary\n3. The 17 Characters of Baybayin\n4. Different Letters, One Character?\n5. What About Da and Ra?\nStart Topics\n2\nBaybayin Characters\n1. The Vowels\n2. Meet the Consonants\nLocked\n3\nWriting Baybayin\n1. Vowels\n2. Consonants\nLocked\nHome\nLessons\nAchievements\nProfile"
+  },
+  {
+    "id": "A3",
+    "route": "/learner/activities/topic-1-1",
+    "status": "Passed",
+    "ms": 1102,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nIntroduction to Baybayin\nHistory and Importance of Baybayin\nLet's meet Baybayin!\nWatch the short video and discover Baybayin—an ancient way of writing in the Philippines. Then let's learn to recognize, read, and write its characters together!\nBack\nWatch the Video"
+  },
+  {
+    "id": "A4",
+    "route": "/learner/activities/topic-1-2",
+    "status": "Passed",
+    "ms": 1601,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nIntroduction to Baybayin\nBaybayin: A Syllabary\nIllustration not yet available.\nBaybayin: A Syllabary\nBaybayin is not an alphabet like the one we use today. It is a SYLLABARY. Each character represents a syllable, unlike an alphabet, where each letter represents a sound.\nIt comes from the root word “baybáy,” meaning to spell or divide words into syllables.\nLet's read:\nᜊ = Ba\nᜃ = Ka\nᜆ = Ta\nOne character, one syllable! That's how Baybayin works.\nBack\nNext"
+  },
+  {
+    "id": "A5",
+    "route": "/learner/activities/topic-1-2",
+    "status": "Passed",
+    "ms": 1111,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nIntroduction to Baybayin\nBaybayin: A Syllabary\nIllustration not yet available.\nBaybayin: A Syllabary\nBaybayin is not an alphabet like the one we use today. It is a SYLLABARY. Each character represents a syllable, unlike an alphabet, where each letter represents a sound.\nIt comes from the root word “baybáy,” meaning to spell or divide words into syllables.\nLet's read:\nᜊ = Ba\nᜃ = Ka\nᜆ = Ta\nOne character, one syllable! That's how Baybayin works.\nBack\nNext"
+  },
+  {
+    "id": "E4",
+    "route": "/learner/activities/topic-2-1",
+    "status": "Passed",
+    "ms": 2574,
+    "offline": true,
+    "text": "Learning offline — Your progress is saved on this device.\nBaybayin Characters\nThe Vowels\nA\nCharacters\nA\nE / I\nO / U\nExample\nᜀ\nᜐᜓ\nAso\nBack\nNext"
+  },
+  {
+    "id": "G1-G2",
+    "status": "Passed",
+    "method": "Real SQLite through shipped local service; completion invoked diagnostically",
+    "saved": {
+      "profile": {
+        "profile_id": "9b07137d-9bab-4af8-80a6-40721e9fcd8c",
+        "auth_user_id": null,
+        "display_name": "Offline audit isolated learner",
+        "role": "learner",
+        "created_at": "2026-11-20T02:34:16.858Z",
+        "updated_at": "2026-11-20T02:34:16.858Z"
+      },
+      "attempts": [
+        {
+          "activity_id": "topic-1-1",
+          "result_status": "completed",
+          "attempted_at": "2026-11-20T02:34:28.572Z"
+        }
+      ],
+      "progress": [
+        {
+          "lesson_id": "module-1",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "restored": {
+      "profile": {
+        "profile_id": "9b07137d-9bab-4af8-80a6-40721e9fcd8c",
+        "auth_user_id": null,
+        "display_name": "Offline audit isolated learner",
+        "role": "learner",
+        "created_at": "2026-11-20T02:34:16.858Z",
+        "updated_at": "2026-11-20T02:34:16.858Z"
+      },
+      "attempts": [
+        {
+          "activity_id": "topic-1-1",
+          "result_status": "completed",
+          "attempted_at": "2026-11-20T02:34:28.572Z"
+        }
+      ],
+      "progress": [
+        {
+          "lesson_id": "module-1",
+          "status": "in_progress"
+        }
+      ]
+    }
+  },
+  {
+    "id": "F4",
+    "status": "Passed",
+    "route": "/learner/home"
+  },
+  {
+    "id": "F1",
+    "status": "Passed",
+    "actual": "Disconnected while reading; lesson text compared before and after."
+  }
+]

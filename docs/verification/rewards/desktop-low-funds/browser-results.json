@@ -1,0 +1,29 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-rG4yqh",
+  "checks": [
+    {
+      "name": "Verified package ready and uncached request failed",
+      "status": "Passed"
+    },
+    {
+      "name": "Reduced motion completion",
+      "status": "Passed",
+      "preference": true
+    },
+    {
+      "name": "Insufficient funds leaves balance intact and allows submission",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline Tagalog wallet",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "reduced-motion-completion.png",
+    "insufficient-stars.png",
+    "tagalog-wallet.png"
+  ]
+}

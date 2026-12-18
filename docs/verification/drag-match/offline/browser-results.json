@@ -1,0 +1,33 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-4sqDax",
+  "checks": [
+    {
+      "name": "Production assets prepared, network disabled",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline route reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Submitted board resumes after reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Pair scores reach completion summary",
+      "status": "Passed"
+    },
+    {
+      "name": "Approved audio plays and scores offline",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "provisional.png",
+    "correct-feedback.png",
+    "summary.png",
+    "offline-audio.png"
+  ]
+}

@@ -1,0 +1,7176 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-xnqYpG",
+  "checks": [
+    {
+      "name": "Hub has four activity cards",
+      "status": "Passed",
+      "cards": 4
+    },
+    {
+      "name": "en-activity-1-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 277.5,
+          "bottom": 333.5,
+          "height": 56
+        },
+        {
+          "top": 339.5,
+          "bottom": 395.5,
+          "height": 56
+        },
+        {
+          "top": 401.5,
+          "bottom": 457.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 398.5,
+          "bottom": 454.5,
+          "height": 56
+        },
+        {
+          "top": 460.5,
+          "bottom": 516.5,
+          "height": 56
+        },
+        {
+          "top": 522.5,
+          "bottom": 578.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 420.5,
+          "bottom": 476.5,
+          "height": 56
+        },
+        {
+          "top": 482.5,
+          "bottom": 538.5,
+          "height": 56
+        },
+        {
+          "top": 544.5,
+          "bottom": 600.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 464.5,
+          "bottom": 520.5,
+          "height": 56
+        },
+        {
+          "top": 526.5,
+          "bottom": 582.5,
+          "height": 56
+        },
+        {
+          "top": 588.5,
+          "bottom": 644.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 270.5,
+          "bottom": 326.5,
+          "height": 56
+        },
+        {
+          "top": 332.5,
+          "bottom": 388.5,
+          "height": 56
+        },
+        {
+          "top": 394.5,
+          "bottom": 450.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 391.5,
+          "bottom": 447.5,
+          "height": 56
+        },
+        {
+          "top": 453.5,
+          "bottom": 509.5,
+          "height": 56
+        },
+        {
+          "top": 515.5,
+          "bottom": 571.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 413.5,
+          "bottom": 469.5,
+          "height": 56
+        },
+        {
+          "top": 475.5,
+          "bottom": 531.5,
+          "height": 56
+        },
+        {
+          "top": 537.5,
+          "bottom": 593.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 457.5,
+          "bottom": 513.5,
+          "height": 56
+        },
+        {
+          "top": 519.5,
+          "bottom": 575.5,
+          "height": 56
+        },
+        {
+          "top": 581.5,
+          "bottom": 637.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 270.5,
+          "bottom": 326.5,
+          "height": 56
+        },
+        {
+          "top": 332.5,
+          "bottom": 388.5,
+          "height": 56
+        },
+        {
+          "top": 394.5,
+          "bottom": 450.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 391.5,
+          "bottom": 447.5,
+          "height": 56
+        },
+        {
+          "top": 453.5,
+          "bottom": 509.5,
+          "height": 56
+        },
+        {
+          "top": 515.5,
+          "bottom": 571.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 413.5,
+          "bottom": 469.5,
+          "height": 56
+        },
+        {
+          "top": 475.5,
+          "bottom": 531.5,
+          "height": 56
+        },
+        {
+          "top": 537.5,
+          "bottom": 593.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 457.5,
+          "bottom": 513.5,
+          "height": 56
+        },
+        {
+          "top": 519.5,
+          "bottom": 575.5,
+          "height": 56
+        },
+        {
+          "top": 581.5,
+          "bottom": 637.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-1-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 285.5,
+          "bottom": 339.5,
+          "height": 54
+        },
+        {
+          "top": 345.5,
+          "bottom": 399.5,
+          "height": 54
+        },
+        {
+          "top": 405.5,
+          "bottom": 459.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 424.5,
+          "bottom": 478.5,
+          "height": 54
+        },
+        {
+          "top": 484.5,
+          "bottom": 538.5,
+          "height": 54
+        },
+        {
+          "top": 544.5,
+          "bottom": 598.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 446.5,
+          "bottom": 500.5,
+          "height": 54
+        },
+        {
+          "top": 506.5,
+          "bottom": 560.5,
+          "height": 54
+        },
+        {
+          "top": 566.5,
+          "bottom": 620.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 490.5,
+          "bottom": 544.5,
+          "height": 54
+        },
+        {
+          "top": 550.5,
+          "bottom": 604.5,
+          "height": 54
+        },
+        {
+          "top": 610.5,
+          "bottom": 664.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 444.5,
+          "bottom": 518.5,
+          "height": 74
+        },
+        {
+          "top": 526.5,
+          "bottom": 600.5,
+          "height": 74
+        },
+        {
+          "top": 608.5,
+          "bottom": 682.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 125.5,
+          "bottom": 179.5,
+          "height": 54
+        },
+        {
+          "top": 185.5,
+          "bottom": 239.5,
+          "height": 54
+        },
+        {
+          "top": 245.5,
+          "bottom": 299.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 316.5,
+          "bottom": 390.5,
+          "height": 74
+        },
+        {
+          "top": 398.5,
+          "bottom": 472.5,
+          "height": 74
+        },
+        {
+          "top": 480.5,
+          "bottom": 554.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 332.5,
+          "bottom": 406.5,
+          "height": 74
+        },
+        {
+          "top": 414.5,
+          "bottom": 488.5,
+          "height": 74
+        },
+        {
+          "top": 496.5,
+          "bottom": 570.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 382.5,
+          "bottom": 456.5,
+          "height": 74
+        },
+        {
+          "top": 464.5,
+          "bottom": 538.5,
+          "height": 74
+        },
+        {
+          "top": 546.5,
+          "bottom": 620.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276,
+          "bottom": 330,
+          "height": 54
+        },
+        {
+          "top": 336,
+          "bottom": 390,
+          "height": 54
+        },
+        {
+          "top": 396,
+          "bottom": 450,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 415,
+          "bottom": 469,
+          "height": 54
+        },
+        {
+          "top": 475,
+          "bottom": 529,
+          "height": 54
+        },
+        {
+          "top": 535,
+          "bottom": 589,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 437,
+          "bottom": 491,
+          "height": 54
+        },
+        {
+          "top": 497,
+          "bottom": 551,
+          "height": 54
+        },
+        {
+          "top": 557,
+          "bottom": 611,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 481,
+          "bottom": 535,
+          "height": 54
+        },
+        {
+          "top": 541,
+          "bottom": 595,
+          "height": 54
+        },
+        {
+          "top": 601,
+          "bottom": 655,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 435,
+          "bottom": 509,
+          "height": 74
+        },
+        {
+          "top": 517,
+          "bottom": 591,
+          "height": 74
+        },
+        {
+          "top": 599,
+          "bottom": 673,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 116,
+          "bottom": 170,
+          "height": 54
+        },
+        {
+          "top": 176,
+          "bottom": 230,
+          "height": 54
+        },
+        {
+          "top": 236,
+          "bottom": 290,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 307,
+          "bottom": 381,
+          "height": 74
+        },
+        {
+          "top": 389,
+          "bottom": 463,
+          "height": 74
+        },
+        {
+          "top": 471,
+          "bottom": 545,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 323,
+          "bottom": 397,
+          "height": 74
+        },
+        {
+          "top": 405,
+          "bottom": 479,
+          "height": 74
+        },
+        {
+          "top": 487,
+          "bottom": 561,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 373,
+          "bottom": 447,
+          "height": 74
+        },
+        {
+          "top": 455,
+          "bottom": 529,
+          "height": 74
+        },
+        {
+          "top": 537,
+          "bottom": 611,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276,
+          "bottom": 330,
+          "height": 54
+        },
+        {
+          "top": 336,
+          "bottom": 390,
+          "height": 54
+        },
+        {
+          "top": 396,
+          "bottom": 450,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 415,
+          "bottom": 469,
+          "height": 54
+        },
+        {
+          "top": 475,
+          "bottom": 529,
+          "height": 54
+        },
+        {
+          "top": 535,
+          "bottom": 589,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 437,
+          "bottom": 491,
+          "height": 54
+        },
+        {
+          "top": 497,
+          "bottom": 551,
+          "height": 54
+        },
+        {
+          "top": 557,
+          "bottom": 611,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 481,
+          "bottom": 535,
+          "height": 54
+        },
+        {
+          "top": 541,
+          "bottom": 595,
+          "height": 54
+        },
+        {
+          "top": 601,
+          "bottom": 655,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 435,
+          "bottom": 509,
+          "height": 74
+        },
+        {
+          "top": 517,
+          "bottom": 591,
+          "height": 74
+        },
+        {
+          "top": 599,
+          "bottom": 673,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 116,
+          "bottom": 170,
+          "height": 54
+        },
+        {
+          "top": 176,
+          "bottom": 230,
+          "height": 54
+        },
+        {
+          "top": 236,
+          "bottom": 290,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 307,
+          "bottom": 381,
+          "height": 74
+        },
+        {
+          "top": 389,
+          "bottom": 463,
+          "height": 74
+        },
+        {
+          "top": 471,
+          "bottom": 545,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 323,
+          "bottom": 397,
+          "height": 74
+        },
+        {
+          "top": 405,
+          "bottom": 479,
+          "height": 74
+        },
+        {
+          "top": 487,
+          "bottom": 561,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-2-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 373,
+          "bottom": 447,
+          "height": 74
+        },
+        {
+          "top": 455,
+          "bottom": 529,
+          "height": 74
+        },
+        {
+          "top": 537,
+          "bottom": 611,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276.5,
+          "bottom": 332.5,
+          "height": 56
+        },
+        {
+          "top": 338.5,
+          "bottom": 394.5,
+          "height": 56
+        },
+        {
+          "top": 400.5,
+          "bottom": 456.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 269.5,
+          "bottom": 325.5,
+          "height": 56
+        },
+        {
+          "top": 331.5,
+          "bottom": 387.5,
+          "height": 56
+        },
+        {
+          "top": 393.5,
+          "bottom": 449.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 390.5,
+          "bottom": 446.5,
+          "height": 56
+        },
+        {
+          "top": 452.5,
+          "bottom": 508.5,
+          "height": 56
+        },
+        {
+          "top": 514.5,
+          "bottom": 570.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 412.5,
+          "bottom": 468.5,
+          "height": 56
+        },
+        {
+          "top": 474.5,
+          "bottom": 530.5,
+          "height": 56
+        },
+        {
+          "top": 536.5,
+          "bottom": 592.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 456.5,
+          "bottom": 512.5,
+          "height": 56
+        },
+        {
+          "top": 518.5,
+          "bottom": 574.5,
+          "height": 56
+        },
+        {
+          "top": 580.5,
+          "bottom": 636.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 269.5,
+          "bottom": 325.5,
+          "height": 56
+        },
+        {
+          "top": 331.5,
+          "bottom": 387.5,
+          "height": 56
+        },
+        {
+          "top": 393.5,
+          "bottom": 449.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 390.5,
+          "bottom": 446.5,
+          "height": 56
+        },
+        {
+          "top": 452.5,
+          "bottom": 508.5,
+          "height": 56
+        },
+        {
+          "top": 514.5,
+          "bottom": 570.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 412.5,
+          "bottom": 468.5,
+          "height": 56
+        },
+        {
+          "top": 474.5,
+          "bottom": 530.5,
+          "height": 56
+        },
+        {
+          "top": 536.5,
+          "bottom": 592.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 456.5,
+          "bottom": 512.5,
+          "height": 56
+        },
+        {
+          "top": 518.5,
+          "bottom": 574.5,
+          "height": 56
+        },
+        {
+          "top": 580.5,
+          "bottom": 636.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-activity-3-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276.5,
+          "bottom": 332.5,
+          "height": 56
+        },
+        {
+          "top": 338.5,
+          "bottom": 394.5,
+          "height": 56
+        },
+        {
+          "top": 400.5,
+          "bottom": 456.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 267,
+          "bottom": 323,
+          "height": 56
+        },
+        {
+          "top": 329,
+          "bottom": 385,
+          "height": 56
+        },
+        {
+          "top": 391,
+          "bottom": 447,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 388,
+          "bottom": 444,
+          "height": 56
+        },
+        {
+          "top": 450,
+          "bottom": 506,
+          "height": 56
+        },
+        {
+          "top": 512,
+          "bottom": 568,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 410,
+          "bottom": 466,
+          "height": 56
+        },
+        {
+          "top": 472,
+          "bottom": 528,
+          "height": 56
+        },
+        {
+          "top": 534,
+          "bottom": 590,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 454,
+          "bottom": 510,
+          "height": 56
+        },
+        {
+          "top": 516,
+          "bottom": 572,
+          "height": 56
+        },
+        {
+          "top": 578,
+          "bottom": 634,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 417,
+          "bottom": 503,
+          "height": 86
+        },
+        {
+          "top": 511,
+          "bottom": 597,
+          "height": 86
+        },
+        {
+          "top": 605,
+          "bottom": 691,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 289,
+          "bottom": 375,
+          "height": 86
+        },
+        {
+          "top": 383,
+          "bottom": 469,
+          "height": 86
+        },
+        {
+          "top": 477,
+          "bottom": 563,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 305,
+          "bottom": 391,
+          "height": 86
+        },
+        {
+          "top": 399,
+          "bottom": 485,
+          "height": 86
+        },
+        {
+          "top": 493,
+          "bottom": 579,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-DE-feedback 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 355,
+          "bottom": 441,
+          "height": 86
+        },
+        {
+          "top": 449,
+          "bottom": 535,
+          "height": 86
+        },
+        {
+          "top": 543,
+          "bottom": 629,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276.5,
+          "bottom": 332.5,
+          "height": 56
+        },
+        {
+          "top": 338.5,
+          "bottom": 394.5,
+          "height": 56
+        },
+        {
+          "top": 400.5,
+          "bottom": 456.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 267,
+          "bottom": 323,
+          "height": 56
+        },
+        {
+          "top": 329,
+          "bottom": 385,
+          "height": 56
+        },
+        {
+          "top": 391,
+          "bottom": 447,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 388,
+          "bottom": 444,
+          "height": 56
+        },
+        {
+          "top": 450,
+          "bottom": 506,
+          "height": 56
+        },
+        {
+          "top": 512,
+          "bottom": 568,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 410,
+          "bottom": 466,
+          "height": 56
+        },
+        {
+          "top": 472,
+          "bottom": 528,
+          "height": 56
+        },
+        {
+          "top": 534,
+          "bottom": 590,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 454,
+          "bottom": 510,
+          "height": 56
+        },
+        {
+          "top": 516,
+          "bottom": 572,
+          "height": 56
+        },
+        {
+          "top": 578,
+          "bottom": 634,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 417,
+          "bottom": 503,
+          "height": 86
+        },
+        {
+          "top": 511,
+          "bottom": 597,
+          "height": 86
+        },
+        {
+          "top": 605,
+          "bottom": 691,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 289,
+          "bottom": 375,
+          "height": 86
+        },
+        {
+          "top": 383,
+          "bottom": 469,
+          "height": 86
+        },
+        {
+          "top": 477,
+          "bottom": 563,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 305,
+          "bottom": 391,
+          "height": 86
+        },
+        {
+          "top": 399,
+          "bottom": 485,
+          "height": 86
+        },
+        {
+          "top": 493,
+          "bottom": 579,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "en-pending-RE-feedback 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 355,
+          "bottom": 441,
+          "height": 86
+        },
+        {
+          "top": 449,
+          "bottom": 535,
+          "height": 86
+        },
+        {
+          "top": 543,
+          "bottom": 629,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 277.5,
+          "bottom": 333.5,
+          "height": 56
+        },
+        {
+          "top": 339.5,
+          "bottom": 395.5,
+          "height": 56
+        },
+        {
+          "top": 401.5,
+          "bottom": 457.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 398.5,
+          "bottom": 454.5,
+          "height": 56
+        },
+        {
+          "top": 460.5,
+          "bottom": 516.5,
+          "height": 56
+        },
+        {
+          "top": 522.5,
+          "bottom": 578.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 420.5,
+          "bottom": 476.5,
+          "height": 56
+        },
+        {
+          "top": 482.5,
+          "bottom": 538.5,
+          "height": 56
+        },
+        {
+          "top": 544.5,
+          "bottom": 600.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 464.5,
+          "bottom": 520.5,
+          "height": 56
+        },
+        {
+          "top": 526.5,
+          "bottom": 582.5,
+          "height": 56
+        },
+        {
+          "top": 588.5,
+          "bottom": 644.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 270.5,
+          "bottom": 326.5,
+          "height": 56
+        },
+        {
+          "top": 332.5,
+          "bottom": 388.5,
+          "height": 56
+        },
+        {
+          "top": 394.5,
+          "bottom": 450.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 391.5,
+          "bottom": 447.5,
+          "height": 56
+        },
+        {
+          "top": 453.5,
+          "bottom": 509.5,
+          "height": 56
+        },
+        {
+          "top": 515.5,
+          "bottom": 571.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 413.5,
+          "bottom": 469.5,
+          "height": 56
+        },
+        {
+          "top": 475.5,
+          "bottom": 531.5,
+          "height": 56
+        },
+        {
+          "top": 537.5,
+          "bottom": 593.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 457.5,
+          "bottom": 513.5,
+          "height": 56
+        },
+        {
+          "top": 519.5,
+          "bottom": 575.5,
+          "height": 56
+        },
+        {
+          "top": 581.5,
+          "bottom": 637.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 270.5,
+          "bottom": 326.5,
+          "height": 56
+        },
+        {
+          "top": 332.5,
+          "bottom": 388.5,
+          "height": 56
+        },
+        {
+          "top": 394.5,
+          "bottom": 450.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 391.5,
+          "bottom": 447.5,
+          "height": 56
+        },
+        {
+          "top": 453.5,
+          "bottom": 509.5,
+          "height": 56
+        },
+        {
+          "top": 515.5,
+          "bottom": 571.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 413.5,
+          "bottom": 469.5,
+          "height": 56
+        },
+        {
+          "top": 475.5,
+          "bottom": 531.5,
+          "height": 56
+        },
+        {
+          "top": 537.5,
+          "bottom": 593.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 457.5,
+          "bottom": 513.5,
+          "height": 56
+        },
+        {
+          "top": 519.5,
+          "bottom": 575.5,
+          "height": 56
+        },
+        {
+          "top": 581.5,
+          "bottom": 637.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-1-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 288,
+          "bottom": 342,
+          "height": 54
+        },
+        {
+          "top": 348,
+          "bottom": 402,
+          "height": 54
+        },
+        {
+          "top": 408,
+          "bottom": 462,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 424.5,
+          "bottom": 478.5,
+          "height": 54
+        },
+        {
+          "top": 484.5,
+          "bottom": 538.5,
+          "height": 54
+        },
+        {
+          "top": 544.5,
+          "bottom": 598.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 446.5,
+          "bottom": 500.5,
+          "height": 54
+        },
+        {
+          "top": 506.5,
+          "bottom": 560.5,
+          "height": 54
+        },
+        {
+          "top": 566.5,
+          "bottom": 620.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 490.5,
+          "bottom": 544.5,
+          "height": 54
+        },
+        {
+          "top": 550.5,
+          "bottom": 604.5,
+          "height": 54
+        },
+        {
+          "top": 610.5,
+          "bottom": 664.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 444.5,
+          "bottom": 518.5,
+          "height": 74
+        },
+        {
+          "top": 526.5,
+          "bottom": 600.5,
+          "height": 74
+        },
+        {
+          "top": 608.5,
+          "bottom": 682.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 125.5,
+          "bottom": 179.5,
+          "height": 54
+        },
+        {
+          "top": 185.5,
+          "bottom": 239.5,
+          "height": 54
+        },
+        {
+          "top": 245.5,
+          "bottom": 299.5,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 316.5,
+          "bottom": 390.5,
+          "height": 74
+        },
+        {
+          "top": 398.5,
+          "bottom": 472.5,
+          "height": 74
+        },
+        {
+          "top": 480.5,
+          "bottom": 554.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 332.5,
+          "bottom": 406.5,
+          "height": 74
+        },
+        {
+          "top": 414.5,
+          "bottom": 488.5,
+          "height": 74
+        },
+        {
+          "top": 496.5,
+          "bottom": 570.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 382.5,
+          "bottom": 456.5,
+          "height": 74
+        },
+        {
+          "top": 464.5,
+          "bottom": 538.5,
+          "height": 74
+        },
+        {
+          "top": 546.5,
+          "bottom": 620.5,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276,
+          "bottom": 330,
+          "height": 54
+        },
+        {
+          "top": 336,
+          "bottom": 390,
+          "height": 54
+        },
+        {
+          "top": 396,
+          "bottom": 450,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 415,
+          "bottom": 469,
+          "height": 54
+        },
+        {
+          "top": 475,
+          "bottom": 529,
+          "height": 54
+        },
+        {
+          "top": 535,
+          "bottom": 589,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 437,
+          "bottom": 491,
+          "height": 54
+        },
+        {
+          "top": 497,
+          "bottom": 551,
+          "height": 54
+        },
+        {
+          "top": 557,
+          "bottom": 611,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 481,
+          "bottom": 535,
+          "height": 54
+        },
+        {
+          "top": 541,
+          "bottom": 595,
+          "height": 54
+        },
+        {
+          "top": 601,
+          "bottom": 655,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 435,
+          "bottom": 509,
+          "height": 74
+        },
+        {
+          "top": 517,
+          "bottom": 591,
+          "height": 74
+        },
+        {
+          "top": 599,
+          "bottom": 673,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 116,
+          "bottom": 170,
+          "height": 54
+        },
+        {
+          "top": 176,
+          "bottom": 230,
+          "height": 54
+        },
+        {
+          "top": 236,
+          "bottom": 290,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 307,
+          "bottom": 381,
+          "height": 74
+        },
+        {
+          "top": 389,
+          "bottom": 463,
+          "height": 74
+        },
+        {
+          "top": 471,
+          "bottom": 545,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 323,
+          "bottom": 397,
+          "height": 74
+        },
+        {
+          "top": 405,
+          "bottom": 479,
+          "height": 74
+        },
+        {
+          "top": 487,
+          "bottom": 561,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 373,
+          "bottom": 447,
+          "height": 74
+        },
+        {
+          "top": 455,
+          "bottom": 529,
+          "height": 74
+        },
+        {
+          "top": 537,
+          "bottom": 611,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276,
+          "bottom": 330,
+          "height": 54
+        },
+        {
+          "top": 336,
+          "bottom": 390,
+          "height": 54
+        },
+        {
+          "top": 396,
+          "bottom": 450,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 415,
+          "bottom": 469,
+          "height": 54
+        },
+        {
+          "top": 475,
+          "bottom": 529,
+          "height": 54
+        },
+        {
+          "top": 535,
+          "bottom": 589,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 437,
+          "bottom": 491,
+          "height": 54
+        },
+        {
+          "top": 497,
+          "bottom": 551,
+          "height": 54
+        },
+        {
+          "top": 557,
+          "bottom": 611,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 481,
+          "bottom": 535,
+          "height": 54
+        },
+        {
+          "top": 541,
+          "bottom": 595,
+          "height": 54
+        },
+        {
+          "top": 601,
+          "bottom": 655,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 435,
+          "bottom": 509,
+          "height": 74
+        },
+        {
+          "top": 517,
+          "bottom": 591,
+          "height": 74
+        },
+        {
+          "top": 599,
+          "bottom": 673,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 116,
+          "bottom": 170,
+          "height": 54
+        },
+        {
+          "top": 176,
+          "bottom": 230,
+          "height": 54
+        },
+        {
+          "top": 236,
+          "bottom": 290,
+          "height": 54
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 307,
+          "bottom": 381,
+          "height": 74
+        },
+        {
+          "top": 389,
+          "bottom": 463,
+          "height": 74
+        },
+        {
+          "top": 471,
+          "bottom": 545,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 323,
+          "bottom": 397,
+          "height": 74
+        },
+        {
+          "top": 405,
+          "bottom": 479,
+          "height": 74
+        },
+        {
+          "top": 487,
+          "bottom": 561,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-2-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 373,
+          "bottom": 447,
+          "height": 74
+        },
+        {
+          "top": 455,
+          "bottom": 529,
+          "height": 74
+        },
+        {
+          "top": 537,
+          "bottom": 611,
+          "height": 74
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 279,
+          "bottom": 335,
+          "height": 56
+        },
+        {
+          "top": 341,
+          "bottom": 397,
+          "height": 56
+        },
+        {
+          "top": 403,
+          "bottom": 459,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-initial 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 269.5,
+          "bottom": 325.5,
+          "height": 56
+        },
+        {
+          "top": 331.5,
+          "bottom": 387.5,
+          "height": 56
+        },
+        {
+          "top": 393.5,
+          "bottom": 449.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 390.5,
+          "bottom": 446.5,
+          "height": 56
+        },
+        {
+          "top": 452.5,
+          "bottom": 508.5,
+          "height": 56
+        },
+        {
+          "top": 514.5,
+          "bottom": 570.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 412.5,
+          "bottom": 468.5,
+          "height": 56
+        },
+        {
+          "top": 474.5,
+          "bottom": 530.5,
+          "height": 56
+        },
+        {
+          "top": 536.5,
+          "bottom": 592.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 456.5,
+          "bottom": 512.5,
+          "height": 56
+        },
+        {
+          "top": 518.5,
+          "bottom": 574.5,
+          "height": 56
+        },
+        {
+          "top": 580.5,
+          "bottom": 636.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-correct 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 269.5,
+          "bottom": 325.5,
+          "height": 56
+        },
+        {
+          "top": 331.5,
+          "bottom": 387.5,
+          "height": 56
+        },
+        {
+          "top": 393.5,
+          "bottom": 449.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 390.5,
+          "bottom": 446.5,
+          "height": 56
+        },
+        {
+          "top": 452.5,
+          "bottom": 508.5,
+          "height": 56
+        },
+        {
+          "top": 514.5,
+          "bottom": 570.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 412.5,
+          "bottom": 468.5,
+          "height": 56
+        },
+        {
+          "top": 474.5,
+          "bottom": 530.5,
+          "height": 56
+        },
+        {
+          "top": 536.5,
+          "bottom": 592.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 456.5,
+          "bottom": 512.5,
+          "height": 56
+        },
+        {
+          "top": 518.5,
+          "bottom": 574.5,
+          "height": 56
+        },
+        {
+          "top": 580.5,
+          "bottom": 636.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 505.5,
+          "height": 86
+        },
+        {
+          "top": 513.5,
+          "bottom": 599.5,
+          "height": 86
+        },
+        {
+          "top": 607.5,
+          "bottom": 693.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 291.5,
+          "bottom": 377.5,
+          "height": 86
+        },
+        {
+          "top": 385.5,
+          "bottom": 471.5,
+          "height": 86
+        },
+        {
+          "top": 479.5,
+          "bottom": 565.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 307.5,
+          "bottom": 393.5,
+          "height": 86
+        },
+        {
+          "top": 401.5,
+          "bottom": 487.5,
+          "height": 86
+        },
+        {
+          "top": 495.5,
+          "bottom": 581.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-activity-3-incorrect 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 357.5,
+          "bottom": 443.5,
+          "height": 86
+        },
+        {
+          "top": 451.5,
+          "bottom": 537.5,
+          "height": 86
+        },
+        {
+          "top": 545.5,
+          "bottom": 631.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276.5,
+          "bottom": 332.5,
+          "height": 56
+        },
+        {
+          "top": 338.5,
+          "bottom": 394.5,
+          "height": 56
+        },
+        {
+          "top": 400.5,
+          "bottom": 456.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 267,
+          "bottom": 323,
+          "height": 56
+        },
+        {
+          "top": 329,
+          "bottom": 385,
+          "height": 56
+        },
+        {
+          "top": 391,
+          "bottom": 447,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 388,
+          "bottom": 444,
+          "height": 56
+        },
+        {
+          "top": 450,
+          "bottom": 506,
+          "height": 56
+        },
+        {
+          "top": 512,
+          "bottom": 568,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 410,
+          "bottom": 466,
+          "height": 56
+        },
+        {
+          "top": 472,
+          "bottom": 528,
+          "height": 56
+        },
+        {
+          "top": 534,
+          "bottom": 590,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 454,
+          "bottom": 510,
+          "height": 56
+        },
+        {
+          "top": 516,
+          "bottom": 572,
+          "height": 56
+        },
+        {
+          "top": 578,
+          "bottom": 634,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 417,
+          "bottom": 503,
+          "height": 86
+        },
+        {
+          "top": 511,
+          "bottom": 597,
+          "height": 86
+        },
+        {
+          "top": 605,
+          "bottom": 691,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 289,
+          "bottom": 375,
+          "height": 86
+        },
+        {
+          "top": 383,
+          "bottom": 469,
+          "height": 86
+        },
+        {
+          "top": 477,
+          "bottom": 563,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 305,
+          "bottom": 391,
+          "height": 86
+        },
+        {
+          "top": 399,
+          "bottom": 485,
+          "height": 86
+        },
+        {
+          "top": 493,
+          "bottom": 579,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-DE-feedback 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 355,
+          "bottom": 441,
+          "height": 86
+        },
+        {
+          "top": 449,
+          "bottom": 535,
+          "height": 86
+        },
+        {
+          "top": 543,
+          "bottom": 629,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 276.5,
+          "bottom": 332.5,
+          "height": 56
+        },
+        {
+          "top": 338.5,
+          "bottom": 394.5,
+          "height": 56
+        },
+        {
+          "top": 400.5,
+          "bottom": 456.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 504,
+        "bottom": 568,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 397.5,
+          "bottom": 453.5,
+          "height": 56
+        },
+        {
+          "top": 459.5,
+          "bottom": 515.5,
+          "height": 56
+        },
+        {
+          "top": 521.5,
+          "bottom": 577.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 419.5,
+          "bottom": 475.5,
+          "height": 56
+        },
+        {
+          "top": 481.5,
+          "bottom": 537.5,
+          "height": 56
+        },
+        {
+          "top": 543.5,
+          "bottom": 599.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 780,
+        "bottom": 844,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 463.5,
+          "bottom": 519.5,
+          "height": 56
+        },
+        {
+          "top": 525.5,
+          "bottom": 581.5,
+          "height": 56
+        },
+        {
+          "top": 587.5,
+          "bottom": 643.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 868,
+        "bottom": 932,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 426.5,
+          "bottom": 512.5,
+          "height": 86
+        },
+        {
+          "top": 520.5,
+          "bottom": 606.5,
+          "height": 86
+        },
+        {
+          "top": 614.5,
+          "bottom": 700.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 960,
+        "bottom": 1024,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 122.5,
+          "bottom": 178.5,
+          "height": 56
+        },
+        {
+          "top": 184.5,
+          "bottom": 240.5,
+          "height": 56
+        },
+        {
+          "top": 246.5,
+          "bottom": 302.5,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 326,
+        "bottom": 390,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 298.5,
+          "bottom": 384.5,
+          "height": 86
+        },
+        {
+          "top": 392.5,
+          "bottom": 478.5,
+          "height": 86
+        },
+        {
+          "top": 486.5,
+          "bottom": 572.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 704,
+        "bottom": 768,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 314.5,
+          "bottom": 400.5,
+          "height": 86
+        },
+        {
+          "top": 408.5,
+          "bottom": 494.5,
+          "height": 86
+        },
+        {
+          "top": 502.5,
+          "bottom": 588.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 736,
+        "bottom": 800,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 364.5,
+          "bottom": 450.5,
+          "height": 86
+        },
+        {
+          "top": 458.5,
+          "bottom": 544.5,
+          "height": 86
+        },
+        {
+          "top": 552.5,
+          "bottom": 638.5,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 836,
+        "bottom": 900,
+        "height": 64
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 320x568: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 568,
+      "height": 568,
+      "options": [
+        {
+          "top": 267,
+          "bottom": 323,
+          "height": 56
+        },
+        {
+          "top": 329,
+          "bottom": 385,
+          "height": 56
+        },
+        {
+          "top": 391,
+          "bottom": 447,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 485,
+        "bottom": 568,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 360x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 388,
+          "bottom": 444,
+          "height": 56
+        },
+        {
+          "top": 450,
+          "bottom": 506,
+          "height": 56
+        },
+        {
+          "top": 512,
+          "bottom": 568,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 390x844: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 844,
+      "height": 844,
+      "options": [
+        {
+          "top": 410,
+          "bottom": 466,
+          "height": 56
+        },
+        {
+          "top": 472,
+          "bottom": 528,
+          "height": 56
+        },
+        {
+          "top": 534,
+          "bottom": 590,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 761,
+        "bottom": 844,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 430x932: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 932,
+      "height": 932,
+      "options": [
+        {
+          "top": 454,
+          "bottom": 510,
+          "height": 56
+        },
+        {
+          "top": 516,
+          "bottom": 572,
+          "height": 56
+        },
+        {
+          "top": 578,
+          "bottom": 634,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 849,
+        "bottom": 932,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 768x1024: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 1024,
+      "height": 1024,
+      "options": [
+        {
+          "top": 417,
+          "bottom": 503,
+          "height": 86
+        },
+        {
+          "top": 511,
+          "bottom": 597,
+          "height": 86
+        },
+        {
+          "top": 605,
+          "bottom": 691,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 941,
+        "bottom": 1024,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 844x390: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 390,
+      "height": 390,
+      "options": [
+        {
+          "top": 113,
+          "bottom": 169,
+          "height": 56
+        },
+        {
+          "top": 175,
+          "bottom": 231,
+          "height": 56
+        },
+        {
+          "top": 237,
+          "bottom": 293,
+          "height": 56
+        }
+      ],
+      "actions": {
+        "top": 307,
+        "bottom": 390,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 1024x768: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 768,
+      "height": 768,
+      "options": [
+        {
+          "top": 289,
+          "bottom": 375,
+          "height": 86
+        },
+        {
+          "top": 383,
+          "bottom": 469,
+          "height": 86
+        },
+        {
+          "top": 477,
+          "bottom": 563,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 685,
+        "bottom": 768,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 1280x800: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 800,
+      "height": 800,
+      "options": [
+        {
+          "top": 305,
+          "bottom": 391,
+          "height": 86
+        },
+        {
+          "top": 399,
+          "bottom": 485,
+          "height": 86
+        },
+        {
+          "top": 493,
+          "bottom": 579,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 717,
+        "bottom": 800,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "tl-pending-RE-feedback 1440x900: options and CTA visible with zero internal scrolling",
+      "status": "Passed",
+      "questions": 1,
+      "doc": 900,
+      "height": 900,
+      "options": [
+        {
+          "top": 355,
+          "bottom": 441,
+          "height": 86
+        },
+        {
+          "top": 449,
+          "bottom": 535,
+          "height": 86
+        },
+        {
+          "top": 543,
+          "bottom": 629,
+          "height": 86
+        }
+      ],
+      "actions": {
+        "top": 817,
+        "bottom": 900,
+        "height": 83
+      },
+      "scroll": 0
+    },
+    {
+      "name": "Short-height reflow scrolls internally while primary action remains visible",
+      "status": "Passed"
+    },
+    {
+      "name": "Original lesson: reference, tracing, undo, real inference and retry remain operational",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "hub.png",
+    "en-activity-1-initial-320x568.png",
+    "en-activity-1-initial-390x844.png",
+    "en-activity-1-initial-844x390.png",
+    "en-activity-1-initial-1280x800.png",
+    "en-activity-1-correct-320x568.png",
+    "en-activity-1-correct-390x844.png",
+    "en-activity-1-correct-844x390.png",
+    "en-activity-1-correct-1280x800.png",
+    "en-activity-1-incorrect-320x568.png",
+    "en-activity-1-incorrect-390x844.png",
+    "en-activity-1-incorrect-844x390.png",
+    "en-activity-1-incorrect-1280x800.png",
+    "en-set-result-mobile.png",
+    "en-activity-2-initial-320x568.png",
+    "en-activity-2-initial-390x844.png",
+    "en-activity-2-initial-844x390.png",
+    "en-activity-2-initial-1280x800.png",
+    "en-activity-2-correct-320x568.png",
+    "en-activity-2-correct-390x844.png",
+    "en-activity-2-correct-844x390.png",
+    "en-activity-2-correct-1280x800.png",
+    "en-activity-2-incorrect-320x568.png",
+    "en-activity-2-incorrect-390x844.png",
+    "en-activity-2-incorrect-844x390.png",
+    "en-activity-2-incorrect-1280x800.png",
+    "en-set-result-mobile.png",
+    "en-activity-3-initial-320x568.png",
+    "en-activity-3-initial-390x844.png",
+    "en-activity-3-initial-844x390.png",
+    "en-activity-3-initial-1280x800.png",
+    "en-activity-3-correct-320x568.png",
+    "en-activity-3-correct-390x844.png",
+    "en-activity-3-correct-844x390.png",
+    "en-activity-3-correct-1280x800.png",
+    "en-activity-3-incorrect-320x568.png",
+    "en-activity-3-incorrect-390x844.png",
+    "en-activity-3-incorrect-844x390.png",
+    "en-activity-3-incorrect-1280x800.png",
+    "en-set-result-mobile.png",
+    "en-pending-DE-320x568.png",
+    "en-pending-DE-390x844.png",
+    "en-pending-DE-844x390.png",
+    "en-pending-DE-1280x800.png",
+    "en-pending-DE-feedback-320x568.png",
+    "en-pending-DE-feedback-390x844.png",
+    "en-pending-DE-feedback-844x390.png",
+    "en-pending-DE-feedback-1280x800.png",
+    "en-pending-RE-320x568.png",
+    "en-pending-RE-390x844.png",
+    "en-pending-RE-844x390.png",
+    "en-pending-RE-1280x800.png",
+    "en-pending-RE-feedback-320x568.png",
+    "en-pending-RE-feedback-390x844.png",
+    "en-pending-RE-feedback-844x390.png",
+    "en-pending-RE-feedback-1280x800.png",
+    "tl-activity-1-initial-320x568.png",
+    "tl-activity-1-initial-390x844.png",
+    "tl-activity-1-initial-844x390.png",
+    "tl-activity-1-initial-1280x800.png",
+    "tl-activity-1-correct-320x568.png",
+    "tl-activity-1-correct-390x844.png",
+    "tl-activity-1-correct-844x390.png",
+    "tl-activity-1-correct-1280x800.png",
+    "tl-activity-1-incorrect-320x568.png",
+    "tl-activity-1-incorrect-390x844.png",
+    "tl-activity-1-incorrect-844x390.png",
+    "tl-activity-1-incorrect-1280x800.png",
+    "tl-set-result-mobile.png",
+    "tl-activity-2-initial-320x568.png",
+    "tl-activity-2-initial-390x844.png",
+    "tl-activity-2-initial-844x390.png",
+    "tl-activity-2-initial-1280x800.png",
+    "tl-activity-2-correct-320x568.png",
+    "tl-activity-2-correct-390x844.png",
+    "tl-activity-2-correct-844x390.png",
+    "tl-activity-2-correct-1280x800.png",
+    "tl-activity-2-incorrect-320x568.png",
+    "tl-activity-2-incorrect-390x844.png",
+    "tl-activity-2-incorrect-844x390.png",
+    "tl-activity-2-incorrect-1280x800.png",
+    "tl-set-result-mobile.png",
+    "tl-activity-3-initial-320x568.png",
+    "tl-activity-3-initial-390x844.png",
+    "tl-activity-3-initial-844x390.png",
+    "tl-activity-3-initial-1280x800.png",
+    "tl-activity-3-correct-320x568.png",
+    "tl-activity-3-correct-390x844.png",
+    "tl-activity-3-correct-844x390.png",
+    "tl-activity-3-correct-1280x800.png",
+    "tl-activity-3-incorrect-320x568.png",
+    "tl-activity-3-incorrect-390x844.png",
+    "tl-activity-3-incorrect-844x390.png",
+    "tl-activity-3-incorrect-1280x800.png",
+    "tl-set-result-mobile.png",
+    "tl-pending-DE-320x568.png",
+    "tl-pending-DE-390x844.png",
+    "tl-pending-DE-844x390.png",
+    "tl-pending-DE-1280x800.png",
+    "tl-pending-DE-feedback-320x568.png",
+    "tl-pending-DE-feedback-390x844.png",
+    "tl-pending-DE-feedback-844x390.png",
+    "tl-pending-DE-feedback-1280x800.png",
+    "tl-pending-RE-320x568.png",
+    "tl-pending-RE-390x844.png",
+    "tl-pending-RE-844x390.png",
+    "tl-pending-RE-1280x800.png",
+    "tl-pending-RE-feedback-320x568.png",
+    "tl-pending-RE-feedback-390x844.png",
+    "tl-pending-RE-feedback-844x390.png",
+    "tl-pending-RE-feedback-1280x800.png",
+    "short-height-internal-overflow.png",
+    "after-lesson-writing.png",
+    "lesson-real-inference.png"
+  ],
+  "lessonRects": {
+    "writing-reference-panel": {
+      "x": 32,
+      "y": 104,
+      "width": 255.5625,
+      "height": 672
+    },
+    "writing-canvas": {
+      "x": 320.5625,
+      "y": 199,
+      "width": 562.296875,
+      "height": 560
+    },
+    "writing-feedback-panel": {
+      "x": 915.859375,
+      "y": 104,
+      "width": 332.140625,
+      "height": 443
+    }
+  }
+}

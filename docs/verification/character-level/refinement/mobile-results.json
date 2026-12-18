@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "mobile-hub",
+      "status": "Passed"
+    },
+    {
+      "name": "mobile-activity-complete",
+      "status": "Passed"
+    },
+    {
+      "name": "mobile-set-result",
+      "status": "Passed"
+    },
+    {
+      "name": "mobile-result-actions",
+      "status": "Passed"
+    },
+    {
+      "name": "mobile-feedback",
+      "status": "Passed"
+    },
+    {
+      "name": "mobile-writing-intro",
+      "status": "Passed"
+    }
+  ],
+  "errors": []
+}

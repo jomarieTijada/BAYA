@@ -1,0 +1,173 @@
+{
+  "version": "baya-pwa-f28afc6c7cb4d398",
+  "checks": [
+    "Fullscreen browser and install event do not download learning assets; worker installation caches zero resources",
+    "Download page fits without scrolling or clipped logo/mascot/progress at seven portrait/landscape sizes",
+    "Actual assets download after app launch; final validation is separate from percentage; app opens automatically"
+  ],
+  "layouts": [
+    {
+      "width": 844,
+      "height": 320,
+      "scrollHeight": 320,
+      "clientHeight": 320,
+      "documentHeight": 320,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 202.3125,
+          "bottom": 292.3125,
+          "left": 138.75,
+          "right": 287.25
+        },
+        {
+          "tag": "DIV",
+          "top": 159,
+          "bottom": 177,
+          "left": 434,
+          "right": 828
+        }
+      ]
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "scrollHeight": 300,
+      "clientHeight": 300,
+      "documentHeight": 300,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 202.3125,
+          "bottom": 272.3125,
+          "left": 139.25,
+          "right": 254.75
+        },
+        {
+          "tag": "DIV",
+          "top": 149,
+          "bottom": 167,
+          "left": 402,
+          "right": 764
+        }
+      ]
+    },
+    {
+      "width": 915,
+      "height": 360,
+      "scrollHeight": 360,
+      "clientHeight": 360,
+      "documentHeight": 360,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 202.3125,
+          "bottom": 332.3125,
+          "left": 123.5,
+          "right": 338
+        },
+        {
+          "tag": "DIV",
+          "top": 179,
+          "bottom": 197,
+          "left": 469.5,
+          "right": 899
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "scrollHeight": 600,
+      "clientHeight": 600,
+      "documentHeight": 600,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 325.796875,
+          "bottom": 465.796875,
+          "left": 165.5,
+          "right": 396.5
+        },
+        {
+          "tag": "DIV",
+          "top": 299,
+          "bottom": 317,
+          "left": 524,
+          "right": 962
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 680,
+      "scrollHeight": 680,
+      "clientHeight": 680,
+      "documentHeight": 680,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 292.796875,
+          "bottom": 472.796875,
+          "left": 46.5,
+          "right": 343.5
+        },
+        {
+          "tag": "DIV",
+          "top": 508.796875,
+          "bottom": 526.796875,
+          "left": 16,
+          "right": 374
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 540,
+      "scrollHeight": 540,
+      "clientHeight": 540,
+      "documentHeight": 540,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 237.796875,
+          "bottom": 387.796875,
+          "left": 56.25,
+          "right": 303.75
+        },
+        {
+          "tag": "DIV",
+          "top": 423.796875,
+          "bottom": 441.796875,
+          "left": 16,
+          "right": 344
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "scrollHeight": 480,
+      "clientHeight": 480,
+      "documentHeight": 480,
+      "children": [
+        {
+          "tag": "DIV",
+          "top": 229.3125,
+          "bottom": 319.3125,
+          "left": 85.75,
+          "right": 234.25
+        },
+        {
+          "tag": "DIV",
+          "top": 355.3125,
+          "bottom": 373.3125,
+          "left": 16,
+          "right": 304
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limitations": "Standalone/fullscreen media queries simulated; native OS install UI not automated."
+}

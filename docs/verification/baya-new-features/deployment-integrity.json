@@ -1,0 +1,1490 @@
+[
+  {
+    "url": "/manifest.json",
+    "status": 200,
+    "bytes": 532,
+    "expected": "sha256-nuAkGCWDSHonKBsBbE87DivBrPOj3oxqO/B9U8OEqLg=",
+    "actual": "sha256-nuAkGCWDSHonKBsBbE87DivBrPOj3oxqO/B9U8OEqLg=",
+    "match": true
+  },
+  {
+    "url": "/",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-9sqWy+kF7Jd+o/qdn6bzESl1fqf2mYfamw96BZL794w=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/favicon.ico",
+    "status": 200,
+    "bytes": 14510,
+    "expected": "sha256-0a0HZ5xbIbrba7jyKjn/IP5kEFeIAquZazwlGGvw3FU=",
+    "actual": "sha256-0a0HZ5xbIbrba7jyKjn/IP5kEFeIAquZazwlGGvw3FU=",
+    "match": true
+  },
+  {
+    "url": "/icon-192.png",
+    "status": 200,
+    "bytes": 39733,
+    "expected": "sha256-s+Li8Lb1f5h3GDMOQq1Y60K/s7aLaUbX0VskhVP6hg8=",
+    "actual": "sha256-s+Li8Lb1f5h3GDMOQq1Y60K/s7aLaUbX0VskhVP6hg8=",
+    "match": true
+  },
+  {
+    "url": "/icon-512.png",
+    "status": 200,
+    "bytes": 166907,
+    "expected": "sha256-kixYeicOXZEu6oM6ymIyyT09xT0+GvJ/VOjpQyzpJ/U=",
+    "actual": "sha256-kixYeicOXZEu6oM6ymIyyT09xT0+GvJ/VOjpQyzpJ/U=",
+    "match": true
+  },
+  {
+    "url": "/models/baya/resnet18-v1/labels.json",
+    "status": 200,
+    "bytes": 1827,
+    "expected": "sha256-SIw4KIUG4ND5PbPPe37u0OIlnxpvqFT7etrG6Po8vdc=",
+    "actual": "sha256-SIw4KIUG4ND5PbPPe37u0OIlnxpvqFT7etrG6Po8vdc=",
+    "match": true
+  },
+  {
+    "url": "/models/baya/resnet18-v1/preprocessing.json",
+    "status": 200,
+    "bytes": 341,
+    "expected": "sha256-UrOb2lSuIxtpzAS4mZMhrmPKC3NyIInDakj+jvRnCtU=",
+    "actual": "sha256-UrOb2lSuIxtpzAS4mZMhrmPKC3NyIInDakj+jvRnCtU=",
+    "match": true
+  },
+  {
+    "url": "/litert/2.6.0/litert_wasm_internal.js",
+    "status": 200,
+    "bytes": 279002,
+    "expected": "sha256-REHYsGE+CjidY1/Cw/G+BWgoUv3kiN95NnRREvJNTac=",
+    "actual": "sha256-REHYsGE+CjidY1/Cw/G+BWgoUv3kiN95NnRREvJNTac=",
+    "match": true
+  },
+  {
+    "url": "/litert/2.6.0/litert_wasm_compat_internal.js",
+    "status": 200,
+    "bytes": 279213,
+    "expected": "sha256-zQPTrGzFfvgacsngrHLRkIy1+Bn+HwYn/fzSjR9rwfU=",
+    "actual": "sha256-zQPTrGzFfvgacsngrHLRkIy1+Bn+HwYn/fzSjR9rwfU=",
+    "match": true
+  },
+  {
+    "url": "/litert/2.6.0/litert_wasm_internal.wasm",
+    "status": 200,
+    "bytes": 11131135,
+    "expected": "sha256-E9t2jeXHoIdRfkagFyyBECp5g70Vnm5HsKC5M7rmABQ=",
+    "actual": "sha256-E9t2jeXHoIdRfkagFyyBECp5g70Vnm5HsKC5M7rmABQ=",
+    "match": true
+  },
+  {
+    "url": "/_expo/static/js/web/worker-7b663a74c1e83f83853e642fe318d277.js",
+    "status": 200,
+    "bytes": 139380,
+    "expected": "sha256-Fr+s+awA/pBkzyjQfZEupupYQIG0pHA0JAUUf3Rz4uY=",
+    "actual": "sha256-Fr+s+awA/pBkzyjQfZEupupYQIG0pHA0JAUUf3Rz4uY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-000.956fac3348b6d2a4aa7638dc48f7217e.png",
+    "status": 200,
+    "bytes": 338960,
+    "expected": "sha256-qM/KwmuxPeh/w6ZZ8XqjJltIej9oki5phluFn4LeNgc=",
+    "actual": "sha256-qM/KwmuxPeh/w6ZZ8XqjJltIej9oki5phluFn4LeNgc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-001.423f627a6691d4322c0426d5acfe2ae2.png",
+    "status": 200,
+    "bytes": 338441,
+    "expected": "sha256-GEd5m7/D52dCgfZtnwwdjFOP+g1/8QElqPAgI8gsfx0=",
+    "actual": "sha256-GEd5m7/D52dCgfZtnwwdjFOP+g1/8QElqPAgI8gsfx0=",
+    "match": true
+  },
+  {
+    "url": "/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+    "status": 200,
+    "bytes": 2851718,
+    "expected": "sha256-xFk5xVD2SRz2jYlRJ7xPBkVQ5pzZ6vrjul2LQFXpsMU=",
+    "actual": "sha256-xFk5xVD2SRz2jYlRJ7xPBkVQ5pzZ6vrjul2LQFXpsMU=",
+    "match": true
+  },
+  {
+    "url": "/litert/2.6.0/litert_wasm_compat_internal.wasm",
+    "status": 200,
+    "bytes": 10948854,
+    "expected": "sha256-QZADMjjlPshrgyutRkmFGtERAlwibBaIz64g4fj+iSY=",
+    "actual": "sha256-QZADMjjlPshrgyutRkmFGtERAlwibBaIz64g4fj+iSY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-002.352acbcdfde495f1badca0ca1e2a81ed.png",
+    "status": 200,
+    "bytes": 338713,
+    "expected": "sha256-Y91qW3+EazCXug6qpNnUoXG5SSl60z7K41pCka+S3dA=",
+    "actual": "sha256-Y91qW3+EazCXug6qpNnUoXG5SSl60z7K41pCka+S3dA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-004.fb9e236055bc2d173f56db3616c34de7.png",
+    "status": 200,
+    "bytes": 337969,
+    "expected": "sha256-WO0/OXZHpx/H1+YHzEHk+EYH9J1g16VqGVv+bEK6jCQ=",
+    "actual": "sha256-WO0/OXZHpx/H1+YHzEHk+EYH9J1g16VqGVv+bEK6jCQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-006.1996f98788299af83719d19dd73d0e8c.png",
+    "status": 200,
+    "bytes": 341604,
+    "expected": "sha256-7CFAJKm2/lY0dUgx4lr6eBPCIAt1AMbtYBO4Izl89Bs=",
+    "actual": "sha256-7CFAJKm2/lY0dUgx4lr6eBPCIAt1AMbtYBO4Izl89Bs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-003.eb4e61e1750a15b9e944e6e179be59ba.png",
+    "status": 200,
+    "bytes": 337655,
+    "expected": "sha256-W7hV9BP1Eketq7ar3sM2jcVKaS9A8Iuqo5imLERdDAM=",
+    "actual": "sha256-W7hV9BP1Eketq7ar3sM2jcVKaS9A8Iuqo5imLERdDAM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-005.72b4034a8b2e69260cd4a02ecad17816.png",
+    "status": 200,
+    "bytes": 343495,
+    "expected": "sha256-mZM1C1/WLiTHMTMAjP8XRALjlCpd8qv8nxKps3d5cz4=",
+    "actual": "sha256-mZM1C1/WLiTHMTMAjP8XRALjlCpd8qv8nxKps3d5cz4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-007.3d826920f6910ce7d031fd3f7dd45bf9.png",
+    "status": 200,
+    "bytes": 343546,
+    "expected": "sha256-RB2NETzpNSwWqWuqMhqm1UM6NskrTlAgi23RF/e98Dc=",
+    "actual": "sha256-RB2NETzpNSwWqWuqMhqm1UM6NskrTlAgi23RF/e98Dc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-008.ec8fee08a3604adab27e2da2509c134b.png",
+    "status": 200,
+    "bytes": 345265,
+    "expected": "sha256-c/MdvHowyTa5tk9Wqbq4+zoR3hG+aH2pJTDzeUpAhoY=",
+    "actual": "sha256-c/MdvHowyTa5tk9Wqbq4+zoR3hG+aH2pJTDzeUpAhoY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-011.6446c458cc5552a30212ccb5a75abd6c.png",
+    "status": 200,
+    "bytes": 341736,
+    "expected": "sha256-gEaAOAKO9YGwQGjaG9HcoVZfuOBP5KFJOMDuxwfVREE=",
+    "actual": "sha256-gEaAOAKO9YGwQGjaG9HcoVZfuOBP5KFJOMDuxwfVREE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-010.1808fe4a16be89b1f20014bb0c8dc692.png",
+    "status": 200,
+    "bytes": 344585,
+    "expected": "sha256-nK9dGqGuqwb9vUPbHbka1RCXh0l++5Igp3fbMmyWwIw=",
+    "actual": "sha256-nK9dGqGuqwb9vUPbHbka1RCXh0l++5Igp3fbMmyWwIw=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-009.151ed80452bf5f6ffb83e275f7251d55.png",
+    "status": 200,
+    "bytes": 344307,
+    "expected": "sha256-GhjHC2+U9fBjiYRx+x7JUzVb8Fh82dYMYGFUUMkLyg8=",
+    "actual": "sha256-GhjHC2+U9fBjiYRx+x7JUzVb8Fh82dYMYGFUUMkLyg8=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-012.30c7b9192594d07569808917eb68a585.png",
+    "status": 200,
+    "bytes": 342774,
+    "expected": "sha256-HdXrF7ACi+SsAZEe5PiuajR0OZxjRz5a3UPoNOHQxjU=",
+    "actual": "sha256-HdXrF7ACi+SsAZEe5PiuajR0OZxjRz5a3UPoNOHQxjU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-013.cb79ffb16a0cd8e327bb827f3a0f365b.png",
+    "status": 200,
+    "bytes": 343967,
+    "expected": "sha256-KfZ+dI9UrYWAy+lZA+7r33JAcHoXUEETCmFXzTYM1vQ=",
+    "actual": "sha256-KfZ+dI9UrYWAy+lZA+7r33JAcHoXUEETCmFXzTYM1vQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-016.416088532363b08571495e0c3751615b.png",
+    "status": 200,
+    "bytes": 340433,
+    "expected": "sha256-ZlqVGXqSDWtO6ShyIACGjYyRr6K9KrQgSPpx6NkHkyM=",
+    "actual": "sha256-ZlqVGXqSDWtO6ShyIACGjYyRr6K9KrQgSPpx6NkHkyM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-014.16022fbe7021930ba40eb766dddb935f.png",
+    "status": 200,
+    "bytes": 343845,
+    "expected": "sha256-y9w4kmpKd0ai0HN3MThSczx7J2LzG2NIpAwlYHpLeUY=",
+    "actual": "sha256-y9w4kmpKd0ai0HN3MThSczx7J2LzG2NIpAwlYHpLeUY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-015.57ea290d7ee148286f9dada0ae35da96.png",
+    "status": 200,
+    "bytes": 342845,
+    "expected": "sha256-3qmaY9j3qXFWxpgFZseTpYbRxIGzZVPTeiF0+txb5pA=",
+    "actual": "sha256-3qmaY9j3qXFWxpgFZseTpYbRxIGzZVPTeiF0+txb5pA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-017.c82286b837b3431fd791a5199c1ab607.png",
+    "status": 200,
+    "bytes": 333737,
+    "expected": "sha256-VnamzPuG36A4su7PY2e5/Q55goKwJcD8bRwgQBW1xf0=",
+    "actual": "sha256-VnamzPuG36A4su7PY2e5/Q55goKwJcD8bRwgQBW1xf0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-018.8612e4804d6e3efae155a266fa5bb0cc.png",
+    "status": 200,
+    "bytes": 334820,
+    "expected": "sha256-fQra4E4qI5/NYmGycalYwy59SShgwZ707dzU1nR+MW8=",
+    "actual": "sha256-fQra4E4qI5/NYmGycalYwy59SShgwZ707dzU1nR+MW8=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-021.dc0ecdf3ee2cb58b4e3b1b6c61eda21f.png",
+    "status": 200,
+    "bytes": 338710,
+    "expected": "sha256-zE/HOv1KvYB+HEji1AfGZICEzI/Z6k5G/ax3Kj2GMN4=",
+    "actual": "sha256-zE/HOv1KvYB+HEji1AfGZICEzI/Z6k5G/ax3Kj2GMN4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-019.676e8ff0766e4ae2cf2eafbd41a71113.png",
+    "status": 200,
+    "bytes": 330313,
+    "expected": "sha256-ylfPWd/zEq9g2ZnqrSCww98hLl+UJH5pysrIZKvgOlU=",
+    "actual": "sha256-ylfPWd/zEq9g2ZnqrSCww98hLl+UJH5pysrIZKvgOlU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-020.8d65b3876022010cebe87c3e7f04fec8.png",
+    "status": 200,
+    "bytes": 337756,
+    "expected": "sha256-I1UwXYD7lS8h/0nAXXS3ztyHW/L+ELZK2z+Xbllp0ew=",
+    "actual": "sha256-I1UwXYD7lS8h/0nAXXS3ztyHW/L+ELZK2z+Xbllp0ew=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-022.654ff223ef105d3cebe6fbf9e9375b7b.png",
+    "status": 200,
+    "bytes": 339108,
+    "expected": "sha256-2w4JYsiEHyJt4e9KwM+h8EivPQCy5t5PeGd4gDuGDHs=",
+    "actual": "sha256-2w4JYsiEHyJt4e9KwM+h8EivPQCy5t5PeGd4gDuGDHs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-023.3ac35f461b9b074a98a0f1fce250a177.png",
+    "status": 200,
+    "bytes": 339597,
+    "expected": "sha256-jQVjxQoe0DjFo4pomSJsbQ5w/GpawHrXe4EgM6JnWHU=",
+    "actual": "sha256-jQVjxQoe0DjFo4pomSJsbQ5w/GpawHrXe4EgM6JnWHU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/expressions/wave/frame-024.1ba340aef2caa5f52612ed875017ff19.png",
+    "status": 200,
+    "bytes": 338782,
+    "expected": "sha256-YruvraPsHX8hZBn+JDFXCU/7mW6myBDVRJdGjoYYATU=",
+    "actual": "sha256-YruvraPsHX8hZBn+JDFXCU/7mW6myBDVRJdGjoYYATU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-001.2ff38473dd5d204c1a875eff929c91c3.png",
+    "status": 200,
+    "bytes": 338213,
+    "expected": "sha256-haWB1hnm2WxAT0EObLpWx6D1UmwMXcQij0JXU4w0u2g=",
+    "actual": "sha256-haWB1hnm2WxAT0EObLpWx6D1UmwMXcQij0JXU4w0u2g=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+    "status": 200,
+    "bytes": 338033,
+    "expected": "sha256-JAIZsM3r5wUOz6buWgWrERBdY5Pw4bs2qjuTMjb1XCo=",
+    "actual": "sha256-JAIZsM3r5wUOz6buWgWrERBdY5Pw4bs2qjuTMjb1XCo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-002.a9a3c25f1394bc68f1fc81e59c32f12b.png",
+    "status": 200,
+    "bytes": 338164,
+    "expected": "sha256-d/TSsZmZq4d76QJg7mB49FybDlDqanPOFinCQpcDJqs=",
+    "actual": "sha256-d/TSsZmZq4d76QJg7mB49FybDlDqanPOFinCQpcDJqs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-003.ef19b9c3fdaf691d605ab23a35010047.png",
+    "status": 200,
+    "bytes": 338219,
+    "expected": "sha256-hRkDJ4Er6uRark65cLHUEqTM5oRR/2QbmjnK5Y/TNFg=",
+    "actual": "sha256-hRkDJ4Er6uRark65cLHUEqTM5oRR/2QbmjnK5Y/TNFg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-006.e79272655a4f094d9103104c8be45046.png",
+    "status": 200,
+    "bytes": 339234,
+    "expected": "sha256-ZJEozRAenfH0SRRk0NRVZMbUzaice9vYdLorKdjkYJU=",
+    "actual": "sha256-ZJEozRAenfH0SRRk0NRVZMbUzaice9vYdLorKdjkYJU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-004.991373d62b101f64227bf50e7d5dc4b9.png",
+    "status": 200,
+    "bytes": 338229,
+    "expected": "sha256-dOhFQxI7kLptplvaJr5gj+yHFIIaN0tKaHaxJNaVubs=",
+    "actual": "sha256-dOhFQxI7kLptplvaJr5gj+yHFIIaN0tKaHaxJNaVubs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-005.3eb179fc901f2f60cb80b21c6902a155.png",
+    "status": 200,
+    "bytes": 339011,
+    "expected": "sha256-PNtnIIpsMpSfvvyySFjwC1bcwTtnWINFUOrOpe8d1tM=",
+    "actual": "sha256-PNtnIIpsMpSfvvyySFjwC1bcwTtnWINFUOrOpe8d1tM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-007.d0c1785dcfe27d73dc249d7b07f69912.png",
+    "status": 200,
+    "bytes": 339704,
+    "expected": "sha256-4CDM2y8t2ivmrxEHFhpW8id6bfU1axEU0cjz4bWkEcg=",
+    "actual": "sha256-4CDM2y8t2ivmrxEHFhpW8id6bfU1axEU0cjz4bWkEcg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-008.ea8ac35a1bb6c3044c1174a0bda898b0.png",
+    "status": 200,
+    "bytes": 340070,
+    "expected": "sha256-2oDq2uqCXoZeBDP2XkJ2VaYaDAO2Y27Blxb7fU7FfA8=",
+    "actual": "sha256-2oDq2uqCXoZeBDP2XkJ2VaYaDAO2Y27Blxb7fU7FfA8=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-009.5ee4d40b3d893a3c62770cb04b88a3f3.png",
+    "status": 200,
+    "bytes": 336986,
+    "expected": "sha256-MNONf0HC9SKw+TLc/oJvAbjJzsOqIPoFfWW67JO1Suo=",
+    "actual": "sha256-MNONf0HC9SKw+TLc/oJvAbjJzsOqIPoFfWW67JO1Suo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-010.290ab131f5651fcb674211d9ca2e98f1.png",
+    "status": 200,
+    "bytes": 328748,
+    "expected": "sha256-MUP076gMXBN51BI4jryK8oDtHi2t6MEiCEwEeMhGB2g=",
+    "actual": "sha256-MUP076gMXBN51BI4jryK8oDtHi2t6MEiCEwEeMhGB2g=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-011.75256365cd8aa33affc0575fc1eddaa1.png",
+    "status": 200,
+    "bytes": 328167,
+    "expected": "sha256-ExYmcqow7bQhjzN4E4OQH/fr8fJ/hvSLe6oNJDkpwDE=",
+    "actual": "sha256-ExYmcqow7bQhjzN4E4OQH/fr8fJ/hvSLe6oNJDkpwDE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-012.e3674ccc88e9cae95397a87d53541873.png",
+    "status": 200,
+    "bytes": 328837,
+    "expected": "sha256-7JM2eY/KdlhUE5BFwOwrWqqv/4JSxlEyjAAq99PRvBg=",
+    "actual": "sha256-7JM2eY/KdlhUE5BFwOwrWqqv/4JSxlEyjAAq99PRvBg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-013.f43b7745a9103843820b352a9bf9fcd8.png",
+    "status": 200,
+    "bytes": 331529,
+    "expected": "sha256-c1yeSMaJn72nFD5/IWiK/PpiXjfj6KiQtbk65Q56EuQ=",
+    "actual": "sha256-c1yeSMaJn72nFD5/IWiK/PpiXjfj6KiQtbk65Q56EuQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-015.956778c2abbdf6ac975c335051871ed3.png",
+    "status": 200,
+    "bytes": 339855,
+    "expected": "sha256-LlWzPfkXjzHsn2SRgdyn9lUYFyQhvJTyKhEnjdCIDe0=",
+    "actual": "sha256-LlWzPfkXjzHsn2SRgdyn9lUYFyQhvJTyKhEnjdCIDe0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-014.21b2d1020aab49938f14d53436651768.png",
+    "status": 200,
+    "bytes": 338767,
+    "expected": "sha256-AhYqnNFVseadQ/Jxcy0X+wpKeBTZGlSgnfFNFjwMaXo=",
+    "actual": "sha256-AhYqnNFVseadQ/Jxcy0X+wpKeBTZGlSgnfFNFjwMaXo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-016.b0b84eb3649b54fdcfcbaa3b1fe3e28b.png",
+    "status": 200,
+    "bytes": 339228,
+    "expected": "sha256-WXNiL0GuTNLzfVPGPcdfBc+1LSXfXwBiF0Prn9tSmJQ=",
+    "actual": "sha256-WXNiL0GuTNLzfVPGPcdfBc+1LSXfXwBiF0Prn9tSmJQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-018.bbe2eced58a5c94242b466d7fe98169b.png",
+    "status": 200,
+    "bytes": 338206,
+    "expected": "sha256-cpfO4gSm/J4uNXV3bOyqwEIzaOii6WVFxWCEThC4+vc=",
+    "actual": "sha256-cpfO4gSm/J4uNXV3bOyqwEIzaOii6WVFxWCEThC4+vc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-017.83f29288eb3f229f3c4ba893e59d4979.png",
+    "status": 200,
+    "bytes": 338486,
+    "expected": "sha256-HRYEQr0EvziQaNALippxUsa3i6U9eHyvp4Jlpk5feU4=",
+    "actual": "sha256-HRYEQr0EvziQaNALippxUsa3i6U9eHyvp4Jlpk5feU4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-020.73a06a4b90494aa62925d5cc33604d2d.png",
+    "status": 200,
+    "bytes": 338293,
+    "expected": "sha256-NHP3vtXvNTpG03TyLogYT31HgLuw9nbeQU9vC3HAiQo=",
+    "actual": "sha256-NHP3vtXvNTpG03TyLogYT31HgLuw9nbeQU9vC3HAiQo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-021.6b1b7aa63d2b3a2827bdc696d3a745fe.png",
+    "status": 200,
+    "bytes": 338126,
+    "expected": "sha256-9zsB5IIVMqOffisjjz9gX7/GMCO+/Z1XdFraeifUELk=",
+    "actual": "sha256-9zsB5IIVMqOffisjjz9gX7/GMCO+/Z1XdFraeifUELk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-019.71f2992930d6b4861a62d5271914cff9.png",
+    "status": 200,
+    "bytes": 338591,
+    "expected": "sha256-0oQxKk5yiwIrNNqSPidPqVvXpm1QWmsNAjoaDHAv+G4=",
+    "actual": "sha256-0oQxKk5yiwIrNNqSPidPqVvXpm1QWmsNAjoaDHAv+G4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-023.31178bfcab05a6500b8d6170bfc64d0f.png",
+    "status": 200,
+    "bytes": 338997,
+    "expected": "sha256-RY8ugJ2Jwwgp+0kh+EHJoAimmh0vB9yjorq2hNzkjmw=",
+    "actual": "sha256-RY8ugJ2Jwwgp+0kh+EHJoAimmh0vB9yjorq2hNzkjmw=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-022.714c4222df33745f2d2e77b43bdc627b.png",
+    "status": 200,
+    "bytes": 338396,
+    "expected": "sha256-1lpFpluBZxqNjHFq8RwiW/lZmKmjSweZEyWMZwnd+30=",
+    "actual": "sha256-1lpFpluBZxqNjHFq8RwiW/lZmKmjSweZEyWMZwnd+30=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/branding/baya/idle/frame-024.87814c59856552914c3e613136a36e41.png",
+    "status": 200,
+    "bytes": 338384,
+    "expected": "sha256-UxlJ1ozCQ028trRnpveqBX+pgiMQuQAe982hBcSAxC0=",
+    "actual": "sha256-UxlJ1ozCQ028trRnpveqBX+pgiMQuQAe982hBcSAxC0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ba.bfcff9c1e9c69493427129f42ab5c492.png",
+    "status": 200,
+    "bytes": 6629,
+    "expected": "sha256-Cj8K+lOh1PYmeI/pGIz9fEpGZ5s7BmvMP0TUt6mMOpo=",
+    "actual": "sha256-Cj8K+lOh1PYmeI/pGIz9fEpGZ5s7BmvMP0TUt6mMOpo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/a.b68d44676c01951ac0e0104697b8b5d2.png",
+    "status": 200,
+    "bytes": 7021,
+    "expected": "sha256-Yv7vFUEKkR2ceabss3pRUKTjekd/vvcwYrbgOgVMyj0=",
+    "actual": "sha256-Yv7vFUEKkR2ceabss3pRUKTjekd/vvcwYrbgOgVMyj0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/da_ra.2d9cbe18de7d4828e5da6059edc16a62.png",
+    "status": 200,
+    "bytes": 7288,
+    "expected": "sha256-kdIKWGAzcuVGVtv+uRUv0dU36S5LIgCwKxtNFoNC0b4=",
+    "actual": "sha256-kdIKWGAzcuVGVtv+uRUv0dU36S5LIgCwKxtNFoNC0b4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ga.d051382c72ca010e71e9c5b6efe83520.png",
+    "status": 200,
+    "bytes": 8365,
+    "expected": "sha256-bYgckTJzk2LyK/BHoOgGEt0dIZSGFz3mw8lI841Thag=",
+    "actual": "sha256-bYgckTJzk2LyK/BHoOgGEt0dIZSGFz3mw8lI841Thag=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/e_i.f0c11680592d0734a699bf47729123f7.png",
+    "status": 200,
+    "bytes": 8358,
+    "expected": "sha256-tO8S8UbGpnT9gIM7LJnUGv4bzn3foaqZRqdZ5Jw4oGE=",
+    "actual": "sha256-tO8S8UbGpnT9gIM7LJnUGv4bzn3foaqZRqdZ5Jw4oGE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ha.051c26c3a521585f53f96f5105054f75.png",
+    "status": 200,
+    "bytes": 5737,
+    "expected": "sha256-r4nRcr++rzSQhN4HIgXLX0Km95OC8kzaAYsrKX8yxIw=",
+    "actual": "sha256-r4nRcr++rzSQhN4HIgXLX0Km95OC8kzaAYsrKX8yxIw=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ka.516dc3821368046dd41d19fe0280274a.png",
+    "status": 200,
+    "bytes": 8683,
+    "expected": "sha256-VrQVnW0wP6i8JEI3lOWiKto+LUnoXgfeWu8UfXakxA4=",
+    "actual": "sha256-VrQVnW0wP6i8JEI3lOWiKto+LUnoXgfeWu8UfXakxA4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/la.76730f764d74db594ae8f5838e2c7fcf.png",
+    "status": 200,
+    "bytes": 6275,
+    "expected": "sha256-rPMwTyqOhe6oeRRJbphjwy/lkQsiEl3HI3Ep0oG5EKU=",
+    "actual": "sha256-rPMwTyqOhe6oeRRJbphjwy/lkQsiEl3HI3Ep0oG5EKU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ma.4647f5b0bdb21ba15eaacfd187ea7f76.png",
+    "status": 200,
+    "bytes": 6443,
+    "expected": "sha256-e4FxbHec6Z+Qip58UZdwY3AZVPbUFoHs74s8T2sGt2Y=",
+    "actual": "sha256-e4FxbHec6Z+Qip58UZdwY3AZVPbUFoHs74s8T2sGt2Y=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/na.683df3d54cc852f42d48bc2a1ba1075d.png",
+    "status": 200,
+    "bytes": 7336,
+    "expected": "sha256-vfqAG0rM0CniowJ9MMipEQprMSk45Hhv2Q6XToiOAhM=",
+    "actual": "sha256-vfqAG0rM0CniowJ9MMipEQprMSk45Hhv2Q6XToiOAhM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/o_u.5fb4a1db3b8def1756dfb9b7100b5f6b.png",
+    "status": 200,
+    "bytes": 4843,
+    "expected": "sha256-JQIRau/36hyidyOwqrUW5k/pMg6T9uBg8SH4pUtynT8=",
+    "actual": "sha256-JQIRau/36hyidyOwqrUW5k/pMg6T9uBg8SH4pUtynT8=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/nga.c2464b90a90f643af7ea4cf36da4a7fc.png",
+    "status": 200,
+    "bytes": 8184,
+    "expected": "sha256-9jF2i5jxnVyVQnBZhQEQJgRO7qh63TWK95QcEpmod/0=",
+    "actual": "sha256-9jF2i5jxnVyVQnBZhQEQJgRO7qh63TWK95QcEpmod/0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/pa.8863a4777b1707c9763bec5c29a97587.png",
+    "status": 200,
+    "bytes": 6997,
+    "expected": "sha256-lJZL+6pUj4A83jIwySWxd9gtABEWCJgM8TIJnBfFGdQ=",
+    "actual": "sha256-lJZL+6pUj4A83jIwySWxd9gtABEWCJgM8TIJnBfFGdQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/sa.084f3700d6e2aff288c0618c397357f8.png",
+    "status": 200,
+    "bytes": 8678,
+    "expected": "sha256-OrTYL2Us/dmHMc/avhN4QPa5PxGNnbtkCyObgs1T2oA=",
+    "actual": "sha256-OrTYL2Us/dmHMc/avhN4QPa5PxGNnbtkCyObgs1T2oA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ta.0cb7fdeef515b127bfd96e4374d77a5b.png",
+    "status": 200,
+    "bytes": 6640,
+    "expected": "sha256-DzDhy3gkOkA2/O8EOiKoKS2qd2t5IHA0PJ54MB9d4Xs=",
+    "actual": "sha256-DzDhy3gkOkA2/O8EOiKoKS2qd2t5IHA0PJ54MB9d4Xs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/wa.c39b34b86ce7d737dddb85924da62336.png",
+    "status": 200,
+    "bytes": 5967,
+    "expected": "sha256-cNo4tM0Ofpjq5hcyJy7aoz5wiN9RdxX3UbBdsCq/7wM=",
+    "actual": "sha256-cNo4tM0Ofpjq5hcyJy7aoz5wiN9RdxX3UbBdsCq/7wM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/gavino/ya.2abb3c35620a46637703f3b6fb87ae1d.png",
+    "status": 200,
+    "bytes": 6056,
+    "expected": "sha256-0B4UWB4hScxuUzE/cwbQqVbrrA3UHhoECRt9tEoPFkA=",
+    "actual": "sha256-0B4UWB4hScxuUzE/cwbQqVbrrA3UHhoECRt9tEoPFkA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/a.7b77735d4a1e441cb91da63493563adb.png",
+    "status": 200,
+    "bytes": 53156,
+    "expected": "sha256-WD2KZ9WSaiLBWRtUpQ6pnDic5amsObQiIS9WrOYiFHA=",
+    "actual": "sha256-WD2KZ9WSaiLBWRtUpQ6pnDic5amsObQiIS9WrOYiFHA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ba.f507e7f65b87035e56060bb1965c7ad5.png",
+    "status": 200,
+    "bytes": 62731,
+    "expected": "sha256-PaLge9whtXlNzF3iP9g6oja3yhT7CRPBcmCprTkF99I=",
+    "actual": "sha256-PaLge9whtXlNzF3iP9g6oja3yhT7CRPBcmCprTkF99I=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/b.29bef31492ea4e85e98f5439981950de.png",
+    "status": 200,
+    "bytes": 56704,
+    "expected": "sha256-D2L5Ui8GRiPfw7Vyx8xSctF4rOE9BVOw3Yvg+QXot9s=",
+    "actual": "sha256-D2L5Ui8GRiPfw7Vyx8xSctF4rOE9BVOw3Yvg+QXot9s=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/be_bi.c6b620afa4c8029b5d1a580834f99a75.png",
+    "status": 200,
+    "bytes": 53390,
+    "expected": "sha256-dvGGe7wBkLgosGELSv/S5WziO1K2ZyGPZyLzo8Fq/EE=",
+    "actual": "sha256-dvGGe7wBkLgosGELSv/S5WziO1K2ZyGPZyLzo8Fq/EE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/d.c5dbe20ae5848fa4427235610b75c761.png",
+    "status": 200,
+    "bytes": 58419,
+    "expected": "sha256-UW9ErZAeiHhChRTcl8DJMCXVRIIk8VlxGMaPsE1wSSA=",
+    "actual": "sha256-UW9ErZAeiHhChRTcl8DJMCXVRIIk8VlxGMaPsE1wSSA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/bo_bu.9fe43b27c8197da7e2e4ad572d692bdd.png",
+    "status": 200,
+    "bytes": 58790,
+    "expected": "sha256-OPLBt/qpxNvkwtI8UIM8sWV33CC1PYhuDL3lgBQ7pCE=",
+    "actual": "sha256-OPLBt/qpxNvkwtI8UIM8sWV33CC1PYhuDL3lgBQ7pCE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/da_ra.f2eb76bba7a118a7ae9096ec92e3699b.png",
+    "status": 200,
+    "bytes": 43377,
+    "expected": "sha256-1rqM8/nSBHQqRT1sw8/dwui5tPTDDfBNokOVNNhK+fg=",
+    "actual": "sha256-1rqM8/nSBHQqRT1sw8/dwui5tPTDDfBNokOVNNhK+fg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/do_du.a21f923cd487077b7b090539813618fb.png",
+    "status": 200,
+    "bytes": 50373,
+    "expected": "sha256-1WX3mn8emDJDWcNzKYng1PjLtspMOoBtWLA5+5CaROA=",
+    "actual": "sha256-1WX3mn8emDJDWcNzKYng1PjLtspMOoBtWLA5+5CaROA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/de_di.0da23c0795bdf48e35ea964c89574303.png",
+    "status": 200,
+    "bytes": 54771,
+    "expected": "sha256-pqnD3PZg8ihDIFXmsXzwSIdHkOojE3Uxs1IYHyczcyU=",
+    "actual": "sha256-pqnD3PZg8ihDIFXmsXzwSIdHkOojE3Uxs1IYHyczcyU=",
+    "match": true
+  },
+  {
+    "url": "/models/baya/resnet18-v1/BAYA_ResNet18_spatial.tflite",
+    "status": 200,
+    "bytes": 44928344,
+    "expected": "sha256-fZbYRhzjWtkVBbBfjtOB1IB0mtMne37/g7zqQSFqjmU=",
+    "actual": "sha256-fZbYRhzjWtkVBbBfjtOB1IB0mtMne37/g7zqQSFqjmU=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/e_i.834169bf1a92e7666fa1d84bd7ccb01e.png",
+    "status": 200,
+    "bytes": 47451,
+    "expected": "sha256-/Jfa0pmu8pezIaNRZQg66QZhRTTy3joHFb4IRJHlX9s=",
+    "actual": "sha256-/Jfa0pmu8pezIaNRZQg66QZhRTTy3joHFb4IRJHlX9s=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ga.7d2fe9258b1cc74f1b50944b9f291f7a.png",
+    "status": 200,
+    "bytes": 50311,
+    "expected": "sha256-IFd/TaNUDVfhL1VjWUlWT8ZQkRuNUICSCyHdBOxKrVY=",
+    "actual": "sha256-IFd/TaNUDVfhL1VjWUlWT8ZQkRuNUICSCyHdBOxKrVY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/go_gu.440bf2d7bd51edbeccd05e955a710af8.png",
+    "status": 200,
+    "bytes": 50020,
+    "expected": "sha256-wNeRiCs5rHbSaJpanfQ946mjN2Oy9SxnowUGHhrdpUc=",
+    "actual": "sha256-wNeRiCs5rHbSaJpanfQ946mjN2Oy9SxnowUGHhrdpUc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ge_gi.bb6f4234fa6f809790e6e32f2ea315b0.png",
+    "status": 200,
+    "bytes": 55701,
+    "expected": "sha256-g9q/1twow4+vFPPmIqNRyBOb06oerLNf/tEtIGG3JYo=",
+    "actual": "sha256-g9q/1twow4+vFPPmIqNRyBOb06oerLNf/tEtIGG3JYo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/g.690f88f8ea4af5828e9a74d9d3571774.png",
+    "status": 200,
+    "bytes": 54557,
+    "expected": "sha256-ReA62wNyaITzpw4qVsT96lJSSyczzd9sdW3ojK4QZYk=",
+    "actual": "sha256-ReA62wNyaITzpw4qVsT96lJSSyczzd9sdW3ojK4QZYk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/h.3aea813184badb72634d6ce2b4f95064.png",
+    "status": 200,
+    "bytes": 47816,
+    "expected": "sha256-tIBGB62nke1CsaxpvsV3ueCpg9v6L0CveKj9tFV5ISY=",
+    "actual": "sha256-tIBGB62nke1CsaxpvsV3ueCpg9v6L0CveKj9tFV5ISY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ho_hu.600997ceb9d11fa547c7e3aef51981a3.png",
+    "status": 200,
+    "bytes": 39742,
+    "expected": "sha256-6Vzg4MupT1tOjBjqomWk2t2FCaRhHiL1a7xclVhZIMc=",
+    "actual": "sha256-6Vzg4MupT1tOjBjqomWk2t2FCaRhHiL1a7xclVhZIMc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/he_hi.6052aa1024acae71f7cb8f455e4d4c80.png",
+    "status": 200,
+    "bytes": 45697,
+    "expected": "sha256-KZLynxwGwJxCHmOr1u9AgbbIAvqY+PvDHpcpG5te9nk=",
+    "actual": "sha256-KZLynxwGwJxCHmOr1u9AgbbIAvqY+PvDHpcpG5te9nk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ha.b07d49410f31cab56d8747559b157df1.png",
+    "status": 200,
+    "bytes": 38032,
+    "expected": "sha256-cN7aVKYdOLwV6gq5qIqz7X/aRSB1iJOCXrMAxzR+0LM=",
+    "actual": "sha256-cN7aVKYdOLwV6gq5qIqz7X/aRSB1iJOCXrMAxzR+0LM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/k.2fe850447a7e09fc564d8aabe1b307d6.png",
+    "status": 200,
+    "bytes": 52679,
+    "expected": "sha256-fEPi6nWx3VQ1k4O0VZBDTPrrVA1YVYg52slBW2h/K7E=",
+    "actual": "sha256-fEPi6nWx3VQ1k4O0VZBDTPrrVA1YVYg52slBW2h/K7E=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ke_ki.a503c2e3cf73fe9f240ff2b18c710715.png",
+    "status": 200,
+    "bytes": 60616,
+    "expected": "sha256-mHCEFvAZ2jW6b/fYi2SP/9nxJi7qrBvf72PbAk/YNI4=",
+    "actual": "sha256-mHCEFvAZ2jW6b/fYi2SP/9nxJi7qrBvf72PbAk/YNI4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ka.2666d09920feb14d25d7107cceacfa59.png",
+    "status": 200,
+    "bytes": 52310,
+    "expected": "sha256-6KR5m5Fdnw22cEoQdrDJma+bvfIEIOkzZRMoymvpCEc=",
+    "actual": "sha256-6KR5m5Fdnw22cEoQdrDJma+bvfIEIOkzZRMoymvpCEc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ko_ku.3ef3beee1d7414e0fd2ec613f9206197.png",
+    "status": 200,
+    "bytes": 48044,
+    "expected": "sha256-NDo1tOsg/pS2a8Gdcf/GgjIWiN8MvWXnJ3k/DE1ZMzI=",
+    "actual": "sha256-NDo1tOsg/pS2a8Gdcf/GgjIWiN8MvWXnJ3k/DE1ZMzI=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/l.528d595b8ad71b1874ab1e395f1ea72b.png",
+    "status": 200,
+    "bytes": 49200,
+    "expected": "sha256-81DHn/nDH+sFP4DLAVcQt4id3b1Ote3EbPTclCvvdFI=",
+    "actual": "sha256-81DHn/nDH+sFP4DLAVcQt4id3b1Ote3EbPTclCvvdFI=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/le_li.6e68d527a80f8ea639748d5b3dd091eb.png",
+    "status": 200,
+    "bytes": 51844,
+    "expected": "sha256-N1gFmWwFesJo6Wsu7EIlhJWFiBm7VR1N3oTlZg5bn14=",
+    "actual": "sha256-N1gFmWwFesJo6Wsu7EIlhJWFiBm7VR1N3oTlZg5bn14=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/la.9e20e9b280096cc8537847dfd40c8755.png",
+    "status": 200,
+    "bytes": 43020,
+    "expected": "sha256-CdgVsBZTS8eyuW5GWQT7o+/C9Jjq4l8apikrbxr0DKg=",
+    "actual": "sha256-CdgVsBZTS8eyuW5GWQT7o+/C9Jjq4l8apikrbxr0DKg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/lo_lu.b87797fe485884d600bbbe2657f31baa.png",
+    "status": 200,
+    "bytes": 52550,
+    "expected": "sha256-sAx5z3WRm/B1yMY1wpkIuU3nA7RqKm3deJmFMgtMNgY=",
+    "actual": "sha256-sAx5z3WRm/B1yMY1wpkIuU3nA7RqKm3deJmFMgtMNgY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/m.d93017015810478bbc36aed84324eb28.png",
+    "status": 200,
+    "bytes": 54696,
+    "expected": "sha256-K+mLlDFoUJ4CrWkShpLGJLpLculxEVEghhdIbjtqGPs=",
+    "actual": "sha256-K+mLlDFoUJ4CrWkShpLGJLpLculxEVEghhdIbjtqGPs=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/me_mi.9ca7e29d41afda14c8aebc2e59c2aa35.png",
+    "status": 200,
+    "bytes": 51121,
+    "expected": "sha256-vYEpHXhBcBHAiAeSO32tWz1Ogi/4q0j42QNfmwT/kgQ=",
+    "actual": "sha256-vYEpHXhBcBHAiAeSO32tWz1Ogi/4q0j42QNfmwT/kgQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ma.bdb2c8302d1cbbc7e2faadb9e9ee0e1e.png",
+    "status": 200,
+    "bytes": 48500,
+    "expected": "sha256-Vo31l2x8NLdAkPI44hHzQ8r3FyCSBzeo37W7GCXE0Fc=",
+    "actual": "sha256-Vo31l2x8NLdAkPI44hHzQ8r3FyCSBzeo37W7GCXE0Fc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/mo_mu.b4b2214702d7ed906c60eee61d1199e6.png",
+    "status": 200,
+    "bytes": 45431,
+    "expected": "sha256-O1X85yhCdzfrW2zxFDivlhpvGZEQDtRt5dfcM2eNdq4=",
+    "actual": "sha256-O1X85yhCdzfrW2zxFDivlhpvGZEQDtRt5dfcM2eNdq4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/n.e4f613cb8a1a2b5f124f3da47852f799.png",
+    "status": 200,
+    "bytes": 69141,
+    "expected": "sha256-LFOjTLvcGlZz2otuVHUtTwuZt3h6s5fX+h4MTxdFFq0=",
+    "actual": "sha256-LFOjTLvcGlZz2otuVHUtTwuZt3h6s5fX+h4MTxdFFq0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ne_ni.da724c90b91488e233cf5324754eb5b5.png",
+    "status": 200,
+    "bytes": 61617,
+    "expected": "sha256-ci2TfqARwHKUL/0zq5tNVC01zfi8qdTth0OLyxZwVAk=",
+    "actual": "sha256-ci2TfqARwHKUL/0zq5tNVC01zfi8qdTth0OLyxZwVAk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ng.4ddcdce77fbfb44cc02fa0421034dd59.png",
+    "status": 200,
+    "bytes": 68560,
+    "expected": "sha256-AH3KvKVHNbYf3oBRvA4L9dt5drC+oBrQOQ4DVQc8OfQ=",
+    "actual": "sha256-AH3KvKVHNbYf3oBRvA4L9dt5drC+oBrQOQ4DVQc8OfQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/na.35a0f971aef8ee581f087abb964589c8.png",
+    "status": 200,
+    "bytes": 62793,
+    "expected": "sha256-R5xdfTKHHF2igH2YpzVwZAqKkgEv6cK/MEPJJ1V/G+s=",
+    "actual": "sha256-R5xdfTKHHF2igH2YpzVwZAqKkgEv6cK/MEPJJ1V/G+s=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/nga.e59edf41487193214f23e704cb171a30.png",
+    "status": 200,
+    "bytes": 36431,
+    "expected": "sha256-h7OXa5XLueDvphj+FQoMuk48JDL0O071Dq43FPV4V4E=",
+    "actual": "sha256-h7OXa5XLueDvphj+FQoMuk48JDL0O071Dq43FPV4V4E=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/nge_ngi.6d61118c2c58fc842bad50ea0c82bb56.png",
+    "status": 200,
+    "bytes": 53396,
+    "expected": "sha256-WL37wb6VP2CJunTtjEElY0qH5lE4M8lN86zuutbgpTg=",
+    "actual": "sha256-WL37wb6VP2CJunTtjEElY0qH5lE4M8lN86zuutbgpTg=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ngo_ngu.7a3a4f8e36d2414f0b7c5f4c4a7825ee.png",
+    "status": 200,
+    "bytes": 41969,
+    "expected": "sha256-69+/nNxNPfMJeK0JAnoRj4cRp9LSpPtbm9/Cy2JSFoY=",
+    "actual": "sha256-69+/nNxNPfMJeK0JAnoRj4cRp9LSpPtbm9/Cy2JSFoY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/no_nu.6a4b55cb2201523dc3191eee747bda3b.png",
+    "status": 200,
+    "bytes": 75750,
+    "expected": "sha256-Q4uScRBkBgIMn+FscfiSD8c1Ol4j4DrqAY+I77SjVSI=",
+    "actual": "sha256-Q4uScRBkBgIMn+FscfiSD8c1Ol4j4DrqAY+I77SjVSI=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/o_u.1752be5b70427390c0004b39c1545e1a.png",
+    "status": 200,
+    "bytes": 42735,
+    "expected": "sha256-ceNq521EKpHnznUO7mxJjZM3VYGmSsI1oTKijpLvccQ=",
+    "actual": "sha256-ceNq521EKpHnznUO7mxJjZM3VYGmSsI1oTKijpLvccQ=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/p.bcf4455410a059a73c3d3c568ef1fdf3.png",
+    "status": 200,
+    "bytes": 44763,
+    "expected": "sha256-cx0c70RYSmFnxO56HXEGCMGu8Rs+fYQqzMg7/0yqjDI=",
+    "actual": "sha256-cx0c70RYSmFnxO56HXEGCMGu8Rs+fYQqzMg7/0yqjDI=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/pa.b487a555d9730be2a6157967e8148044.png",
+    "status": 200,
+    "bytes": 50202,
+    "expected": "sha256-PFOPOO5OfC+LBO7RRodIlQbNR+8kQca64Y3+6xsXtRY=",
+    "actual": "sha256-PFOPOO5OfC+LBO7RRodIlQbNR+8kQca64Y3+6xsXtRY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/pe_pi.e9745bdf2c89904091ca921eace04c40.png",
+    "status": 200,
+    "bytes": 46206,
+    "expected": "sha256-cVsCVH2nrWvXqnJ0nQCx63O5w1nXFUA4+XjVLL6Ytjw=",
+    "actual": "sha256-cVsCVH2nrWvXqnJ0nQCx63O5w1nXFUA4+XjVLL6Ytjw=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/po_pu.f6cbe73374e0762c4f48b8d1dfff1aa6.png",
+    "status": 200,
+    "bytes": 41473,
+    "expected": "sha256-lYdBVOxFhZozmFpzLh1W51Hh95F2gMNgODjGoT9onwc=",
+    "actual": "sha256-lYdBVOxFhZozmFpzLh1W51Hh95F2gMNgODjGoT9onwc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ra.04b4142e8114930a12b032d1148bb333.png",
+    "status": 200,
+    "bytes": 50485,
+    "expected": "sha256-51Eqn8RAfzpuwSYf1+DzNar6AXYtLrObPWUXlVv+w/k=",
+    "actual": "sha256-51Eqn8RAfzpuwSYf1+DzNar6AXYtLrObPWUXlVv+w/k=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/re_ri.4b37eba749dafcbfdd3b6639ae8155f3.png",
+    "status": 200,
+    "bytes": 48735,
+    "expected": "sha256-TDKzCVHVZPx0WJsGPhCjf3zb+d5ml3QmJ56oyCfqMOc=",
+    "actual": "sha256-TDKzCVHVZPx0WJsGPhCjf3zb+d5ml3QmJ56oyCfqMOc=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/r.774f2913498bd82f2da790b2ac789b69.png",
+    "status": 200,
+    "bytes": 59873,
+    "expected": "sha256-XuyP+JFnwrGzAyTw9IarO0TpCwa21NWeeTNTrszX7tE=",
+    "actual": "sha256-XuyP+JFnwrGzAyTw9IarO0TpCwa21NWeeTNTrszX7tE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/sa.8bd3222101846863868b80c05635738a.png",
+    "status": 200,
+    "bytes": 66917,
+    "expected": "sha256-lGuzMD7lxoFxE5vC/RUW1Qqc+5+hlZUByY6YdCE0m6w=",
+    "actual": "sha256-lGuzMD7lxoFxE5vC/RUW1Qqc+5+hlZUByY6YdCE0m6w=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/se_si.39e674184966ba4ddf0ef33d094e60f5.png",
+    "status": 200,
+    "bytes": 66042,
+    "expected": "sha256-nXcGGPlvT467oNtrWErmh4dXe8OziTA1HgjofdqwsPY=",
+    "actual": "sha256-nXcGGPlvT467oNtrWErmh4dXe8OziTA1HgjofdqwsPY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/s.b3d1806ac8e31eda186d4f34ee547f22.png",
+    "status": 200,
+    "bytes": 65042,
+    "expected": "sha256-a2w8B7tyNuwYVh1PqXfBiHbIQkTN5yUHsK8BMP1VjBA=",
+    "actual": "sha256-a2w8B7tyNuwYVh1PqXfBiHbIQkTN5yUHsK8BMP1VjBA=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ro_ru.9603a24cc37843308585a42dbd8d2aaa.png",
+    "status": 200,
+    "bytes": 54398,
+    "expected": "sha256-0Y49RDbIWUB/k3+4k8cbww63RX1Mm6wmeSflZFgxn6U=",
+    "actual": "sha256-0Y49RDbIWUB/k3+4k8cbww63RX1Mm6wmeSflZFgxn6U=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/te_ti.fb0b156756e78b8422502dbcc69bc04c.png",
+    "status": 200,
+    "bytes": 50031,
+    "expected": "sha256-JeOF61+HTbgB3hwoJVK9e0DL2C9ONdofL0Ay5+6KorM=",
+    "actual": "sha256-JeOF61+HTbgB3hwoJVK9e0DL2C9ONdofL0Ay5+6KorM=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/t.6c98d57100666fd8ccb0b3f3c2c3504c.png",
+    "status": 200,
+    "bytes": 52555,
+    "expected": "sha256-lSy2SZbncX/ObBF/f5VfWmOu2nXAL63GtmDjlg+AUq4=",
+    "actual": "sha256-lSy2SZbncX/ObBF/f5VfWmOu2nXAL63GtmDjlg+AUq4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ta.a09460e0805c25e763aa5188ef5ea8b5.png",
+    "status": 200,
+    "bytes": 43829,
+    "expected": "sha256-YrhNvMLZ9MpjXpFawkG87+OTv+L4UvWIVjt7c8dqiAE=",
+    "actual": "sha256-YrhNvMLZ9MpjXpFawkG87+OTv+L4UvWIVjt7c8dqiAE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/so_su.82c5feee388caae46240367e0b9f2ee5.png",
+    "status": 200,
+    "bytes": 53598,
+    "expected": "sha256-WlZN81VchtHAiaPSjYkGMe7sgrC7xugD6U4hhRFSj1g=",
+    "actual": "sha256-WlZN81VchtHAiaPSjYkGMe7sgrC7xugD6U4hhRFSj1g=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/w.dd9e6ae85c42a5a49ce68427eda52472.png",
+    "status": 200,
+    "bytes": 42559,
+    "expected": "sha256-moesNPv0+teMTGU1IYBocsvzjqysAHkC5IU+miSmqWk=",
+    "actual": "sha256-moesNPv0+teMTGU1IYBocsvzjqysAHkC5IU+miSmqWk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/wa.45e4d09237142143d96c01b8cab50fe1.png",
+    "status": 200,
+    "bytes": 38326,
+    "expected": "sha256-qYJ2pTYRpxnOWXota91SJ67nPrbIXjNQcCgj0Ulcdf4=",
+    "actual": "sha256-qYJ2pTYRpxnOWXota91SJ67nPrbIXjNQcCgj0Ulcdf4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/we_wi.c7b4feaf5fee97d098ffc1c4927121bf.png",
+    "status": 200,
+    "bytes": 44075,
+    "expected": "sha256-PJ47cNxDditu65LSrQEbu1CkGkh/Iptc8Vr4igvVtmI=",
+    "actual": "sha256-PJ47cNxDditu65LSrQEbu1CkGkh/Iptc8Vr4igvVtmI=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/to_tu.6af1d74b4a3790a3cdd951c2fbf61d93.png",
+    "status": 200,
+    "bytes": 46242,
+    "expected": "sha256-0FlIP70+x24WJotfWfWAMO9CYWKmRH9v6D8Jr5XHwpE=",
+    "actual": "sha256-0FlIP70+x24WJotfWfWAMO9CYWKmRH9v6D8Jr5XHwpE=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/y.d4cafdfb23f7d52143062da0bde179c2.png",
+    "status": 200,
+    "bytes": 54020,
+    "expected": "sha256-BXJAnqAtplTXjcJ0OIIm0kHqLEMix6e1bFPg9diOcR0=",
+    "actual": "sha256-BXJAnqAtplTXjcJ0OIIm0kHqLEMix6e1bFPg9diOcR0=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ye_yi.9e7ebfac857c26db64e3ea80fd9131c9.png",
+    "status": 200,
+    "bytes": 53835,
+    "expected": "sha256-TsQK9R/Rf6oPtYLYOV01Wg/exNN5uFa9btt72yjhYm4=",
+    "actual": "sha256-TsQK9R/Rf6oPtYLYOV01Wg/exNN5uFa9btt72yjhYm4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/wo_wu.febed9a066d618c6ffd1b18228581d24.png",
+    "status": 200,
+    "bytes": 49494,
+    "expected": "sha256-7zEFAb55pGJ6JG+WNo7bLdkwFHXQ4ByL8uFNiNThQ/4=",
+    "actual": "sha256-7zEFAb55pGJ6JG+WNo7bLdkwFHXQ4ByL8uFNiNThQ/4=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/ya.b7d438153bae8d76f802f730b67f775a.png",
+    "status": 200,
+    "bytes": 50284,
+    "expected": "sha256-m9QBMJB1t7zJqO1uuA4N7Gt+KxTWcRQmpQCIp64OcZY=",
+    "actual": "sha256-m9QBMJB1t7zJqO1uuA4N7Gt+KxTWcRQmpQCIp64OcZY=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/storybook/acknowledgements/baybayin_buhayin_logo.3c2ed8b22aeada43a82ebdfe620576ac.jpg",
+    "status": 200,
+    "bytes": 81951,
+    "expected": "sha256-Yef7PeWgL/cejQG5DLOkTN7bYtECeNUJ24+4Guh9cKk=",
+    "actual": "sha256-Yef7PeWgL/cejQG5DLOkTN7bYtECeNUJ24+4Guh9cKk=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/illustrations/baybayin/guides-1024/yo_yu.552d98b55b1344a92ae834df65b7269d.png",
+    "status": 200,
+    "bytes": 52356,
+    "expected": "sha256-59JUXChKcaL9UPzEqwOGJXAXaaR9wn69MNCSoOxuKso=",
+    "actual": "sha256-59JUXChKcaL9UPzEqwOGJXAXaaR9wn69MNCSoOxuKso=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/storybook/acknowledgements/ms-mini-gavino.a12d5c4f1e9ff8616930a1ec4aca1917.jpg",
+    "status": 200,
+    "bytes": 32157,
+    "expected": "sha256-ZDNBYr0O41sOhQNberAq6K2PmSWW+Lh/X5tQgh+bgvk=",
+    "actual": "sha256-ZDNBYr0O41sOhQNberAq6K2PmSWW+Lh/X5tQgh+bgvk=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/AntDesign.3f78af31cca60105799838a1a7a59fbd.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-CKnVtRPPlH4i7egemoQ72Nd2OmNETNIUhL/edmLMZUM=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Entypo.31b5ffea3daddc69dd01a1f3d6cf63c5.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-FvkimFh7qytGm8E8DfxtXRcbyhC60MkFOtFrwCO/cX0=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+    "status": 200,
+    "bytes": 133361,
+    "expected": "sha256-0sjAb0JA85vodPAcgqyCpWPmiHILZXNuwsr4BHm+Xxo=",
+    "actual": "sha256-0sjAb0JA85vodPAcgqyCpWPmiHILZXNuwsr4BHm+Xxo=",
+    "match": true
+  },
+  {
+    "url": "/assets/assets/storybook/acknowledgements/baybayin_creativity_workshops_classes_logo.12d7d58666bb76898c1e4c5659d99fe2.jpg",
+    "status": 200,
+    "bytes": 781459,
+    "expected": "sha256-3mu7T1Jg6NUY8nd8/aThXI9wRHYWYN3mi+vBB36ltMU=",
+    "actual": "sha256-3mu7T1Jg6NUY8nd8/aThXI9wRHYWYN3mi+vBB36ltMU=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/EvilIcons.140c53a7643ea949007aa9a282153849.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-pcrrTTlcXjLx1aMKyzgq68Zk8brf0UkxmQfyIV5OPiY=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Feather.ca4b48e04dc1ce10bfbddb262c8b835f.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-AriOrZGt5XENfKGO20Omllpx2TcywG8pDMB6bdJJ6Yc=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome.b06871f281fee6b241d60582ae9369b9.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-qljzPyOaD7AvXHpsRcBD16msmgkzNYBmlOzW1O3A1qg=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Brands.3b89dd103490708d19a95adcae52210e.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-BvTQCSPqJGl99d8LkphBdZkdi9JXdqAtUxu0AeOT7EI=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Regular.1f77739ca9ff2188b539c36f30ffa2be.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-xlG4pn0xkyBvYiw8Ow+8pKLycnEIxCErUsHiouhMmzE=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Solid.605ed7926cf39a2ad5ec2d1f9d391d3d.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-PQavHzHNg6znomWgFLj7Xe4Vdw7KyPelVVUZDmJ+A8I=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Brands.56c8d80832e37783f12c05db7c8849e2.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-vIRLWwLT862rtRTeTgwCCCUtMSNBO9A/Yof6RGrO6Fk=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Regular.370dd5af19f8364907b6e2c41f45dbbf.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-ZPn7YjaB8RImHpovl4JngkOfOSXeqPRKV9Hk25W6bP0=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Solid.adec7d6f310bc577f05e8fe06a5daccf.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-MfCZwT9uS6BfG0cb8XDLVJMklHQiKRc3LePKXPKeaho=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Fontisto.b49ae8ab2dbccb02c4d11caaacf09eab.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-lNq58dWxPqB2nRJKLaDQJDPzuZ1t6loHwERqdxWBAMA=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Foundation.e20945d7c929279ef7a6f1db184a4470.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-fh3QPdTOkLZYBSVUzXRZ3xZxZxc4mlUvpMbVal+JM+Y=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-+iq30lV4GbK/5QCeRoRO+nFwzxd753NdQ6oqwSlfHVQ=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialIcons.4e85bc9ebe07e0340c9c4fc2f6c38908.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-7xSfCL3S/wmk4shXNHa3sPP7sVtiOVSt5ZiZ5xdb7do=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-YeirpaTpgf4iz3yOi82+oAR251xiw38Bv37jM2HWhCg=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Octicons.871378c6eab492a3e689a9385dc45a12.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-m8TZ9emU53S9w++amofadJr19QuGFHPvfRzD1vgikmc=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/SimpleLineIcons.d2285965fe34b05465047401b8595dd0.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-P1Ad2wXHCCm7tRz+nKn/9X854GBFfCV7PM8l33Z/CHA=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Zocial.1681f34aaca71b8dfb70756bca331eb2.ttf",
+    "status": 200,
+    "bytes": 2088,
+    "expected": "sha256-3Y7kA7vL9eWLd9ykrAPrr6E6KEo9h9jqnKSQQ1qG+kg=",
+    "actual": "sha256-cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4=",
+    "match": false
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
+    "status": 200,
+    "bytes": 9456,
+    "expected": "sha256-beyjK1a5f6H6h/rNaZa0bMRRkKVTQA5/698dIJMJm1c=",
+    "actual": "sha256-beyjK1a5f6H6h/rNaZa0bMRRkKVTQA5/698dIJMJm1c=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png",
+    "status": 200,
+    "bytes": 138,
+    "expected": "sha256-ppou21tsYLhDPVttI8afUgzNimAvP2DnmW5Ilxi8F1w=",
+    "actual": "sha256-ppou21tsYLhDPVttI8afUgzNimAvP2DnmW5Ilxi8F1w=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png",
+    "status": 200,
+    "bytes": 469,
+    "expected": "sha256-wV7HKnTROVchGAgxPVw13rf3YGxtItvdzrAADU4FR60=",
+    "actual": "sha256-wV7HKnTROVchGAgxPVw13rf3YGxtItvdzrAADU4FR60=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png",
+    "status": 200,
+    "bytes": 188,
+    "expected": "sha256-cIp5z1YbiipIUM4CVFhNOlIxBGvgj7f630tu39sxF4s=",
+    "actual": "sha256-cIp5z1YbiipIUM4CVFhNOlIxBGvgj7f630tu39sxF4s=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+    "status": 200,
+    "bytes": 207,
+    "expected": "sha256-hM9es7ICUPaeDkczvrTaX0F/BoKJKlrRteYlcHU8IbE=",
+    "actual": "sha256-hM9es7ICUPaeDkczvrTaX0F/BoKJKlrRteYlcHU8IbE=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png",
+    "status": 200,
+    "bytes": 364,
+    "expected": "sha256-J/TSKdRAklv3IS1d//pF1Zayx7O7KQXJa4ObIIGh2+s=",
+    "actual": "sha256-J/TSKdRAklv3IS1d//pF1Zayx7O7KQXJa4ObIIGh2+s=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+    "status": 200,
+    "bytes": 653,
+    "expected": "sha256-mtuMXvypMuK3MrKT2oE70uMZUiYwVrzp4lF/7A8LanY=",
+    "actual": "sha256-mtuMXvypMuK3MrKT2oE70uMZUiYwVrzp4lF/7A8LanY=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+    "status": 200,
+    "bytes": 220,
+    "expected": "sha256-0Dpc16Zu8QxRR5FvnVh4stCgpa1G9AWjHNmWfvqlWv0=",
+    "actual": "sha256-0Dpc16Zu8QxRR5FvnVh4stCgpa1G9AWjHNmWfvqlWv0=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+    "status": 200,
+    "bytes": 502,
+    "expected": "sha256-xOVOagp95jaqFTN4+8YupKQWlb/t+Af5Dfexj/1zP2c=",
+    "actual": "sha256-xOVOagp95jaqFTN4+8YupKQWlb/t+Af5Dfexj/1zP2c=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+    "status": 200,
+    "bytes": 334,
+    "expected": "sha256-q1YT0s5w+mfFkm6DE1NmSUUZn8GV+m/nbF/jzsRS4xo=",
+    "actual": "sha256-q1YT0s5w+mfFkm6DE1NmSUUZn8GV+m/nbF/jzsRS4xo=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+    "status": 200,
+    "bytes": 645,
+    "expected": "sha256-yGu0he7mh+BsUA/EI09RpnhLRTDCrhHQx2SBEQvOMQU=",
+    "actual": "sha256-yGu0he7mh+BsUA/EI09RpnhLRTDCrhHQx2SBEQvOMQU=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+    "status": 200,
+    "bytes": 141,
+    "expected": "sha256-sbwYEMoj4sOM12lxxDWR1yYWEGEkDYt5KwV1cZbdtSg=",
+    "actual": "sha256-sbwYEMoj4sOM12lxxDWR1yYWEGEkDYt5KwV1cZbdtSg=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+    "status": 200,
+    "bytes": 201,
+    "expected": "sha256-y9+SE+VfZcSNB2rNhCO3ya7k8bgRAf9slaOMTNioZGE=",
+    "actual": "sha256-y9+SE+VfZcSNB2rNhCO3ya7k8bgRAf9slaOMTNioZGE=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+    "status": 200,
+    "bytes": 266,
+    "expected": "sha256-0FydMNefRaeOVYWi5+xnxqBqiD3ZE34dUFnoyHszznY=",
+    "actual": "sha256-0FydMNefRaeOVYWi5+xnxqBqiD3ZE34dUFnoyHszznY=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+    "status": 200,
+    "bytes": 332,
+    "expected": "sha256-IyXFOnPlTEOMu8YN/92LUT1HG6QuL1ZxPvQEuV4Mofw=",
+    "actual": "sha256-IyXFOnPlTEOMu8YN/92LUT1HG6QuL1ZxPvQEuV4Mofw=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+    "status": 200,
+    "bytes": 928,
+    "expected": "sha256-XQdeDCh8T0RBtbXI/H6lzSfBG7YX7OoJdVlVvLGIkIM=",
+    "actual": "sha256-XQdeDCh8T0RBtbXI/H6lzSfBG7YX7OoJdVlVvLGIkIM=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png",
+    "status": 200,
+    "bytes": 4752,
+    "expected": "sha256-78edo8TJffsVcb/2IClYqwUpxaox6DkmAFeLPjWdFEc=",
+    "actual": "sha256-78edo8TJffsVcb/2IClYqwUpxaox6DkmAFeLPjWdFEc=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png",
+    "status": 200,
+    "bytes": 465,
+    "expected": "sha256-rPaRlXo7zOfRlYVtzpilzxTc4QvqKKpcELNVDAeOI7U=",
+    "actual": "sha256-rPaRlXo7zOfRlYVtzpilzxTc4QvqKKpcELNVDAeOI7U=",
+    "match": true
+  },
+  {
+    "url": "/assets/__node_modules/expo-sqlite/web/wa-sqlite/wa-sqlite.7ca566fbbc2ec2a172c5aefa63a20f4b.wasm",
+    "status": 200,
+    "bytes": 621492,
+    "expected": "sha256-5AgS0JsKnnjcsrlfmfsuiO/f/cdkLXWQnv4P2lTY8CA=",
+    "actual": "sha256-5AgS0JsKnnjcsrlfmfsuiO/f/cdkLXWQnv4P2lTY8CA=",
+    "match": true
+  }
+]

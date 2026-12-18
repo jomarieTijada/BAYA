@@ -1,0 +1,2420 @@
+[
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA Database] session=f35f9e2d-600b-4533-92b3-a7310008637f state=ACQUIRING_OWNERSHIP activeTransactions=0"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128130.572,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "O",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 2090
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 797
+          },
+          {
+            "functionName": "_e.getDatabaseConnection",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 973
+          },
+          {
+            "functionName": "e.getReadyDatabase",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 47,
+            "columnNumber": 170
+          },
+          {
+            "functionName": "load",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 46,
+            "columnNumber": 412
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 27,
+            "columnNumber": 351
+          },
+          {
+            "functionName": "Ti",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 98321
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114190
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113914
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113372
+          },
+          {
+            "functionName": "Ic",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 126144
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 123575
+          },
+          {
+            "functionName": "q",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 108,
+            "columnNumber": 1530
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] session=f35f9e2d-600b-4533-92b3-a7310008637f state=acquiring"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128132.205,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "log",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1294
+          },
+          {
+            "functionName": "setState",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1754
+          },
+          {
+            "functionName": "acquire",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 2132
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 848
+          },
+          {
+            "functionName": "_e.getDatabaseConnection",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 973
+          },
+          {
+            "functionName": "e.getReadyDatabase",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 47,
+            "columnNumber": 170
+          },
+          {
+            "functionName": "load",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 46,
+            "columnNumber": 412
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 27,
+            "columnNumber": 351
+          },
+          {
+            "functionName": "Ti",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 98321
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114190
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114438
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "vs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 114176
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113914
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113347
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113282
+          },
+          {
+            "functionName": "hs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113186
+          },
+          {
+            "functionName": "gs",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 113372
+          },
+          {
+            "functionName": "Ic",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 126144
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 96,
+            "columnNumber": 123575
+          },
+          {
+            "functionName": "q",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 108,
+            "columnNumber": 1530
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] locks"
+        },
+        {
+          "type": "string",
+          "value": "{\"session\":\"f35f9e2d-600b-4533-92b3-a7310008637f\",\"state\":\"acquiring\",\"held\":[],\"pending\":[]}"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128152.708,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1598
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] session=f35f9e2d-600b-4533-92b3-a7310008637f state=owner"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128153.51,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "log",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1294
+          },
+          {
+            "functionName": "setState",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1754
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 2569
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA Database] session=f35f9e2d-600b-4533-92b3-a7310008637f state=OPENING activeTransactions=0"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128153.916,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "O",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 2090
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 858
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA Database] session=f35f9e2d-600b-4533-92b3-a7310008637f openDatabaseAsync"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128154.175,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "P",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 3605
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 885
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA SQLite Worker] created"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128154.939,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "y",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 223,
+            "columnNumber": 408
+          },
+          {
+            "functionName": "initAsync",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 223,
+            "columnNumber": 891
+          },
+          {
+            "functionName": "_e.openDatabaseAsync",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 50,
+            "columnNumber": 571
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] locks"
+        },
+        {
+          "type": "string",
+          "value": "{\"session\":\"f35f9e2d-600b-4533-92b3-a7310008637f\",\"state\":\"owner\",\"held\":[{\"name\":\"baya_sqlite_opfs\",\"mode\":\"exclusive\"}],\"pending\":[]}"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128157.598,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1598
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "ServiceWorker.workerErrorReported",
+    "params": {
+      "errorMessage": {
+        "errorMessage": "Failed to find a valid digest in the 'integrity' attribute for resource 'https://baya-baybayin-interactive-learning.netlify.app/' with computed SHA-256 integrity 'cxtVeHYz0YsTjJ4siTNYxiLCTIf2BsTQNF7Zw31leD4='. The resource has been blocked.",
+        "registrationId": "3",
+        "versionId": "3",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    }
+  },
+  {
+    "method": "ServiceWorker.workerErrorReported",
+    "params": {
+      "errorMessage": {
+        "errorMessage": "Fetch API cannot load https://baya-baybayin-interactive-learning.netlify.app/. SRI's integrity checks failed.",
+        "registrationId": "3",
+        "versionId": "3",
+        "sourceURL": "",
+        "lineNumber": 0,
+        "columnNumber": -1
+      }
+    }
+  },
+  {
+    "method": "ServiceWorker.workerErrorReported",
+    "params": {
+      "errorMessage": {
+        "errorMessage": "Failed to register a ServiceWorker for scope ('https://baya-baybayin-interactive-learning.netlify.app/') with script ('https://baya-baybayin-interactive-learning.netlify.app/sw.js'): ServiceWorker failed to install: ServiceWorker failed to handle event (event.waitUntil Promise rejected)",
+        "registrationId": "3",
+        "versionId": "3",
+        "sourceURL": "",
+        "lineNumber": -1,
+        "columnNumber": -1
+      }
+    }
+  },
+  {
+    "method": "ServiceWorker.workerErrorReported",
+    "params": {
+      "errorMessage": {
+        "errorMessage": "Uncaught (in promise) TypeError: Failed to fetch",
+        "registrationId": "3",
+        "versionId": "3",
+        "sourceURL": "https://baya-baybayin-interactive-learning.netlify.app/sw.js",
+        "lineNumber": 19,
+        "columnNumber": -1
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA Database] session=f35f9e2d-600b-4533-92b3-a7310008637f state=READY activeTransactions=0"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128703.949,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "O",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 2090
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 916
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] session=f35f9e2d-600b-4533-92b3-a7310008637f state=owner"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128704.191,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "log",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1294
+          },
+          {
+            "functionName": "reportDatabaseReady",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1788
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 48,
+            "columnNumber": 947
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "Runtime.consoleAPICalled",
+    "params": {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "[BAYA DB Owner] locks"
+        },
+        {
+          "type": "string",
+          "value": "{\"session\":\"f35f9e2d-600b-4533-92b3-a7310008637f\",\"state\":\"owner\",\"held\":[{\"name\":\"baya_sqlite_opfs\",\"mode\":\"exclusive\"}],\"pending\":[]}"
+        }
+      ],
+      "executionContextId": 1,
+      "timestamp": 1794924128704.797,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+            "lineNumber": 274,
+            "columnNumber": 1598
+          }
+        ]
+      }
+    }
+  }
+]

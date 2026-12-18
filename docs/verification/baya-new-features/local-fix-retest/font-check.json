@@ -1,0 +1,11 @@
+{
+  "fonts": [
+    {
+      "family": "ionicons",
+      "status": "loaded"
+    }
+  ],
+  "resources": [
+    "http://127.0.0.1:5055/assets/fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf"
+  ]
+}

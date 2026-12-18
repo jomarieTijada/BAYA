@@ -1,0 +1,37 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-NaDQ9o",
+  "checks": [
+    {
+      "name": "Introduction fits 844",
+      "status": "Passed",
+      "height": 338,
+      "content": 338
+    },
+    {
+      "name": "Introduction fits 667",
+      "status": "Passed",
+      "height": 323,
+      "content": 323
+    },
+    {
+      "name": "Introduction fits 568",
+      "status": "Passed",
+      "height": 268,
+      "content": 268
+    },
+    {
+      "name": "Introduction fits 1280",
+      "status": "Passed",
+      "height": 712,
+      "content": 712
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "introduction-844.png",
+    "introduction-667.png",
+    "introduction-568.png",
+    "introduction-1280.png"
+  ]
+}

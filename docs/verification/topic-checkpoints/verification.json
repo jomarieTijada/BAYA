@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "jest": {
+    "suites": 88,
+    "tests": 977,
+    "status": "passed"
+  },
+  "typescript": "passed",
+  "lint": "passed",
+  "productionExport": "passed",
+  "pwaCache": "baya-pwa-5355cddc88f2c01e",
+  "precacheAssets": 237,
+  "browserChecks": {
+    "browser-results.json": 31,
+    "final-results.json": 13,
+    "restart-results.json": 6
+  },
+  "physicalDeviceTested": false,
+  "sourceQuestions": 100,
+  "scorableQuestions": 98,
+  "pendingAudioQuestions": 2
+}

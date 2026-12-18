@@ -1,0 +1,3479 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-NMINnf",
+  "checks": [
+    {
+      "name": "Hub has four activity cards",
+      "status": "Passed",
+      "cards": 4
+    },
+    {
+      "name": "Activity 2 set 1 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 320x568",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 301,
+        "top": 16,
+        "bottom": 552
+      },
+      "buttons": [
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 43.984375,
+          "right": 101.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 447,
+          "bottom": 519,
+          "left": 124.078125,
+          "right": 196.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 218.078125,
+          "right": 276.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 320,
+      "height": 568,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 360x800",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 341,
+        "top": 147.5,
+        "bottom": 652.5
+      },
+      "buttons": [
+        {
+          "top": 561.5,
+          "bottom": 619.5,
+          "left": 63.984375,
+          "right": 121.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 547.5,
+          "bottom": 619.5,
+          "left": 144.078125,
+          "right": 216.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 561.5,
+          "bottom": 619.5,
+          "left": 238.078125,
+          "right": 296.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 360,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 390x844",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 371,
+        "top": 169.5,
+        "bottom": 674.5
+      },
+      "buttons": [
+        {
+          "top": 583.5,
+          "bottom": 641.5,
+          "left": 78.984375,
+          "right": 136.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 569.5,
+          "bottom": 641.5,
+          "left": 159.078125,
+          "right": 231.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 583.5,
+          "bottom": 641.5,
+          "left": 253.078125,
+          "right": 311.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 390,
+      "height": 844,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 430x932",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 411,
+        "top": 213.5,
+        "bottom": 718.5
+      },
+      "buttons": [
+        {
+          "top": 627.5,
+          "bottom": 685.5,
+          "left": 98.984375,
+          "right": 156.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 613.5,
+          "bottom": 685.5,
+          "left": 179.078125,
+          "right": 251.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 627.5,
+          "bottom": 685.5,
+          "left": 273.078125,
+          "right": 331.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 430,
+      "height": 932,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 768x1024",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 749,
+        "top": 138.5,
+        "bottom": 885.5
+      },
+      "buttons": [
+        {
+          "top": 748.5,
+          "bottom": 832.5,
+          "left": 224,
+          "right": 308,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 724.5,
+          "bottom": 832.5,
+          "left": 330,
+          "right": 438,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 748.5,
+          "bottom": 832.5,
+          "left": 460,
+          "right": 544,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 844x390",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 825,
+        "top": 16,
+        "bottom": 374
+      },
+      "buttons": [
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 305.984375,
+          "right": 363.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 269,
+          "bottom": 341,
+          "left": 386.078125,
+          "right": 458.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 480.078125,
+          "right": 538.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 844,
+      "height": 390,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 1024x768",
+      "status": "Passed",
+      "card": {
+        "left": 85,
+        "right": 939,
+        "top": 16,
+        "bottom": 752
+      },
+      "buttons": [
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 352,
+          "right": 436,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 591,
+          "bottom": 699,
+          "left": 458,
+          "right": 566,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 588,
+          "right": 672,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1024,
+      "height": 768,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 1280x800",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-en 1440x900",
+      "status": "Passed",
+      "card": {
+        "left": 293,
+        "right": 1147,
+        "top": 76.5,
+        "bottom": 823.5
+      },
+      "buttons": [
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 560,
+          "right": 644,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 662.5,
+          "bottom": 770.5,
+          "left": 666,
+          "right": 774,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 796,
+          "right": 880,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Retry creates a separate attempt and preserves prior zero-correct result",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 2 set 2 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 2 set 3 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 2 set 4 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 2 set 5 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Browser network disconnected for remaining three complete activity flows",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 2: full summary and hub return",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 3 set 1 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Persistence failure keeps completed result and displays a retryable error",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 3 set 2 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 3 set 3 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 3 set 4 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 3 set 5 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 3: full summary and hub return",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 1 set 1 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 1 set 2 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 320x568",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 301,
+        "top": 16,
+        "bottom": 552
+      },
+      "buttons": [
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 43.984375,
+          "right": 101.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 447,
+          "bottom": 519,
+          "left": 124.078125,
+          "right": 196.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 218.078125,
+          "right": 276.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 320,
+      "height": 568,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 360x800",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 341,
+        "top": 138.5,
+        "bottom": 661.5
+      },
+      "buttons": [
+        {
+          "top": 570.5,
+          "bottom": 628.5,
+          "left": 63.984375,
+          "right": 121.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 556.5,
+          "bottom": 628.5,
+          "left": 144.078125,
+          "right": 216.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 570.5,
+          "bottom": 628.5,
+          "left": 238.078125,
+          "right": 296.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 360,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 390x844",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 371,
+        "top": 169.5,
+        "bottom": 674.5
+      },
+      "buttons": [
+        {
+          "top": 583.5,
+          "bottom": 641.5,
+          "left": 78.984375,
+          "right": 136.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 569.5,
+          "bottom": 641.5,
+          "left": 159.078125,
+          "right": 231.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 583.5,
+          "bottom": 641.5,
+          "left": 253.078125,
+          "right": 311.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 390,
+      "height": 844,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 430x932",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 411,
+        "top": 213.5,
+        "bottom": 718.5
+      },
+      "buttons": [
+        {
+          "top": 627.5,
+          "bottom": 685.5,
+          "left": 98.984375,
+          "right": 156.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 613.5,
+          "bottom": 685.5,
+          "left": 179.078125,
+          "right": 251.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 627.5,
+          "bottom": 685.5,
+          "left": 273.078125,
+          "right": 331.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 430,
+      "height": 932,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 768x1024",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 749,
+        "top": 138.5,
+        "bottom": 885.5
+      },
+      "buttons": [
+        {
+          "top": 748.5,
+          "bottom": 832.5,
+          "left": 224,
+          "right": 308,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 724.5,
+          "bottom": 832.5,
+          "left": 330,
+          "right": 438,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 748.5,
+          "bottom": 832.5,
+          "left": 460,
+          "right": 544,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 844x390",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 825,
+        "top": 16,
+        "bottom": 374
+      },
+      "buttons": [
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 305.984375,
+          "right": 363.984375,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 269,
+          "bottom": 341,
+          "left": 386.078125,
+          "right": 458.078125,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 480.078125,
+          "right": 538.078125,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 844,
+      "height": 390,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 1024x768",
+      "status": "Passed",
+      "card": {
+        "left": 85,
+        "right": 939,
+        "top": 16,
+        "bottom": 752
+      },
+      "buttons": [
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 352,
+          "right": 436,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 591,
+          "bottom": 699,
+          "left": 458,
+          "right": 566,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 588,
+          "right": 672,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1024,
+      "height": 768,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 1280x800",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "pending-audio 1440x900",
+      "status": "Passed",
+      "card": {
+        "left": 293,
+        "right": 1147,
+        "top": 76.5,
+        "bottom": 823.5
+      },
+      "buttons": [
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 560,
+          "right": 644,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 662.5,
+          "bottom": 770.5,
+          "left": 666,
+          "right": 774,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 796,
+          "right": 880,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 1 set 3 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 1 set 4 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 1 set 5 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 1: full summary and hub return",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity 4 set 1 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 4 set 2 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 4 set 3 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 4 set 4 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 4 set 5 completion",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Activity 4: full summary and hub return",
+      "status": "Passed"
+    },
+    {
+      "name": "completion-tl 320x568",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 301,
+        "top": 16,
+        "bottom": 552
+      },
+      "buttons": [
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 44,
+          "right": 102,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 447,
+          "bottom": 519,
+          "left": 124,
+          "right": 196,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 461,
+          "bottom": 519,
+          "left": 218,
+          "right": 276,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 320,
+      "height": 568,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 360x800",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 341,
+        "top": 116,
+        "bottom": 684
+      },
+      "buttons": [
+        {
+          "top": 593,
+          "bottom": 651,
+          "left": 64,
+          "right": 122,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 579,
+          "bottom": 651,
+          "left": 144,
+          "right": 216,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 593,
+          "bottom": 651,
+          "left": 238,
+          "right": 296,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 360,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 390x844",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 371,
+        "top": 143,
+        "bottom": 701
+      },
+      "buttons": [
+        {
+          "top": 610,
+          "bottom": 668,
+          "left": 79,
+          "right": 137,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 596,
+          "bottom": 668,
+          "left": 159,
+          "right": 231,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 610,
+          "bottom": 668,
+          "left": 253,
+          "right": 311,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 390,
+      "height": 844,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 430x932",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 411,
+        "top": 198,
+        "bottom": 734
+      },
+      "buttons": [
+        {
+          "top": 643,
+          "bottom": 701,
+          "left": 99,
+          "right": 157,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 629,
+          "bottom": 701,
+          "left": 179,
+          "right": 251,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 643,
+          "bottom": 701,
+          "left": 273,
+          "right": 331,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 430,
+      "height": 932,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 768x1024",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 749,
+        "top": 129.5,
+        "bottom": 894.5
+      },
+      "buttons": [
+        {
+          "top": 757.5,
+          "bottom": 841.5,
+          "left": 224,
+          "right": 308,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 733.5,
+          "bottom": 841.5,
+          "left": 330,
+          "right": 438,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 757.5,
+          "bottom": 841.5,
+          "left": 460,
+          "right": 544,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 768,
+      "height": 1024,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 844x390",
+      "status": "Passed",
+      "card": {
+        "left": 19,
+        "right": 825,
+        "top": 16,
+        "bottom": 374
+      },
+      "buttons": [
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 306,
+          "right": 364,
+          "w": 58,
+          "h": 58
+        },
+        {
+          "top": 269,
+          "bottom": 341,
+          "left": 386,
+          "right": 458,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "top": 283,
+          "bottom": 341,
+          "left": 480,
+          "right": 538,
+          "w": 58,
+          "h": 58
+        }
+      ],
+      "width": 844,
+      "height": 390,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 1024x768",
+      "status": "Passed",
+      "card": {
+        "left": 85,
+        "right": 939,
+        "top": 16,
+        "bottom": 752
+      },
+      "buttons": [
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 352,
+          "right": 436,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 591,
+          "bottom": 699,
+          "left": 458,
+          "right": 566,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 615,
+          "bottom": 699,
+          "left": 588,
+          "right": 672,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1024,
+      "height": 768,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 1280x800",
+      "status": "Passed",
+      "card": {
+        "left": 213,
+        "right": 1067,
+        "top": 26.5,
+        "bottom": 773.5
+      },
+      "buttons": [
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 480,
+          "right": 564,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 612.5,
+          "bottom": 720.5,
+          "left": 586,
+          "right": 694,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 636.5,
+          "bottom": 720.5,
+          "left": 716,
+          "right": 800,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1280,
+      "height": 800,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "completion-tl 1440x900",
+      "status": "Passed",
+      "card": {
+        "left": 293,
+        "right": 1147,
+        "top": 76.5,
+        "bottom": 823.5
+      },
+      "buttons": [
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 560,
+          "right": 644,
+          "w": 84,
+          "h": 84
+        },
+        {
+          "top": 662.5,
+          "bottom": 770.5,
+          "left": 666,
+          "right": 774,
+          "w": 108,
+          "h": 108
+        },
+        {
+          "top": 686.5,
+          "bottom": 770.5,
+          "left": 796,
+          "right": 880,
+          "w": 84,
+          "h": 84
+        }
+      ],
+      "width": 1440,
+      "height": 900,
+      "focus": true,
+      "dialogs": 2
+    },
+    {
+      "name": "Keyboard Tab remains inside completion modal",
+      "status": "Passed"
+    },
+    {
+      "name": "Full activity Retry restarts first set offline",
+      "status": "Passed"
+    },
+    {
+      "name": "Activity Retry advances into a fresh second set after reload",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "hub.png",
+    "activity-2-set-complete.png",
+    "activity-2-summary.png",
+    "completion-en-320x568.png",
+    "completion-en-360x800.png",
+    "completion-en-390x844.png",
+    "completion-en-430x932.png",
+    "completion-en-768x1024.png",
+    "completion-en-844x390.png",
+    "completion-en-1024x768.png",
+    "completion-en-1280x800.png",
+    "completion-en-1440x900.png",
+    "retry-transition.png",
+    "activity-2-complete.png",
+    "activity-2-full-summary.png",
+    "persistence-error.png",
+    "activity-3-set-complete.png",
+    "activity-3-summary.png",
+    "activity-3-complete.png",
+    "activity-3-full-summary.png",
+    "activity-1-set-complete.png",
+    "activity-1-summary.png",
+    "pending-audio.png",
+    "pending-audio-320x568.png",
+    "pending-audio-360x800.png",
+    "pending-audio-390x844.png",
+    "pending-audio-430x932.png",
+    "pending-audio-768x1024.png",
+    "pending-audio-844x390.png",
+    "pending-audio-1024x768.png",
+    "pending-audio-1280x800.png",
+    "pending-audio-1440x900.png",
+    "activity-1-complete.png",
+    "activity-1-full-summary.png",
+    "activity-4-set-complete.png",
+    "activity-4-summary.png",
+    "activity-4-complete.png",
+    "activity-4-full-summary.png",
+    "completion-tl-320x568.png",
+    "completion-tl-360x800.png",
+    "completion-tl-390x844.png",
+    "completion-tl-430x932.png",
+    "completion-tl-768x1024.png",
+    "completion-tl-844x390.png",
+    "completion-tl-1024x768.png",
+    "completion-tl-1280x800.png",
+    "completion-tl-1440x900.png",
+    "tagalog-summary.png",
+    "activity-retry.png"
+  ],
+  "attempts": [
+    {
+      "version": 1,
+      "id": "c2648faa03457cd0eee38bcd49db0594",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-1",
+      "startedAt": "2026-11-21T23:12:46.615Z",
+      "updatedAt": "2026-11-21T23:12:48.260Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-01-A",
+            "audioPlayed": false
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:12:46.866Z"
+        },
+        {
+          "questionId": "character-2-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-02-B",
+            "audioPlayed": false
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:12:47.187Z"
+        },
+        {
+          "questionId": "character-2-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-03-A",
+            "audioPlayed": false
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:12:47.498Z"
+        },
+        {
+          "questionId": "character-2-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-04-A",
+            "audioPlayed": false
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:12:47.804Z"
+        },
+        {
+          "questionId": "character-2-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-05-B",
+            "audioPlayed": false
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:12:48.115Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "430d84bf9f4682eed52a2354cb1155d8",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-1",
+      "startedAt": "2026-11-21T23:13:03.278Z",
+      "updatedAt": "2026-11-21T23:13:06.428Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-01-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:05.122Z"
+        },
+        {
+          "questionId": "character-2-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-02-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:05.409Z"
+        },
+        {
+          "questionId": "character-2-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-03-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:05.709Z"
+        },
+        {
+          "questionId": "character-2-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-04-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:06.007Z"
+        },
+        {
+          "questionId": "character-2-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-05-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:06.309Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "ae7eb245f1f3446233baa23cad40bf53",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-2",
+      "startedAt": "2026-11-21T23:13:06.877Z",
+      "updatedAt": "2026-11-21T23:13:08.428Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-06",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-06-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:07.151Z"
+        },
+        {
+          "questionId": "character-2-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-07-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:07.445Z"
+        },
+        {
+          "questionId": "character-2-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-08-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:07.736Z"
+        },
+        {
+          "questionId": "character-2-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-09-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:08.010Z"
+        },
+        {
+          "questionId": "character-2-q-10",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-10-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:08.305Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "071ac92be86c54430b1d23e370d86670",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-3",
+      "startedAt": "2026-11-21T23:13:08.863Z",
+      "updatedAt": "2026-11-21T23:13:10.346Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-11-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:09.140Z"
+        },
+        {
+          "questionId": "character-2-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-12-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:09.433Z"
+        },
+        {
+          "questionId": "character-2-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-13-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:09.712Z"
+        },
+        {
+          "questionId": "character-2-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-14-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:09.974Z"
+        },
+        {
+          "questionId": "character-2-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-15-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:10.238Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "b4fda5f419aaac9c986bbe4e5af60c29",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-4",
+      "startedAt": "2026-11-21T23:13:10.775Z",
+      "updatedAt": "2026-11-21T23:13:12.291Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-16-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:11.041Z"
+        },
+        {
+          "questionId": "character-2-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-17-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:11.332Z"
+        },
+        {
+          "questionId": "character-2-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-18-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:11.613Z"
+        },
+        {
+          "questionId": "character-2-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-19-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:11.890Z"
+        },
+        {
+          "questionId": "character-2-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-20-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:12.182Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "0be16ddf907b9aaaf7283a0bd5baa270",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-2",
+      "setId": "character-2-set-5",
+      "startedAt": "2026-11-21T23:13:12.721Z",
+      "updatedAt": "2026-11-21T23:13:14.180Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-2-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-21-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:13.002Z"
+        },
+        {
+          "questionId": "character-2-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-22-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:13.266Z"
+        },
+        {
+          "questionId": "character-2-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-23-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:13.530Z"
+        },
+        {
+          "questionId": "character-2-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-24-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:13.804Z"
+        },
+        {
+          "questionId": "character-2-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-25-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:14.069Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "52432efe2c00f421ecf837b3ab795383",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-3",
+      "setId": "character-3-set-1",
+      "startedAt": "2026-11-21T23:13:18.287Z",
+      "updatedAt": "2026-11-21T23:13:19.666Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-3-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-01-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:18.464Z"
+        },
+        {
+          "questionId": "character-3-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-02-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:18.739Z"
+        },
+        {
+          "questionId": "character-3-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-03-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:18.999Z"
+        },
+        {
+          "questionId": "character-3-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-04-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:19.295Z"
+        },
+        {
+          "questionId": "character-3-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-05-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:19.556Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "0b941c16e3715322ce37f16071667ff0",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-3",
+      "setId": "character-3-set-2",
+      "startedAt": "2026-11-21T23:13:23.770Z",
+      "updatedAt": "2026-11-21T23:13:25.257Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-3-q-06",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-06-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:24.045Z"
+        },
+        {
+          "questionId": "character-3-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-07-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:24.312Z"
+        },
+        {
+          "questionId": "character-3-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-08-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:24.592Z"
+        },
+        {
+          "questionId": "character-3-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-09-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:24.866Z"
+        },
+        {
+          "questionId": "character-3-q-10",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-10-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:25.148Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "d455fe92e11877a14918348d342e2fed",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-3",
+      "setId": "character-3-set-3",
+      "startedAt": "2026-11-21T23:13:25.693Z",
+      "updatedAt": "2026-11-21T23:13:27.161Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-3-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-11-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:25.968Z"
+        },
+        {
+          "questionId": "character-3-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-12-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:26.228Z"
+        },
+        {
+          "questionId": "character-3-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-13-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:26.509Z"
+        },
+        {
+          "questionId": "character-3-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-14-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:26.785Z"
+        },
+        {
+          "questionId": "character-3-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-15-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:27.049Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "326b99072087f511c673eb8491494620",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-3",
+      "setId": "character-3-set-4",
+      "startedAt": "2026-11-21T23:13:27.587Z",
+      "updatedAt": "2026-11-21T23:13:29.042Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-3-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-16-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:27.862Z"
+        },
+        {
+          "questionId": "character-3-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-17-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:28.126Z"
+        },
+        {
+          "questionId": "character-3-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-18-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:28.389Z"
+        },
+        {
+          "questionId": "character-3-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-19-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:28.667Z"
+        },
+        {
+          "questionId": "character-3-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-20-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:28.930Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "9dfdea8946e7dfeee9c747396541d016",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-3",
+      "setId": "character-3-set-5",
+      "startedAt": "2026-11-21T23:13:29.462Z",
+      "updatedAt": "2026-11-21T23:13:30.893Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-3-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-21-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:29.728Z"
+        },
+        {
+          "questionId": "character-3-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-22-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:29.991Z"
+        },
+        {
+          "questionId": "character-3-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-23-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:30.265Z"
+        },
+        {
+          "questionId": "character-3-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-24-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:30.520Z"
+        },
+        {
+          "questionId": "character-3-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-25-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:30.781Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "30f587a42523dd55e0427d3c3fd499da",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-1",
+      "startedAt": "2026-11-21T23:13:35.166Z",
+      "updatedAt": "2026-11-21T23:13:37.634Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-01-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:36.003Z"
+        },
+        {
+          "questionId": "character-1-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-02-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:36.397Z"
+        },
+        {
+          "questionId": "character-1-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-03-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:36.780Z"
+        },
+        {
+          "questionId": "character-1-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-04-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:37.153Z"
+        },
+        {
+          "questionId": "character-1-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-05-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:37.524Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "526e673e9f89d0b75ee96d17e999c838",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-2",
+      "startedAt": "2026-11-21T23:13:39.830Z",
+      "updatedAt": "2026-11-21T23:13:41.498Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-06",
+          "answer": {
+            "kind": "unavailable",
+            "reason": "recording-pending-validation"
+          },
+          "correct": null,
+          "answeredAt": "2026-11-21T23:13:40.046Z"
+        },
+        {
+          "questionId": "character-1-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-07-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:40.430Z"
+        },
+        {
+          "questionId": "character-1-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-08-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:40.802Z"
+        },
+        {
+          "questionId": "character-1-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-09-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:41.175Z"
+        },
+        {
+          "questionId": "character-1-q-10",
+          "answer": {
+            "kind": "unavailable",
+            "reason": "recording-pending-validation"
+          },
+          "correct": null,
+          "answeredAt": "2026-11-21T23:13:41.390Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "ea7234f688d83c03791ee45b288cd7cc",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-3",
+      "startedAt": "2026-11-21T23:13:54.457Z",
+      "updatedAt": "2026-11-21T23:13:56.553Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-11-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:54.939Z"
+        },
+        {
+          "questionId": "character-1-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-12-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:55.306Z"
+        },
+        {
+          "questionId": "character-1-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-13-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:55.676Z"
+        },
+        {
+          "questionId": "character-1-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-14-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:56.060Z"
+        },
+        {
+          "questionId": "character-1-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-15-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:56.432Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "b7007571e6458e6f92f752f5bc599946",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-4",
+      "startedAt": "2026-11-21T23:13:56.980Z",
+      "updatedAt": "2026-11-21T23:13:59.004Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-16-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:57.354Z"
+        },
+        {
+          "questionId": "character-1-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-17-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:57.724Z"
+        },
+        {
+          "questionId": "character-1-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-18-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:58.096Z"
+        },
+        {
+          "questionId": "character-1-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-19-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:58.494Z"
+        },
+        {
+          "questionId": "character-1-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-20-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:58.885Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "0dfde03ccdbe622729ea41419b061fdf",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-5",
+      "startedAt": "2026-11-21T23:13:59.440Z",
+      "updatedAt": "2026-11-21T23:14:01.407Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-21-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:13:59.799Z"
+        },
+        {
+          "questionId": "character-1-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-22-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:00.184Z"
+        },
+        {
+          "questionId": "character-1-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-23-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:00.558Z"
+        },
+        {
+          "questionId": "character-1-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-24-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:00.925Z"
+        },
+        {
+          "questionId": "character-1-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-25-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:01.296Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "68db51f92d7a9dbb70cf54e2efb2b32c",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-4",
+      "setId": "character-4-set-1",
+      "startedAt": "2026-11-21T23:14:04.842Z",
+      "updatedAt": "2026-11-21T23:14:14.175Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-4-q-01",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:12.218Z"
+        },
+        {
+          "questionId": "character-4-q-02",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:12.664Z"
+        },
+        {
+          "questionId": "character-4-q-03",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:13.122Z"
+        },
+        {
+          "questionId": "character-4-q-04",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:13.603Z"
+        },
+        {
+          "questionId": "character-4-q-05",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:14.087Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "c7916b2abca261709a648fded7fb3d5b",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-4",
+      "setId": "character-4-set-2",
+      "startedAt": "2026-11-21T23:14:16.093Z",
+      "updatedAt": "2026-11-21T23:14:18.611Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-4-q-06",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:16.590Z"
+        },
+        {
+          "questionId": "character-4-q-07",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:17.127Z"
+        },
+        {
+          "questionId": "character-4-q-08",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:17.608Z"
+        },
+        {
+          "questionId": "character-4-q-09",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:18.096Z"
+        },
+        {
+          "questionId": "character-4-q-10",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:18.575Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "d5fddabd6793b850a5006c5172b67068",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-4",
+      "setId": "character-4-set-3",
+      "startedAt": "2026-11-21T23:14:19.035Z",
+      "updatedAt": "2026-11-21T23:14:21.537Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-4-q-11",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:19.523Z"
+        },
+        {
+          "questionId": "character-4-q-12",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:20.008Z"
+        },
+        {
+          "questionId": "character-4-q-13",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:20.503Z"
+        },
+        {
+          "questionId": "character-4-q-14",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:20.978Z"
+        },
+        {
+          "questionId": "character-4-q-15",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:21.447Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "7aaae90eaa12af35e573f44b84b9bcd9",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-4",
+      "setId": "character-4-set-4",
+      "startedAt": "2026-11-21T23:14:21.969Z",
+      "updatedAt": "2026-11-21T23:14:24.458Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-4-q-16",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:22.466Z"
+        },
+        {
+          "questionId": "character-4-q-17",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:22.936Z"
+        },
+        {
+          "questionId": "character-4-q-18",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:23.399Z"
+        },
+        {
+          "questionId": "character-4-q-19",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:23.875Z"
+        },
+        {
+          "questionId": "character-4-q-20",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:24.361Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "5ae00def7fcd885466b5ea8afbe3a275",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-4",
+      "setId": "character-4-set-5",
+      "startedAt": "2026-11-21T23:14:24.898Z",
+      "updatedAt": "2026-11-21T23:14:27.356Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-4-q-21",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:25.379Z"
+        },
+        {
+          "questionId": "character-4-q-22",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:25.848Z"
+        },
+        {
+          "questionId": "character-4-q-23",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:26.312Z"
+        },
+        {
+          "questionId": "character-4-q-24",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:26.778Z"
+        },
+        {
+          "questionId": "character-4-q-25",
+          "answer": {
+            "kind": "writing",
+            "prediction": {
+              "classIndex": 52,
+              "label": "ta",
+              "probability": 0.9587389230728149
+            }
+          },
+          "correct": false,
+          "answeredAt": "2026-11-21T23:14:27.257Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "e7a2e90f026be0313c1528143a477c48",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-1",
+      "startedAt": "2026-11-21T23:14:45.650Z",
+      "updatedAt": "2026-11-21T23:14:49.638Z",
+      "cursor": 5,
+      "responses": [
+        {
+          "questionId": "character-1-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-01-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:48.014Z"
+        },
+        {
+          "questionId": "character-1-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-02-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:48.410Z"
+        },
+        {
+          "questionId": "character-1-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-03-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:48.783Z"
+        },
+        {
+          "questionId": "character-1-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-04-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:49.159Z"
+        },
+        {
+          "questionId": "character-1-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-05-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-21T23:14:49.528Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "80bd19fa3123c84f1fdf658ec3c80dec",
+      "profileId": "e7ae613d-7f40-4018-8e73-d95d414690fe",
+      "activityId": "character-1",
+      "setId": "character-1-set-2",
+      "startedAt": "2026-11-21T23:14:50.059Z",
+      "updatedAt": "2026-11-21T23:14:50.059Z",
+      "cursor": 0,
+      "responses": [],
+      "failures": [],
+      "syncState": "local-only"
+    }
+  ]
+}

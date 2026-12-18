@@ -1,0 +1,84 @@
+{
+  "physicalDevice": false,
+  "checks": [
+    {
+      "name": "successful installation caches model and runtime",
+      "names": [],
+      "urls": [],
+      "bytes": 0
+    },
+    {
+      "name": "exported bundle inference online",
+      "predictions": [
+        {
+          "classIndex": 34,
+          "label": "nga",
+          "probability": 0.4821896255016327
+        },
+        {
+          "classIndex": 15,
+          "label": "ha",
+          "probability": 0.19531241059303284
+        },
+        {
+          "classIndex": 11,
+          "label": "ga",
+          "probability": 0.11698435992002487
+        }
+      ],
+      "ms": 12280.92499999702,
+      "backend": "webgpu",
+      "offline": false
+    },
+    {
+      "name": "synthetic persistence candidate (not validity evidence)",
+      "prediction": {
+        "classIndex": 52,
+        "label": "ta",
+        "probability": 0.971754789352417
+      }
+    },
+    {
+      "name": "online-ui-submission",
+      "before": 0,
+      "after": 1,
+      "label": "TA",
+      "confidence": "97.1%"
+    },
+    {
+      "name": "exported bundle offline inference after reload",
+      "predictions": [
+        {
+          "classIndex": 34,
+          "label": "nga",
+          "probability": 0.4821896255016327
+        },
+        {
+          "classIndex": 15,
+          "label": "ha",
+          "probability": 0.19531241059303284
+        },
+        {
+          "classIndex": 11,
+          "label": "ga",
+          "probability": 0.11698435992002487
+        }
+      ],
+      "ms": 63.59499999880791,
+      "backend": "webgpu",
+      "offline": true
+    },
+    {
+      "name": "offline-ui-submission",
+      "before": 1,
+      "after": 2,
+      "label": "TA",
+      "confidence": "97.1%"
+    },
+    {
+      "name": "production model disposal",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,7 @@
+{
+  "apps/mobile/content/characterActivities/questions.json": true,
+  "apps/mobile/modules/audio/manifest.ts": true,
+  "apps/mobile/modules/audio/pronunciationMapping.ts": true,
+  "apps/mobile/ml/writingRecognition.ts": true,
+  "apps/mobile/components/learner/writing/WritingCanvas.tsx": true
+}

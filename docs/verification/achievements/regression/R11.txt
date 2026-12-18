@@ -1,0 +1,10 @@
+Learner Home — English copy consistency LearnerHeader navigates from Language & BAYA Story and closes the menu
+Error: expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+Expected: "/learner/settings"
+
+Number of calls: 0
+    at toHaveBeenCalledWith (C:\BAYA\apps\mobile\components\learner\home\__tests__\LearnerHomeScreen.test.tsx:170:24)
+    at Generator.next (<anonymous>)
+    at asyncGeneratorStep (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:3:17)
+    at _next (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:17:9)

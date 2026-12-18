@@ -1,0 +1,852 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-P9S7oJ",
+  "checks": [
+    {
+      "name": "Lesson Next automatically opens topic-2-1",
+      "status": "Passed"
+    },
+    {
+      "name": "Completion Next opens next instructional topic after topic-2-1",
+      "status": "Passed"
+    },
+    {
+      "name": "Lesson Next automatically opens topic-2-2",
+      "status": "Passed"
+    },
+    {
+      "name": "Completion Next opens next instructional topic after topic-2-2",
+      "status": "Passed"
+    },
+    {
+      "name": "Lesson Next automatically opens topic-kudlit-upper",
+      "status": "Passed"
+    },
+    {
+      "name": "Completion Next opens next instructional topic after topic-kudlit-upper",
+      "status": "Passed"
+    },
+    {
+      "name": "Lesson Next automatically opens topic-kudlit-lower",
+      "status": "Passed"
+    },
+    {
+      "name": "Completion Next opens next instructional topic after topic-kudlit-lower",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "automatic-topic-2-1.png",
+    "automatic-topic-2-2.png",
+    "automatic-topic-kudlit-upper.png",
+    "automatic-topic-kudlit-lower.png",
+    "continued-to-writing.png"
+  ],
+  "attempts": [
+    {
+      "version": 1,
+      "id": "4098e193ac764ba20e65c7937b0b9ae4",
+      "profileId": "16074dd8-0151-41a9-8620-fc6ec8d5efdb",
+      "activityId": "checkpoint-v1-topic-2-1",
+      "setId": "checkpoint-v1-topic-2-1",
+      "startedAt": "2026-11-23T12:54:46.335Z",
+      "updatedAt": "2026-11-23T12:54:48.580Z",
+      "cursor": 3,
+      "responses": [
+        {
+          "questionId": "character-2-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-01-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:47.629Z"
+        },
+        {
+          "questionId": "character-2-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-02-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:48.076Z"
+        },
+        {
+          "questionId": "character-2-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-03-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:48.446Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "9608a4453e569fc4611bd64885369556",
+      "profileId": "16074dd8-0151-41a9-8620-fc6ec8d5efdb",
+      "activityId": "checkpoint-v1-topic-2-2",
+      "setId": "checkpoint-v1-topic-2-2",
+      "startedAt": "2026-11-23T12:54:51.328Z",
+      "updatedAt": "2026-11-23T12:55:01.285Z",
+      "cursor": 22,
+      "responses": [
+        {
+          "questionId": "character-1-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-01-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:53.103Z"
+        },
+        {
+          "questionId": "character-1-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-02-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:53.621Z"
+        },
+        {
+          "questionId": "character-1-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-03-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:54.235Z"
+        },
+        {
+          "questionId": "character-1-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-04-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:54.708Z"
+        },
+        {
+          "questionId": "character-1-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-05-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:55.206Z"
+        },
+        {
+          "questionId": "character-2-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-04-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:55.590Z"
+        },
+        {
+          "questionId": "character-2-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-05-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:55.972Z"
+        },
+        {
+          "questionId": "character-2-q-06",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-06-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:56.337Z"
+        },
+        {
+          "questionId": "character-2-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-07-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:56.694Z"
+        },
+        {
+          "questionId": "character-2-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-08-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:57.027Z"
+        },
+        {
+          "questionId": "character-2-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-09-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:57.355Z"
+        },
+        {
+          "questionId": "character-2-q-10",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-10-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:57.695Z"
+        },
+        {
+          "questionId": "character-2-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-21-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:58.047Z"
+        },
+        {
+          "questionId": "character-2-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-22-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:58.369Z"
+        },
+        {
+          "questionId": "character-3-q-01",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-01-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:58.722Z"
+        },
+        {
+          "questionId": "character-3-q-02",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-02-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:59.064Z"
+        },
+        {
+          "questionId": "character-3-q-03",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-03-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:59.431Z"
+        },
+        {
+          "questionId": "character-3-q-04",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-04-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:54:59.782Z"
+        },
+        {
+          "questionId": "character-3-q-05",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-05-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:00.136Z"
+        },
+        {
+          "questionId": "character-3-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-16-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:00.480Z"
+        },
+        {
+          "questionId": "character-3-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-19-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:00.821Z"
+        },
+        {
+          "questionId": "character-3-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-21-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:01.171Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "99e3a66dd77afacfafd54739d061b080",
+      "profileId": "16074dd8-0151-41a9-8620-fc6ec8d5efdb",
+      "activityId": "checkpoint-v1-topic-kudlit-upper",
+      "setId": "checkpoint-v1-topic-kudlit-upper",
+      "startedAt": "2026-11-23T12:55:03.421Z",
+      "updatedAt": "2026-11-23T12:55:15.275Z",
+      "cursor": 27,
+      "responses": [
+        {
+          "questionId": "character-1-q-06",
+          "answer": {
+            "kind": "unavailable",
+            "reason": "recording-pending-validation"
+          },
+          "correct": null,
+          "answeredAt": "2026-11-23T12:55:04.657Z"
+        },
+        {
+          "questionId": "character-1-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-07-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:05.107Z"
+        },
+        {
+          "questionId": "character-1-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-08-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:05.583Z"
+        },
+        {
+          "questionId": "character-1-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-09-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:06.064Z"
+        },
+        {
+          "questionId": "character-1-q-10",
+          "answer": {
+            "kind": "unavailable",
+            "reason": "recording-pending-validation"
+          },
+          "correct": null,
+          "answeredAt": "2026-11-23T12:55:06.290Z"
+        },
+        {
+          "questionId": "character-1-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-11-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:06.757Z"
+        },
+        {
+          "questionId": "character-1-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-12-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:07.229Z"
+        },
+        {
+          "questionId": "character-1-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-13-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:07.691Z"
+        },
+        {
+          "questionId": "character-1-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-14-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:08.158Z"
+        },
+        {
+          "questionId": "character-1-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-15-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:08.628Z"
+        },
+        {
+          "questionId": "character-2-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-11-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:08.984Z"
+        },
+        {
+          "questionId": "character-2-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-12-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:09.333Z"
+        },
+        {
+          "questionId": "character-2-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-13-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:09.684Z"
+        },
+        {
+          "questionId": "character-2-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-14-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:10.026Z"
+        },
+        {
+          "questionId": "character-2-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-15-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:10.368Z"
+        },
+        {
+          "questionId": "character-2-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-23-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:10.743Z"
+        },
+        {
+          "questionId": "character-2-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-24-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:11.114Z"
+        },
+        {
+          "questionId": "character-2-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-25-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:11.483Z"
+        },
+        {
+          "questionId": "character-3-q-06",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-06-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:11.826Z"
+        },
+        {
+          "questionId": "character-3-q-07",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-07-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:12.207Z"
+        },
+        {
+          "questionId": "character-3-q-08",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-08-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:12.622Z"
+        },
+        {
+          "questionId": "character-3-q-09",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-09-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:12.986Z"
+        },
+        {
+          "questionId": "character-3-q-10",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-10-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:13.391Z"
+        },
+        {
+          "questionId": "character-3-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-17-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:13.838Z"
+        },
+        {
+          "questionId": "character-3-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-20-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:14.207Z"
+        },
+        {
+          "questionId": "character-3-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-23-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:14.747Z"
+        },
+        {
+          "questionId": "character-3-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-24-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:15.150Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    },
+    {
+      "version": 1,
+      "id": "5b2b22fada7a6087b06b07e7de00d69e",
+      "profileId": "16074dd8-0151-41a9-8620-fc6ec8d5efdb",
+      "activityId": "checkpoint-v1-topic-kudlit-lower",
+      "setId": "checkpoint-v1-topic-kudlit-lower",
+      "startedAt": "2026-11-23T12:55:19.447Z",
+      "updatedAt": "2026-11-23T12:55:31.925Z",
+      "cursor": 23,
+      "responses": [
+        {
+          "questionId": "character-1-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-16-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:21.423Z"
+        },
+        {
+          "questionId": "character-1-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-17-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:22.034Z"
+        },
+        {
+          "questionId": "character-1-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-18-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:22.642Z"
+        },
+        {
+          "questionId": "character-1-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-19-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:23.178Z"
+        },
+        {
+          "questionId": "character-1-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-20-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:23.662Z"
+        },
+        {
+          "questionId": "character-1-q-21",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-21-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:24.346Z"
+        },
+        {
+          "questionId": "character-1-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-22-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:24.953Z"
+        },
+        {
+          "questionId": "character-1-q-23",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-23-C",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:25.567Z"
+        },
+        {
+          "questionId": "character-1-q-24",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-24-B",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:26.044Z"
+        },
+        {
+          "questionId": "character-1-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-1-q-25-A",
+            "audioPlayed": true
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:26.704Z"
+        },
+        {
+          "questionId": "character-2-q-16",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-16-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:27.165Z"
+        },
+        {
+          "questionId": "character-2-q-17",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-17-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:27.590Z"
+        },
+        {
+          "questionId": "character-2-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-18-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:28.002Z"
+        },
+        {
+          "questionId": "character-2-q-19",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-19-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:28.450Z"
+        },
+        {
+          "questionId": "character-2-q-20",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-2-q-20-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:28.815Z"
+        },
+        {
+          "questionId": "character-3-q-11",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-11-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:29.194Z"
+        },
+        {
+          "questionId": "character-3-q-12",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-12-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:29.564Z"
+        },
+        {
+          "questionId": "character-3-q-13",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-13-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:29.952Z"
+        },
+        {
+          "questionId": "character-3-q-14",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-14-B",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:30.323Z"
+        },
+        {
+          "questionId": "character-3-q-15",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-15-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:30.694Z"
+        },
+        {
+          "questionId": "character-3-q-18",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-18-C",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:31.055Z"
+        },
+        {
+          "questionId": "character-3-q-22",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-22-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:31.432Z"
+        },
+        {
+          "questionId": "character-3-q-25",
+          "answer": {
+            "kind": "choice",
+            "optionId": "character-3-q-25-A",
+            "audioPlayed": false
+          },
+          "correct": true,
+          "answeredAt": "2026-11-23T12:55:31.799Z"
+        }
+      ],
+      "failures": [],
+      "syncState": "local-only"
+    }
+  ]
+}

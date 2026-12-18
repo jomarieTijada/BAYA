@@ -1,0 +1,143 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-kQfzQ4",
+  "checks": [
+    {
+      "name": "Saved assessment resumes correct set after offline browser restart",
+      "status": "Passed"
+    },
+    {
+      "name": "Full process restart: pending set completed offline with honest scored metrics",
+      "status": "Passed"
+    },
+    {
+      "name": "Backdrop click cannot activate underlying question or navigation",
+      "status": "Passed"
+    },
+    {
+      "name": "Summary and new-attempt Retry remain operational after offline restart",
+      "status": "Passed"
+    },
+    {
+      "name": "Writing checkpoint reuses canonical canvas offline",
+      "status": "Passed"
+    },
+    {
+      "name": "Second learner cannot see first learner attempts or bypass locks",
+      "status": "Passed"
+    },
+    {
+      "name": "Real final consonant lesson completion unlocks recognition checkpoints offline without reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Newly unlocked checkpoint launches existing slide player offline",
+      "status": "Passed"
+    },
+    {
+      "name": "Switching back preserves every historical attempt and score",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 320x568",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 360x800",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 390x844",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 430x932",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 768x1024",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 844x390",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 1024x768",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 1280x800",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable en 1440x900",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 320x568",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 360x800",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 390x844",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 430x932",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 768x1024",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 844x390",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 1024x768",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 1280x800",
+      "status": "Passed"
+    },
+    {
+      "name": "All checkpoint controls reachable tl 1440x900",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "offline-resumed-quiz.png",
+    "offline-restart-completion.png",
+    "offline-restart-summary.png",
+    "writing-from-module.png",
+    "offline-partial-lock.png",
+    "offline-immediate-unlock.png",
+    "quiz-from-module.png",
+    "in-progress-row.png",
+    "checkpoint-en-320x568.png",
+    "checkpoint-en-360x800.png",
+    "checkpoint-en-390x844.png",
+    "checkpoint-en-430x932.png",
+    "checkpoint-en-768x1024.png",
+    "checkpoint-en-844x390.png",
+    "checkpoint-en-1024x768.png",
+    "checkpoint-en-1280x800.png",
+    "checkpoint-en-1440x900.png",
+    "checkpoint-tl-320x568.png",
+    "checkpoint-tl-360x800.png",
+    "checkpoint-tl-390x844.png",
+    "checkpoint-tl-430x932.png",
+    "checkpoint-tl-768x1024.png",
+    "checkpoint-tl-844x390.png",
+    "checkpoint-tl-1024x768.png",
+    "checkpoint-tl-1280x800.png",
+    "checkpoint-tl-1440x900.png"
+  ]
+}

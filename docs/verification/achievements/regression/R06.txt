@@ -1,0 +1,6 @@
+CharacterViewer renders the approved ka word and target emphasis with a subordinate guide
+TypeError: _ExpoSQLite.default.NativeDatabase is not a constructor
+    at Object.<anonymous> (C:\BAYA\node_modules\expo-sqlite\src\SQLiteDatabase.ts:584:26)
+    at Generator.next (<anonymous>)
+    at asyncGeneratorStep (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:3:17)
+    at _next (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:17:9)

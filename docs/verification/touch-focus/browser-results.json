@@ -1,0 +1,47 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-H6j3fe",
+  "checks": [
+    {
+      "name": "Lesson geometry 844",
+      "status": "Passed",
+      "height": 290,
+      "content": 290,
+      "cards": [
+        {
+          "id": "lesson-card-module-1",
+          "height": 238
+        },
+        {
+          "id": "lesson-card-module-2",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-kudlit",
+          "height": 180
+        },
+        {
+          "id": "lesson-card-module-3",
+          "height": 158
+        }
+      ]
+    },
+    {
+      "name": "Tapping BAYA opens message without outline",
+      "status": "Passed",
+      "outline": "0px",
+      "border": "rgba(0, 0, 0, 0)",
+      "open": true
+    },
+    {
+      "name": "Keyboard focus remains available",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "lessons-844.png",
+    "topic-844.png",
+    "baya-tapped.png"
+  ]
+}

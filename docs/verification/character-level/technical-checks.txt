@@ -1,0 +1,11 @@
+Technical verification (2026-11-21, Asia/Taipei)
+Full Jest: 84 suites, 949 tests passed (--runInBand --forceExit; existing act/open-handle warnings).
+Focused final component suite: 5 tests passed, including explicit checked-state assertion.
+TypeScript: npx tsc --noEmit -p apps/mobile/tsconfig.json, exit 0.
+Lint: npm run lint --workspace mobile, exit 0.
+Export: npm run export:web --workspace mobile, exit 0.
+Final export service worker: baya-pwa-e45255814b0ccef0, 237 required assets.
+Android: adb devices -l returned no attached device.
+Source content: 100 questions / 20 sets; 98 scoreable, 2 audio prompts awaiting validator approval.
+Audio: 87 original files decoded with unchanged checksums, 69 integrated optimized files verified.
+Browser: see browser-results.json and restart-results.json for exact checks and exceptions.

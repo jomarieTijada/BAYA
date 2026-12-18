@@ -1,0 +1,46 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-mnBX9s",
+  "checks": [
+    {
+      "name": "Quiz fits 844",
+      "status": "Passed",
+      "height": 325,
+      "content": 325
+    },
+    {
+      "name": "Quiz fits 667",
+      "status": "Passed",
+      "height": 310,
+      "content": 310
+    },
+    {
+      "name": "Quiz fits 568",
+      "status": "Passed",
+      "height": 255,
+      "content": 255
+    },
+    {
+      "name": "Quiz fits 1280",
+      "status": "Passed",
+      "height": 735,
+      "content": 735
+    },
+    {
+      "name": "One Next per answer reaches score summary",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "quiz-844.png",
+    "instructions-844.png",
+    "quiz-667.png",
+    "instructions-667.png",
+    "quiz-568.png",
+    "instructions-568.png",
+    "quiz-1280.png",
+    "instructions-1280.png",
+    "summary.png"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-F06dso",
+  "checks": [],
+  "errors": [
+    "Error: Timeout __modules.learner!==undefined&&__modules.db!==undefined\nThis site can’t be reached\n\n127.0.0.1 refused to connect.\n\nTry:\n\nChecking the connection\nChecking the proxy and the firewall\nERR_CONNECTION_REFUSED\nReload\nDetails\n    at wait (file:///C:/BAYA/scripts/testing/compact-writing-activity.mjs:17:124)\n    at async file:///C:/BAYA/scripts/testing/compact-writing-activity.mjs:27:31"
+  ],
+  "screenshots": []
+}

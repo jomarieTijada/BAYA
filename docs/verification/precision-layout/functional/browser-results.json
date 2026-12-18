@@ -1,0 +1,74 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-VPeKJQ",
+  "checks": [
+    {
+      "name": "Home Lessons action",
+      "status": "Passed"
+    },
+    {
+      "name": "Module footer reachable by scrolling",
+      "status": "Passed",
+      "footer": {
+        "top": 286,
+        "bottom": 330
+      }
+    },
+    {
+      "name": "Connected lesson video playback",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline lesson text and source attribution remain available",
+      "status": "Passed"
+    },
+    {
+      "name": "Offline lesson Next navigation",
+      "status": "Passed"
+    },
+    {
+      "name": "Long lesson can be read to the end",
+      "status": "Passed",
+      "reading": {
+        "height": 146,
+        "scroll": 167,
+        "top": 21
+      }
+    },
+    {
+      "name": "Larger Bayani still opens takeaway",
+      "status": "Passed"
+    },
+    {
+      "name": "Tagalog dashboard and long learner name fit",
+      "status": "Passed",
+      "home": {
+        "height": 290,
+        "scroll": 290
+      }
+    },
+    {
+      "name": "Tagalog lesson content",
+      "status": "Passed"
+    },
+    {
+      "name": "Portrait phone retains landscape guidance",
+      "status": "Passed",
+      "text": "Maria Alexandra Baybayin Learner\nNagsasariling Mag-aaral\nMag-aaral ng Baybayin\n0/20\nEXP\nANTAS 1\nSIMULAN ANG KUDLIT\nKudlit sa Itaas\nPaksa 1 sa 2\nSimulan\nLAYUNIN NGAYON\nPag-unlad Ngayon\nNaabot mo ang layunin ngayong araw!\nMga Aralin\nPAGLALAKBAY SA PAGPAPAHALAGA\nNaka-lock ang mga Paglalakbay\nTapusin ang Batayang Baybayin upang mabuksan ang mga kuwentong may aral.\nNaka-lock\nBAGONG NAKAMIT\nWala pang nakamit\nTapusin ang mga aralin upang makuha ang una mong gantimpala.\nWala Pa\nTahanan\nMga Aralin\nMga Nakamit\nProfile\nIhiga ang iyong device upang magsimulang matuto!\nHanda na ang BAYA. Nandito pa rin ang iyong ginawa."
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "lessons-footer.png",
+    "video-playing.png",
+    "offline-video-fallback.png",
+    "long-lesson-bottom.png",
+    "bayani-takeaway.png",
+    "tagalog-long-name-home.png",
+    "tagalog-lesson.png",
+    "phone-portrait-warning.png"
+  ],
+  "limitations": [
+    "Video streaming requires connectivity under the existing service-worker media bypass policy. Offline text, navigation and pronunciation were tested separately."
+  ]
+}

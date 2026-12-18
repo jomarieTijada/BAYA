@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:5055/learner/activities/topic-1-2",
+  "text": "Learning offline — Your progress is saved on this device.\nIntroduction to Baybayin\nBaybayin: A Syllabary\nIllustration not yet available.\nBaybayin is not an alphabet like the one we use today. It is a SYLLABARY. Each character represents a syllable, unlike an alphabet, where each letter represents a sound.\nIt comes from the root word “baybáy,” meaning to spell or divide words into syllables.\nLet's read:\nᜊ = Ba\nᜃ = Ka\nᜆ = Ta\nBack\nNext",
+  "focus": "<body>\n    <noscript>\n      You need to enable JavaScript to run this app.\n    </noscript>\n    <!-- The root element for your Expo app. -->\n    <div id=\"root\"><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx\" style=\"background-color: rgb(251, 246, 234); flex: 1 1 0%;\"><div class=\"css-g5y9jx r-13awgt0 r-ifefl9\"><div class=\"css-g5y9jx r-13awgt0 r-ifefl9 r-105ug2t\"><div style=\"position: absolute; inset: 0px; pointer-events: none; visibility: hidden;\"></div><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx r-13awgt0 r-1p0dtai r-1d2f490 r-u8s1d r-zchlnj r-ipm5af\" style=\"background-color: rgb(242, 242, 242); display: flex;\"><div class=\"css-g5y9jx r-13awgt0\"><div class=\"css-g5y9jx\" style=\"background-color: rgb(251, 246, 234); flex: 1 1 0%;\"><div dir=\"auto\" class=\"css-146c3p1\" data-",
+  "online": false,
+  "viewport": [
+    844,
+    390
+  ],
+  "images": []
+}

@@ -1,0 +1,19 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Mga Setting\nWika\nEnglish\nTagalog\nTungkol sa BAYA\nBasahin ang Kuwento ng BAYA\nKilalanin si Bayani at tuklasin ang kuwento at mga taong tumulong sa pagbuo ng BAYA.\nWorkspace at Pag-sync\nTagasubaybay ng pag-unlad sa workspace\nWalang Konektadong Workspace\nNag-aaral ka ngayon nang mag-isa.\nSumali sa workspace upang i-sync ang iyong pag-unlad sa mentor.\nSUMALI SA WORKSPACE\nNaka-save pa rin sa device ang iyong pag-aaral.\nPatuloy na gamitin ang device na ito para sa workspace. Magtanong sa mentor bago burahin ang browser data o lumipat ng device.\nAng Kuwento sa Likod ng BAYA\nBayani — Philippine Eagle Chick No. 32\nSanggunian (reference) ng kasaysayan: Philippine Eagle Foundation\nBasahin ang Kuwento ni Bayani ↗\nAng Kuwento ni Bayani\nKilalanin ang Tunay na Agilang Pilipino na Nagbigay-Inspirasyon sa BAYA\nIsang tunay na agilang Pilipino na si Bayani ang inspirasyon ng ating iginuhit na kaibigan. Napisa siya noong Disyembre 5, 2025, sa National Bird Breeding Sanctuary sa Davao City. Ang kaniyang pangalan ay nangangahulugang “bayani.”\nSi Dakila ang kaniyang ina at si Sinag ang kaniyang ama. Ang lola niyang si LDI ay nasagip maraming taon na ang nakalipas. Ang pagsilang ni Bayani ay nagbibigay ng pag-asa sa Philippine Eagle Foundation sa pangangalaga sa mga agilang nanganganib nang tuluyang mawala.\nDahil sa kaniyang kuwento, pinaikli ng mga mananaliksik (researchers) ang Bayani bilang BAYA para sa app na ito. Kasama mo naman ang ating iginuhit na Bayani sa pagtuklas ng Baybayin!\nBumalik\nSusunod",
+  "focus": "<div tabindex=\"-1\" class=\"css-g5y9jx r-kdyh1x\"><h1 dir=\"auto\" role=\"heading\" class=\"css-146c3p1 r-19mfsaj r-4271lp r-3i2nvb r-1vr29t4 r-1gvhk8w\">Ang Kuwento ni Bayani</h1></div>",
+  "progress": "40",
+  "online": true,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/storybook/bayani-real/bayani_pic.00259f29407e922fda0f71bb11007bec.jpg",
+      "alt": "Pinagsamang mga larawan para sa kuwento ni Bayani: isang sisiw ng agila sa harap ng dalawa pang larawan ng agila.",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "baya-pwa-e55b528880564789",
+  "requiredAssets": 258,
+  "requiredBytes": 113624625,
+  "applicationEntryBytes": 3083176,
+  "serviceWorkerBytes": 140042,
+  "sqliteWorkerBytes": 139380
+}

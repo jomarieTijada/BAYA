@@ -1,0 +1,42 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-4PfyOP",
+  "checks": [
+    {
+      "name": "Canvas-style guide and animated card switch",
+      "status": "Passed"
+    },
+    {
+      "name": "Immediate incorrect feedback",
+      "status": "Passed"
+    },
+    {
+      "name": "Practice retry accepted",
+      "status": "Passed"
+    },
+    {
+      "name": "Drag card onto BAYA",
+      "status": "Passed"
+    },
+    {
+      "name": "First response score preserved after successful retry",
+      "status": "Passed"
+    },
+    {
+      "name": "Speaker inside bubble plays recording",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "mascot-844.png",
+    "mascot-760.png",
+    "mascot-320.png",
+    "matching-instructions.png",
+    "wrong-card.png",
+    "correct-card.png",
+    "collected-pairs.png",
+    "mascot-summary.png",
+    "sound-inside-bubble.png"
+  ]
+}

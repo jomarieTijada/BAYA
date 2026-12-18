@@ -1,0 +1,121 @@
+[
+  {
+    "id": "BAYA-RESUME-01",
+    "description": "Home identifies the active topic",
+    "steps": [
+      "Start Vowels writing practice.",
+      "Draw one stroke without submitting.",
+      "Open learner Home."
+    ],
+    "expected": "The continue card identifies the active Vowels topic.",
+    "status": "Passed",
+    "actual": "The Home continue card displayed: CONTINUE WRITING BAYBAYIN\nVowels\nTopic 1 of 2\nContinue",
+    "detail": {
+      "original": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ]
+    },
+    "evidence": [
+      "BAYA-RESUME-01.json",
+      "screenshots/BAYA-RESUME-01.png"
+    ],
+    "time": "2026-11-17T23:21:04.380Z"
+  },
+  {
+    "id": "BAYA-RESUME-02",
+    "description": "Continue restores a writing draft",
+    "steps": [
+      "Select the Home continue card.",
+      "Inspect the restored canvas."
+    ],
+    "expected": "The correct writing topic opens with the original draft geometry.",
+    "status": "Passed",
+    "actual": "The original and restored stroke paths were compared.",
+    "detail": {
+      "original": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ],
+      "restored": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ]
+    },
+    "evidence": [
+      "BAYA-RESUME-02.json",
+      "screenshots/BAYA-RESUME-02.png"
+    ],
+    "time": "2026-11-17T23:21:07.502Z"
+  },
+  {
+    "id": "BAYA-RESUME-03",
+    "description": "Reload retains the draft",
+    "steps": [
+      "Reload the active writing topic.",
+      "Compare stroke geometry."
+    ],
+    "expected": "Reload restores the same unsubmitted stroke.",
+    "status": "Passed",
+    "actual": "The draft was compared after a full route reload.",
+    "detail": {
+      "original": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ],
+      "restored": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ]
+    },
+    "evidence": [
+      "BAYA-RESUME-03.json",
+      "screenshots/BAYA-RESUME-03.png"
+    ],
+    "time": "2026-11-17T23:21:11.168Z"
+  },
+  {
+    "id": "BAYA-RESUME-04",
+    "description": "Language change retains a draft",
+    "steps": [
+      "Change language to Tagalog in Settings.",
+      "Return Home and continue the topic."
+    ],
+    "expected": "Localized writing practice retains the existing stroke.",
+    "status": "Passed",
+    "actual": "The draft was compared after a language change and topic continuation.",
+    "detail": {
+      "original": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ],
+      "restored": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ]
+    },
+    "evidence": [
+      "BAYA-RESUME-04.json",
+      "screenshots/BAYA-RESUME-04.png"
+    ],
+    "time": "2026-11-17T23:21:16.529Z"
+  },
+  {
+    "id": "BAYA-RESUME-05",
+    "description": "Cached topic reload retains a draft",
+    "steps": [
+      "After loading the writing topic online, disable network.",
+      "Reload and inspect the canvas."
+    ],
+    "expected": "A cached reload retains the draft while offline.",
+    "status": "Passed",
+    "actual": "The cached topic reload retained the recorded draft with network emulation disabled. This does not establish an installed PWA launch.",
+    "detail": {
+      "original": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ],
+      "restored": [
+        "M200.1,300.0 Q200.1,300.0 212.5,309.8 Q225.0,319.6 274.8,359.8 Q324.6,400.0 362.0,429.5 Q399.4,458.9 424.3,479.5 Q449.2,500.0 486.5,529.5 Q523.9,558.9 548.8,579.5 Q573.7,600.0 586.2,609.8 Q598.6,619.6 611.1,629.5 Q623.6,639.3 636.9,649.1 Q650.2,658.9 662.7,668.8 Q675.2,678.6 675.2,678.6"
+      ],
+      "online": false
+    },
+    "evidence": [
+      "BAYA-RESUME-05.json",
+      "screenshots/BAYA-RESUME-05.png"
+    ],
+    "time": "2026-11-17T23:21:23.150Z"
+  }
+]

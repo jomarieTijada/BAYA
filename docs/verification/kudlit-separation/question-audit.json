@@ -1,0 +1,802 @@
+[
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-1",
+    "questionId": "character-1-q-01",
+    "glyph": "ᜊ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-1",
+    "questionId": "character-1-q-02",
+    "glyph": "ᜑ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-1",
+    "questionId": "character-1-q-03",
+    "glyph": "ᜎ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-1",
+    "questionId": "character-1-q-04",
+    "glyph": "ᜈ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-1",
+    "questionId": "character-1-q-05",
+    "glyph": "ᜐ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-2",
+    "questionId": "character-1-q-06",
+    "glyph": "ᜇᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-2",
+    "questionId": "character-1-q-07",
+    "glyph": "ᜃᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-2",
+    "questionId": "character-1-q-08",
+    "glyph": "ᜋᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-2",
+    "questionId": "character-1-q-09",
+    "glyph": "ᜉᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-2",
+    "questionId": "character-1-q-10",
+    "glyph": "ᜇᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-3",
+    "questionId": "character-1-q-11",
+    "glyph": "ᜅᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-3",
+    "questionId": "character-1-q-12",
+    "glyph": "ᜏᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-3",
+    "questionId": "character-1-q-13",
+    "glyph": "ᜑᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-3",
+    "questionId": "character-1-q-14",
+    "glyph": "ᜆᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-3",
+    "questionId": "character-1-q-15",
+    "glyph": "ᜊᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-4",
+    "questionId": "character-1-q-16",
+    "glyph": "ᜉᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-4",
+    "questionId": "character-1-q-17",
+    "glyph": "ᜃᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-4",
+    "questionId": "character-1-q-18",
+    "glyph": "ᜎᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-4",
+    "questionId": "character-1-q-19",
+    "glyph": "ᜏᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-4",
+    "questionId": "character-1-q-20",
+    "glyph": "ᜆᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-5",
+    "questionId": "character-1-q-21",
+    "glyph": "ᜄᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-5",
+    "questionId": "character-1-q-22",
+    "glyph": "ᜆᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-5",
+    "questionId": "character-1-q-23",
+    "glyph": "ᜋᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-5",
+    "questionId": "character-1-q-24",
+    "glyph": "ᜌᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-1",
+    "setId": "character-1-set-5",
+    "questionId": "character-1-q-25",
+    "glyph": "ᜊᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-1",
+    "questionId": "character-2-q-01",
+    "glyph": "ᜀ",
+    "category": "standalone-vowel",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-1",
+    "questionId": "character-2-q-02",
+    "glyph": "ᜁ",
+    "category": "standalone-vowel",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-1",
+    "questionId": "character-2-q-03",
+    "glyph": "ᜂ",
+    "category": "standalone-vowel",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-1",
+    "questionId": "character-2-q-04",
+    "glyph": "ᜃ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-1",
+    "questionId": "character-2-q-05",
+    "glyph": "ᜄ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-2",
+    "questionId": "character-2-q-06",
+    "glyph": "ᜅ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-2",
+    "questionId": "character-2-q-07",
+    "glyph": "ᜆ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-2",
+    "questionId": "character-2-q-08",
+    "glyph": "ᜉ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-2",
+    "questionId": "character-2-q-09",
+    "glyph": "ᜋ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-2",
+    "questionId": "character-2-q-10",
+    "glyph": "ᜌ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-3",
+    "questionId": "character-2-q-11",
+    "glyph": "ᜄᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-3",
+    "questionId": "character-2-q-12",
+    "glyph": "ᜎᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-3",
+    "questionId": "character-2-q-13",
+    "glyph": "ᜈᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-3",
+    "questionId": "character-2-q-14",
+    "glyph": "ᜐᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-3",
+    "questionId": "character-2-q-15",
+    "glyph": "ᜌᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-4",
+    "questionId": "character-2-q-16",
+    "glyph": "ᜅᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-4",
+    "questionId": "character-2-q-17",
+    "glyph": "ᜇᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-4",
+    "questionId": "character-2-q-18",
+    "glyph": "ᜈᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-4",
+    "questionId": "character-2-q-19",
+    "glyph": "ᜐᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-4",
+    "questionId": "character-2-q-20",
+    "glyph": "ᜑᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-5",
+    "questionId": "character-2-q-21",
+    "glyph": "ᜇ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-5",
+    "questionId": "character-2-q-22",
+    "glyph": "ᜏ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-5",
+    "questionId": "character-2-q-23",
+    "glyph": "ᜉᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-5",
+    "questionId": "character-2-q-24",
+    "glyph": "ᜃᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-2",
+    "setId": "character-2-set-5",
+    "questionId": "character-2-q-25",
+    "glyph": "ᜇᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-1",
+    "questionId": "character-3-q-01",
+    "glyph": "ᜇ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-1",
+    "questionId": "character-3-q-02",
+    "glyph": "ᜏ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-1",
+    "questionId": "character-3-q-03",
+    "glyph": "ᜑ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-1",
+    "questionId": "character-3-q-04",
+    "glyph": "ᜐ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-1",
+    "questionId": "character-3-q-05",
+    "glyph": "ᜎ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-2",
+    "questionId": "character-3-q-06",
+    "glyph": "ᜊᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-2",
+    "questionId": "character-3-q-07",
+    "glyph": "ᜆᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-2",
+    "questionId": "character-3-q-08",
+    "glyph": "ᜅᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-2",
+    "questionId": "character-3-q-09",
+    "glyph": "ᜏᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-2",
+    "questionId": "character-3-q-10",
+    "glyph": "ᜇᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-3",
+    "questionId": "character-3-q-11",
+    "glyph": "ᜊᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-3",
+    "questionId": "character-3-q-12",
+    "glyph": "ᜃᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-3",
+    "questionId": "character-3-q-13",
+    "glyph": "ᜉᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-3",
+    "questionId": "character-3-q-14",
+    "glyph": "ᜋᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-3",
+    "questionId": "character-3-q-15",
+    "glyph": "ᜌᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-4",
+    "questionId": "character-3-q-16",
+    "glyph": "ᜆ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-4",
+    "questionId": "character-3-q-17",
+    "glyph": "ᜆᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-4",
+    "questionId": "character-3-q-18",
+    "glyph": "ᜆᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-4",
+    "questionId": "character-3-q-19",
+    "glyph": "ᜉ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-4",
+    "questionId": "character-3-q-20",
+    "glyph": "ᜉᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-5",
+    "questionId": "character-3-q-21",
+    "glyph": "ᜌ",
+    "category": "base-consonant",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-5",
+    "questionId": "character-3-q-22",
+    "glyph": "ᜄᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-5",
+    "questionId": "character-3-q-23",
+    "glyph": "ᜈᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-5",
+    "questionId": "character-3-q-24",
+    "glyph": "ᜃᜒ",
+    "category": "upper-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-3",
+    "setId": "character-3-set-5",
+    "questionId": "character-3-q-25",
+    "glyph": "ᜐᜓ",
+    "category": "lower-kudlit",
+    "handwriting": false
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-1",
+    "questionId": "character-4-q-01",
+    "glyph": "ᜄ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-1",
+    "questionId": "character-4-q-02",
+    "glyph": "ᜇ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-1",
+    "questionId": "character-4-q-03",
+    "glyph": "ᜌ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-1",
+    "questionId": "character-4-q-04",
+    "glyph": "ᜉ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-1",
+    "questionId": "character-4-q-05",
+    "glyph": "ᜅ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-2",
+    "questionId": "character-4-q-06",
+    "glyph": "ᜊ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-2",
+    "questionId": "character-4-q-07",
+    "glyph": "ᜐ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-2",
+    "questionId": "character-4-q-08",
+    "glyph": "ᜋ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-2",
+    "questionId": "character-4-q-09",
+    "glyph": "ᜆ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-2",
+    "questionId": "character-4-q-10",
+    "glyph": "ᜈ",
+    "category": "base-consonant",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-3",
+    "questionId": "character-4-q-11",
+    "glyph": "ᜃᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-3",
+    "questionId": "character-4-q-12",
+    "glyph": "ᜑᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-3",
+    "questionId": "character-4-q-13",
+    "glyph": "ᜏᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-3",
+    "questionId": "character-4-q-14",
+    "glyph": "ᜋᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-3",
+    "questionId": "character-4-q-15",
+    "glyph": "ᜅᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-4",
+    "questionId": "character-4-q-16",
+    "glyph": "ᜐᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-4",
+    "questionId": "character-4-q-17",
+    "glyph": "ᜆᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-4",
+    "questionId": "character-4-q-18",
+    "glyph": "ᜉᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-4",
+    "questionId": "character-4-q-19",
+    "glyph": "ᜊᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-4",
+    "questionId": "character-4-q-20",
+    "glyph": "ᜄᜒ",
+    "category": "upper-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-5",
+    "questionId": "character-4-q-21",
+    "glyph": "ᜎᜓ",
+    "category": "lower-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-5",
+    "questionId": "character-4-q-22",
+    "glyph": "ᜃᜓ",
+    "category": "lower-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-5",
+    "questionId": "character-4-q-23",
+    "glyph": "ᜆᜓ",
+    "category": "lower-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-5",
+    "questionId": "character-4-q-24",
+    "glyph": "ᜊᜓ",
+    "category": "lower-kudlit",
+    "handwriting": true
+  },
+  {
+    "activityId": "character-4",
+    "setId": "character-4-set-5",
+    "questionId": "character-4-q-25",
+    "glyph": "ᜐᜓ",
+    "category": "lower-kudlit",
+    "handwriting": true
+  }
+]

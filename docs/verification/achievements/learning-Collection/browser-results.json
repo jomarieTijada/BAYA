@@ -1,0 +1,3584 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-aBYUiQ",
+  "checks": [
+    {
+      "name": "Geometry 320x568",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 360x800",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 390x844",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 430x932",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 768x1024",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 844x390",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 1024x768",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0.0078125,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 1280x800",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 1440x900",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Geometry 1920x1080",
+      "measured": [
+        {
+          "id": "achievement-first_step",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-time_traveler",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-script_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seventeen_stars",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-heritage_keeper",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-vowel_voyager",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-consonant_companion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-character_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_climber",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_diver",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-three_vowels",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_feather",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-seven_symbols",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-fourteen_feathers",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_mark_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-kudlit_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_pathfinder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-writing_foundation",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_sound",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_collector",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-listening_legend",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-pair_pioneer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-triple_connection",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_sleuth",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-sound_scholar",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_decoder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-symbol_builder",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-perfect_pairboard",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_stroke",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-first_recognition",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-little_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-growing_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-confident_writer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-master_of_strokes",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_writing_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-base_character_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-upper_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-lower_kudlit_artist",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_clearer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-checkpoint_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baybayin_trailblazer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-second_chance_champion",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-practice_makes_progress",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-welcome_back_learner",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-baya_story_explorer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-story_revisited",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-offline_adventurer",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        },
+        {
+          "id": "achievement-values_hero",
+          "centerError": 0,
+          "width": 80,
+          "height": 80,
+          "offset": 28
+        }
+      ]
+    },
+    {
+      "name": "Final card above navigation",
+      "status": "Passed",
+      "bottom": 1008,
+      "height": 1080,
+      "visible": true
+    },
+    {
+      "name": "Collection filters, details and responsive measurements",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "filter-unlocked.png",
+    "filter-locked.png",
+    "details.png",
+    "grid-320x568.png",
+    "grid-360x800.png",
+    "grid-390x844.png",
+    "grid-430x932.png",
+    "grid-768x1024.png",
+    "grid-844x390.png",
+    "grid-1024x768.png",
+    "grid-1280x800.png",
+    "grid-1440x900.png",
+    "grid-1920x1080.png",
+    "final-row.png"
+  ]
+}

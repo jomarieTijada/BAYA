@@ -1,0 +1,320 @@
+[
+  {
+    "method": "Runtime.exceptionThrown",
+    "params": {
+      "timestamp": 1794923833347.493,
+      "exceptionDetails": {
+        "exceptionId": 1,
+        "text": "Uncaught (in promise)",
+        "lineNumber": 972,
+        "columnNumber": 1662,
+        "scriptId": "4",
+        "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "componentDidMount",
+              "scriptId": "4",
+              "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+              "lineNumber": 972,
+              "columnNumber": 1662
+            }
+          ]
+        },
+        "exception": {
+          "type": "object",
+          "subtype": "error",
+          "className": "DOMException",
+          "description": "NetworkError: A network error occurred.",
+          "objectId": "5178785382959646651.2.1",
+          "preview": {
+            "type": "object",
+            "subtype": "error",
+            "description": "NetworkError: A network error occurred.",
+            "overflow": false,
+            "properties": [
+              {
+                "name": "code",
+                "type": "number",
+                "value": "19"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "value": "NetworkError"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "value": "A network error occurred."
+              }
+            ]
+          }
+        },
+        "executionContextId": 2
+      }
+    }
+  },
+  {
+    "method": "Runtime.exceptionThrown",
+    "params": {
+      "timestamp": 1794923850611.03,
+      "exceptionDetails": {
+        "exceptionId": 2,
+        "text": "Uncaught (in promise)",
+        "lineNumber": 972,
+        "columnNumber": 1662,
+        "scriptId": "4",
+        "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "componentDidMount",
+              "scriptId": "4",
+              "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+              "lineNumber": 972,
+              "columnNumber": 1662
+            }
+          ]
+        },
+        "exception": {
+          "type": "object",
+          "subtype": "error",
+          "className": "DOMException",
+          "description": "NetworkError: A network error occurred.",
+          "objectId": "5178785382959646651.12.1",
+          "preview": {
+            "type": "object",
+            "subtype": "error",
+            "description": "NetworkError: A network error occurred.",
+            "overflow": false,
+            "properties": [
+              {
+                "name": "code",
+                "type": "number",
+                "value": "19"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "value": "NetworkError"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "value": "A network error occurred."
+              }
+            ]
+          }
+        },
+        "executionContextId": 12
+      }
+    }
+  },
+  {
+    "method": "Runtime.exceptionThrown",
+    "params": {
+      "timestamp": 1794923856740.635,
+      "exceptionDetails": {
+        "exceptionId": 3,
+        "text": "Uncaught (in promise)",
+        "lineNumber": 972,
+        "columnNumber": 1662,
+        "scriptId": "4",
+        "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "componentDidMount",
+              "scriptId": "4",
+              "url": "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js",
+              "lineNumber": 972,
+              "columnNumber": 1662
+            }
+          ]
+        },
+        "exception": {
+          "type": "object",
+          "subtype": "error",
+          "className": "DOMException",
+          "description": "NetworkError: A network error occurred.",
+          "objectId": "5178785382959646651.13.1",
+          "preview": {
+            "type": "object",
+            "subtype": "error",
+            "description": "NetworkError: A network error occurred.",
+            "overflow": false,
+            "properties": [
+              {
+                "name": "code",
+                "type": "number",
+                "value": "19"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "value": "NetworkError"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "value": "A network error occurred."
+              }
+            ]
+          }
+        },
+        "executionContextId": 13
+      }
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "B85B5E21E6A5C00D4E649684D95A76B7",
+      "timestamp": 95413.277648,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "23F7C6AA614320CFF98F101411EDB106",
+      "timestamp": 95414.320366,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "23F7C6AA614320CFF98F101411EDB106",
+      "timestamp": 95414.326002,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "C6661E7C164CEBEADB01752D88988A40",
+      "timestamp": 95419.342269,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "C6661E7C164CEBEADB01752D88988A40",
+      "timestamp": 95419.347299,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "111BC90C4E21DA7B1A4C3A3F30EC8B6B",
+      "timestamp": 95434.73168,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "5CBDB30061567CECFA25581F8A814CA8",
+      "timestamp": 95435.766259,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "5CBDB30061567CECFA25581F8A814CA8",
+      "timestamp": 95435.770617,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "E17A87BFFB9E114E0D0CE21277105A23",
+      "timestamp": 95440.790835,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "E17A87BFFB9E114E0D0CE21277105A23",
+      "timestamp": 95440.796512,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "7A636A9849DC96D23F4066233F5B8946",
+      "timestamp": 95455.859325,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "6EF896FE8A68ADBC1A20D9967241336D",
+      "timestamp": 95456.886512,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "6EF896FE8A68ADBC1A20D9967241336D",
+      "timestamp": 95456.892333,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "0546D57C8654F293861939B5DF1C9EDA",
+      "timestamp": 95461.920498,
+      "type": "Document",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  },
+  {
+    "method": "Network.loadingFailed",
+    "params": {
+      "requestId": "0546D57C8654F293861939B5DF1C9EDA",
+      "timestamp": 95461.926712,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  }
+]

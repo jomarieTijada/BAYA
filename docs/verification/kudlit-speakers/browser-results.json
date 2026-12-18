@@ -1,0 +1,34 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-hGC9P8",
+  "checks": [
+    {
+      "name": "Settings overlay preserves upper route",
+      "status": "Passed"
+    },
+    {
+      "name": "upper labeled speakers and playback",
+      "status": "Passed"
+    },
+    {
+      "name": "Validated DE/RE and DI/RI playback",
+      "status": "Passed"
+    },
+    {
+      "name": "Settings overlay preserves lower route",
+      "status": "Passed"
+    },
+    {
+      "name": "lower labeled speakers and playback",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "settings-overlay-upper.png",
+    "kudlit-upper-speakers.png",
+    "validated-dere-diri.png",
+    "settings-overlay-lower.png",
+    "kudlit-lower-speakers.png"
+  ]
+}

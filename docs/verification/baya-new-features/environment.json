@@ -1,0 +1,22 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/",
+  "date": "2026-11-17",
+  "timezone": "Asia/Taipei",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/157.0.8103.79",
+    "revision": "@6dc9bc3bdaea5c35ed6d41fceab2f7a3a2227c4f",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "jsVersion": "15.7.112.43"
+  },
+  "os": "Windows",
+  "method": "Headless Chrome through CDP, isolated temporary profile",
+  "physicalMobile": false,
+  "scripts": [
+    "https://baya-baybayin-interactive-learning.netlify.app/_expo/static/js/web/entry-552a47d1c32d5efcb1ddfabebfcbe08c.js"
+  ],
+  "defaultViewport": [
+    1280,
+    800
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-MLxmSa",
+  "checks": [
+    {
+      "name": "Hub has four activity cards",
+      "status": "Passed",
+      "cards": 4
+    },
+    {
+      "name": "Original lesson: reference, tracing, undo, real inference and retry remain operational",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "hub.png",
+    "after-lesson-writing.png",
+    "lesson-real-inference.png"
+  ],
+  "lessonRects": {
+    "writing-reference-panel": {
+      "x": 32,
+      "y": 104,
+      "width": 255.5625,
+      "height": 672
+    },
+    "writing-canvas": {
+      "x": 320.5625,
+      "y": 199,
+      "width": 562.296875,
+      "height": 560
+    },
+    "writing-feedback-panel": {
+      "x": 915.859375,
+      "y": 104,
+      "width": 332.140625,
+      "height": 443
+    }
+  }
+}

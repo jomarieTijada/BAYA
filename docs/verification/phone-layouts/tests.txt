@@ -1,0 +1,20 @@
+
+> mobile@1.0.0 test
+> jest --runInBand ProfileSetupForm settings storybook curriculumScreens BaseCard useDialogBack --silent
+
+PASS components/learner/story/__tests__/StorybookTopicScreen.test.tsx (8.608 s)
+PASS components/learner/lessons/__tests__/curriculumScreens.test.tsx (5.094 s)
+PASS components/learner/activity/__tests__/Topic12StorybookScreen.test.tsx
+PASS components/ui/cards/__tests__/BaseCard.test.tsx
+PASS components/learner/settings/__tests__/SettingsScreen.test.tsx (5.242 s)
+PASS components/landing/__tests__/storybookIntroduction.test.tsx
+PASS components/learner/__tests__/ProfileSetupForm.test.tsx
+PASS components/landing/__tests__/storybookGreeting.test.tsx
+PASS components/landing/__tests__/useStorybookTurn.test.ts
+PASS hooks/__tests__/useDialogBack.test.tsx
+PASS components/learner/activity/__tests__/Topic13StorybookScreen.test.tsx
+
+Test Suites: 11 passed, 11 total
+Tests:       106 passed, 106 total
+Snapshots:   0 total
+Time:        37.769 s

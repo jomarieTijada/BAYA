@@ -1,0 +1,36 @@
+[
+  {
+    "status": "Passed",
+    "checks": [
+      "approved member home offline",
+      "lesson offline",
+      "local completion persisted",
+      "pending cumulative snapshot survives reload",
+      "online event synchronizes without navigation",
+      "second reconnect creates no duplicate",
+      "local records unchanged"
+    ],
+    "saved": [
+      {
+        "activity_id": "topic-1-1",
+        "result_status": "completed",
+        "attempted_at": "2026-11-20T02:29:41.971Z"
+      }
+    ],
+    "serverBefore": [],
+    "serverAfter": [
+      {
+        "activity_id": "30000000-0000-4000-8000-000000000101",
+        "result_status": "completed"
+      }
+    ],
+    "serverAfterRetry": [
+      {
+        "activity_id": "30000000-0000-4000-8000-000000000101",
+        "result_status": "completed"
+      }
+    ],
+    "route": "/learner/activities/topic-1-1",
+    "setup": "Real authorized cloud sessions; new isolated local profile linked using shipped binding service. Completion invoked through real local service, not UI quiz."
+  }
+]

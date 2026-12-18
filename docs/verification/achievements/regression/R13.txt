@@ -1,0 +1,26 @@
+demonstrates the gesture twice, then stays static across rerenders and boundaries without intercepting touch
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Array [
+-   -7,
++   -22,
+    0,
+-   -7,
++   -22,
+    0,
+  ]
+    at Object.toEqual (C:\BAYA\apps\mobile\components\ui\__tests__\SwipeHint.test.tsx:28:58)
+    at Promise.then.completed (C:\BAYA\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn (C:\BAYA\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\BAYA\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\BAYA\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:126:9)
+    at run (C:\BAYA\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\BAYA\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\BAYA\node_modules\jest-runner\build\runTest.js:444:34)

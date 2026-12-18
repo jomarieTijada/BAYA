@@ -1,0 +1,23 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-XGYaKi",
+  "checks": [
+    {
+      "name": "Full offline browser restart preserves all topics and historical assessment attempts",
+      "status": "Passed"
+    },
+    {
+      "name": "Unfinished Kudlit selected-character position resumes offline after reload",
+      "status": "Passed"
+    },
+    {
+      "name": "Viewing and resuming Kudlit does not award completion or unlock assessments",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "offline-restart-base.png",
+    "offline-kudlit-resume.png"
+  ]
+}

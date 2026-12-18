@@ -1,0 +1,3537 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-BEiGe8",
+  "checks": [
+    {
+      "name": "home 844x390",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 52,
+          "bottom": 52,
+          "scroll": 54,
+          "client": 51
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 52,
+          "width": 844,
+          "height": 290,
+          "bottom": 342,
+          "scroll": 290,
+          "client": 290
+        },
+        "continue-lesson-hero": {
+          "x": 6,
+          "y": 54,
+          "width": 832,
+          "height": 77,
+          "bottom": 131,
+          "scroll": 270,
+          "client": 71
+        },
+        "dashboard-cards-wrapper": {
+          "x": 18.484375,
+          "y": 143,
+          "width": 807.03125,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 124,
+          "client": 124
+        },
+        "dashboard-card-goal": {
+          "x": 26.484375,
+          "y": 143,
+          "width": 258.34375,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "dashboard-card-adventure": {
+          "x": 292.828125,
+          "y": 143,
+          "width": 258.34375,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "dashboard-card-achievement": {
+          "x": 559.171875,
+          "y": 143,
+          "width": 258.34375,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 342,
+          "width": 844,
+          "height": 48,
+          "bottom": 390,
+          "scroll": 47,
+          "client": 47
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 844x390",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 342,
+          "width": 844,
+          "height": 48,
+          "bottom": 390,
+          "scroll": 47,
+          "client": 47
+        },
+        "topic-card-topic-1-1": {
+          "x": 16,
+          "y": 104,
+          "width": 236,
+          "height": 57,
+          "bottom": 161,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-2": {
+          "x": 16,
+          "y": 171,
+          "width": 236,
+          "height": 44,
+          "bottom": 215,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 296,
+          "y": 152,
+          "width": 236,
+          "height": 44,
+          "bottom": 196,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 844x390",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 286,
+          "client": 286
+        },
+        "story-content-column": {
+          "x": 424,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 288,
+          "client": 286
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 83.125,
+          "width": 412,
+          "height": 231.75,
+          "bottom": 314.875,
+          "scroll": 232,
+          "client": 232
+        },
+        "story-mascot-button": {
+          "x": 714.203125,
+          "y": 220.203125,
+          "width": 121.796875,
+          "height": 121.796875,
+          "bottom": 342,
+          "scroll": 122,
+          "client": 118
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 342,
+          "width": 844,
+          "height": 48,
+          "bottom": 390,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 428,
+          "y": 56,
+          "width": 408,
+          "height": 164.203125,
+          "bottom": 220.203125,
+          "scroll": 164,
+          "client": 164
+        }
+      }
+    },
+    {
+      "name": "syllabary 844x390",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 286,
+          "client": 286
+        },
+        "story-content-column": {
+          "x": 424,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 288,
+          "client": 286
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 83.125,
+          "width": 412,
+          "height": 231.75,
+          "bottom": 314.875,
+          "scroll": 232,
+          "client": 232
+        },
+        "story-mascot-button": {
+          "x": 714.203125,
+          "y": 220.203125,
+          "width": 121.796875,
+          "height": 121.796875,
+          "bottom": 342,
+          "scroll": 122,
+          "client": 118
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 342,
+          "width": 844,
+          "height": 48,
+          "bottom": 390,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 428,
+          "y": 56,
+          "width": 408,
+          "height": 164.203125,
+          "bottom": 220.203125,
+          "scroll": 167,
+          "client": 164
+        }
+      }
+    },
+    {
+      "name": "characters 844x390",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 286,
+          "client": 286
+        },
+        "story-content-column": {
+          "x": 424,
+          "y": 56,
+          "width": 412,
+          "height": 286,
+          "bottom": 342,
+          "scroll": 288,
+          "client": 286
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 83.125,
+          "width": 412,
+          "height": 231.75,
+          "bottom": 314.875,
+          "scroll": 232,
+          "client": 232
+        },
+        "story-mascot-button": {
+          "x": 714.203125,
+          "y": 220.203125,
+          "width": 121.796875,
+          "height": 121.796875,
+          "bottom": 342,
+          "scroll": 122,
+          "client": 118
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 342,
+          "width": 844,
+          "height": 48,
+          "bottom": 390,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 428,
+          "y": 56,
+          "width": 408,
+          "height": 164.203125,
+          "bottom": 220.203125,
+          "scroll": 164,
+          "client": 164
+        }
+      }
+    },
+    {
+      "name": "home 768x320",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 52,
+          "bottom": 52,
+          "scroll": 54,
+          "client": 51
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 52,
+          "width": 768,
+          "height": 220,
+          "bottom": 272,
+          "scroll": 220,
+          "client": 220
+        },
+        "continue-lesson-hero": {
+          "x": 6,
+          "y": 54,
+          "width": 756,
+          "height": 77,
+          "bottom": 131,
+          "scroll": 270,
+          "client": 71
+        },
+        "dashboard-cards-wrapper": {
+          "x": 17.34375,
+          "y": 143,
+          "width": 733.3125,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 124,
+          "client": 124
+        },
+        "dashboard-card-goal": {
+          "x": 25.34375,
+          "y": 143,
+          "width": 233.765625,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "dashboard-card-adventure": {
+          "x": 267.109375,
+          "y": 143,
+          "width": 233.78125,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "dashboard-card-achievement": {
+          "x": 508.890625,
+          "y": 143,
+          "width": 233.765625,
+          "height": 124,
+          "bottom": 267,
+          "scroll": 120,
+          "client": 120
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 272,
+          "width": 768,
+          "height": 48,
+          "bottom": 320,
+          "scroll": 47,
+          "client": 47
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 768x320",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 272,
+          "width": 768,
+          "height": 48,
+          "bottom": 320,
+          "scroll": 47,
+          "client": 47
+        },
+        "topic-card-topic-1-1": {
+          "x": 16,
+          "y": 104,
+          "width": 236,
+          "height": 57,
+          "bottom": 161,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-2": {
+          "x": 16,
+          "y": 171,
+          "width": 236,
+          "height": 44,
+          "bottom": 215,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 296,
+          "y": 152,
+          "width": 236,
+          "height": 44,
+          "bottom": 196,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 768x320",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 216,
+          "client": 216
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 218,
+          "client": 216
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 58.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 269.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 664,
+          "y": 176,
+          "width": 96,
+          "height": 96,
+          "bottom": 272,
+          "scroll": 96,
+          "client": 92
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 272,
+          "width": 768,
+          "height": 48,
+          "bottom": 320,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 56,
+          "width": 370,
+          "height": 120,
+          "bottom": 176,
+          "scroll": 146,
+          "client": 120
+        }
+      }
+    },
+    {
+      "name": "syllabary 768x320",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 216,
+          "client": 216
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 218,
+          "client": 216
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 58.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 269.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 664,
+          "y": 176,
+          "width": 96,
+          "height": 96,
+          "bottom": 272,
+          "scroll": 96,
+          "client": 92
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 272,
+          "width": 768,
+          "height": 48,
+          "bottom": 320,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 56,
+          "width": 370,
+          "height": 120,
+          "bottom": 176,
+          "scroll": 187,
+          "client": 120
+        }
+      }
+    },
+    {
+      "name": "characters 768x320",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 216,
+          "client": 216
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 56,
+          "width": 374,
+          "height": 216,
+          "bottom": 272,
+          "scroll": 218,
+          "client": 216
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 58.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 269.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 664,
+          "y": 176,
+          "width": 96,
+          "height": 96,
+          "bottom": 272,
+          "scroll": 96,
+          "client": 92
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 272,
+          "width": 768,
+          "height": 48,
+          "bottom": 320,
+          "scroll": 48,
+          "client": 48
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 56,
+          "width": 370,
+          "height": 120,
+          "bottom": 176,
+          "scroll": 120,
+          "client": 120
+        }
+      }
+    },
+    {
+      "name": "home 320x568",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 110,
+          "bottom": 110,
+          "scroll": 109,
+          "client": 109
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 110,
+          "width": 320,
+          "height": 402,
+          "bottom": 512,
+          "scroll": 1220,
+          "client": 402
+        },
+        "continue-lesson-hero": {
+          "x": 12,
+          "y": 122,
+          "width": 296,
+          "height": 388,
+          "bottom": 510,
+          "scroll": 380,
+          "client": 380
+        },
+        "dashboard-cards-wrapper": {
+          "x": 12,
+          "y": 534,
+          "width": 296,
+          "height": 784,
+          "bottom": 1318,
+          "scroll": 784,
+          "client": 784
+        },
+        "dashboard-card-goal": {
+          "x": 12,
+          "y": 534,
+          "width": 296,
+          "height": 224,
+          "bottom": 758,
+          "scroll": 216,
+          "client": 216
+        },
+        "dashboard-card-adventure": {
+          "x": 12,
+          "y": 782,
+          "width": 296,
+          "height": 256,
+          "bottom": 1038,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-achievement": {
+          "x": 12,
+          "y": 1062,
+          "width": 296,
+          "height": 256,
+          "bottom": 1318,
+          "scroll": 248,
+          "client": 248
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 512,
+          "width": 320,
+          "height": 56,
+          "bottom": 568,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 320x568",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 512,
+          "width": 320,
+          "height": 56,
+          "bottom": 568,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": {
+          "x": 21.1875,
+          "y": 169.1875,
+          "width": 248,
+          "height": 55,
+          "bottom": 224.1875,
+          "scroll": 53,
+          "client": 53
+        },
+        "topic-card-topic-1-2": {
+          "x": 21.1875,
+          "y": 234.1875,
+          "width": 248,
+          "height": 44,
+          "bottom": 278.1875,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 313.1875,
+          "y": 223.1875,
+          "width": 248,
+          "height": 44,
+          "bottom": 267.1875,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 320x568",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 288,
+          "height": 159.1875,
+          "bottom": 273.1875,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 281.1875,
+          "width": 288,
+          "height": 230.8125,
+          "bottom": 512,
+          "scroll": 233,
+          "client": 231
+        },
+        "story-visual-frame": {
+          "x": 18.671875,
+          "y": 114.09375,
+          "width": 282.65625,
+          "height": 159,
+          "bottom": 273.09375,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-mascot-button": {
+          "x": 160,
+          "y": 368,
+          "width": 144,
+          "height": 144,
+          "bottom": 512,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 512,
+          "width": 320,
+          "height": 56,
+          "bottom": 568,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 283.1875,
+          "width": 280,
+          "height": 82.8125,
+          "bottom": 366,
+          "scroll": 216,
+          "client": 83
+        }
+      }
+    },
+    {
+      "name": "syllabary 320x568",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 288,
+          "height": 159.1875,
+          "bottom": 273.1875,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 281.1875,
+          "width": 288,
+          "height": 230.8125,
+          "bottom": 512,
+          "scroll": 233,
+          "client": 231
+        },
+        "story-visual-frame": {
+          "x": 18.671875,
+          "y": 114.09375,
+          "width": 282.65625,
+          "height": 159,
+          "bottom": 273.09375,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-mascot-button": {
+          "x": 160,
+          "y": 368,
+          "width": 144,
+          "height": 144,
+          "bottom": 512,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 512,
+          "width": 320,
+          "height": 56,
+          "bottom": 568,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 283.1875,
+          "width": 280,
+          "height": 82.8125,
+          "bottom": 366,
+          "scroll": 327,
+          "client": 83
+        }
+      }
+    },
+    {
+      "name": "characters 320x568",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 288,
+          "height": 159.1875,
+          "bottom": 273.1875,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 281.1875,
+          "width": 288,
+          "height": 230.8125,
+          "bottom": 512,
+          "scroll": 233,
+          "client": 231
+        },
+        "story-visual-frame": {
+          "x": 18.671875,
+          "y": 114.09375,
+          "width": 282.65625,
+          "height": 159,
+          "bottom": 273.09375,
+          "scroll": 159,
+          "client": 159
+        },
+        "story-mascot-button": {
+          "x": 160,
+          "y": 368,
+          "width": 144,
+          "height": 144,
+          "bottom": 512,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 512,
+          "width": 320,
+          "height": 56,
+          "bottom": 568,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 283.1875,
+          "width": 280,
+          "height": 82.8125,
+          "bottom": 366,
+          "scroll": 144,
+          "client": 83
+        }
+      }
+    },
+    {
+      "name": "home 360x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 110,
+          "bottom": 110,
+          "scroll": 109,
+          "client": 109
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 110,
+          "width": 360,
+          "height": 634,
+          "bottom": 744,
+          "scroll": 1269,
+          "client": 634
+        },
+        "continue-lesson-hero": {
+          "x": 12,
+          "y": 122,
+          "width": 336,
+          "height": 437,
+          "bottom": 559,
+          "scroll": 429,
+          "client": 429
+        },
+        "dashboard-cards-wrapper": {
+          "x": 12,
+          "y": 583,
+          "width": 336,
+          "height": 784,
+          "bottom": 1367,
+          "scroll": 784,
+          "client": 784
+        },
+        "dashboard-card-goal": {
+          "x": 12,
+          "y": 583,
+          "width": 336,
+          "height": 224,
+          "bottom": 807,
+          "scroll": 216,
+          "client": 216
+        },
+        "dashboard-card-adventure": {
+          "x": 12,
+          "y": 831,
+          "width": 336,
+          "height": 256,
+          "bottom": 1087,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-achievement": {
+          "x": 12,
+          "y": 1111,
+          "width": 336,
+          "height": 256,
+          "bottom": 1367,
+          "scroll": 248,
+          "client": 248
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 744,
+          "width": 360,
+          "height": 56,
+          "bottom": 800,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 360x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 744,
+          "width": 360,
+          "height": 56,
+          "bottom": 800,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": {
+          "x": 22.59375,
+          "y": 170.59375,
+          "width": 248,
+          "height": 55,
+          "bottom": 225.59375,
+          "scroll": 53,
+          "client": 53
+        },
+        "topic-card-topic-1-2": {
+          "x": 22.59375,
+          "y": 235.59375,
+          "width": 248,
+          "height": 44,
+          "bottom": 279.59375,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 314.59375,
+          "y": 224.59375,
+          "width": 248,
+          "height": 44,
+          "bottom": 268.59375,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 360x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 306.5,
+          "width": 328,
+          "height": 437.5,
+          "bottom": 744,
+          "scroll": 440,
+          "client": 438
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-mascot-button": {
+          "x": 200,
+          "y": 600,
+          "width": 144,
+          "height": 144,
+          "bottom": 744,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 744,
+          "width": 360,
+          "height": 56,
+          "bottom": 800,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 308.5,
+          "width": 320,
+          "height": 289.5,
+          "bottom": 598,
+          "scroll": 290,
+          "client": 290
+        }
+      }
+    },
+    {
+      "name": "syllabary 360x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 306.5,
+          "width": 328,
+          "height": 437.5,
+          "bottom": 744,
+          "scroll": 440,
+          "client": 438
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-mascot-button": {
+          "x": 200,
+          "y": 600,
+          "width": 144,
+          "height": 144,
+          "bottom": 744,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 744,
+          "width": 360,
+          "height": 56,
+          "bottom": 800,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 308.5,
+          "width": 320,
+          "height": 289.5,
+          "bottom": 598,
+          "scroll": 304,
+          "client": 290
+        }
+      }
+    },
+    {
+      "name": "characters 360x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 306.5,
+          "width": 328,
+          "height": 437.5,
+          "bottom": 744,
+          "scroll": 440,
+          "client": 438
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 328,
+          "height": 184.5,
+          "bottom": 298.5,
+          "scroll": 185,
+          "client": 185
+        },
+        "story-mascot-button": {
+          "x": 200,
+          "y": 600,
+          "width": 144,
+          "height": 144,
+          "bottom": 744,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 744,
+          "width": 360,
+          "height": 56,
+          "bottom": 800,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 308.5,
+          "width": 320,
+          "height": 289.5,
+          "bottom": 598,
+          "scroll": 290,
+          "client": 290
+        }
+      }
+    },
+    {
+      "name": "home 390x844",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 110,
+          "bottom": 110,
+          "scroll": 109,
+          "client": 109
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 110,
+          "width": 390,
+          "height": 678,
+          "bottom": 788,
+          "scroll": 1269,
+          "client": 678
+        },
+        "continue-lesson-hero": {
+          "x": 12,
+          "y": 122,
+          "width": 366,
+          "height": 437,
+          "bottom": 559,
+          "scroll": 429,
+          "client": 429
+        },
+        "dashboard-cards-wrapper": {
+          "x": 12,
+          "y": 583,
+          "width": 366,
+          "height": 784,
+          "bottom": 1367,
+          "scroll": 784,
+          "client": 784
+        },
+        "dashboard-card-goal": {
+          "x": 12,
+          "y": 583,
+          "width": 366,
+          "height": 224,
+          "bottom": 807,
+          "scroll": 216,
+          "client": 216
+        },
+        "dashboard-card-adventure": {
+          "x": 12,
+          "y": 831,
+          "width": 366,
+          "height": 256,
+          "bottom": 1087,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-achievement": {
+          "x": 12,
+          "y": 1111,
+          "width": 366,
+          "height": 256,
+          "bottom": 1367,
+          "scroll": 248,
+          "client": 248
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 788,
+          "width": 390,
+          "height": 56,
+          "bottom": 844,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 390x844",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 788,
+          "width": 390,
+          "height": 56,
+          "bottom": 844,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": {
+          "x": 23.640625,
+          "y": 171.640625,
+          "width": 248,
+          "height": 55,
+          "bottom": 226.640625,
+          "scroll": 53,
+          "client": 53
+        },
+        "topic-card-topic-1-2": {
+          "x": 23.640625,
+          "y": 236.640625,
+          "width": 248,
+          "height": 44,
+          "bottom": 280.640625,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 315.640625,
+          "y": 225.640625,
+          "width": 248,
+          "height": 44,
+          "bottom": 269.640625,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 390x844",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 358,
+          "height": 201.375,
+          "bottom": 315.375,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 323.375,
+          "width": 358,
+          "height": 464.625,
+          "bottom": 788,
+          "scroll": 467,
+          "client": 465
+        },
+        "story-visual-frame": {
+          "x": 16.328125,
+          "y": 114.1875,
+          "width": 357.328125,
+          "height": 201,
+          "bottom": 315.1875,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-mascot-button": {
+          "x": 230,
+          "y": 644,
+          "width": 144,
+          "height": 144,
+          "bottom": 788,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 788,
+          "width": 390,
+          "height": 56,
+          "bottom": 844,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 325.375,
+          "width": 350,
+          "height": 316.625,
+          "bottom": 642,
+          "scroll": 317,
+          "client": 317
+        }
+      }
+    },
+    {
+      "name": "syllabary 390x844",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 358,
+          "height": 201.375,
+          "bottom": 315.375,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 323.375,
+          "width": 358,
+          "height": 464.625,
+          "bottom": 788,
+          "scroll": 467,
+          "client": 465
+        },
+        "story-visual-frame": {
+          "x": 16.328125,
+          "y": 114.1875,
+          "width": 357.328125,
+          "height": 201,
+          "bottom": 315.1875,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-mascot-button": {
+          "x": 230,
+          "y": 644,
+          "width": 144,
+          "height": 144,
+          "bottom": 788,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 788,
+          "width": 390,
+          "height": 56,
+          "bottom": 844,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 325.375,
+          "width": 350,
+          "height": 316.625,
+          "bottom": 642,
+          "scroll": 317,
+          "client": 317
+        }
+      }
+    },
+    {
+      "name": "characters 390x844",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 358,
+          "height": 201.375,
+          "bottom": 315.375,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 323.375,
+          "width": 358,
+          "height": 464.625,
+          "bottom": 788,
+          "scroll": 467,
+          "client": 465
+        },
+        "story-visual-frame": {
+          "x": 16.328125,
+          "y": 114.1875,
+          "width": 357.328125,
+          "height": 201,
+          "bottom": 315.1875,
+          "scroll": 201,
+          "client": 201
+        },
+        "story-mascot-button": {
+          "x": 230,
+          "y": 644,
+          "width": 144,
+          "height": 144,
+          "bottom": 788,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 788,
+          "width": 390,
+          "height": 56,
+          "bottom": 844,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 325.375,
+          "width": 350,
+          "height": 316.625,
+          "bottom": 642,
+          "scroll": 317,
+          "client": 317
+        }
+      }
+    },
+    {
+      "name": "home 430x932",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 110,
+          "bottom": 110,
+          "scroll": 109,
+          "client": 109
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 110,
+          "width": 430,
+          "height": 766,
+          "bottom": 876,
+          "scroll": 1227,
+          "client": 766
+        },
+        "continue-lesson-hero": {
+          "x": 12,
+          "y": 122,
+          "width": 406,
+          "height": 437,
+          "bottom": 559,
+          "scroll": 429,
+          "client": 429
+        },
+        "dashboard-cards-wrapper": {
+          "x": 12,
+          "y": 583,
+          "width": 406,
+          "height": 742,
+          "bottom": 1325,
+          "scroll": 742,
+          "client": 742
+        },
+        "dashboard-card-goal": {
+          "x": 12,
+          "y": 583,
+          "width": 406,
+          "height": 224,
+          "bottom": 807,
+          "scroll": 216,
+          "client": 216
+        },
+        "dashboard-card-adventure": {
+          "x": 12,
+          "y": 831,
+          "width": 406,
+          "height": 235,
+          "bottom": 1066,
+          "scroll": 227,
+          "client": 227
+        },
+        "dashboard-card-achievement": {
+          "x": 12,
+          "y": 1090,
+          "width": 406,
+          "height": 235,
+          "bottom": 1325,
+          "scroll": 227,
+          "client": 227
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 876,
+          "width": 430,
+          "height": 56,
+          "bottom": 932,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 430x932",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 876,
+          "width": 430,
+          "height": 56,
+          "bottom": 932,
+          "scroll": 55,
+          "client": 55
+        },
+        "topic-card-topic-1-1": {
+          "x": 25.046875,
+          "y": 173.046875,
+          "width": 248,
+          "height": 55,
+          "bottom": 228.046875,
+          "scroll": 53,
+          "client": 53
+        },
+        "topic-card-topic-1-2": {
+          "x": 25.046875,
+          "y": 238.046875,
+          "width": 248,
+          "height": 44,
+          "bottom": 282.046875,
+          "scroll": 42,
+          "client": 42
+        },
+        "checkpoint-topic-2-1": {
+          "x": 317.046875,
+          "y": 227.046875,
+          "width": 248,
+          "height": 44,
+          "bottom": 271.046875,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 430x932",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 345.875,
+          "width": 398,
+          "height": 530.125,
+          "bottom": 876,
+          "scroll": 532,
+          "client": 530
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-mascot-button": {
+          "x": 270,
+          "y": 732,
+          "width": 144,
+          "height": 144,
+          "bottom": 876,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 876,
+          "width": 430,
+          "height": 56,
+          "bottom": 932,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 347.875,
+          "width": 390,
+          "height": 382.125,
+          "bottom": 730,
+          "scroll": 382,
+          "client": 382
+        }
+      }
+    },
+    {
+      "name": "syllabary 430x932",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 345.875,
+          "width": 398,
+          "height": 530.125,
+          "bottom": 876,
+          "scroll": 532,
+          "client": 530
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-mascot-button": {
+          "x": 270,
+          "y": 732,
+          "width": 144,
+          "height": 144,
+          "bottom": 876,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 876,
+          "width": 430,
+          "height": 56,
+          "bottom": 932,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 347.875,
+          "width": 390,
+          "height": 382.125,
+          "bottom": 730,
+          "scroll": 382,
+          "client": 382
+        }
+      }
+    },
+    {
+      "name": "characters 430x932",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-content-column": {
+          "x": 16,
+          "y": 345.875,
+          "width": 398,
+          "height": 530.125,
+          "bottom": 876,
+          "scroll": 532,
+          "client": 530
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 114,
+          "width": 398,
+          "height": 223.875,
+          "bottom": 337.875,
+          "scroll": 224,
+          "client": 224
+        },
+        "story-mascot-button": {
+          "x": 270,
+          "y": 732,
+          "width": 144,
+          "height": 144,
+          "bottom": 876,
+          "scroll": 144,
+          "client": 140
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 876,
+          "width": 430,
+          "height": 56,
+          "bottom": 932,
+          "scroll": 56,
+          "client": 56
+        },
+        "story-reading-scroll": {
+          "x": 20,
+          "y": 347.875,
+          "width": 390,
+          "height": 382.125,
+          "bottom": 730,
+          "scroll": 382,
+          "client": 382
+        }
+      }
+    },
+    {
+      "name": "home 768x1024",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 88,
+          "bottom": 88,
+          "scroll": 88,
+          "client": 87
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 88,
+          "width": 768,
+          "height": 864,
+          "bottom": 952,
+          "scroll": 864,
+          "client": 864
+        },
+        "continue-lesson-hero": {
+          "x": 24,
+          "y": 112,
+          "width": 720,
+          "height": 437,
+          "bottom": 549,
+          "scroll": 429,
+          "client": 429
+        },
+        "dashboard-cards-wrapper": {
+          "x": 24,
+          "y": 573,
+          "width": 720,
+          "height": 305,
+          "bottom": 878,
+          "scroll": 305,
+          "client": 305
+        },
+        "dashboard-card-goal": {
+          "x": 24,
+          "y": 573,
+          "width": 224,
+          "height": 305,
+          "bottom": 878,
+          "scroll": 297,
+          "client": 297
+        },
+        "dashboard-card-adventure": {
+          "x": 272,
+          "y": 573,
+          "width": 224,
+          "height": 305,
+          "bottom": 878,
+          "scroll": 297,
+          "client": 297
+        },
+        "dashboard-card-achievement": {
+          "x": 520,
+          "y": 573,
+          "width": 224,
+          "height": 305,
+          "bottom": 878,
+          "scroll": 297,
+          "client": 297
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 952,
+          "width": 768,
+          "height": 72,
+          "bottom": 1024,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 768x1024",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 952,
+          "width": 768,
+          "height": 72,
+          "bottom": 1024,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": {
+          "x": 44,
+          "y": 194,
+          "width": 260,
+          "height": 62,
+          "bottom": 256,
+          "scroll": 60,
+          "client": 60
+        },
+        "topic-card-topic-1-2": {
+          "x": 44,
+          "y": 266,
+          "width": 260,
+          "height": 41,
+          "bottom": 307,
+          "scroll": 39,
+          "client": 39
+        },
+        "checkpoint-topic-2-1": {
+          "x": 368,
+          "y": 245,
+          "width": 260,
+          "height": 44,
+          "bottom": 289,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 768x1024",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 860,
+          "client": 860
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 862,
+          "client": 860
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 416.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 627.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 540,
+          "y": 732,
+          "width": 220,
+          "height": 220,
+          "bottom": 952,
+          "scroll": 220,
+          "client": 216
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 952,
+          "width": 768,
+          "height": 72,
+          "bottom": 1024,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 94,
+          "width": 370,
+          "height": 636,
+          "bottom": 730,
+          "scroll": 636,
+          "client": 636
+        }
+      }
+    },
+    {
+      "name": "syllabary 768x1024",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 860,
+          "client": 860
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 862,
+          "client": 860
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 416.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 627.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 540,
+          "y": 732,
+          "width": 220,
+          "height": 220,
+          "bottom": 952,
+          "scroll": 220,
+          "client": 216
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 952,
+          "width": 768,
+          "height": 72,
+          "bottom": 1024,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 94,
+          "width": 370,
+          "height": 636,
+          "bottom": 730,
+          "scroll": 636,
+          "client": 636
+        }
+      }
+    },
+    {
+      "name": "characters 768x1024",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 860,
+          "client": 860
+        },
+        "story-content-column": {
+          "x": 386,
+          "y": 92,
+          "width": 374,
+          "height": 860,
+          "bottom": 952,
+          "scroll": 862,
+          "client": 860
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 416.8125,
+          "width": 374,
+          "height": 210.375,
+          "bottom": 627.1875,
+          "scroll": 210,
+          "client": 210
+        },
+        "story-mascot-button": {
+          "x": 540,
+          "y": 732,
+          "width": 220,
+          "height": 220,
+          "bottom": 952,
+          "scroll": 220,
+          "client": 216
+        },
+        "story-navigation": {
+          "x": 0,
+          "y": 952,
+          "width": 768,
+          "height": 72,
+          "bottom": 1024,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 390,
+          "y": 94,
+          "width": 370,
+          "height": 636,
+          "bottom": 730,
+          "scroll": 636,
+          "client": 636
+        }
+      }
+    },
+    {
+      "name": "home 1024x768",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 88,
+          "bottom": 88,
+          "scroll": 88,
+          "client": 87
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 88,
+          "width": 1024,
+          "height": 608,
+          "bottom": 696,
+          "scroll": 608,
+          "client": 608
+        },
+        "continue-lesson-hero": {
+          "x": 24,
+          "y": 112,
+          "width": 976,
+          "height": 238,
+          "bottom": 350,
+          "scroll": 270,
+          "client": 230
+        },
+        "dashboard-cards-wrapper": {
+          "x": 24,
+          "y": 374,
+          "width": 976,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 256,
+          "client": 256
+        },
+        "dashboard-card-goal": {
+          "x": 24,
+          "y": 374,
+          "width": 309.328125,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-adventure": {
+          "x": 357.328125,
+          "y": 374,
+          "width": 309.34375,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-achievement": {
+          "x": 690.671875,
+          "y": 374,
+          "width": 309.328125,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 696,
+          "width": 1024,
+          "height": 72,
+          "bottom": 768,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 1024x768",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 696,
+          "width": 1024,
+          "height": 72,
+          "bottom": 768,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": {
+          "x": 42.722503662109375,
+          "y": 192.38705444335938,
+          "width": 262.55499267578125,
+          "height": 63.09461975097656,
+          "bottom": 255.48167419433594,
+          "scroll": 60,
+          "client": 60
+        },
+        "topic-card-topic-1-2": {
+          "x": 42.722503662109375,
+          "y": 265.658203125,
+          "width": 262.55499267578125,
+          "height": 41.723876953125,
+          "bottom": 307.382080078125,
+          "scroll": 39,
+          "client": 39
+        },
+        "checkpoint-topic-2-1": {
+          "x": 368,
+          "y": 245,
+          "width": 260,
+          "height": 44,
+          "bottom": 289,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 1024x768",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-content-column": {
+          "x": 514,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 252.8125,
+          "width": 502,
+          "height": 282.375,
+          "bottom": 535.1875,
+          "scroll": 282,
+          "client": 282
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 696,
+          "width": 1024,
+          "height": 72,
+          "bottom": 768,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 518,
+          "y": 94,
+          "width": 498,
+          "height": 266,
+          "bottom": 360,
+          "scroll": 266,
+          "client": 266
+        }
+      }
+    },
+    {
+      "name": "syllabary 1024x768",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-content-column": {
+          "x": 514,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 252.8125,
+          "width": 502,
+          "height": 282.375,
+          "bottom": 535.1875,
+          "scroll": 282,
+          "client": 282
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 696,
+          "width": 1024,
+          "height": 72,
+          "bottom": 768,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 518,
+          "y": 94,
+          "width": 498,
+          "height": 266,
+          "bottom": 360,
+          "scroll": 361,
+          "client": 266
+        }
+      }
+    },
+    {
+      "name": "characters 1024x768",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 8,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-content-column": {
+          "x": 514,
+          "y": 92,
+          "width": 502,
+          "height": 604,
+          "bottom": 696,
+          "scroll": 604,
+          "client": 604
+        },
+        "story-visual-frame": {
+          "x": 8,
+          "y": 252.8125,
+          "width": 502,
+          "height": 282.375,
+          "bottom": 535.1875,
+          "scroll": 282,
+          "client": 282
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 696,
+          "width": 1024,
+          "height": 72,
+          "bottom": 768,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 518,
+          "y": 94,
+          "width": 498,
+          "height": 266,
+          "bottom": 360,
+          "scroll": 266,
+          "client": 266
+        }
+      }
+    },
+    {
+      "name": "home 1280x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 88,
+          "bottom": 88,
+          "scroll": 88,
+          "client": 87
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 88,
+          "width": 1280,
+          "height": 640,
+          "bottom": 728,
+          "scroll": 640,
+          "client": 640
+        },
+        "continue-lesson-hero": {
+          "x": 24,
+          "y": 112,
+          "width": 1232,
+          "height": 238,
+          "bottom": 350,
+          "scroll": 270,
+          "client": 230
+        },
+        "dashboard-cards-wrapper": {
+          "x": 24,
+          "y": 374,
+          "width": 1232,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 256,
+          "client": 256
+        },
+        "dashboard-card-goal": {
+          "x": 24,
+          "y": 374,
+          "width": 394.65625,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-adventure": {
+          "x": 442.65625,
+          "y": 374,
+          "width": 394.671875,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "dashboard-card-achievement": {
+          "x": 861.328125,
+          "y": 374,
+          "width": 394.671875,
+          "height": 256,
+          "bottom": 630,
+          "scroll": 248,
+          "client": 248
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 728,
+          "width": 1280,
+          "height": 72,
+          "bottom": 800,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 1280x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 728,
+          "width": 1280,
+          "height": 72,
+          "bottom": 800,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": {
+          "x": 60,
+          "y": 194,
+          "width": 260,
+          "height": 62,
+          "bottom": 256,
+          "scroll": 60,
+          "client": 60
+        },
+        "topic-card-topic-1-2": {
+          "x": 60,
+          "y": 266,
+          "width": 260,
+          "height": 41,
+          "bottom": 307,
+          "scroll": 39,
+          "client": 39
+        },
+        "checkpoint-topic-2-1": {
+          "x": 384,
+          "y": 245,
+          "width": 260,
+          "height": 44,
+          "bottom": 289,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 1280x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-content-column": {
+          "x": 644,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 237.625,
+          "width": 620,
+          "height": 348.75,
+          "bottom": 586.375,
+          "scroll": 349,
+          "client": 349
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 728,
+          "width": 1280,
+          "height": 72,
+          "bottom": 800,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 660,
+          "y": 100,
+          "width": 604,
+          "height": 294,
+          "bottom": 394,
+          "scroll": 294,
+          "client": 294
+        }
+      }
+    },
+    {
+      "name": "syllabary 1280x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-content-column": {
+          "x": 644,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 237.625,
+          "width": 620,
+          "height": 348.75,
+          "bottom": 586.375,
+          "scroll": 349,
+          "client": 349
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 728,
+          "width": 1280,
+          "height": 72,
+          "bottom": 800,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 660,
+          "y": 100,
+          "width": 604,
+          "height": 294,
+          "bottom": 394,
+          "scroll": 400,
+          "client": 294
+        }
+      }
+    },
+    {
+      "name": "characters 1280x800",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-content-column": {
+          "x": 644,
+          "y": 96,
+          "width": 620,
+          "height": 632,
+          "bottom": 728,
+          "scroll": 632,
+          "client": 632
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 237.625,
+          "width": 620,
+          "height": 348.75,
+          "bottom": 586.375,
+          "scroll": 349,
+          "client": 349
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 728,
+          "width": 1280,
+          "height": 72,
+          "bottom": 800,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 660,
+          "y": 100,
+          "width": 604,
+          "height": 294,
+          "bottom": 394,
+          "scroll": 294,
+          "client": 294
+        }
+      }
+    },
+    {
+      "name": "home 1440x900",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 88,
+          "bottom": 88,
+          "scroll": 88,
+          "client": 87
+        },
+        "learner-home-scroll": {
+          "x": 0,
+          "y": 88,
+          "width": 1440,
+          "height": 740,
+          "bottom": 828,
+          "scroll": 740,
+          "client": 740
+        },
+        "continue-lesson-hero": {
+          "x": 24,
+          "y": 112,
+          "width": 1392,
+          "height": 238,
+          "bottom": 350,
+          "scroll": 270,
+          "client": 230
+        },
+        "dashboard-cards-wrapper": {
+          "x": 24,
+          "y": 374,
+          "width": 1392,
+          "height": 250,
+          "bottom": 624,
+          "scroll": 250,
+          "client": 250
+        },
+        "dashboard-card-goal": {
+          "x": 24,
+          "y": 374,
+          "width": 448,
+          "height": 250,
+          "bottom": 624,
+          "scroll": 242,
+          "client": 242
+        },
+        "dashboard-card-adventure": {
+          "x": 496,
+          "y": 374,
+          "width": 448,
+          "height": 250,
+          "bottom": 624,
+          "scroll": 242,
+          "client": 242
+        },
+        "dashboard-card-achievement": {
+          "x": 968,
+          "y": 374,
+          "width": 448,
+          "height": 250,
+          "bottom": 624,
+          "scroll": 242,
+          "client": 242
+        },
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 828,
+          "width": 1440,
+          "height": 72,
+          "bottom": 900,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "lessons 1440x900",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": {
+          "x": 0,
+          "y": 828,
+          "width": 1440,
+          "height": 72,
+          "bottom": 900,
+          "scroll": 71,
+          "client": 71
+        },
+        "topic-card-topic-1-1": {
+          "x": 140,
+          "y": 194,
+          "width": 260,
+          "height": 62,
+          "bottom": 256,
+          "scroll": 60,
+          "client": 60
+        },
+        "topic-card-topic-1-2": {
+          "x": 140,
+          "y": 266,
+          "width": 260,
+          "height": 41,
+          "bottom": 307,
+          "scroll": 39,
+          "client": 39
+        },
+        "checkpoint-topic-2-1": {
+          "x": 464,
+          "y": 245,
+          "width": 260,
+          "height": 44,
+          "bottom": 289,
+          "scroll": 42,
+          "client": 42
+        },
+        "story-visual-column": null,
+        "story-content-column": null,
+        "story-visual-frame": null,
+        "story-mascot-button": null,
+        "story-navigation": null,
+        "story-reading-scroll": null
+      }
+    },
+    {
+      "name": "history 1440x900",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-content-column": {
+          "x": 724,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 265.125,
+          "width": 700,
+          "height": 393.75,
+          "bottom": 658.875,
+          "scroll": 394,
+          "client": 394
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 828,
+          "width": 1440,
+          "height": 72,
+          "bottom": 900,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 740,
+          "y": 100,
+          "width": 684,
+          "height": 394,
+          "bottom": 494,
+          "scroll": 394,
+          "client": 394
+        }
+      }
+    },
+    {
+      "name": "syllabary 1440x900",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-content-column": {
+          "x": 724,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 265.125,
+          "width": 700,
+          "height": 393.75,
+          "bottom": 658.875,
+          "scroll": 394,
+          "client": 394
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 828,
+          "width": 1440,
+          "height": 72,
+          "bottom": 900,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 740,
+          "y": 100,
+          "width": 684,
+          "height": 394,
+          "bottom": 494,
+          "scroll": 422,
+          "client": 394
+        }
+      }
+    },
+    {
+      "name": "characters 1440x900",
+      "status": "Passed",
+      "metrics": {
+        "learner-header": null,
+        "learner-home-scroll": null,
+        "continue-lesson-hero": null,
+        "dashboard-cards-wrapper": null,
+        "dashboard-card-goal": null,
+        "dashboard-card-adventure": null,
+        "dashboard-card-achievement": null,
+        "learner-bottom-nav": null,
+        "topic-card-topic-1-1": null,
+        "topic-card-topic-1-2": null,
+        "checkpoint-topic-2-1": null,
+        "story-visual-column": {
+          "x": 16,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-content-column": {
+          "x": 724,
+          "y": 96,
+          "width": 700,
+          "height": 732,
+          "bottom": 828,
+          "scroll": 732,
+          "client": 732
+        },
+        "story-visual-frame": {
+          "x": 16,
+          "y": 265.125,
+          "width": 700,
+          "height": 393.75,
+          "bottom": 658.875,
+          "scroll": 394,
+          "client": 394
+        },
+        "story-mascot-button": null,
+        "story-navigation": {
+          "x": 0,
+          "y": 828,
+          "width": 1440,
+          "height": 72,
+          "bottom": 900,
+          "scroll": 72,
+          "client": 72
+        },
+        "story-reading-scroll": {
+          "x": 740,
+          "y": 100,
+          "width": 684,
+          "height": 394,
+          "bottom": 494,
+          "scroll": 394,
+          "client": 394
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-844x390.png",
+    "lessons-844x390.png",
+    "history-844x390.png",
+    "syllabary-844x390.png",
+    "characters-844x390.png",
+    "home-768x320.png",
+    "lessons-768x320.png",
+    "history-768x320.png",
+    "syllabary-768x320.png",
+    "characters-768x320.png",
+    "home-320x568.png",
+    "lessons-320x568.png",
+    "history-320x568.png",
+    "syllabary-320x568.png",
+    "characters-320x568.png",
+    "home-360x800.png",
+    "lessons-360x800.png",
+    "history-360x800.png",
+    "syllabary-360x800.png",
+    "characters-360x800.png",
+    "home-390x844.png",
+    "lessons-390x844.png",
+    "history-390x844.png",
+    "syllabary-390x844.png",
+    "characters-390x844.png",
+    "home-430x932.png",
+    "lessons-430x932.png",
+    "history-430x932.png",
+    "syllabary-430x932.png",
+    "characters-430x932.png",
+    "home-768x1024.png",
+    "lessons-768x1024.png",
+    "history-768x1024.png",
+    "syllabary-768x1024.png",
+    "characters-768x1024.png",
+    "home-1024x768.png",
+    "lessons-1024x768.png",
+    "history-1024x768.png",
+    "syllabary-1024x768.png",
+    "characters-1024x768.png",
+    "home-1280x800.png",
+    "lessons-1280x800.png",
+    "history-1280x800.png",
+    "syllabary-1280x800.png",
+    "characters-1280x800.png",
+    "home-1440x900.png",
+    "lessons-1440x900.png",
+    "history-1440x900.png",
+    "syllabary-1440x900.png",
+    "characters-1440x900.png"
+  ]
+}

@@ -1,0 +1,292 @@
+Module 3 single-action BAYA recognition runs one inference and shows only the top prediction with correctness separate from confidence
+Error: Unable to find an element with testID: baya-predicted-glyph
+
+<View>
+  <View
+    accessibilityLabel="Back"
+    accessible={true}
+  >
+    <Text>
+      Back
+    </Text>
+  </View>
+  <RCTScrollView
+    testID="canonical-writing-layout"
+  >
+    <View>
+      <View>
+        <View
+          testID="writing-reference-panel"
+        >
+          <Text
+            testID="test-target"
+          >
+            a
+          </Text>
+        </View>
+        <View>
+          <View>
+            <View>
+              <View
+                accessibilityLabel="Clear test canvas"
+                accessibilityState={
+                  {
+                    "disabled": true,
+                  }
+                }
+                accessible={true}
+              >
+                <Text>
+                  Clear
+                </Text>
+              </View>
+              <View
+                accessibilityLabel="Undo test canvas"
+                accessibilityState={
+                  {
+                    "disabled": true,
+                  }
+                }
+                accessible={true}
+              >
+                <Text>
+                  Undo
+                </Text>
+              </View>
+            </View>
+            <View>
+              <Text
+                testID="test-stroke-count"
+              >
+                1
+              </Text>
+              <View
+                accessibilityLabel="Draw a test stroke"
+                accessible={true}
+              >
+                <Text>
+                  Drawing canvas
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          testID="writing-feedback-panel"
+        >
+          <View
+            testID="writing-confidence-card"
+          >
+            <View
+              testID="writing-feedback-header"
+            >
+              <Text
+                accessibilityRole="header"
+              >
+                Check Results
+              </Text>
+              <View
+                accessibilityLabel="Help with checking"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "expanded": false,
+                  }
+                }
+                accessible={true}
+                testID="writing-help-toggle"
+              >
+                <View
+                  pointerEvents="none"
+                  style={
+                    {
+                      "opacity": 0,
+                    }
+                  }
+                  testID="writing-help-glow"
+                />
+                <RNSVGSvgView
+                  aria-hidden={true}
+                  pointerEvents="none"
+                >
+                  <RNSVGGroup>
+                    <RNSVGPath />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="One of two stars earned."
+              accessibilityRole="progressbar"
+              accessibilityValue={
+                {
+                  "max": 2,
+                  "min": 0,
+                  "now": 1,
+                  "text": "One of two stars earned.",
+                }
+              }
+              accessible={true}
+              aria-valuemax={2}
+              aria-valuemin={0}
+              aria-valuenow={1}
+              aria-valuetext="One of two stars earned."
+              testID="writing-mastery"
+            >
+              <View>
+                <View
+                  accessibilityLabel="Star 1: natanggap"
+                  accessible={true}
+                  testID="writing-milestone-1-complete"
+                >
+                  <View
+                    pointerEvents="none"
+                    style={
+                      {
+                        "opacity": 0,
+                      }
+                    }
+                    testID="writing-star-glow-1"
+                  />
+                  <RNSVGSvgView
+                    aria-hidden={true}
+                    pointerEvents="none"
+                  >
+                    <RNSVGGroup>
+                      <RNSVGPath />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                  <View
+                    pointerEvents="none"
+                  >
+                    <RNSVGSvgView
+                      aria-hidden={true}
+                      pointerEvents="none"
+                    >
+                      <RNSVGGroup>
+                        <RNSVGPath />
+                      </RNSVGGroup>
+                    </RNSVGSvgView>
+                  </View>
+                </View>
+                <View
+                  accessibilityLabel="Star 2: hindi pa natatanggap"
+                  accessible={true}
+                  testID="writing-milestone-2-pending"
+                >
+                  <View
+                    pointerEvents="none"
+                    style={
+                      {
+                        "opacity": 0,
+                      }
+                    }
+                    testID="writing-star-glow-2"
+                  />
+                  <RNSVGSvgView
+                    aria-hidden={true}
+                    pointerEvents="none"
+                  >
+                    <RNSVGGroup>
+                      <RNSVGPath />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+              </View>
+            </View>
+            <View
+              testID="writing-feedback-content"
+            >
+              <View
+                testID="baya-writing-guide"
+              >
+                <View
+                  testID="baya-result-bubble"
+                >
+                  <View>
+                    <View
+                      testID="baya-match-1"
+                    >
+                      <Text>
+                        Recognized Character
+                      </Text>
+                      <View>
+                        <View>
+                          <Text
+                            accessibilityLabel="BAYA read: A"
+                            testID="baya-predicted-class"
+                          >
+                            A
+                          </Text>
+                          <Text
+                            accessibilityLabel="Confidence: 97.6%"
+                            testID="baya-confidence-percentage"
+                          >
+                            97.6%
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                    <Text
+                      testID="baya-correctness-message"
+                    >
+                      Great!
+                    </Text>
+                  </View>
+                  <View
+                    accessible={false}
+                    aria-hidden={true}
+                    pointerEvents="none"
+                    testID="speech-tail-bottom"
+                  >
+                    <RNSVGSvgView
+                      aria-hidden={true}
+                    >
+                      <RNSVGGroup>
+                        <RNSVGPath />
+                        <RNSVGPath />
+                      </RNSVGGroup>
+                    </RNSVGSvgView>
+                  </View>
+                </View>
+                <View
+                  testID="baya-writing-mascot"
+                >
+                  <Text
+                    testID="test-baya-mascot"
+                  >
+                    wave
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              testID="writing-navigation"
+            >
+              <View
+                accessibilityLabel="Retry writing"
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "disabled": false,
+                  }
+                }
+                accessible={true}
+              >
+                <View>
+                  <Text>
+                    Retry
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RCTScrollView>
+</View>
+    at Object.getByTestId (C:\BAYA\apps\mobile\components\learner\writing\__tests__\WritingPracticeScreen.recognition.test.tsx:180:19)
+    at Generator.next (<anonymous>)
+    at asyncGeneratorStep (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:3:17)
+    at _next (C:\BAYA\node_modules\@babel\runtime\helpers\asyncToGenerator.js:17:9)

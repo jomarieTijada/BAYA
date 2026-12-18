@@ -1,0 +1,411 @@
+CharacterViewer shows one contextual swipe hint only while the selector overflows
+Error: Unable to find an element with testID: lesson-swipe-hint
+
+<View
+  testID="character-viewer"
+>
+  <View
+    pointerEvents="auto"
+    testID="storybook-page"
+  >
+    <View
+      testID="story-visual-column"
+    >
+      <View
+        testID="story-image-column"
+      >
+        <View
+          testID="story-visual-frame"
+        >
+          <View>
+            <View>
+              <Image
+                accessibilityLabel="Character for Ba"
+                testID="character-glyph"
+              />
+              <View>
+                <View>
+                  <Text>
+                    Ba
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View
+      testID="story-content-column"
+    >
+      <RCTScrollView>
+        <View>
+          <View>
+            <Text>
+              Characters
+            </Text>
+            <RCTScrollView
+              testID="character-selector"
+            >
+              <View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ba"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": true,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ba"
+                  >
+                    <Image />
+                    <Text>
+                      Ba
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ka"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ka"
+                  >
+                    <Image />
+                    <Text>
+                      Ka
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Da / Ra"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-da_ra"
+                  >
+                    <Image />
+                    <Text>
+                      Da / Ra
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ga"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ga"
+                  >
+                    <Image />
+                    <Text>
+                      Ga
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ha"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ha"
+                  >
+                    <Image />
+                    <Text>
+                      Ha
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select La"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-la"
+                  >
+                    <Image />
+                    <Text>
+                      La
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ma"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ma"
+                  >
+                    <Image />
+                    <Text>
+                      Ma
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Na"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-na"
+                  >
+                    <Image />
+                    <Text>
+                      Na
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Nga"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-nga"
+                  >
+                    <Image />
+                    <Text>
+                      Nga
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Pa"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-pa"
+                  >
+                    <Image />
+                    <Text>
+                      Pa
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Sa"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-sa"
+                  >
+                    <Image />
+                    <Text>
+                      Sa
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ta"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ta"
+                  >
+                    <Image />
+                    <Text>
+                      Ta
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Wa"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-wa"
+                  >
+                    <Image />
+                    <Text>
+                      Wa
+                    </Text>
+                  </View>
+                </View>
+                <View>
+                  <View
+                    accessibilityLabel="Select Ya"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "selected": false,
+                      }
+                    }
+                    accessible={true}
+                    testID="character-chip-ya"
+                  >
+                    <Image />
+                    <Text>
+                      Ya
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+          </View>
+          <View>
+            <View
+              testID="story-highlight"
+            >
+              <View
+                testID="story-speech-bubble"
+              >
+                <View
+                  testID="character-example-container"
+                >
+                  <Text>
+                    Example
+                  </Text>
+                  <View
+                    accessibilityLabel="Baybayin: ᜊᜆ"
+                    accessibilityRole="text"
+                    accessible={true}
+                    testID="character-example-baybayin"
+                  >
+                    <View
+                      accessibilityLabel="ᜊ"
+                    >
+                      <Text
+                        testID="character-example-highlighted-glyph"
+                      >
+                        ᜊ
+                      </Text>
+                      <View
+                        testID="character-example-guide-line"
+                      />
+                    </View>
+                    <View
+                      accessibilityLabel="ᜆ"
+                    >
+                      <Text>
+                        ᜆ
+                      </Text>
+                    </View>
+                  </View>
+                  <Text
+                    accessibilityLabel="BAta"
+                    testID="character-example-latin"
+                  >
+                    <Text
+                      testID="character-example-syllable"
+                    >
+                      BA
+                    </Text>
+                    ta
+                  </Text>
+                </View>
+                <View
+                  accessible={false}
+                  aria-hidden={true}
+                  pointerEvents="none"
+                  testID="speech-tail-right"
+                >
+                  <RNSVGSvgView
+                    aria-hidden={true}
+                  >
+                    <RNSVGGroup>
+                      <RNSVGPath />
+                      <RNSVGPath />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                </View>
+              </View>
+              <View
+                testID="baya-mascot"
+              >
+                <View
+                  accessibilityLabel="Play Ba pronunciation"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": false,
+                      "disabled": false,
+                      "selected": false,
+                    }
+                  }
+                  accessible={true}
+                  testID="baya-pronunciation-button"
+                >
+                  <View />
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+    </View>
+  </View>
+</View>
+    at Object.getAllByTestId (C:\BAYA\apps\mobile\components\learner\characters\__tests__\CharacterViewer.test.tsx:50:19)
+    at Promise.then.completed (C:\BAYA\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn (C:\BAYA\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\BAYA\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\BAYA\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\BAYA\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\BAYA\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\BAYA\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\BAYA\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\BAYA\node_modules\jest-runner\build\runTest.js:444:34)

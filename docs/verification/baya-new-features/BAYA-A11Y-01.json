@@ -1,0 +1,19 @@
+{
+  "url": "https://baya-baybayin-interactive-learning.netlify.app/learner/settings",
+  "text": "Settings\nLanguage\nEnglish\nTagalog\nAbout BAYA\nRead BAYA’s Story\nDiscover Bayani, the inspiration behind BAYA, and the people who helped bring our learning journey to life.\nWorkspace & Sync\nWorkspace progress tracker\nNo Workspace Connected\nYou are currently learning independently.\nJoin a workspace to synchronize your learning progress with a mentor.\nJOIN WORKSPACE\nYour learning stays saved on this device.\nKeep using this device for your workspace access. Ask your mentor before clearing browser data or changing devices.\nThe Story Behind BAYA\nBayani — BAYA’s illustrated learning companion.\nMeet BAYA!\nYour Baybayin Learning Adventure Begins Here\nMabuhay! Welcome to BAYA! Are you ready to discover Baybayin?\nMeet Bayani, your friendly learning companion! Curious and cheerful, Bayani joins you through lessons, writing activities, and new discoveries.\nTogether, you will explore Baybayin characters, practice writing, and learn about our Filipino heritage. Come along—our learning adventure is about to begin!\nPrevious\nNext",
+  "focus": "<button aria-label=\"Close the story\" role=\"button\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1d6rzhh r-1777fci r-14lw9ot r-sdzlij r-7kmr2b r-peo1c r-1ps3wis r-is05cd\" type=\"button\"><div class=\"css-g5y9jx r-1awozwy r-18u37iz r-ojf8lh r-1777fci\"><svg height=\"20\" viewBox=\"0 0 512 512\" width=\"20\" aria-hidden=\"true\" tabindex=\"-1\"><path d=\"M136 327Q136 327 136 327Q145 330 154 326Q157 324 207 275Q207 275 256 226L306 275Q347 317 354.0 322.5Q361 328 369 328Q375 327 378 326Q387 321 390 313Q394 303 390 294Q388 291 339 241Q339 241 290 192L339 143Q379 103 385.5 95.5Q392 88 392 81Q392 70 385.0 63.0Q378 56 367 56Q360 56 352.5 62.5Q345 69 305 109Q305 109 256 158L207 109Q167 69 159.5 62.5Q152 56 145 56Q134 56 127.0 63.0Q120 70 120 81Q120 88 126.5 95.5Q133 103 173 143Q173 143 222 192L17",
+  "progress": "20",
+  "online": true,
+  "viewport": [
+    1280,
+    800
+  ],
+  "images": [
+    {
+      "src": "https://baya-baybayin-interactive-learning.netlify.app/assets/assets/branding/baya/idle/frame-000.6405741c453b6239947c8ee5fcd11f2a.png",
+      "alt": "",
+      "label": null,
+      "loaded": true
+    }
+  ]
+}

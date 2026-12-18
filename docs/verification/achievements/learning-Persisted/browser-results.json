@@ -1,0 +1,60 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-Lq7I2j",
+  "checks": [
+    {
+      "name": "Model warmup and empty canvas create no writing attempt",
+      "status": "Passed"
+    },
+    {
+      "name": "Model output",
+      "status": "Passed",
+      "rows": [
+        {
+          "result_status": "valid",
+          "recognized_result": "a",
+          "confidence_value": 0.9963036179542542,
+          "scoring_method": "baya_model_v1"
+        }
+      ]
+    },
+    {
+      "name": "SQLite unlock first_stroke",
+      "status": "Passed",
+      "learner_id": "10463139-80fc-4255-8207-0094d0fdd9ba",
+      "achievement_id": "first_stroke",
+      "unlocked_at": "2026-11-27T12:06:50.578Z",
+      "definition_version": 1,
+      "unlock_source": "reconciled",
+      "evidence_reference": "{\"condition\":{\"type\":\"metric\",\"metric\":\"writingAttempts\",\"minimum\":1},\"current\":1,\"target\":1,\"topicIds\":[],\"assessmentAttemptIds\":[],\"eventKeys\":[]}",
+      "notified": 0
+    },
+    {
+      "name": "SQLite unlock first_recognition",
+      "status": "Passed",
+      "learner_id": "10463139-80fc-4255-8207-0094d0fdd9ba",
+      "achievement_id": "first_recognition",
+      "unlocked_at": "2026-11-27T12:06:50.602Z",
+      "definition_version": 1,
+      "unlock_source": "reconciled",
+      "evidence_reference": "{\"condition\":{\"type\":\"metric\",\"metric\":\"writingSuccess\",\"minimum\":1},\"current\":1,\"target\":1,\"topicIds\":[],\"assessmentAttemptIds\":[],\"eventKeys\":[]}",
+      "notified": 0
+    },
+    {
+      "name": "Wrong target saved without increasing correct writing count",
+      "status": "Passed",
+      "result_status": "invalid",
+      "recognized_result": "a",
+      "confidence_value": 0.9963036179542542
+    },
+    {
+      "name": "Persisted LiteRT handwriting from a recorded A trace",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "litert-result.png",
+    "litert-wrong-target.png"
+  ]
+}

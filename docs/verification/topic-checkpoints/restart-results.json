@@ -1,0 +1,35 @@
+{
+  "physical": false,
+  "profile": "C:\\Users\\jomsa\\AppData\\Local\\Temp\\baya-device-qa-nuVDGt",
+  "checks": [
+    {
+      "name": "Full offline restart preserves all attempts and instructional completions",
+      "status": "Passed"
+    },
+    {
+      "name": "Full offline restart resumes the exact second question of unfinished retry",
+      "status": "Passed"
+    },
+    {
+      "name": "Profile switch and restored direct URL fail closed with isolated records",
+      "status": "Passed"
+    },
+    {
+      "name": "Browser Back and Forward cannot bypass prerequisites after profile switch",
+      "status": "Passed"
+    },
+    {
+      "name": "Original learner restores unchanged attempts after profile switch",
+      "status": "Passed"
+    },
+    {
+      "name": "Legacy writing URL redirects safely offline",
+      "status": "Passed"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "restart-resumed-question.png",
+    "second-profile-locked.png"
+  ]
+}

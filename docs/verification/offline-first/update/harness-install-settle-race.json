@@ -1,0 +1,6 @@
+[
+  {
+    "status": "Failed",
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!afterFailure.includes('baya-pwa-update-fixture-2'))\n"
+  }
+]
