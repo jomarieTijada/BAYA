@@ -92,9 +92,26 @@ ml/deployment/onnx/artifacts/
 
 # Local research notebooks and duplicate source assets
 *.ipynb
+!/ml/notebooks/*.ipynb
 .ipynb_checkpoints/
 /baybayin_guides_1024/
 /Baybayin_EfficientNetB0_ExternalFirst_v2_labels.json
+/BAYA_model_v5.tflite
+
+# Local build snapshots, CLI state and collector source archives
+/tmp/
+/supabase/.temp/
+/collector/BAYA-collector-*-source/
+/data-gathering-original/
+
+# Personal verification records, manuscript references and redundant QA archive
+/docs/verification/rewards/adb-devices.txt
+/docs/verification/offline-first/mentor-registration.json
+/docs/verification/BAYA_Functional_Testing_Package.zip
+/docs/verification/baya-new-features/manuscript-extract.txt
+/docs/verification/baya-new-features/reference-style.txt
+/docs/verification/baya-new-features/reference.pdf
+/docs/verification/baya-new-features/reference-page-*.png
 
 # Local agent scratch data and generated compliance export
 /.codex-tmp/
