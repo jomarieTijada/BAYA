@@ -1,0 +1,3 @@
+[functions.learner-password]
+# Login precedes authentication. Setup validates its bearer token with Auth.
+verify_jwt = false

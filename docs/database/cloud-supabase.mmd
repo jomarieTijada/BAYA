@@ -1,0 +1,208 @@
+---
+title: BAYA — Supabase · Cloud database
+---
+erDiagram
+    direction LR
+    auth__users["auth.users"] {
+        uuid id PK
+    }
+    baya_private__backed_up_attempts["baya_private.backed_up_attempts"] {
+        uuid owner_id PK, FK
+        text attempt_id PK
+        text activity_id
+        text result_status
+        text recognized_result
+        numeric confidence_value
+        text feedback_code
+        timestamptz attempted_at
+    }
+    baya_private__enrollment_codes["baya_private.enrollment_codes"] {
+        bytea verifier PK
+        uuid workspace_id FK
+        text intended_public_id
+        uuid issued_by FK
+        timestamptz expires_at
+        timestamptz redeemed_at
+        uuid operation_id
+    }
+    baya_private__learner_recovery["baya_private.learner_recovery"] {
+        uuid profile_id PK, FK
+        text public_id UK
+        bytea verifier
+        timestamptz attempt_window
+        integer attempt_count
+        bigint profile_revision
+        timestamptz last_password_reset
+        timestamptz enrolling_until
+        boolean card_issued
+    }
+    baya_private__learning_records["baya_private.learning_records"] {
+        uuid owner_id PK, FK
+        text category PK
+        text record_key PK
+        jsonb body
+    }
+    baya_private__login_windows["baya_private.login_windows"] {
+        integer bucket PK
+        timestamptz started_at
+        integer attempts
+    }
+    baya_private__recovered_devices["baya_private.recovered_devices"] {
+        uuid auth_id PK, FK
+        uuid profile_id FK
+    }
+    baya_private__recovery_attempt_windows["baya_private.recovery_attempt_windows"] {
+        uuid auth_id PK, FK
+        timestamptz started_at
+        integer attempts
+    }
+    baya_private__recovery_helpers["baya_private.recovery_helpers"] {
+        uuid profile_id PK, FK
+        uuid workspace_id FK
+        uuid membership_id FK
+    }
+    baya_private__spending_installations["baya_private.spending_installations"] {
+        uuid profile_id PK, FK
+        bytea verifier
+    }
+    baya_private__temporary_recovery["baya_private.temporary_recovery"] {
+        uuid id PK
+        uuid profile_id FK
+        uuid workspace_id FK
+        uuid issued_by FK
+        bytea verifier
+        timestamptz issued_at
+        timestamptz expires_at
+        timestamptz consumed_at
+        timestamptz revoked_at
+    }
+    baya_private__workspace_submissions["baya_private.workspace_submissions"] {
+        uuid profile_id PK, FK
+        uuid operation_id PK
+        uuid workspace_id FK
+        uuid request_id FK
+    }
+    public__activities["public.activities"] {
+        uuid activity_id PK
+        uuid lesson_id FK "U(lesson_id, sequence_no); U(lesson_id, source_key)"
+        text activity_type
+        text title
+        integer sequence_no "U(lesson_id, sequence_no)"
+        text source_key "U(lesson_id, source_key)"
+    }
+    public__activity_attempts["public.activity_attempts"] {
+        uuid attempt_id PK
+        uuid learner_profile_id FK
+        uuid activity_id FK
+        text result_status
+        text recognized_result
+        numeric confidence_value
+        text feedback_code
+        timestamptz attempted_at
+    }
+    public__content_versions["public.content_versions"] {
+        uuid content_version_id PK
+        text version_label UK
+        text validation_status
+        timestamptz activated_at
+    }
+    public__learner_progress["public.learner_progress"] {
+        uuid learner_progress_id PK
+        uuid learner_profile_id FK "U(learner_profile_id, lesson_id)"
+        uuid lesson_id FK "U(learner_profile_id, lesson_id)"
+        text status
+        timestamptz completed_at
+        timestamptz last_activity_at
+        timestamptz updated_at
+    }
+    public__lessons["public.lessons"] {
+        uuid lesson_id PK
+        uuid content_version_id FK "U(content_version_id, source_key)"
+        integer stage_number
+        text title
+        text description
+        text source_key "U(content_version_id, source_key)"
+    }
+    public__mentor_profiles["public.mentor_profiles"] {
+        uuid mentor_profile_id PK
+        uuid profile_id FK, UK
+    }
+    public__profiles["public.profiles"] {
+        uuid profile_id PK
+        uuid auth_user_id FK, UK
+        text display_name
+        text role
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    public__review_items["public.review_items"] {
+        uuid review_item_id PK
+        uuid learner_profile_id FK
+        uuid activity_id FK
+        text reason
+        text status
+        timestamptz created_at
+        timestamptz resolved_at
+    }
+    public__workspace_join_requests["public.workspace_join_requests"] {
+        uuid request_id PK
+        uuid workspace_id FK
+        uuid learner_profile_id FK
+        text status
+        timestamptz requested_at
+        timestamptz reviewed_at
+        uuid reviewed_by FK
+    }
+    public__workspace_memberships["public.workspace_memberships"] {
+        uuid membership_id PK
+        uuid learner_profile_id FK "U(learner_profile_id, workspace_id)"
+        uuid workspace_id FK "U(learner_profile_id, workspace_id)"
+        timestamptz joined_at
+        timestamptz last_synced_at
+        boolean is_active
+    }
+    public__workspaces["public.workspaces"] {
+        uuid workspace_id PK
+        uuid mentor_profile_id FK
+        text workspace_code UK
+        text workspace_name
+        text status
+        timestamptz created_at
+        integer learner_capacity
+    }
+    baya_private__learner_recovery ||--o{ baya_private__backed_up_attempts : "owner_id"
+    public__mentor_profiles ||--o{ baya_private__enrollment_codes : "issued_by"
+    public__workspaces ||--o{ baya_private__enrollment_codes : "workspace_id"
+    public__profiles ||--o| baya_private__learner_recovery : "profile_id"
+    baya_private__learner_recovery ||--o{ baya_private__learning_records : "owner_id"
+    auth__users ||--o| baya_private__recovered_devices : "auth_id"
+    baya_private__learner_recovery ||--o{ baya_private__recovered_devices : "profile_id"
+    auth__users ||--o| baya_private__recovery_attempt_windows : "auth_id"
+    public__workspace_memberships ||--o{ baya_private__recovery_helpers : "membership_id"
+    baya_private__learner_recovery ||--o| baya_private__recovery_helpers : "profile_id"
+    public__workspaces ||--o{ baya_private__recovery_helpers : "workspace_id"
+    baya_private__learner_recovery ||--o| baya_private__spending_installations : "profile_id"
+    public__mentor_profiles ||--o{ baya_private__temporary_recovery : "issued_by"
+    baya_private__learner_recovery ||--o{ baya_private__temporary_recovery : "profile_id"
+    public__workspaces ||--o{ baya_private__temporary_recovery : "workspace_id"
+    public__profiles ||--o{ baya_private__workspace_submissions : "profile_id"
+    public__workspace_join_requests |o--o{ baya_private__workspace_submissions : "request_id"
+    public__workspaces ||--o{ baya_private__workspace_submissions : "workspace_id"
+    public__lessons ||--o{ public__activities : "lesson_id"
+    public__activities ||--o{ public__activity_attempts : "activity_id"
+    public__profiles ||--o{ public__activity_attempts : "learner_profile_id"
+    public__profiles ||--o{ public__learner_progress : "learner_profile_id"
+    public__lessons ||--o{ public__learner_progress : "lesson_id"
+    public__content_versions ||--o{ public__lessons : "content_version_id"
+    public__profiles ||--o| public__mentor_profiles : "profile_id"
+    auth__users ||--o| public__profiles : "auth_user_id"
+    public__activities ||--o{ public__review_items : "activity_id"
+    public__profiles ||--o{ public__review_items : "learner_profile_id"
+    public__profiles ||--o{ public__workspace_join_requests : "learner_profile_id"
+    public__mentor_profiles |o--o{ public__workspace_join_requests : "reviewed_by"
+    public__workspaces ||--o{ public__workspace_join_requests : "workspace_id"
+    public__profiles ||--o{ public__workspace_memberships : "learner_profile_id"
+    public__workspaces ||--o{ public__workspace_memberships : "workspace_id"
+    public__mentor_profiles ||--o{ public__workspaces : "mentor_profile_id"
+    %% Conditional uniqueness: CREATE UNIQUE INDEX completed_topic_once ON public.activity_attempts USING btree (learner_profile_id, activity_id) WHERE (result_status = 'completed'::text)
+    %% Conditional uniqueness: CREATE UNIQUE INDEX one_pending_workspace_request ON public.workspace_join_requests USING btree (learner_profile_id, workspace_id) WHERE (status = 'pending'::text)

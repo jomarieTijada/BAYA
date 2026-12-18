@@ -1,0 +1,181 @@
+---
+title: BAYA — SQLite · On-device database
+---
+erDiagram
+    direction LR
+    achievement_events {
+        text learner_id PK, FK
+        text event_type PK
+        text entity_id PK
+        text occurred_at
+    }
+    activities {
+        text activity_id PK
+        text lesson_id FK
+        text activity_type
+        text title
+        integer sequence_no
+    }
+    activity_attempts {
+        text attempt_id PK
+        text learner_profile_id FK
+        text activity_id FK
+        text result_status
+        text recognized_result
+        real confidence_value
+        text feedback_code
+        text attempted_at
+    }
+    activity_content {
+        text activity_id PK, FK
+        integer revision
+        text validation_status
+        text reviewed_by
+        text reviewed_at
+        text payload_json
+    }
+    content_versions {
+        text content_version_id PK
+        text version_label
+        text validation_status
+        text activated_at
+    }
+    learner_achievements {
+        text learner_id PK, FK
+        text achievement_id PK
+        text unlocked_at
+        integer definition_version
+        text unlock_source
+        text evidence_reference
+        integer notified
+        integer reward_amount
+        text reward_attempt_id
+        text reward_checkpoint_id
+    }
+    learner_hint_usage {
+        integer transaction_id PK, FK
+        text learner_id FK "U(learner_id, attempt_id, question_id)"
+        text attempt_id "U(learner_id, attempt_id, question_id)"
+        text question_id "U(learner_id, attempt_id, question_id)"
+        text level
+        text payload
+    }
+    learner_progress {
+        text learner_progress_id PK
+        text learner_profile_id FK
+        text lesson_id FK
+        text status
+        text completed_at
+        text last_activity_at
+        text updated_at
+    }
+    learner_star_transactions {
+        integer id PK
+        text learner_id FK "U(learner_id, kind, source_id)"
+        text kind "U(learner_id, kind, source_id)"
+        text source_id "U(learner_id, kind, source_id)"
+        text attempt_id
+        text checkpoint_id
+        integer amount
+        integer policy_version
+        text created_at
+    }
+    lessons {
+        text lesson_id PK
+        text content_version_id FK
+        integer stage_number
+        text title
+        text description
+    }
+    local_app_state {
+        text state_key PK
+        text state_value
+    }
+    membership_reconciliation_history {
+        text membership_id
+        text learner_profile_id
+        text workspace_id
+        text joined_at
+        text last_synced_at
+        int is_active
+    }
+    mentor_profiles {
+        text mentor_profile_id PK
+        text learner_profile_id FK
+    }
+    profiles {
+        text profile_id PK
+        text auth_user_id
+        text display_name
+        text role
+        text created_at
+        text updated_at
+    }
+    review_items {
+        text review_item_id PK
+        text learner_profile_id FK
+        text activity_id FK
+        text reason
+        text status
+        text created_at
+        text resolved_at
+    }
+    schema_migrations {
+        integer id PK
+        integer version UK
+        text name
+        text applied_at
+    }
+    sync_outbox {
+        text outbox_id PK
+        text learner_profile_id FK
+        text entity_name
+        text entity_id
+        text operation
+        text sync_status
+        text queued_at
+        text last_attempt_at
+    }
+    workspace_memberships {
+        text membership_id PK
+        text learner_profile_id FK "U(learner_profile_id, workspace_id)"
+        text workspace_id FK "U(learner_profile_id, workspace_id)"
+        text joined_at
+        text last_synced_at
+        integer is_active
+    }
+    workspaces {
+        text workspace_id PK
+        text mentor_profile_id FK
+        text workspace_code UK
+        text workspace_name
+        text status
+        text created_at
+    }
+    writing_attempts {
+        text attempt_id PK, FK
+        text character_id
+        text stroke_json
+        text image_data
+        text scoring_method
+    }
+    profiles ||--o{ achievement_events : "learner_id"
+    lessons ||--o{ activities : "lesson_id"
+    activities ||--o{ activity_attempts : "activity_id"
+    profiles ||--o{ activity_attempts : "learner_profile_id"
+    activities |o--o| activity_content : "activity_id"
+    profiles ||--o{ learner_achievements : "learner_id"
+    profiles ||--o{ learner_hint_usage : "learner_id"
+    learner_star_transactions ||--o| learner_hint_usage : "transaction_id"
+    lessons ||--o{ learner_progress : "lesson_id"
+    profiles ||--o{ learner_progress : "learner_profile_id"
+    profiles ||--o{ learner_star_transactions : "learner_id"
+    content_versions ||--o{ lessons : "content_version_id"
+    profiles ||--o{ mentor_profiles : "learner_profile_id"
+    activities ||--o{ review_items : "activity_id"
+    profiles ||--o{ review_items : "learner_profile_id"
+    profiles ||--o{ sync_outbox : "learner_profile_id"
+    workspaces ||--o{ workspace_memberships : "workspace_id"
+    profiles ||--o{ workspace_memberships : "learner_profile_id"
+    mentor_profiles ||--o{ workspaces : "mentor_profile_id"
+    activity_attempts |o--o| writing_attempts : "attempt_id"

@@ -6,13 +6,15 @@ import assert from 'node:assert/strict';
 const db = new PGlite();
 let checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; console.log(`PASS ${message}`); };
-await db.exec(`create role anon; create role authenticated; create schema auth;
+await db.exec(`create role service_role; create role anon; create role authenticated; create schema auth;
 create table auth.users(id uuid primary key,is_anonymous boolean,email_confirmed_at timestamptz,raw_user_meta_data jsonb);
 create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select '{"amr":[{"method":"otp"}]}'::jsonb$$;
 grant usage on schema public,auth to authenticated,anon;
 grant execute on function auth.uid() to authenticated,anon;`);
 const migration = '202610250005_workspace_join_requests.sql';
-for (const file of (await readdir('supabase/migrations')).filter(f => f.endsWith('.sql') && f !== migration).sort()) {
+const migrations = (await readdir('supabase/migrations')).filter(f => f.endsWith('.sql')).sort();
+for (const file of migrations.filter(f => f < migration)) {
   await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
 }
 const ids = ['10000000-1111-4111-8111-000000000001','10000000-1111-4111-8111-000000000002','10000000-1111-4111-8111-000000000003','10000000-1111-4111-8111-000000000004'];
@@ -50,7 +52,11 @@ async function denied(i, sql, args, label, code = '42501') {
 const scalar = rows => rows[0].result;
 const legacyWorkspace = scalar(await as(0, "select public.create_workspace('Existing approved workspace') as result"));
 const legacyMember = scalar(await as(2, 'select public.join_workspace($1) as result', [legacyWorkspace.workspace_code])).membership;
-await db.exec(await readFile(`supabase/migrations/${migration}`, 'utf8'));
+for (const file of migrations.filter(f => f >= migration)) {
+  await db.exec(await readFile(`supabase/migrations/${file}`, 'utf8'));
+}
+await db.exec("alter table auth.users add column raw_app_meta_data jsonb, add column email text, add column encrypted_password text;");
+await db.query('update auth.users set is_anonymous=false,email_confirmed_at=now() where id in ($1,$2)', ids.slice(2));
 check((await db.query('select membership_id from public.workspace_memberships where membership_id=$1', [legacyMember.membership_id])).rows.length === 1, 'Migration preserves existing approved membership');
 // Keep this legacy workspace archived so it does not authorize pending-only sync tests.
 await as(0, 'select public.update_workspace($1,$2,$3)', [legacyWorkspace.workspace_id, 'Existing approved workspace', 'archived']);
@@ -100,7 +106,8 @@ check(zeroResults.learners[0].percentage === 0 && zeroResults.learners[0].comple
 const second = scalar(await as(3, 'select public.request_workspace_join($1) as result', [code])).request;
 await as(0, 'select public.review_workspace_join_request($1,$2)', [second.request_id, 'rejected']);
 check((await db.query('select * from public.workspace_memberships where learner_profile_id=$1', [profile(3)])).rows.length === 0, 'Rejection creates no membership');
-const reapply = scalar(await as(3, 'select public.request_workspace_join($1) as result', [code]));
+await denied(3,'select public.request_workspace_join($1)',[code],'Unversioned legacy replay cannot recreate rejected request','40001');
+const reapply = scalar(await as(3, 'select public.submit_workspace_request($1,gen_random_uuid()) as result', [code]));
 check(reapply.request.request_id !== second.request_id, 'Reapplication preserves rejected history');
 await db.exec(`create function public.fail_test_membership() returns trigger language plpgsql as $$begin raise exception 'injected failure' using errcode='23514'; end$$;
 create trigger fail_membership before insert on public.workspace_memberships for each row execute function public.fail_test_membership();`);
@@ -111,5 +118,56 @@ await denied(3, 'select public.join_workspace($1)', [code], 'Legacy instant-join
 await as(0, 'select public.update_workspace($1,$2,$3)', [w.workspace_id, 'Approval test', 'archived']);
 await denied(0, 'select public.review_workspace_join_request($1,$2)', [reapply.request.request_id, 'approved'], 'Archived workspace cannot approve', 'P0001');
 check((await db.query('select status from public.workspace_join_requests where request_id=$1', [reapply.request.request_id])).rows[0].status === 'pending', 'Failed approval leaves request pending');
+// A separate verified Supabase session starts with a genuinely different profile.
+ids.push('10000000-1111-4111-8111-000000000005');
+await db.query('insert into auth.users values($1,true,null,$2)',[ids[4],JSON.stringify({display_name:'Returning learner'})]);
+const card = scalar(await as(2,'select public.issue_learner_recovery_card() result'));
+const record = {attempt_id:'qa-attempt',activity_id:'qa-lesson',result_status:'completed',attempted_at:'2026-01-01T00:00:00Z'};
+await as(2,'select public.backup_learner_attempts($1,$2)',[profile(2),JSON.stringify([record])]);
+await as(2,'select public.backup_learner_attempts($1,$2)',[profile(2),JSON.stringify([record])]);
+check(!scalar(await as(4,'select public.recover_learner_card($1,$2) result',[card.public_id,'incorrect'])),'Public identifier cannot recover a learner');
+check(!scalar(await as(4,"select public.restore_learner_attempts($1,'') result",[profile(2)])).length,'Personal backup isolated from other sessions');
+const restored=scalar(await as(4,'select public.recover_learner_card($1,$2) result',[card.public_id,card.secret]));
+check(restored.profile_id===profile(2),'Fresh anonymous session resolves original profile');
+const permit = '50000000-1111-4111-8111-000000000001';
+check(scalar(await as(2,'select public.claim_spending_installation($1) result',[permit])), 'Original installation claims spending');
+check(!scalar(await as(4,'select public.claim_spending_installation($1) result',[permit])), 'Recovered device cannot claim spending');
+const saveStars = 'select public.backup_learning_record($1,\'stars\',$2,$3)';
+const credit = {kind:'topic',source_id:'qa-topic',amount:2};
+const debit = {kind:'hint',source_id:'qa-hint',amount:-2};
+await as(2,saveStars,[profile(2),credit,permit]);
+await as(4,saveStars,[profile(2),credit,'']);
+await denied(4,saveStars,[profile(2),debit,''],'Recovered device cannot spend offline');
+await as(2,saveStars,[profile(2),debit,permit]);
+await as(2,saveStars,[profile(2),debit,permit]);
+const wallet = scalar(await as(4,"select public.restore_learning_records($1,'stars','') result",[profile(2)]));
+check(wallet.length===2,'Two devices and repeated spending preserve one credit and one debit');
+await denied(2,saveStars,[profile(2),{...debit,source_id:'another-hint'},permit],'Overspending prevented','P0001');
+check(!scalar(await as(0,"select public.restore_learning_records($1,'stars','') result",[profile(2)])).length,'Mentor cannot read a private wallet');
+check(scalar(await as(4,"select public.restore_learner_attempts($1,'') result",[profile(2)])).length===1,'Two submissions restore one attempt');
+await denied(4,'select public.backup_learner_attempts($1,$2)',[profile(3),JSON.stringify([record])],'Cannot write another learner backup');
+await denied(4,'select verifier from baya_private.learner_recovery',[],'Secret verifiers inaccessible');
+const helperWorkspace=scalar(await as(0,"select public.create_workspace('Recovery helper QA') result"));
+const helperReq=scalar(await as(2,'select public.request_workspace_join($1) result',[helperWorkspace.workspace_code]));
+await as(0,'select public.review_workspace_join_request($1,$2)',[helperReq.request.request_id,'approved']);
+await denied(0,'select public.mentor_recovery_code($1,$2,false)',[helperWorkspace.workspace_id,profile(2)],'Recovery requires explicit learner authorization');
+await as(2,'select public.set_learner_recovery_helper($1)',[helperWorkspace.workspace_id]);
+await denied(1,'select public.mentor_recovery_code($1,$2,false)',[helperWorkspace.workspace_id,profile(2)],'Unrelated mentor cannot issue recovery codes');
+const temporary=scalar(await as(0,'select public.mentor_recovery_code($1,$2,false) result',[helperWorkspace.workspace_id,profile(2)]));
+for(let i=5;i<=6;i++){
+  ids.push('10000000-1111-4111-8111-00000000000'+(i+1));
+  await db.query('insert into auth.users values($1,true,null,$2)',[ids[i],JSON.stringify({display_name:'Independent device'})]);
+}
+check(scalar(await as(5,'select public.recover_learner_card($1,$2) result',[temporary.public_id,temporary.secret])).profile_id===profile(2),'Designated mentor temporary code recovers the original profile');
+check(!scalar(await as(6,'select public.recover_learner_card($1,$2) result',[temporary.public_id,temporary.secret])),'Temporary recovery code is single-use');
+const replacement=scalar(await as(0,'select public.mentor_recovery_code($1,$2,false) result',[helperWorkspace.workspace_id,profile(2)]));
+await as(0,'select public.set_workspace_member_active($1,$2,false)',[helperWorkspace.workspace_id,profile(2)]);
+check(!scalar(await as(6,'select public.recover_learner_card($1,$2) result',[replacement.public_id,replacement.secret])),'Removal revokes unconsumed mentor codes');
+await denied(0,'select public.mentor_recovery_code($1,$2,false)',[helperWorkspace.workspace_id,profile(2)],'Removed membership prevents new recovery codes');
+const enrollment=scalar(await as(0,'select public.issue_enrollment_code($1,$2) result',[helperWorkspace.workspace_id,card.public_id]));
+await denied(3,'select public.redeem_enrollment_code($1)',[enrollment],'Enrollment ticket restricted to intended identity','22023');
+const claim=scalar(await as(2,'select public.redeem_enrollment_code($1) result',[enrollment]));
+const retry=scalar(await as(4,'select public.redeem_enrollment_code($1) result',[enrollment]));
+check(claim.request.status==='pending' && claim.request.request_id===retry.request.request_id,'Enrollment from two bound devices requires one mentor approval');
 console.log(`${checks} database/security checks passed. PGlite serializes calls; concurrent multi-connection race testing remains separate.`);
 await db.close();
