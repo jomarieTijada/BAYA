@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbf6ea" />
+    <title>BAYA · Handwriting collection</title>
+    <link rel="icon" href="/assets/baya.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img width="42" height="42" src="/assets/baya.png" alt="" />BAYA <span>Handwriting collection</span>
+        </div>
+        <button id="sessions">Sessions</button>
+        <button id="review">Review <b id="count">0</b></button>
+        <button id="export" class="dark">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Export
+        </button>
+      </nav>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <main inert>
+      <div class="topline">
+        <div><strong id="writer"></strong><span id="code"></span></div>
+        <small id="storage">On this device</small>
+      </div>
+      <div class="workspace">
+        <aside>
+          <div class="settings">
+            <label
+              >Collect<select id="kind">
+                <option value="character">Character</option>
+                <option value="continuous">Whole word</option>
+                <option value="boxes">Word in boxes</option>
+              </select></label
+            >
+            <label>Target<select id="target"></select></label>
+            <label>Sample category<select id="category"></select></label>
+            <label
+              >Pen width<select id="width">
+                <option value="2">2 px · Fine</option>
+                <option value="4">4 px · Thin</option>
+                <option value="7" selected>7 px · Regular</option>
+                <option value="11">11 px · Bold</option>
+                <option value="16">16 px · Thick</option>
+              </select></label
+            >
+          </div>
+          <section class="progress">
+            <h2>Session progress</h2>
+            <div class="row"><span id="goal"></span><strong id="total"></strong></div>
+            <progress id="bar" max="315" value="0"></progress>
+            <small id="detail"></small>
+          </section>
+        </aside>
+        <article>
+          <div class="prompt">
+            <div id="preview" aria-label="Reference"></div>
+            <div class="caption">
+              <h1 id="title"></h1>
+              <small id="hint"></small>
+            </div>
+            <div class="switch" role="group" aria-label="Writing mode">
+              <button id="guided" aria-pressed="true">Guided</button
+              ><button id="independent" aria-pressed="false">Independent</button>
+            </div>
+          </div>
+          <div id="sheet">
+            <div id="guides" aria-hidden="true"></div>
+            <canvas id="ink" aria-label="Handwriting area"></canvas>
+          </div>
+          <div class="row info">
+            <small id="source"></small><small id="draft" role="status"></small
+            ><small id="strokes">0 strokes</small>
+          </div>
+          <div class="actions">
+            <button id="undo">
+              <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2" /></svg>Undo
+            </button>
+            <button id="clear">Clear</button>
+            <button id="save">Save</button>
+            <button id="next" class="primary">
+              Save &amp; next <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+      <footer>Saved in this browser. Export a ZIP before clearing site data.</footer>
+    </main>
+
+    <dialog id="sessionDialog">
+      <div class="row">
+        <h2>Collection sessions</h2>
+        <button data-close>Close</button>
+      </div>
+      <form id="create">
+        <label
+          >Anonymous participant ID<input
+            id="participant"
+            required
+            pattern="[A-Za-z0-9_\-]{3,36}"
+            maxlength="36"
+            autocomplete="off"
+        /></label>
+        <small>Use the same code for a returning writer. Avoid names and contact details.</small>
+        <div class="row">
+          <button type="button" id="generate">Generate ID</button
+          ><button class="primary">Start new session</button>
+        </div>
+      </form>
+      <h3>Resume on this device</h3>
+      <div id="sessionList"></div>
+    </dialog>
+    <dialog id="reviewDialog">
+      <div class="row">
+        <h2>Review session</h2>
+        <button data-close>Close</button>
+      </div>
+      <p id="reviewTitle"></p>
+      <div id="list"></div>
+      <div class="row">
+        <button id="prevPage">Previous</button><small id="page"></small><button id="nextPage">Next</button>
+      </div>
+    </dialog>
+    <dialog id="editDialog">
+      <div class="row">
+        <h2 id="editTitle"></h2>
+        <button data-close>Close</button>
+      </div>
+      <img id="saved" alt="Saved handwriting" />
+      <small id="facts"></small>
+      <form id="annotation">
+        <label>Sample category<select id="classification"></select></label>
+        <label id="observedLabel">Observed character<select id="observed"></select></label>
+        <label id="tokensLabel"
+          >Observed tokens<input id="tokens" placeholder="e.g. a so_su" autocomplete="off" /><small
+            >Space-separated registry IDs. Leave blank if unclear.</small
+          ></label
+        >
+        <div class="pair">
+          <label>Visual form<select id="visual"></select></label>
+          <label>Stroke sequence<select id="sequence"></select></label>
+        </div>
+        <div class="row">
+          <button id="remove" type="button" class="danger">Delete</button
+          ><button class="primary">Save review</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="exportDialog">
+      <div class="row">
+        <h2>Export handwriting</h2>
+        <button data-close>Close</button>
+      </div>
+      <p>Includes original PNGs, raw and normalized strokes, prompts and reviews. Drafts stay on this device.</p>
+      <button id="one" class="primary">Download session ZIP</button>
+      <button id="all">Download all sessions ZIP</button>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

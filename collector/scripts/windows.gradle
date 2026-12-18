@@ -1,0 +1,18 @@
+// Shorten only the generated CMake binary directory. Retain all target and library names.
+// Ninja 1.10 on Windows rejects paths longer than 260 characters.
+allprojects { project ->
+    if (project.path == ':app') {
+        def shorten = project.tasks.register('shortenCollectorCodegenPaths') {
+            dependsOn 'generateAutolinkingNewArchitectureFiles'
+            doLast {
+                def cmake = project.layout.buildDirectory.file('generated/autolinking/src/main/jni/Android-autolinking.cmake').get().asFile
+                def original = cmake.getText('UTF-8')
+                def updated = original.replace('rngesturehandler_codegen_autolinked_build)', 'gh)')
+                if (original != updated) cmake.setText(updated, 'UTF-8')
+            }
+        }
+        project.tasks.matching { it.name.startsWith('configureCMake') }.configureEach {
+            dependsOn shorten
+        }
+    }
+}

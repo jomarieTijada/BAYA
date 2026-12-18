@@ -1,0 +1,787 @@
+{
+  "orthographyVersion": "lesson-modern-1",
+  "glyphs": [
+    {
+      "id": "a",
+      "classIndex": 0,
+      "base": "a",
+      "modifier": "not_applicable",
+      "unicode": "ᜀ",
+      "origin": "gavino-png",
+      "file": "VOWELS/Gavino Baybayin - A.png",
+      "sha256": "62feef15410a911d9c79a6ecb37a5150a4e37a477fbef73062b6e03a054cca3d"
+    },
+    {
+      "id": "b",
+      "classIndex": 1,
+      "base": "b",
+      "modifier": "virama",
+      "unicode": "ᜊ᜔",
+      "origin": "gavino-png",
+      "file": "B/Gavino Baybayin - Bx.png",
+      "sha256": "c6f5af726e9e51b8d8fbc5865c1a8b166d6959d05413cac7539f4f6e96512ca2"
+    },
+    {
+      "id": "ba",
+      "classIndex": 2,
+      "base": "b",
+      "modifier": "none",
+      "unicode": "ᜊ",
+      "origin": "gavino-png",
+      "file": "B/Gavino Baybayin - BA.png",
+      "sha256": "0a3f0afa53a1d4f626788fe9188cfd7c4a46679b3b066bcc3f44d4b7a98c3a9a"
+    },
+    {
+      "id": "be_bi",
+      "classIndex": 3,
+      "base": "b",
+      "modifier": "above",
+      "unicode": "ᜊᜒ",
+      "origin": "gavino-png",
+      "file": "B/Gavino Baybayin - BIE.png",
+      "sha256": "2180de4dbc01277f27cb0e278d233b207b9b70540e84948370153d3129170a25"
+    },
+    {
+      "id": "bo_bu",
+      "classIndex": 4,
+      "base": "b",
+      "modifier": "below",
+      "unicode": "ᜊᜓ",
+      "origin": "gavino-png",
+      "file": "B/Gavino Baybayin - BOU.png",
+      "sha256": "c8070bdbd0907740f43a9c5a429ea2f49f50de5e9191d8dcaf64d5352e6bed36"
+    },
+    {
+      "id": "d",
+      "classIndex": 5,
+      "base": "d",
+      "modifier": "virama",
+      "unicode": "ᜇ᜔",
+      "origin": "gavino-png",
+      "file": "D_R/Gavino Baybayin - DRx.png",
+      "sha256": "f6e0db82a0d5c35f85fd38468af34e393cfefdc7242c86e82ade6ecde6d07522"
+    },
+    {
+      "id": "da_ra",
+      "classIndex": 6,
+      "base": "d",
+      "modifier": "none",
+      "unicode": "ᜇ",
+      "origin": "gavino-png",
+      "file": "D_R/Gavino Baybayin - DRA.png",
+      "sha256": "91d20a58603372e54656dbfeb9152fd1d537e92e4b2200b02b1b4d168342d1be"
+    },
+    {
+      "id": "de_di",
+      "classIndex": 7,
+      "base": "d",
+      "modifier": "above",
+      "unicode": "ᜇᜒ",
+      "origin": "gavino-png",
+      "file": "D_R/Gavino Baybayin - DRIE.png",
+      "sha256": "19a9c2e5a8c5db042ab6350a9fd6a246f8505f0bc2fa328a594ea2817907e00f"
+    },
+    {
+      "id": "do_du",
+      "classIndex": 8,
+      "base": "d",
+      "modifier": "below",
+      "unicode": "ᜇᜓ",
+      "origin": "gavino-png",
+      "file": "D_R/Gavino Baybayin - DROU.png",
+      "sha256": "49b9f76f42227e2a287eec63cfc6f1aac62e71144f06f04423f6b9db83f1284b"
+    },
+    {
+      "id": "e_i",
+      "classIndex": 9,
+      "base": "e_i",
+      "modifier": "not_applicable",
+      "unicode": "ᜁ",
+      "origin": "gavino-png",
+      "file": "VOWELS/Gavino Baybayin - IE.png",
+      "sha256": "b4ef12f146c6a674fd80833b2c99d41afe1bce7ddfa1aa9946a759e49c38a061"
+    },
+    {
+      "id": "g",
+      "classIndex": 10,
+      "base": "g",
+      "modifier": "virama",
+      "unicode": "ᜄ᜔",
+      "origin": "gavino-png",
+      "file": "G/Gavino Baybayin - Gx.png",
+      "sha256": "28c9353f2a0ad45de0f11134e32dff93311a9c6bab6f11cb7d15979064f61079"
+    },
+    {
+      "id": "ga",
+      "classIndex": 11,
+      "base": "g",
+      "modifier": "none",
+      "unicode": "ᜄ",
+      "origin": "gavino-png",
+      "file": "G/Gavino Baybayin - GA.png",
+      "sha256": "6d881c9132739362f22bf047a0e80612dd1d219486173de6c3c948f38d5385a8"
+    },
+    {
+      "id": "ge_gi",
+      "classIndex": 12,
+      "base": "g",
+      "modifier": "above",
+      "unicode": "ᜄᜒ",
+      "origin": "gavino-png",
+      "file": "G/Gavino Baybayin - GIE.png",
+      "sha256": "136f7c88b088b3579358312dd4a4a99da82419cdfe416db95c9cd3973d0d1315"
+    },
+    {
+      "id": "go_gu",
+      "classIndex": 13,
+      "base": "g",
+      "modifier": "below",
+      "unicode": "ᜄᜓ",
+      "origin": "gavino-png",
+      "file": "G/Gavino Baybayin - GOU.png",
+      "sha256": "484c743ee3531cccb302e647959b13edd4764f6859a5b412055e2cb42940907c"
+    },
+    {
+      "id": "h",
+      "classIndex": 14,
+      "base": "h",
+      "modifier": "virama",
+      "unicode": "ᜑ᜔",
+      "origin": "gavino-png",
+      "file": "H/Gavino Baybayin - Hx.png",
+      "sha256": "94ebb37b113ac99f3258ac9434e3fc7e2bec04a93efe1ede2ccaa436b5b2e92e"
+    },
+    {
+      "id": "ha",
+      "classIndex": 15,
+      "base": "h",
+      "modifier": "none",
+      "unicode": "ᜑ",
+      "origin": "gavino-png",
+      "file": "H/Gavino Baybayin - HA.png",
+      "sha256": "af89d172bfbeaf349084de072205cb5f42a6f79382f24cda018b2b297f32c48c"
+    },
+    {
+      "id": "he_hi",
+      "classIndex": 16,
+      "base": "h",
+      "modifier": "above",
+      "unicode": "ᜑᜒ",
+      "origin": "gavino-png",
+      "file": "H/Gavino Baybayin - HIE.png",
+      "sha256": "a61e98840ffd466c9f9fccdf67bbfd83d905c380ee53e6c1f9d49421f448b421"
+    },
+    {
+      "id": "ho_hu",
+      "classIndex": 17,
+      "base": "h",
+      "modifier": "below",
+      "unicode": "ᜑᜓ",
+      "origin": "gavino-png",
+      "file": "H/Gavino Baybayin - HOU.png",
+      "sha256": "07d82f42c241db0527e5a443d421cbbc34b6a69b130f04c87c42979d7970ef51"
+    },
+    {
+      "id": "k",
+      "classIndex": 18,
+      "base": "k",
+      "modifier": "virama",
+      "unicode": "ᜃ᜔",
+      "origin": "gavino-png",
+      "file": "K/Gavino Baybayin - Kx.png",
+      "sha256": "bdc8a33bb0c8c3a630d9c2cb8e1666b07e88fecb30b61150e5b36283522f705c"
+    },
+    {
+      "id": "ka",
+      "classIndex": 19,
+      "base": "k",
+      "modifier": "none",
+      "unicode": "ᜃ",
+      "origin": "gavino-png",
+      "file": "K/Gavino Baybayin - KA.png",
+      "sha256": "56b4159d6d303fa8bc24423794e5a22ada3e2d49e85e07de5aef147d76a4c40e"
+    },
+    {
+      "id": "ke_ki",
+      "classIndex": 20,
+      "base": "k",
+      "modifier": "above",
+      "unicode": "ᜃᜒ",
+      "origin": "gavino-png",
+      "file": "K/Gavino Baybayin - KIE.png",
+      "sha256": "893e27ae6967d20ed634677fa639fe3e8dc4464289d23d7166823df3eac058c8"
+    },
+    {
+      "id": "ko_ku",
+      "classIndex": 21,
+      "base": "k",
+      "modifier": "below",
+      "unicode": "ᜃᜓ",
+      "origin": "gavino-png",
+      "file": "K/Gavino Baybayin - KOU.png",
+      "sha256": "f59f85ca2fa1357383b79d87b3fa52acdf5e42b990615b79fef45822bf9cfa21"
+    },
+    {
+      "id": "l",
+      "classIndex": 22,
+      "base": "l",
+      "modifier": "virama",
+      "unicode": "ᜎ᜔",
+      "origin": "gavino-png",
+      "file": "L/Gavino Baybayin - Lx.png",
+      "sha256": "501dba995602d7bceace6a3a9e1eeeb2a2662cb5d298dc9b8afe93193826fbd8"
+    },
+    {
+      "id": "la",
+      "classIndex": 23,
+      "base": "l",
+      "modifier": "none",
+      "unicode": "ᜎ",
+      "origin": "gavino-png",
+      "file": "L/Gavino Baybayin - LA.png",
+      "sha256": "acf3304f2a8e85eea87914496e9863c32fe5910b22125dc7237129d281b910a5"
+    },
+    {
+      "id": "le_li",
+      "classIndex": 24,
+      "base": "l",
+      "modifier": "above",
+      "unicode": "ᜎᜒ",
+      "origin": "gavino-png",
+      "file": "L/Gavino Baybayin - LIE.png",
+      "sha256": "741f9e09116dba7e63ae9b17ec224cf424b35b0583a030308da4fe2c99b684a9"
+    },
+    {
+      "id": "lo_lu",
+      "classIndex": 25,
+      "base": "l",
+      "modifier": "below",
+      "unicode": "ᜎᜓ",
+      "origin": "gavino-png",
+      "file": "L/Gavino Baybayin - LOU.png",
+      "sha256": "44114e3e72b99da248960a67c8e9b2d121cc3bd7fa9ba6b8cad3918a309bc6e5"
+    },
+    {
+      "id": "m",
+      "classIndex": 26,
+      "base": "m",
+      "modifier": "virama",
+      "unicode": "ᜋ᜔",
+      "origin": "gavino-png",
+      "file": "M/Gavino Baybayin - Mx.png",
+      "sha256": "04ad3245ac892dfba7b3329cfd275fd7ab8feaa30550ceaf774f0c1381229df7"
+    },
+    {
+      "id": "ma",
+      "classIndex": 27,
+      "base": "m",
+      "modifier": "none",
+      "unicode": "ᜋ",
+      "origin": "gavino-png",
+      "file": "M/Gavino Baybayin - MA.png",
+      "sha256": "7b81716c779ce99f908a9e7c51977063701954f6d41681ecef8b3c4f6b06b766"
+    },
+    {
+      "id": "me_mi",
+      "classIndex": 28,
+      "base": "m",
+      "modifier": "above",
+      "unicode": "ᜋᜒ",
+      "origin": "gavino-png",
+      "file": "M/Gavino Baybayin - MIE.png",
+      "sha256": "ead293c13c41bbbcb498793be53fe4b771d39dc27868be1b1d3d6b5aaa0915fe"
+    },
+    {
+      "id": "mo_mu",
+      "classIndex": 29,
+      "base": "m",
+      "modifier": "below",
+      "unicode": "ᜋᜓ",
+      "origin": "gavino-png",
+      "file": "M/Gavino Baybayin - MOU.png",
+      "sha256": "b41c6fdffaf5741c70ea01297c42eae0cfabc0d5bb9792873b00d95c4e8bdf5a"
+    },
+    {
+      "id": "n",
+      "classIndex": 30,
+      "base": "n",
+      "modifier": "virama",
+      "unicode": "ᜈ᜔",
+      "origin": "gavino-png",
+      "file": "N/Gavino Baybayin - Nx.png",
+      "sha256": "a3bd254de3bcb1d26d504e9269550b16aa709d71b5daf2eb5e8b68318b78dae4"
+    },
+    {
+      "id": "na",
+      "classIndex": 31,
+      "base": "n",
+      "modifier": "none",
+      "unicode": "ᜈ",
+      "origin": "gavino-png",
+      "file": "N/Gavino Baybayin - NA.png",
+      "sha256": "bdfa801b4accd029e2a3027d30c8a9110a6b312938e4786fd90e974e888e0213"
+    },
+    {
+      "id": "ne_ni",
+      "classIndex": 32,
+      "base": "n",
+      "modifier": "above",
+      "unicode": "ᜈᜒ",
+      "origin": "gavino-png",
+      "file": "N/Gavino Baybayin - NIE.png",
+      "sha256": "76e43c22d8328b0ba234656bfaeaf07827c36b8399bed3c8060521687b656a61"
+    },
+    {
+      "id": "ng",
+      "classIndex": 33,
+      "base": "ng",
+      "modifier": "virama",
+      "unicode": "ᜅ᜔",
+      "origin": "gavino-png",
+      "file": "NG/Gavino Baybayin - NGx.png",
+      "sha256": "a4fa89d32e493a41f88779d76c6450af08af07e73de352955f6d501aa20a05e4"
+    },
+    {
+      "id": "nga",
+      "classIndex": 34,
+      "base": "ng",
+      "modifier": "none",
+      "unicode": "ᜅ",
+      "origin": "gavino-png",
+      "file": "NG/Gavino Baybayin - NGA.png",
+      "sha256": "f631768b98f19d5c9542705985011026044eeea87add358af7941c1299a877fd"
+    },
+    {
+      "id": "nge_ngi",
+      "classIndex": 35,
+      "base": "ng",
+      "modifier": "above",
+      "unicode": "ᜅᜒ",
+      "origin": "gavino-png",
+      "file": "NG/Gavino Baybayin - NGIE.png",
+      "sha256": "ba22c82a6e189bf1f43fb60d3c1cca9df91159e35ebac5f52cd2c1e3cbef9ecd"
+    },
+    {
+      "id": "ngo_ngu",
+      "classIndex": 36,
+      "base": "ng",
+      "modifier": "below",
+      "unicode": "ᜅᜓ",
+      "origin": "gavino-png",
+      "file": "NG/Gavino Baybayin - NGOU.png",
+      "sha256": "f7d8193d3f55f4797bf64402ae5ce3a56fe499984de57a5aa7e402fceccd3acc"
+    },
+    {
+      "id": "no_nu",
+      "classIndex": 37,
+      "base": "n",
+      "modifier": "below",
+      "unicode": "ᜈᜓ",
+      "origin": "gavino-png",
+      "file": "N/Gavino Baybayin - NOU.png",
+      "sha256": "e4737a0f2f13df4aeec3f1298f0b318e343edb30c9518a3d9b927910dacb0318"
+    },
+    {
+      "id": "o_u",
+      "classIndex": 38,
+      "base": "o_u",
+      "modifier": "not_applicable",
+      "unicode": "ᜂ",
+      "origin": "gavino-png",
+      "file": "VOWELS/Gavino Baybayin - OU.png",
+      "sha256": "2502116aeff7ea1ca27723b0aab516e64fe9320e93f6e060f121f8a54b729d3f"
+    },
+    {
+      "id": "p",
+      "classIndex": 39,
+      "base": "p",
+      "modifier": "virama",
+      "unicode": "ᜉ᜔",
+      "origin": "gavino-png",
+      "file": "P/Gavino Baybayin - Px.png",
+      "sha256": "988aab96d75784e410179f87e001ca46bf9ace25ee98a1911303ff7edec4def4"
+    },
+    {
+      "id": "pa",
+      "classIndex": 40,
+      "base": "p",
+      "modifier": "none",
+      "unicode": "ᜉ",
+      "origin": "gavino-png",
+      "file": "P/Gavino Baybayin - PA.png",
+      "sha256": "94964bfbaa548f803cde3230c925b177d82d00111608980cf132099c17c519d4"
+    },
+    {
+      "id": "pe_pi",
+      "classIndex": 41,
+      "base": "p",
+      "modifier": "above",
+      "unicode": "ᜉᜒ",
+      "origin": "gavino-png",
+      "file": "P/Gavino Baybayin - PIE.png",
+      "sha256": "95f83a345b7328588d07d69705adb4f17f24e26559e93b87ec62ad4e8f1c5325"
+    },
+    {
+      "id": "po_pu",
+      "classIndex": 42,
+      "base": "p",
+      "modifier": "below",
+      "unicode": "ᜉᜓ",
+      "origin": "gavino-png",
+      "file": "P/Gavino Baybayin - POU.png",
+      "sha256": "9b5bd2d3b09bd38d9bd473c1eec8e50015db1ce3b17b1f2a45b772de1870100d"
+    },
+    {
+      "id": "r",
+      "classIndex": 43,
+      "base": "r",
+      "modifier": "virama",
+      "unicode": "ᜍ᜔",
+      "origin": "collector-a3aa3c8",
+      "file": "attempt_dc8e51e1-09c0-46c2-9cc0-06855053a2a8.png",
+      "sha256": "5eec8ff89167c2b1b30324f0f486ab3b44e90b06b6d4d59e793353aeccd7eed1"
+    },
+    {
+      "id": "ra",
+      "classIndex": 44,
+      "base": "r",
+      "modifier": "none",
+      "unicode": "ᜍ",
+      "origin": "collector-a3aa3c8",
+      "file": "attempt_1fee6ed4-9ecd-438f-b69b-7dac0965ee99.png",
+      "sha256": "e7512a9fc4407f3a6ec1261fd7e0f335aafa01762d2eb39b3d6517955bfec3f9"
+    },
+    {
+      "id": "re_ri",
+      "classIndex": 45,
+      "base": "r",
+      "modifier": "above",
+      "unicode": "ᜍᜒ",
+      "origin": "collector-a3aa3c8",
+      "file": "attempt_de5adf2f-8047-456b-b0ef-846861af023c.png",
+      "sha256": "4c32b30951d564fc74589b063e10a37f7cdbf9de66977426279ea8c827ea30e7"
+    },
+    {
+      "id": "ro_ru",
+      "classIndex": 46,
+      "base": "r",
+      "modifier": "below",
+      "unicode": "ᜍᜓ",
+      "origin": "collector-a3aa3c8",
+      "file": "attempt_28b112a5-7e04-4036-9c58-27485ac3ea51.png",
+      "sha256": "d18e3d4436c859407f937fb893c71bc30eb7457d4c9bac267927e56458319fa5"
+    },
+    {
+      "id": "s",
+      "classIndex": 47,
+      "base": "s",
+      "modifier": "virama",
+      "unicode": "ᜐ᜔",
+      "origin": "gavino-png",
+      "file": "S/Gavino Baybayin - Sx.png",
+      "sha256": "1d3852cf559c25f7a6af10dfa0da50bef86cf68510b0cb0a840d020f38166d82"
+    },
+    {
+      "id": "sa",
+      "classIndex": 48,
+      "base": "s",
+      "modifier": "none",
+      "unicode": "ᜐ",
+      "origin": "gavino-png",
+      "file": "S/Gavino Baybayin - SA.png",
+      "sha256": "3ab4d82f652cfdd98731cfdabe137840f6b93f118d9dbb640b239b82cd53da80"
+    },
+    {
+      "id": "se_si",
+      "classIndex": 49,
+      "base": "s",
+      "modifier": "above",
+      "unicode": "ᜐᜒ",
+      "origin": "gavino-png",
+      "file": "S/Gavino Baybayin - SIE.png",
+      "sha256": "667b45322914b5dcdfe3745b8046449216a2fb28b8b8fc7acbeebf4ab05ebe1e"
+    },
+    {
+      "id": "so_su",
+      "classIndex": 50,
+      "base": "s",
+      "modifier": "below",
+      "unicode": "ᜐᜓ",
+      "origin": "gavino-png",
+      "file": "S/Gavino Baybayin - SOU.png",
+      "sha256": "bbea31dcd271049645efa704b8d000e1613b9ac8e4a6848e166de06ea2097c45"
+    },
+    {
+      "id": "t",
+      "classIndex": 51,
+      "base": "t",
+      "modifier": "virama",
+      "unicode": "ᜆ᜔",
+      "origin": "gavino-png",
+      "file": "T/Gavino Baybayin - Tx.png",
+      "sha256": "70094789be53fae0b67b2e4a7e9134a28fe531a79586ef89e2a779afdf502110"
+    },
+    {
+      "id": "ta",
+      "classIndex": 52,
+      "base": "t",
+      "modifier": "none",
+      "unicode": "ᜆ",
+      "origin": "gavino-png",
+      "file": "T/Gavino Baybayin - TA.png",
+      "sha256": "0f30e1cb78243a4036fcef043a22a8292daa776b792070343c9e78301f5de17b"
+    },
+    {
+      "id": "te_ti",
+      "classIndex": 53,
+      "base": "t",
+      "modifier": "above",
+      "unicode": "ᜆᜒ",
+      "origin": "gavino-png",
+      "file": "T/Gavino Baybayin - TIE.png",
+      "sha256": "593c70c7e9548a42c1e4b25b4187a51a56bb3bad32a5fe5a1c2fe2eca399604d"
+    },
+    {
+      "id": "to_tu",
+      "classIndex": 54,
+      "base": "t",
+      "modifier": "below",
+      "unicode": "ᜆᜓ",
+      "origin": "gavino-png",
+      "file": "T/Gavino Baybayin - TOU.png",
+      "sha256": "ad905ca95acb2269ee9da192a93c857cca22777a9a46fc7bac80fb9654989bee"
+    },
+    {
+      "id": "w",
+      "classIndex": 55,
+      "base": "w",
+      "modifier": "virama",
+      "unicode": "ᜏ᜔",
+      "origin": "gavino-png",
+      "file": "W/Gavino Baybayin - Wx.png",
+      "sha256": "73b985651e5e77cf87df1d3fe7f32b683629f38b8ab0367119ca3b1f820c10c7"
+    },
+    {
+      "id": "wa",
+      "classIndex": 56,
+      "base": "w",
+      "modifier": "none",
+      "unicode": "ᜏ",
+      "origin": "gavino-png",
+      "file": "W/Gavino Baybayin - WA.png",
+      "sha256": "70da38b4cd0e7e98eae61732272edaa33e7088df517715f751b05db02abfef03"
+    },
+    {
+      "id": "we_wi",
+      "classIndex": 57,
+      "base": "w",
+      "modifier": "above",
+      "unicode": "ᜏᜒ",
+      "origin": "gavino-png",
+      "file": "W/Gavino Baybayin - WIE.png",
+      "sha256": "466b0627d0e3a1cdf2c234584284fcd544d06110260d304bcc4ac3a2e793f14b"
+    },
+    {
+      "id": "wo_wu",
+      "classIndex": 58,
+      "base": "w",
+      "modifier": "below",
+      "unicode": "ᜏᜓ",
+      "origin": "gavino-png",
+      "file": "W/Gavino Baybayin - WOU.png",
+      "sha256": "64697b9903d4683d9b5c06d5041c6eba9d6d14b3c536f1eef58805fc6db5ab82"
+    },
+    {
+      "id": "y",
+      "classIndex": 59,
+      "base": "y",
+      "modifier": "virama",
+      "unicode": "ᜌ᜔",
+      "origin": "gavino-png",
+      "file": "Y/Gavino Baybayin - Yx.png",
+      "sha256": "15b1fa074d6107b74a5f5ad5164d03615a85be5cc30fb648d31b5d25cf44330d"
+    },
+    {
+      "id": "ya",
+      "classIndex": 60,
+      "base": "y",
+      "modifier": "none",
+      "unicode": "ᜌ",
+      "origin": "gavino-png",
+      "file": "Y/Gavino Baybayin - YA.png",
+      "sha256": "d01e14581e2149cc6e53313f7306d0a956ebac0dd41e1a04091b7db44a0f1640"
+    },
+    {
+      "id": "ye_yi",
+      "classIndex": 61,
+      "base": "y",
+      "modifier": "above",
+      "unicode": "ᜌᜒ",
+      "origin": "gavino-png",
+      "file": "Y/Gavino Baybayin - YIE.png",
+      "sha256": "3d4c8407c24ceb2096b7e2962051d5d6fae14a3f3c60b8ab2c0e76c06587524f"
+    },
+    {
+      "id": "yo_yu",
+      "classIndex": 62,
+      "base": "y",
+      "modifier": "below",
+      "unicode": "ᜌᜓ",
+      "origin": "gavino-png",
+      "file": "Y/Gavino Baybayin - YOU.png",
+      "sha256": "cc71a1d8495b0b40c532cb39f86cc5d7c88e936594dc3f895e61513cbae85233"
+    }
+  ],
+  "words": [
+    {
+      "word": "aso",
+      "unicode": "ᜀᜐᜓ",
+      "tokens": [
+        "a",
+        "so_su"
+      ]
+    },
+    {
+      "word": "ibon",
+      "unicode": "ᜁᜊᜓᜈ᜔",
+      "tokens": [
+        "e_i",
+        "bo_bu",
+        "n"
+      ]
+    },
+    {
+      "word": "ulan",
+      "unicode": "ᜂᜎᜈ᜔",
+      "tokens": [
+        "o_u",
+        "la",
+        "n"
+      ]
+    },
+    {
+      "word": "bata",
+      "unicode": "ᜊᜆ",
+      "tokens": [
+        "ba",
+        "ta"
+      ]
+    },
+    {
+      "word": "kaibigan",
+      "unicode": "ᜃᜁᜊᜒᜄᜈ᜔",
+      "tokens": [
+        "ka",
+        "e_i",
+        "be_bi",
+        "ga",
+        "n"
+      ]
+    },
+    {
+      "word": "dahon",
+      "unicode": "ᜇᜑᜓᜈ᜔",
+      "tokens": [
+        "da_ra",
+        "ho_hu",
+        "n"
+      ]
+    },
+    {
+      "word": "gatas",
+      "unicode": "ᜄᜆᜐ᜔",
+      "tokens": [
+        "ga",
+        "ta",
+        "s"
+      ]
+    },
+    {
+      "word": "halaman",
+      "unicode": "ᜑᜎᜋᜈ᜔",
+      "tokens": [
+        "ha",
+        "la",
+        "ma",
+        "n"
+      ]
+    },
+    {
+      "word": "lawa",
+      "unicode": "ᜎᜏ",
+      "tokens": [
+        "la",
+        "wa"
+      ]
+    },
+    {
+      "word": "mata",
+      "unicode": "ᜋᜆ",
+      "tokens": [
+        "ma",
+        "ta"
+      ]
+    },
+    {
+      "word": "nanay",
+      "unicode": "ᜈᜈᜌ᜔",
+      "tokens": [
+        "na",
+        "na",
+        "y"
+      ]
+    },
+    {
+      "word": "ngayon",
+      "unicode": "ᜅᜌᜓᜈ᜔",
+      "tokens": [
+        "nga",
+        "yo_yu",
+        "n"
+      ]
+    },
+    {
+      "word": "pana",
+      "unicode": "ᜉᜈ",
+      "tokens": [
+        "pa",
+        "na"
+      ]
+    },
+    {
+      "word": "sapa",
+      "unicode": "ᜐᜉ",
+      "tokens": [
+        "sa",
+        "pa"
+      ]
+    },
+    {
+      "word": "tala",
+      "unicode": "ᜆᜎ",
+      "tokens": [
+        "ta",
+        "la"
+      ]
+    },
+    {
+      "word": "watawat",
+      "unicode": "ᜏᜆᜏᜆ᜔",
+      "tokens": [
+        "wa",
+        "ta",
+        "wa",
+        "t"
+      ]
+    },
+    {
+      "word": "yaman",
+      "unicode": "ᜌᜋᜈ᜔",
+      "tokens": [
+        "ya",
+        "ma",
+        "n"
+      ]
+    }
+  ]
+}
