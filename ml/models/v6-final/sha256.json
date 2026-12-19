@@ -1,0 +1,16 @@
+{
+  "baya_v6_final_resnet18_validity_siamese.pt": "79e2d43dd90eb68036a2a4ca4efaaee0943be24d5c59057294de8f6d19c6d28e",
+  "README.txt": "618e9494d19c2f49f1abfe641aa4fbb29fdee2b7e4f44177d7cc4cc164adefdd",
+  "word_lexicon_provisional.json": "eb6040b43846d17bbe3e39f0f3b499269e71668ea2b3d356e9572b0ae91667c4",
+  "../../notebooks/BAYA_V6_Final_ResNet18_Validity_SNN_SSIM.ipynb": "5f98e05baba129144ef3110463aaaf54049dd41fcd87ff3da2592a7206125a3c",
+  "reports/confusion_matrix.png": "110e4a2595cb727672ca57efa2aeb069ecb000fc9bd28b26cb47bfc37dbb5248",
+  "reports/method_comparison.csv": "b699220144a71af6d6556f7015781a3e238694c3b479437b4c7438cae1205b48",
+  "reports/ocr_metrics.json": "af3f4f17776cadbd19a4009c0416a7f7733f7cb56bce445b05461b47b0fe37a1",
+  "reports/per_class_comparison.csv": "847b7ae93d6c86b83e6a5817456964202beb9ed7baa20c8a0d5d036b553cabac",
+  "reports/per_class_originals.csv": "92574bea0abf7cc41078108eea24eeff0e093e5a0a96309a79b18f0d739ad27a",
+  "reports/run_config.json": "107778603237d766034db57bbabe2f4b57c923dbc49894e121014ec3e1331b1f",
+  "reports/subtype_comparison.csv": "0e2067ee755b85df18152ded9528da15820f576be406782c8cfdc24904664ed0",
+  "reports/tflite_conversion_check.json": "f5b6e5664f6655abec480884714b6935060748e3eae4ee917bbe1c678bf62357",
+  "reports/training_history.csv": "85b6fb52863d20681b89461208356d0ce247c406fad0cd35317803465bad290a",
+  "reports/validity_metrics.csv": "2bdc4302866a5a42555549babf1947a7a445b4c87b1ee7b327cdd6a90c55c4d2"
+}

@@ -1,3 +1,5 @@
+import { GavinoGlyph } from '../ui/GavinoGlyph';
+import { getBaybayinTracingGuide } from '../../content/baybayinTracingGuides';
 import React, { useState } from 'react';
 import { PronunciationButton } from '../../modules/audio/PronunciationButton';
 import { Image, type ImageSourcePropType, type ImageStyle, type TextStyle, type ViewStyle, Linking, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -27,19 +29,19 @@ export function StorySourceLink({ url, label, language }: { url: string; label: 
   </View>;
 }
 
-function LocalPicture({ source, label, error, ratio, prominent = false }: { source: ImageSourcePropType; label: string; error: string; ratio?: number; prominent?: boolean }) {
+function LocalPicture({ source, label, error, ratio, prominent = false }: { source: ImageSourcePropType; label: string; error: string; ratio: number; prominent?: boolean }) {
   const styles = useVisualStyles();
   const [failed, setFailed] = useState(false);
-  return <View style={ratio ? [prominent ? baseStyles.photo : styles.photo, { aspectRatio: ratio }] : styles.picture}>
+  return <View style={[prominent ? baseStyles.photo : styles.photo, { aspectRatio: ratio }]}>
     {failed ? <Text accessibilityRole="alert" style={styles.small}>{error} {label}</Text> :
       <Image source={source} accessibilityLabel={label} resizeMode="contain" onError={() => setFailed(true)} style={styles.image} />}
   </View>;
 }
 
 const syllables = [
-  { label: 'Ba', mark: null },
-  { label: 'Be / Bi', mark: 'above' },
-  { label: 'Bo / Bu', mark: 'below' },
+  { label: 'Ba', id: 'ba' },
+  { label: 'Be / Bi', id: 'be_bi' },
+  { label: 'Bo / Bu', id: 'bo_bu' },
 ] as const;
 const activities = [
   { glyph: 'a', icon: 'search-outline' }, { glyph: 'ba', icon: 'volume-medium-outline' },
@@ -63,7 +65,9 @@ export function StorybookVisual({ page, language, mascotSize, turning = false, d
     {page.visual === 'learning' && <View style={styles.activities}>
       {activities.map((activity, index) => (detailIndex === undefined || index === detailIndex || (detailIndex === 2 && index === 3)) && <View key={activity.glyph} style={[styles.activity, detailIndex !== undefined && { width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }]}>
         <Ionicons name={activity.icon} size={23} color={Colors.accent} accessible={false} />
-        <LocalPicture source={baybayinAssets[activity.glyph]} label={`Baybayin ${activity.glyph}`} error={copy.imageError} />
+        {failedGlyph === activity.glyph ? <Text accessibilityRole="alert" style={styles.small}>{copy.imageError} {activity.glyph}</Text> :
+          <GavinoGlyph source={baybayinAssets[activity.glyph]} accessibilityLabel={`Baybayin ${activity.glyph}`}
+            style={styles.picture} onError={() => setFailedGlyph(activity.glyph)} />}
         <Text style={styles.label}>{copy.learningSteps[index]}</Text>
         <Text style={styles.small}>{copy.learningHints[index]}</Text>
       </View>)}
@@ -71,8 +75,7 @@ export function StorybookVisual({ page, language, mascotSize, turning = false, d
     {page.visual === 'characters' && <View style={styles.syllables}>
       {syllables.map((item, index) => (detailIndex === undefined || detailIndex === index) && <View key={item.label} style={styles.syllable}>
         <View style={styles.characterGlyph} accessible accessibilityRole="image" accessibilityLabel={`${item.label}: ${index === 0 ? 'No kudlit' : index === 1 ? 'Kudlit above' : 'Kudlit below'}`} {...{ onError: () => setFailedGlyph(item.label) }}>
-          {failedGlyph === item.label ? <Text accessibilityRole="alert">{copy.imageError} {item.label}: {index === 0 ? 'No kudlit' : index === 1 ? 'Kudlit above' : 'Kudlit below'}</Text> : <Image source={baybayinAssets.ba} resizeMode="contain" style={styles.image} accessible={false} onError={() => setFailedGlyph(item.label)} />}
-          {item.mark && <View style={[styles.kudlit, item.mark === 'above' ? styles.kudlitAbove : styles.kudlitBelow]} />}
+          {failedGlyph === item.label ? <Text accessibilityRole="alert">{copy.imageError} {item.label}: {index === 0 ? 'No kudlit' : index === 1 ? 'Kudlit above' : 'Kudlit below'}</Text> : <GavinoGlyph source={getBaybayinTracingGuide(item.id)} style={styles.glyph} accessible={false} onError={() => setFailedGlyph(item.label)} />}
         </View>
         <View style={styles.syllableText}><Text style={styles.label}>{item.label}</Text></View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
@@ -105,9 +108,6 @@ export function StorybookVisual({ page, language, mascotSize, turning = false, d
 const baseStyles = StyleSheet.create({
   photoCaption: { fontFamily: FontFamily.body, fontSize: 11, lineHeight: 14, textAlign: 'center', color: Colors.textSecondary },
   characterGlyph: { width: 72, height: 72, position: 'relative' },
-  kudlit: { position: 'absolute', width: '10%', height: '10%', borderRadius: 20, backgroundColor: '#242220', left: '45%' },
-  kudlitAbove: { top: '5%' },
-  kudlitBelow: { bottom: '5%' },
   caption: { fontFamily: FontFamily.body, fontSize: 14, lineHeight: 21, textAlign: 'center', color: Colors.textSecondary, maxWidth: 360 },
   small: { fontFamily: FontFamily.body, fontSize: 13, lineHeight: 20, textAlign: 'center', color: Colors.textSecondary },
   heroText: { fontFamily: FontFamily.rounded, fontSize: 28, lineHeight: 35, fontWeight: '800', textAlign: 'center', color: Colors.textPrimary },
@@ -115,6 +115,7 @@ const baseStyles = StyleSheet.create({
   eagle: { width: '100%', padding: 8, borderRadius: 22, borderWidth: 1, borderColor: '#DFCEAE', backgroundColor: '#F5EDD9', alignItems: 'center', gap: 16 },
   photo: { width: '100%', aspectRatio: 4 / 3 },
   image: { width: '100%', height: '100%' },
+  glyph: { width: '100%', height: '100%' },
   picture: { width: 96, height: 96, justifyContent: 'center' },
   linkGroup: { alignItems: 'center', gap: 4, maxWidth: '100%' },
   link: { minHeight: 48, justifyContent: 'center', padding: 10, borderRadius: 10, borderWidth: 2, borderColor: 'transparent' },

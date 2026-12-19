@@ -19,6 +19,7 @@ export const tl: Record<MessageKey, string> = {
   "Check your strokes and try again.": "Suriin ang mga guhit at subukan muli.",
   "Try writing the requested character.": "Subukang isulat ang hinihinging karakter.",
   "Next trial": "Susunod na pagsulat",
+  "Check the shape of your handwriting and try again.": "Suriin ang hugis ng sulat mo at subukang muli.",
   "Try writing the character more clearly.": "Subukang isulat nang mas malinaw ang karakter.",
   "Let's try again! Write {character}.": "Subukan nating muli! Isulat ang {character}.",
   "Let's try again!": "Subukan nating muli!",

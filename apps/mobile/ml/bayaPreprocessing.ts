@@ -52,11 +52,10 @@ export function preprocessBayaImageWithTransform({
   const side =
       cfg.crop_side_multiplier *
       Math.max(right - left + 1, bottom - top + 1, cfg.min_side_px),
-    step = side / size;
+    step = 1 / (size / side);
   const offsetX = (left + right) / 2 - size / (2 * (size / side)),
     offsetY = (top + bottom) / 2 - size / (2 * (size / side));
-  const ink = new Uint8Array(size * size),
-    imageData = new Float32Array(3 * ink.length);
+  const ink = new Uint8Array(size * size);
   count = 0;
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
@@ -82,11 +81,18 @@ export function preprocessBayaImageWithTransform({
         ink[i] = Math.trunc(upper + (lower - upper) * dy);
       }
       if (ink[i] / 255 > cfg.ink_threshold) count++;
-      const gray = Math.fround(1 - Math.fround(ink[i] / 255));
-      for (let c = 0; c < 3; c++)
-        imageData[c * ink.length + i] =
-          Math.fround(gray - cfg.rgb_mean[c]) / cfg.rgb_std[c];
     }
   if (count < cfg.minimum_ink_pixels) throw empty();
-  return { imageData, ink };
+  return { imageData: normalizedInkTensor(ink), ink };
+}
+
+export function normalizedInkTensor(ink: Uint8Array) {
+  if (ink.length !== size * size) throw new BayaModelError('INVALID_INPUT', 'Invalid normalized ink.');
+  const imageData = new Float32Array(3 * ink.length);
+  for (let i = 0; i < ink.length; i++) {
+    const gray = Math.fround(1 - Math.fround(ink[i] / 255));
+    for (let c = 0; c < 3; c++)
+      imageData[c * ink.length + i] = Math.fround(gray - cfg.rgb_mean[c]) / cfg.rgb_std[c];
+  }
+  return imageData;
 }

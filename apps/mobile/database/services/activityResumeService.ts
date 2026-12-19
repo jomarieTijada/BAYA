@@ -1,3 +1,5 @@
+import { canonicalTarget } from '../../ml/bayaClassLabels';
+import { REQUIRED_SUCCESSFUL_TRIALS } from '../../content/writingMastery';
 import { approvedCurriculum } from '../../content/approvedCurriculum';
 import { getReadyDatabase } from '../lifecycle';
 import type { DatabaseConnection } from '../types';
@@ -71,8 +73,11 @@ export const activityResumeService = {
       `SELECT w.character_id, a.recognized_result, a.confidence_value FROM writing_attempts w JOIN activity_attempts a ON a.attempt_id = w.attempt_id
        WHERE a.learner_profile_id = ? AND a.activity_id = ? AND a.result_status = 'valid' AND a.attempted_at >= ?;`, [c.profileId, c.topicId, c.startedAt]);
     const counts: Record<string, number> = {};
-    for (const row of rows) if (row.recognized_result === row.character_id) {
-      counts[row.character_id] = Math.min(2, (counts[row.character_id] ?? 0) + 1);
+    for (const row of rows) {
+      if (!row.recognized_result || !row.character_id) continue;
+      const id = canonicalTarget(row.character_id);
+      if (canonicalTarget(row.recognized_result) === id)
+        counts[id] = Math.min(REQUIRED_SUCCESSFUL_TRIALS, (counts[id] ?? 0) + 1);
     }
     return counts;
   },

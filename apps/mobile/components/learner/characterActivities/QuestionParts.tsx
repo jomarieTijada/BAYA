@@ -1,5 +1,6 @@
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Colors, FontFamily, Radius, Spacing } from '../../../constants/theme';
 import { glyphAsset, questionRecording, type CharacterQuestion, type ChoiceQuestion } from '../../../content/characterActivities';
 import { usePronunciation } from '../../../modules/audio/usePronunciation';
@@ -7,7 +8,7 @@ import { AppButton } from '../../ui/AppButton';
 import { useCharacterCopy } from './copy';
 
 export function Glyph({ glyph, label, size = 100 }: { glyph: string; label: string; size?: number }) {
-  return <Image accessibilityLabel={label} source={glyphAsset(glyph)} resizeMode="contain" style={{ width: size, height: size }} />;
+  return <GavinoGlyph testID="activity-glyph" accessibilityLabel={label} source={glyphAsset(glyph)} style={{ width: size, height: size }} />;
 }
 export function QuestionProgress({ value, total, label }: { value: number; total: number; label: string }) {
   return <View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 0, max: total, now: value }} aria-valuemin={0} aria-valuemax={total} aria-valuenow={value} style={s.track}>

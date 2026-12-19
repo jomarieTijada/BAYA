@@ -1,4 +1,5 @@
 import { APPROVED_CONTENT_VERSION_ID, approvedCurriculum } from '../../content/approvedCurriculum';
+import { canonicalTarget } from '../../ml/bayaClassLabels';
 import { getWritingTopic } from '../../content/writingLessonData';
 import { getBaybayinCharacterTopic } from '../../content/baybayinCharactersData';
 import { WRITING_INPUT_LIMITS } from '../../content/writingCanvasValidation';
@@ -33,7 +34,7 @@ export function parseCheckpoint(raw: string, profileId: string): Checkpoint | nu
       if (!Number.isInteger(d.index) || d.index < 0) return null;
       if (d.kind === 'characters' && !getBaybayinCharacterTopic(c.topicId)?.characters[d.index]) return null;
       if (d.kind === 'writing') {
-        if (getWritingTopic(c.topicId)?.exercises[d.index]?.characterId !== d.characterId || typeof d.submitted !== 'boolean'
+        if (getWritingTopic(c.topicId)?.exercises[d.index]?.characterId !== canonicalTarget(d.characterId) || typeof d.submitted !== 'boolean'
           || ![d.width, d.height].every(n => Number.isFinite(n) && n >= 1 && n <= 10000) || !Array.isArray(d.strokes) || d.strokes.length > WRITING_INPUT_LIMITS.maxPoints) return null;
         let count = 0;
         for (const stroke of d.strokes) {
@@ -45,6 +46,6 @@ export function parseCheckpoint(raw: string, profileId: string): Checkpoint | nu
       }
     }
     // Strip arbitrary stored fields (including routes/tokens) at the boundary.
-    return { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID, profileId, topicId: c.topicId, startedAt: c.startedAt, savedAt: c.savedAt, draft: d.kind === 'story' ? { kind: 'story', page: d.page } : d.kind === 'characters' ? { kind: 'characters', index: d.index } : { kind: 'writing', index: d.index, characterId: d.characterId, width: d.width, height: d.height, submitted: d.submitted, strokes: d.strokes.map(stroke => stroke.map(p => ({ x: p.x, y: p.y, ...(p.t === undefined ? {} : { t: p.t }) }))) } };
+    return { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID, profileId, topicId: c.topicId, startedAt: c.startedAt, savedAt: c.savedAt, draft: d.kind === 'story' ? { kind: 'story', page: d.page } : d.kind === 'characters' ? { kind: 'characters', index: d.index } : { kind: 'writing', index: d.index, characterId: canonicalTarget(d.characterId), width: d.width, height: d.height, submitted: d.submitted, strokes: d.strokes.map(stroke => stroke.map(p => ({ x: p.x, y: p.y, ...(p.t === undefined ? {} : { t: p.t }) }))) } };
   } catch { return null; }
 }

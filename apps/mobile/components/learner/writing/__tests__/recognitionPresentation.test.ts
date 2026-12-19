@@ -11,16 +11,17 @@ describe('BAYA confidence presentation', () => {
     });
   });
 
-  it('processes all 63 scores without mutation and preserves the supplied stable order for ties', () => {
-    const scores = BAYA_CLASS_LABELS.map((label, classIndex) => ({ label, classIndex, probability: 1 / 63 })).reverse();
-    expect(rankPredictions(scores).map(p => p.classIndex)).toEqual([62, 61, 60]);
-    expect(scores[0].classIndex).toBe(62);
-    expect(presentTopPrediction(rankPredictions(scores)[0]).label).toBe(BAYA_CLASS_LABELS[62]);
+  it('processes all known scores without mutation and preserves the supplied stable order for ties', () => {
+    const scores = BAYA_CLASS_LABELS.map((label, classIndex) => ({ label, classIndex, probability: 1 / BAYA_CLASS_LABELS.length })).reverse();
+    const last = BAYA_CLASS_LABELS.length - 1;
+    expect(rankPredictions(scores).map(p => p.classIndex)).toEqual([last, last - 1, last - 2]);
+    expect(scores[0].classIndex).toBe(last);
+    expect(presentTopPrediction(rankPredictions(scores)[0]).label).toBe(BAYA_CLASS_LABELS[last]);
   });
 
   it.each([
     [], [{ label: 'a', classIndex: -1, probability: .8 }],
-    [{ label: 'a', classIndex: 63, probability: .8 }],
+    [{ label: 'a', classIndex: BAYA_CLASS_LABELS.length, probability: .8 }],
     [{ label: 'a', classIndex: 1, probability: .8 }],
     [{ label: 'a', classIndex: 0, probability: NaN }],
     [{ label: 'a', classIndex: 0, probability: Infinity }],

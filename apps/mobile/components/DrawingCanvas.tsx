@@ -24,7 +24,7 @@ import {
 } from 'react-native-gesture-handler';
 import { useSharedValue, useDerivedValue } from 'react-native-reanimated';
 import type { TouchPoint, RecordedStroke } from '@baya/shared-types';
-import { findBaybayinTracingGuide } from '../content/baybayinTracingGuides';
+import { findBaybayinTracingGuide, guidePlacement } from '../content/baybayinTracingGuides';
 
 // ---------------------------------------------------------------------------
 // Public handle (Slice 2)
@@ -123,6 +123,7 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(
     // useImage handles loading the static require() asset into a Skia Image.
     // It returns null while loading, which safely hides the guide until ready.
     const guideImage = useImage(guideAssetId);
+    const frame = guideAssetId !== null ? guidePlacement(guideAssetId, width, height) : null;
     // ── Visual state (drives Skia GPU render) ──────────────────────────────
     // A single accumulated SkPath that grows as the user draws.
     // We mark it volatile so Skia skips the immutable-path cache.
@@ -263,13 +264,13 @@ const DrawingCanvas = forwardRef<DrawingCanvasHandle, DrawingCanvasProps>(
                * ignored by off-screen captureImage.
                * opacity is 0.25 so it's a faint ghost reference.
                */}
-              {showGuide && guideImage && (
+              {showGuide && guideImage && frame && (
                 <Image
                   image={guideImage}
-                  x={40}
-                  y={40}
-                  width={width - 80}
-                  height={height - 80}
+                  x={frame.x}
+                  y={frame.y}
+                  width={frame.width}
+                  height={frame.height}
                   opacity={0.25}
                   fit="contain"
                 />

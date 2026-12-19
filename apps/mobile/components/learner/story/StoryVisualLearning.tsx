@@ -1,3 +1,5 @@
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
+import { glyphAsset } from '../../../content/characterActivities';
 import { Text } from '../../../localization/components';
 import React from "react";
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -89,12 +91,14 @@ export function StoryVisualLearning({
           <View style={styles.groupCard}>
             <View style={styles.groupHeaderRow}>
               <Text style={styles.groupTitle}>3 Patinig (Vowels)</Text>
-              <Text style={styles.groupSub}>ᜀ · ᜁ · ᜂ</Text>
+              <View style={{ flexDirection: 'row' }}>{PATINIG_LIST.map(item =>
+                <GavinoGlyph key={item.glyph} source={glyphAsset(item.glyph)} accessibilityLabel={item.latin}
+                  style={{ width: 18, height: 18 }} />)}</View>
             </View>
             <View style={styles.glyphRow}>
               {PATINIG_LIST.map((item) => (
                 <View key={item.glyph} style={styles.glyphCardVowel}>
-                  <Text style={styles.glyphSymbol} verbatim>{item.glyph}</Text>
+                  <GavinoGlyph style={styles.glyphSymbol} source={glyphAsset(item.glyph)} accessibilityLabel={item.glyph} />
                   <Text style={styles.glyphLatin}>{item.latin}</Text>
                 </View>
               ))}
@@ -110,7 +114,7 @@ export function StoryVisualLearning({
             <View style={styles.glyphGrid}>
               {KATINIG_LIST.map((item) => (
                 <View key={item.glyph} style={styles.glyphCardConsonant}>
-                  <Text style={styles.glyphSymbolConsonant} verbatim>{item.glyph}</Text>
+                  <GavinoGlyph style={styles.glyphSymbolConsonant} source={glyphAsset(item.glyph)} accessibilityLabel={item.glyph} />
                   <Text style={styles.glyphLatinConsonant}>{item.latin}</Text>
                 </View>
               ))}
@@ -143,7 +147,7 @@ export function StoryVisualLearning({
           <View style={styles.pairingSection}>
             <View style={styles.pairEquationCard}>
               <View style={styles.pairGlyphBox}>
-                <Text style={styles.pairGlyph}>ᜁ</Text>
+                <GavinoGlyph style={styles.pairGlyph} source={glyphAsset('ᜁ')} accessibilityLabel="ᜁ" />
               </View>
               <Text style={styles.pairEquals}>=</Text>
               <View style={styles.pairLettersBox}>
@@ -154,7 +158,7 @@ export function StoryVisualLearning({
 
             <View style={styles.pairEquationCard}>
               <View style={styles.pairGlyphBox}>
-                <Text style={styles.pairGlyph}>ᜂ</Text>
+                <GavinoGlyph style={styles.pairGlyph} source={glyphAsset('ᜂ')} accessibilityLabel="ᜂ" />
               </View>
               <Text style={styles.pairEquals}>=</Text>
               <View style={styles.pairLettersBox}>
@@ -216,7 +220,7 @@ export function StoryVisualLearning({
           {/* Da and Ra Hero Card */}
           <View style={styles.daRaHeroCard}>
             <View style={styles.pairGlyphBox}>
-              <Text style={styles.pairGlyph}>ᜇ</Text>
+              <GavinoGlyph style={styles.pairGlyph} source={glyphAsset('ᜇ')} accessibilityLabel="ᜇ" />
             </View>
             <Text style={styles.pairEquals}>=</Text>
             <View style={styles.daRaLabelsBox}>
@@ -429,12 +433,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 6,
   },
-  glyphSymbol: {
-    color: "#241F1B",
-    fontFamily: FontFamily.body,
-    fontSize: 26,
-    fontWeight: "800",
-  },
+  glyphSymbol: { width: 32, height: 32 },
   glyphLatin: {
     color: "#D94F0C",
     fontFamily: FontFamily.rounded,
@@ -459,12 +458,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 4,
   },
-  glyphSymbolConsonant: {
-    color: "#241F1B",
-    fontFamily: FontFamily.body,
-    fontSize: 18,
-    fontWeight: "800",
-  },
+  glyphSymbolConsonant: { width: 23, height: 23 },
   glyphLatinConsonant: {
     color: "#665D53",
     fontFamily: FontFamily.rounded,
@@ -497,12 +491,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     width: 52,
   },
-  pairGlyph: {
-    color: "#241F1B",
-    fontFamily: FontFamily.body,
-    fontSize: 30,
-    fontWeight: "800",
-  },
+  pairGlyph: { width: 40, height: 40 },
   pairEquals: {
     color: "#F76D22",
     fontSize: 22,

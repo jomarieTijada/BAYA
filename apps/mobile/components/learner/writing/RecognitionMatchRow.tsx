@@ -1,4 +1,5 @@
-import { Image, Text } from '../../../localization/components';
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
+import { Text } from '../../../localization/components';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Colors, FontFamily } from '../../../constants/theme';
@@ -18,7 +19,7 @@ export function RecognitionMatchRow({ prediction, density = 'regular', showGlyph
   return <View testID="baya-match-1">
     <Text style={[styles.heading, compact && styles.compactHeading]}>Recognized Character</Text>
     <View style={[styles.row, compact && styles.compactRow]}>
-      {showGlyph && <Image accessible={false} source={prediction.glyphSource} resizeMode="contain"
+      {showGlyph && <GavinoGlyph accessible={false} source={prediction.glyphSource}
         style={[styles.glyph, compact && styles.compactGlyph, tight && styles.tightGlyph]} testID="baya-predicted-glyph" />}
       <View style={[styles.details, !showGlyph && styles.textOnly]}>
         <Text verbatim accessibilityLabel={`Nabasa ni BAYA: ${displayedLabel}`} numberOfLines={1}

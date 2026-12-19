@@ -8,11 +8,21 @@ import { writingClassId } from '../../../../content/writingMastery';
 import { StorySpeechBubble } from '../../story/StorySpeechBubble';
 import { SpeechBubbleColors } from '../../../ui/speechBubbleStyles';
 jest.mock('../../../branding/BayaMascot', () => ({ BayaMascot: () => null }));
-it('confirms the recognized syllable without showing model confidence as a quiz score', () => {
+it('confirms quiz success without displaying the answer or confidence', () => {
   const prediction = presentTopPrediction({classIndex:writingClassId('ga'),label:'ga',probability:.996});
   render(<BayaWritingGuide assessment recognition={{status:'success',accepted:true,prediction}} targetClass="ga" mascotSize={64}/>);
-  expect(screen.getByTestId('baya-predicted-class').props.children).toBe('GA');
+  expect(screen.getByTestId('baya-correctness-message')).toBeTruthy();
+  expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
+  expect(screen.queryByText('GA')).toBeNull();
   expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
+});
+it('withholds praise on a failed structural assessment even with a stale success flag', () => {
+  const prediction = presentTopPrediction({classIndex:writingClassId('ba'),label:'ba',probability:.999});
+  render(<BayaWritingGuide mascotSize={64} targetClass="ba" recognition={{
+    status:'success',accepted:true,prediction,shapeReason:{...matchedShape,passed:false,reason:'shape'}
+  }} />);
+  expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
+  expect(screen.getByText('Check the overall shape and try again.')).toBeTruthy();
 });
 it('explains an incomplete E/I wave without showing a high-confidence match or praise', () => {
   const prediction = presentTopPrediction({classIndex:writingClassId('e_i'),label:'e_i',probability:.999});

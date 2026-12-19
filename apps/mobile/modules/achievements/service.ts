@@ -17,7 +17,7 @@ export async function reconcileAchievements(profileId: string, override?: Databa
   const topics = await db.getAllAsync<{ activity_id: string }>("SELECT DISTINCT activity_id FROM activity_attempts WHERE learner_profile_id = ? AND result_status = 'completed';", [profileId]);
   const rows = await db.getAllAsync<{ state_value: string }>('SELECT state_value FROM local_app_state WHERE state_key LIKE ?;', [`character_assessment:v1:${profileId}:%`]);
   const events = await db.getAllAsync<EvidenceEvent>('SELECT event_type, entity_id, occurred_at FROM achievement_events WHERE learner_id = ?;', [profileId]);
-  const writing = await db.getFirstAsync<{ total: number; valid: number }>(`SELECT COUNT(*) total, COALESCE(SUM(a.result_status = 'valid'),0) valid FROM activity_attempts a JOIN writing_attempts w ON a.attempt_id = w.attempt_id WHERE a.learner_profile_id = ? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5') AND a.result_status IN ('valid','invalid');`, [profileId]);
+  const writing = await db.getFirstAsync<{ total: number; valid: number }>(`SELECT COUNT(*) total, COALESCE(SUM(a.result_status = 'valid'),0) valid FROM activity_attempts a JOIN writing_attempts w ON a.attempt_id = w.attempt_id WHERE a.learner_profile_id = ? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6') AND a.result_status IN ('valid','invalid');`, [profileId]);
   // Invalid historical records cannot award achievements; preserve them for diagnosis.
   const attempts = rows.flatMap(r => { try { return [parseAttempt(r.state_value, profileId)]; } catch { return []; } });
   const states = evaluateAchievements({ topics: topics.map(t => t.activity_id), attempts, events, writingAttempts: writing?.total ?? 0, writingSuccess: writing?.valid ?? 0 });

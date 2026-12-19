@@ -1,5 +1,5 @@
 import { matchedShape } from '../../../test-utils/v4Shape';
-import metadata from '../../../public/assets/models/baybayin/labels.json';
+import { BAYA_CLASS_LABELS } from '../../../ml/bayaClassLabels';
 import { align, evaluateWord } from '../alignment';
 import {
   acceptedSequences,
@@ -17,7 +17,7 @@ import type { Observation } from '../evidence';
 function observed(tokens: string[]): Observation {
   const raw = tokens.map((label) => {
     const shape = { ...matchedShape };
-    const primary = { label, classIndex: metadata.classes.indexOf(label), probability: 1, shape };
+    const primary = { label, classIndex: BAYA_CLASS_LABELS.indexOf(label), probability: 1, shape };
     return { primary, ranked: [primary], shape };
   });
   return {
@@ -38,7 +38,7 @@ function observed(tokens: string[]): Observation {
 }
 
 test('each model index round trips through its written unit', () => {
-  expect(registry.map((t) => t.id)).toEqual(metadata.classes);
+  expect(registry.map((t) => t.id)).toEqual(BAYA_CLASS_LABELS);
   for (const t of registry) expect(tokenizeBaybayin(t.unicode)).toEqual([t.id]);
   expect(tokenizeBaybayin(' ᜐᜎᜋᜆ᜔ ')).toEqual(['sa', 'la', 'ma', 't']);
   expect(tokenizeBaybayin('')).toEqual([]);

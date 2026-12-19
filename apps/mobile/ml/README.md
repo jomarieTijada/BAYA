@@ -1,12 +1,16 @@
 # BAYA handwriting recognition
 
-The active development candidate is V5 hybrid with the experimental `ocr_snn_ssim_structure` application profile. See [validation results, phone testing and rollback](../../../docs/word-recognition/BAYA_V5_VALIDATION.md). The [experimental local checks and replay results](../../../docs/word-recognition/BAYA_V5_LOCAL.md) are opt-in. The production build stays on V4. Run `node apps/mobile/scripts/select-model.mjs --check` from the repository root to verify the selection.
+The active development candidate is [V6 Final](../../../docs/word-recognition/BAYA_V6.md). Its three heads produce 60 class logits, a unit embedding of length 64 and a handwriting validity logit. Only the 59 known classes are teachable. Both handwriting and segmented words use the final validation decision. The V4 production pin remains in place.
+
+V5 hybrid is available with the experimental `ocr_snn_ssim_structure` application profile. See [validation results, phone testing and rollback](../../../docs/word-recognition/BAYA_V5_VALIDATION.md). The [experimental local checks and replay results](../../../docs/word-recognition/BAYA_V5_LOCAL.md) are opt-in. The production build stays on V4. Run `node apps/mobile/scripts/select-model.mjs --check` from the repository root to verify the selection.
+
+[Profile F, all-class evaluation and rollback](../../../docs/word-recognition/BAYA_V5_GENERALIZED.md) covers the opt-in generalized structural experiment.
 
 ## V4 fallback
 
 The browser and installed PWA use the ResNet18 Siamese TFLite export in `public/assets/models/baybayin`. Its 63 ordered class labels, preprocessing parameters, four templates per class, reference embeddings, and selected similarity policy travel together. The build verifies their hashes before generating the offline package. Earlier spatial models and their experimental decoder are outside the deployed application.
 
-## From drawing to feedback
+## V4 drawing and feedback
 
 `writingRecognition.ts` captures learner strokes independently of the tracing guide. `bayaPreprocessing.ts` composites transparency onto white, centers the bounding box of all foreground ink, and uses the notebook's padded bilinear transform to produce a 160 × 160 grayscale ink image and an ImageNet-normalized RGB tensor.
 

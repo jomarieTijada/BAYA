@@ -14,7 +14,7 @@ const removable = [0, 1].map(pass => Uint8Array.from({ length: 256 }, (_, mask) 
   return Number(count >= 2 && count <= 6 && runs === 1 && !separates);
 }));
 
-export function inkTips(ink: Uint8Array) {
+export function inkTips(ink: Uint8Array, centerline?: number[]) {
   const skeleton = Uint8Array.from(ink, v => Number(v > policy.spatial.ink_threshold_uint8));
   // Prepared inputs and reference templates are padded by the V4 crop.
   const points: number[] = [];
@@ -51,6 +51,7 @@ export function inkTips(ink: Uint8Array) {
   let attached = 0;
   for (const tip of points) {
     if (!skeleton[tip]) continue;
+    centerline?.push(tip);
     let path = neighbors(tip);
     if (path.length > 2 && !junctions.some(p =>
       Math.hypot(p % side - tip % side, Math.floor(p / side) - Math.floor(tip / side)) <= radius

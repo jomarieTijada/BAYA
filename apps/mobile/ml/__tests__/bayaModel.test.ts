@@ -28,12 +28,16 @@ function setup(gpu = true) {
   return { rt, service, models, tensors };
 }
 const input = () => new Float32Array(76800);
-it('initializes once, validates two outputs and disposes temporary tensors', async () => {
+it('initializes once, validates all selected outputs and disposes temporary tensors', async () => {
   const { rt, service, tensors } = setup();
   await Promise.all([service.preloadBayaModel(), service.preloadBayaModel()]);
   const result = await service.runV4Inference(input());
   expect(rt.loadLiteRt).toHaveBeenCalledTimes(1); expect(rt.loadAndCompile).toHaveBeenCalledTimes(1);
   expect(result.probabilities).toHaveLength(config.classCount); expect(result.embedding).toHaveLength(64);
+  if (config.id === 'v6-final') {
+    expect(result.validityLogit).toBe(.5);
+    expect(result.validityProbability).toBeCloseTo(1 / (1 + Math.exp(-.5)));
+  } else expect(result.validityProbability).toBeUndefined();
   expect(tensors.every(t => t.deleted)).toBe(true);
   await service.disposeBayaModel();
 });
@@ -90,4 +94,15 @@ it('verifies download integrity before compilation and recovers after a failed d
   expect(rt.loadAndCompile).not.toHaveBeenCalled();
   await service.preloadBayaModel();
   expect(fetch).toHaveBeenLastCalledWith(config.modelUrl, {integrity: config.modelIntegrity});
+});
+
+it.each(config.outputs)('rejects nonfinite $head tensors', async ({head}) => {
+  const { service, models } = setup(false);
+  await service.preloadBayaModel();
+  const model = models[0];
+  const tensors = await model.run();
+  tensors[config.outputs.findIndex(o => o.head === head)].data[0] = NaN;
+  model.run.mockResolvedValueOnce(tensors);
+  await expect(service.runHybridInference(input())).rejects.toMatchObject({code:'INFERENCE_FAILED'});
+  expect(tensors.every(t => t.deleted)).toBe(true);
 });

@@ -1,3 +1,4 @@
+import { GavinoGlyph } from '../../components/ui/GavinoGlyph';
 import React, { useCallback, useRef, useState } from 'react';
 import { Pressable, ScrollView, View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -8,6 +9,7 @@ import { localLearnerService } from '../../database/services/localLearnerService
 import { useLocalization } from '../../localization/LocalizationProvider';
 import type { StrokeData } from '../../content/writingEngine';
 import { secureId } from '../../modules/secureId';
+import { getBaybayinTracingGuide } from '../../content/baybayinTracingGuides';
 import { lessonWords, token } from '../../modules/wordRecognition/language';
 import { developmentPreview } from '../../modules/wordRecognition/gates';
 import { WordDiagnostics, type WordCheck } from '../../modules/wordRecognition/WordDiagnostics';
@@ -89,7 +91,7 @@ export default function WordPractice() {
   const [busy, setBusy] = useState(false);
   const [drawing, setDrawing] = useState(false);
   const [notice, setNotice] = useState<ReturnType<typeof feedback> | null>(null);
-  const [reading, setReading] = useState('');
+  const [reading, setReading] = useState<{ tokens: readonly string[]; unicode: string; latin?: string } | null>(null);
   const [check, setCheck] = useState<WordCheck | null>(null);
   const [checked, setChecked] = useState(false);
   const { width, height } = useWindowDimensions();
@@ -110,7 +112,7 @@ export default function WordPractice() {
     setCheck(null);
     setChecked(false);
     setNotice(null);
-    setReading('');
+    setReading(null);
   }, []);
   useFocusEffect(
     useCallback(() => {
@@ -155,7 +157,7 @@ export default function WordPractice() {
     cache.current.delete(i);
     setBusy(false);
     setNotice(null);
-    setReading('');
+    setReading(null);
     setCheck(null);
     setChecked(false);
   }
@@ -220,14 +222,14 @@ export default function WordPractice() {
             : result.truncated
               ? result.tokens.map((id) => token(id).readings.join('/')).join(' · ')
               : result.readings.join(' · ');
-          setReading(result.unicode + '  ' + possibilities);
+          setReading({ tokens: result.tokens, unicode: result.unicode, latin: possibilities });
         } else setNotice(feedback(result, { status: result.status, alignment: null }, 'freehand'));
       } else {
         const grade = await savePractice(owner, secureId(), word, mode, result, undefined, signal);
         signal.throwIfAborted();
         assessment = grade;
         setNotice(feedback(result, grade, mode));
-        if (grade.status === 'correct') setReading(result.unicode);
+        if (grade.status === 'correct') setReading({ tokens: result.tokens, unicode: result.unicode });
       }
       if (developmentPreview)
         setCheck({
@@ -341,6 +343,7 @@ export default function WordPractice() {
                       compact
                       dense
                       fillHeight
+                      hintImage={mode === 'guided' ? getBaybayinTracingGuide(word.tokens[i]) : undefined}
                       uniformPen={mode !== 'guided'}
                       disabled={busy}
                       strokes={ink[i] ?? []}
@@ -410,9 +413,14 @@ export default function WordPractice() {
               </Text>
             )}
             {!!reading && (
-              <Text accessibilityLiveRegion="polite" style={styles.title}>
-                {reading}
-              </Text>
+              <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
+                <View accessible accessibilityLabel={reading.unicode} style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  {reading.tokens.map((id, i) => (
+                    <GavinoGlyph key={i} source={getBaybayinTracingGuide(id)} style={{ width: 38, height: 38 }} />
+                  ))}
+                </View>
+                {!!reading.latin && <Text style={styles.title}>{reading.latin}</Text>}
+              </View>
             )}
             {developmentPreview && check && <WordDiagnostics check={check} language={language} />}
           </View>

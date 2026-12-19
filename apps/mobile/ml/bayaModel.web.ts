@@ -1,5 +1,6 @@
 import * as liteRtRuntime from '@litertjs/core';
 import type { CompiledModel, Tensor, TensorDetails } from '@litertjs/core';
+import type { HybridOutput } from './bayaOutputs';
 import { BayaModelError } from './BayaModelError';
 import { BAYA_MODEL_CONFIG as config } from './bayaModelConfig';
 import { softmax } from './bayaOutputs';
@@ -72,14 +73,16 @@ function load(): Promise<LoadedModel> {
 export function getBayaModel() { return exclusive(load); }
 export function preloadBayaModel(): Promise<void> { return exclusive(async () => { await load(); }); }
 
-async function execute(loaded: LoadedModel, data: Float32Array): Promise<{logits:Float32Array;probabilities:Float32Array;embedding:Float32Array}> {
+async function execute(loaded: LoadedModel, data: Float32Array): Promise<HybridOutput> {
   const input = new loaded.runtime.Tensor(data, config.logicalInputs[0].shape);
   let outputs: Tensor[] = [];
   try {
     outputs = await loaded.model.run(input);
 
+    if (outputs.length !== config.outputs.length)
+      throw new BayaModelError('INFERENCE_FAILED', 'Unexpected output count.');
     // LiteRT exposes signature names. V5 head sizes are identical and
-    // backends may enumerate the two outputs in different orders.
+    // backends may enumerate outputs in different orders.
     const details = loaded.model.getOutputDetails();
     const heads = {} as Record<string,Float32Array>;
     for (const expected of config.outputs) {
@@ -89,19 +92,27 @@ async function execute(loaded: LoadedModel, data: Float32Array): Promise<{logits
         throw new BayaModelError('INFERENCE_FAILED', `Invalid runtime tensor for ${expected.head}.`);
       }
       const cpu = await tensor.moveTo('wasm');
-      try { heads[expected.head] = new Float32Array(cpu.toTypedArray() as Float32Array); }
+      try {
+        const values = cpu.toTypedArray();
+        if (!(values instanceof Float32Array) || values.length !== expected.shape[1] || !values.every(Number.isFinite))
+          throw new BayaModelError('INFERENCE_FAILED', 'Malformed ' + expected.head);
+        heads[expected.head] = new Float32Array(values);
+      }
       finally { if (!cpu.deleted) cpu.delete(); }
     }
     const embedding=heads.embedding;
     if(!embedding.every(Number.isFinite) || Math.abs(Math.hypot(...embedding)-1)>0.001)
       throw new BayaModelError('INFERENCE_FAILED','Invalid unit embedding.');
-    return {logits:heads.class_logits, probabilities:softmax(heads.class_logits),embedding};
+    const result = { logits: heads.class_logits, probabilities: softmax(heads.class_logits), embedding };
+    if (!heads.validity_logit) return result;
+    const validityLogit = heads.validity_logit[0];
+    return { ...result, validityLogit, validityProbability: 1 / (1 + Math.exp(-validityLogit)) };
   } finally {
     input.delete();
-    outputs.forEach(tensor => { if (!tensor.deleted) tensor.delete(); });
+    outputs.forEach(tensor => { if (tensor && !tensor.deleted) tensor.delete(); });
   }
 }
-export function runHybridInference(imageData: Float32Array): Promise<{logits:Float32Array;probabilities:Float32Array;embedding:Float32Array}> {
+export function runHybridInference(imageData: Float32Array): Promise<HybridOutput> {
   if (!(imageData instanceof Float32Array) || imageData.length !== 3 * 160 * 160 || !imageData.every(Number.isFinite)) {
     return Promise.reject(new BayaModelError('INVALID_INPUT', 'Expected a finite float32 [1,3,160,160] image.'));
   }

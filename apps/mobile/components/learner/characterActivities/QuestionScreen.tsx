@@ -9,6 +9,8 @@ import { validWritingCanvas } from '../../../content/writingCanvasValidation';
 import type { StrokeData } from '../../../content/writingEngine';
 import { recognizeQuizWriting } from '../../../modules/characterActivities/quizWriting';
 import { assessRecognition } from '../../../ml/recognitionReliability';
+import { canonicalTarget } from '../../../ml/bayaClassLabels';
+import { writingClassId } from '../../../content/writingMastery';
 import { presentTopPrediction, type RecognitionState } from '../writing/recognitionPresentation';
 import { AppButton } from '../../ui/AppButton';
 import { AudioPrompt, ChoiceOptions, Glyph, s } from './QuestionParts';
@@ -108,7 +110,10 @@ export function QuestionScreen({ activity, question: q, attempt, onChange, total
   const clear = () => { if (!lock.current && !response) { setStrokes([]); pendingAnswer.current = null; setError(''); setRecognition({status:'idle'}); } };
   if (q.type === 'handwriting') return <View style={{flex:1,minHeight:0}} testID={`question-${q.id}`}>
     <WritingActivityPresentation hint={<HintButton onUse={() => setHintedQuestion(hintKey)} key={hintKey} attempt={attempt} question={q} disabled={busy||!!response}/>} showTracingGuide={hintedQuestion === hintKey} position={attempt.cursor + 1} total={total} context={context} question={q} busy={busy} submitted={!!response} result={response?.correct} error={error}
-      recognition={response?.answer.kind === 'writing' ? {status:'success',accepted:response.correct === true,prediction:presentTopPrediction(response.answer.prediction)} : recognition}
+      recognition={response?.answer.kind === 'writing' ? {status:'success',accepted:response.correct === true,prediction:presentTopPrediction({
+        ...response.answer.prediction, label: canonicalTarget(response.answer.prediction.label),
+        classIndex: writingClassId(response.answer.prediction.label),
+      })} : recognition}
       canvas={{strokes, uniformPen:true, onChange: next => { if (!lock.current && !response) { pendingAnswer.current=null;setStrokes(next);setError('');setRecognition({status:'idle'}); } }, onSizeChange:resizeCanvas, disabled:busy || !!response}}
       onClear={clear} onUndo={() => { if (!lock.current && !response) {setStrokes(prev=>prev.slice(0,-1));pendingAnswer.current=null;setError('');setRecognition({status:'idle'});} }}
       onCheck={() => void submit()} onNext={() => void advance()} />

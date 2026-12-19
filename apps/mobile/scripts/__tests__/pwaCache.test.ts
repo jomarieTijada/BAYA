@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -66,6 +67,8 @@ it('exports and precaches only the active model, LiteRT WASM, and app shell', ()
   expect(worker).toContain('/assets/assets/audio/baya/baya-a-ba.test.m4a');
   expect(worker).not.toContain('unselected.onnx');
   expect(worker).not.toContain('unused.tflite');
+  expect(worker).not.toContain('word_lexicon_provisional.json');
+  expect(existsSync(path.join(outputRoot, 'assets/models/baybayin/inactive/unused.tflite'))).toBe(false);
   expect(worker).toContain(activeModel.cacheKey);
   expect(existsSync(path.join(outputRoot, 'models/baya/unselected.onnx'))).toBe(false);
   expect(existsSync(path.join(outputRoot, 'models/baya/old-version/old.tflite'))).toBe(false);
@@ -110,16 +113,15 @@ it('pins offline fetches to each exported asset checksum', () => {
   generate();
   const worker = readFileSync(path.join(outputRoot, 'sw.js'), 'utf8');
   const integrity = JSON.parse(worker.match(/const ASSET_INTEGRITY = (.+);/)![1]);
-  const crypto = require('node:crypto');
   const bytes = readFileSync(path.join(outputRoot, activeModel.modelUrl));
-  expect(integrity[activeModel.modelUrl]).toBe('sha256-' + crypto.createHash('sha256').update(bytes).digest('base64'));
+  expect(integrity[activeModel.modelUrl]).toBe('sha256-' + createHash('sha256').update(bytes).digest('base64'));
   expect(worker).toContain('integrity: ASSET_INTEGRITY[asset.url]');
   expect(Object.keys(integrity)).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_internal.wasm');
   expect(integrity['/']).toBeUndefined();
 });
 
 it('exports font URLs without scoped-package paths and preserves development URLs', () => {
-  const plugin = require('../export-font-path.cjs');
+  const plugin = jest.requireActual('../export-font-path.cjs');
   const font = { type: 'ttf', name: 'Ionicons', httpServerLocation: '/assets?export_path=assets/../node_modules/@expo/vector-icons/Fonts' };
   expect(plugin(font).httpServerLocation).toBe('/assets?export_path=/assets/fonts');
   const dev = { ...font, httpServerLocation: '/assets/node_modules/@expo/vector-icons/Fonts' };

@@ -1,4 +1,6 @@
-import { Image, AccessibilityView, Pressable, Text } from '../../../localization/components';
+import { token, tokenizeBaybayin } from '../../../modules/wordRecognition/language';
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
+import { AccessibilityView, Pressable, Text } from '../../../localization/components';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -56,48 +58,10 @@ function CharacterExampleGuide({ character, compact, large, short, isStacked }: 
 function ExampleWord({ character, large, short }: { character: BaybayinCharacter; large: boolean; short: boolean }) {
   const { word, baybayinWord, highlightedSyllable, highlightIndex } = character.example;
   const [availableWidth, setAvailableWidth] = useState(0);
-  const [glyphMeasure, setGlyphMeasure] = useState<{ word: string; units: number } | null>(null);
-  // Keep vowel signs and the final consonant's virama with their base glyph.
-  const glyphs = Array.from(baybayinWord).reduce<string[]>((parts, symbol) => {
-    if (/^[\u1712\u1713\u1714]$/.test(symbol) && parts.length > 0) parts[parts.length - 1] += symbol;
-    else parts.push(symbol);
-    return parts;
-  }, []);
-  let baseFontSize;
-  if (short) {
-    baseFontSize = 32;
-  } else {
-    if (large) {
-      baseFontSize = 58;
-    } else {
-      baseFontSize = 48;
-    }
-  }
-  let baseLineHeight;
-  if (short) {
-    baseLineHeight = 44;
-  } else {
-    if (large) {
-      baseLineHeight = 74;
-    } else {
-      baseLineHeight = 64;
-    }
-  }
-  let widthUnits;
-  if (glyphMeasure?.word === baybayinWord) {
-    widthUnits = glyphMeasure.units;
-  } else {
-    widthUnits = glyphs.length;
-  }
-  // Measure the font's actual glyph widths; longer modern spellings must fit
-  // the existing speech bubble without separating a mark from its character.
-  let fontSize;
-  if (availableWidth > 1) {
-    fontSize = Math.min(baseFontSize, Math.max(1, Math.floor((availableWidth - 1) / widthUnits)));
-  } else {
-    fontSize = baseFontSize;
-  }
-  const glyphTypeStyle = { fontSize, lineHeight: Math.round(baseLineHeight * fontSize / baseFontSize) };
+  // Each original includes its own kudlit or X virama, in a single cell.
+  const glyphs = tokenizeBaybayin(baybayinWord);
+  const limit = short ? 32 : large ? 58 : 48;
+  const size = availableWidth ? Math.min(limit, Math.floor(availableWidth / glyphs.length)) : limit;
   const start = word.toLowerCase().indexOf(highlightedSyllable.toLowerCase());
   const end = start + highlightedSyllable.length;
   return (
@@ -109,26 +73,13 @@ function ExampleWord({ character, large, short }: { character: BaybayinCharacter
       }
     })} style={[styles.exampleWord, short && styles.exampleWordShort]} testID="character-example-container">
       <Text style={[styles.exampleCaption, large && styles.exampleCaptionLarge]}>Halimbawa</Text>
-      <AccessibilityView accessible accessibilityRole="text" accessibilityLabel={`Baybayin: ${baybayinWord}`} onLayout={({ nativeEvent: { layout } }) => {
-        const units = layout.width / fontSize;
-        if (units > 0) setGlyphMeasure(previous => {
-          if (previous?.word === baybayinWord && Math.abs(previous.units - units) < 0.001) {
-            return previous;
-          } else {
-            return { word: baybayinWord, units };
-          }
-        });
-      }} style={styles.exampleGlyphRow} testID="character-example-baybayin">
-        {glyphs.map((glyph, index) => (
-          <AccessibilityView key={index} accessibilityLabel={glyph} style={styles.exampleGlyphCell}>
-            <Text style={[styles.exampleBaybayin, glyphTypeStyle, index === highlightIndex && styles.highlightedGlyph]} testID={(() => {
-              if (index === highlightIndex) {
-                return 'character-example-highlighted-glyph';
-              } else {
-                return undefined;
-              }
-            })()} verbatim>{glyph.replace(/\u1714$/, '')}</Text>
-            {glyph.endsWith('\u1714') && <Text accessible={false} aria-hidden style={[styles.exampleCancellationMark, { fontSize: Math.round(fontSize * 0.28), lineHeight: Math.round(fontSize * 0.32) }]} testID="character-example-cancellation-mark">×</Text>}
+      <AccessibilityView accessible accessibilityRole="text" accessibilityLabel={`Baybayin: ${baybayinWord}`}
+        style={styles.exampleGlyphRow} testID="character-example-baybayin">
+        {glyphs.map((id, index) => (
+          <AccessibilityView key={index} accessibilityLabel={token(id).unicode} style={[styles.exampleGlyphCell, { width: size }]}>
+            <GavinoGlyph source={getBaybayinTracingGuide(id)} style={{ width: size, height: size }}
+              tintColor={index === highlightIndex ? Colors.rolePrimary : Colors.textPrimary}
+              testID={index === highlightIndex ? 'character-example-highlighted-glyph' : 'character-example-glyph'} />
             {index === highlightIndex && <View style={styles.exampleGlyphGuide} testID="character-example-guide-line" />}
           </AccessibilityView>
         ))}
@@ -191,7 +142,7 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
         visual={(
           <View style={[styles.glyphCard, compact && styles.glyphCardCompact]}>
             <View style={styles.glyphFrame}>
-              <Image accessibilityLabel={text(`Simbolo ng ${label}`)} resizeMode="contain" source={reference} style={styles.glyphImage} testID="character-glyph" />
+              <GavinoGlyph accessibilityLabel={text(`Simbolo ng ${label}`)} source={reference} style={styles.glyphImage} testID="character-glyph" />
               <View style={[styles.latinBadgeAnchor, large && styles.latinBadgeAnchorLarge]}>
                 <View style={[styles.latinBadge, compact && styles.latinBadgeCompact, large && styles.latinBadgeLarge]}>
                   <Text style={[styles.latinBadgeText, large && styles.latinBadgeTextLarge]} verbatim>{label}</Text>
@@ -207,6 +158,7 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
               <ScrollView horizontal ref={selector} onLayout={event => setSelectorWidth(event.nativeEvent.layout.width)} onContentSizeChange={width => setContentWidth(width)} showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.selectorContent, large && contentWidth <= selectorWidth && styles.selectorContentCentered]} style={styles.selector} testID="character-selector">
                 {characters.map((item, index) => {
                   const selected = index === selectedIndex;
+                  const chip = position ? kudlitVariant(item.id, position) : null;
                   return (
                     <Animated.View key={item.id} onLayout={event => { chipLayouts.current[index] = { x: event.nativeEvent.layout.x, width: event.nativeEvent.layout.width }; }} style={(() => {
                       if (selected) {
@@ -216,15 +168,15 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
                       }
                     })()}>
                       <Pressable
-                        accessibilityLabel={`Piliin ang ${item.latinEquivalent}`}
+                        accessibilityLabel={`Piliin ang ${chip?.label ?? item.latinEquivalent}`}
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
                         onPress={() => onSelectCharacter(index)}
                         style={({ pressed }) => [styles.chip, large && styles.chipLarge, compact && styles.chipShort, selected && styles.chipSelected, pressed && styles.pressed]}
                         testID={`character-chip-${item.id}`}
                       >
-                        <Image resizeMode="contain" source={item.imageAsset} style={[styles.chipGlyph, large && styles.chipGlyphLarge, compact && styles.chipGlyphShort]} />
-                        <Text style={[styles.chipLabel, large && styles.chipLabelLarge, selected && styles.chipLabelSelected]} verbatim>{item.latinEquivalent}</Text>
+                        <GavinoGlyph source={chip ? getBaybayinTracingGuide(chip.id) : item.imageAsset} style={[styles.chipGlyph, large && styles.chipGlyphLarge, compact && styles.chipGlyphShort]} />
+                        <Text style={[styles.chipLabel, large && styles.chipLabelLarge, selected && styles.chipLabelSelected]} verbatim>{chip?.label ?? item.latinEquivalent}</Text>
                       </Pressable>
                     </Animated.View>
                   );
@@ -268,16 +220,11 @@ const styles = StyleSheet.create({
   exampleCaption: { color: Colors.textSecondary, fontFamily: FontFamily.body, fontSize: 14, fontWeight: '700' },
   exampleCaptionLarge: { fontSize: 17 },
   exampleGlyphRow: { flexDirection: 'row', justifyContent: 'center' },
-  exampleGlyphCell: { position: 'relative' },
-  // Draw the chosen X-shaped virama independently of the platform font.
-  exampleCancellationMark: { bottom: 0, color: Colors.textPrimary, fontFamily: FontFamily.body, fontWeight: '800', left: 0, position: 'absolute', right: 0, textAlign: 'center' },
-  // Separate from font decoration so the guide stays thin on web and native.
-  exampleGlyphGuide: { backgroundColor: Colors.textMuted, bottom: Spacing.xs, height: 1, left: 0, position: 'absolute', right: 0 },
-  exampleBaybayin: { color: Colors.textPrimary, fontSize: 48, lineHeight: 64 },
+  exampleGlyphCell: { paddingBottom: 3 },
+  exampleGlyphGuide: { backgroundColor: Colors.textMuted, bottom: 0, height: 1, left: 0, position: 'absolute', right: 0 },
   exampleLatin: { color: Colors.textPrimary, fontFamily: FontFamily.rounded, fontSize: 32, fontWeight: '800' },
   exampleLatinLarge: { fontSize: 38 },
   exampleLatinShort: { fontSize: 24 },
-  highlightedGlyph: { color: Colors.rolePrimary },
   highlightedSyllable: { color: Colors.rolePrimary, textDecorationLine: 'underline' },
   selectorSection: { gap: Spacing.xs, minWidth: 0 },
   selectorSectionLarge: { gap: Spacing.sm },

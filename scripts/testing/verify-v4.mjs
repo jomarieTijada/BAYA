@@ -1,12 +1,16 @@
 import { build } from 'esbuild';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { openTestBrowser } from './device-browser.mjs';
 
 const publicRoot = path.resolve('apps/mobile/public');
-const active = JSON.parse(fs.readFileSync('apps/mobile/ml/bayaActiveModel.json'));
+const selected = process.env.BAYA_COMMON_REPLAY && process.argv[2];
+const snapshot = selected && JSON.parse(execFileSync(process.execPath,
+  ['apps/mobile/scripts/select-model.mjs', '--snapshot', ...process.argv.slice(2)]));
+const active = JSON.parse(snapshot ? snapshot['ml/bayaActiveModel.json'] : fs.readFileSync('apps/mobile/ml/bayaActiveModel.json'));
 const directory = path.posix.dirname(active.model);
 const fixtures = path.resolve('scripts/testing/handwriting/fixtures');
 const cases = JSON.parse(
@@ -16,6 +20,11 @@ const classes = JSON.parse(
   fs.readFileSync(path.join(publicRoot, directory, 'labels.json'))
 ).classes;
 const bundle = await build({
+  plugins: snapshot ? [{name:'verified-selection',setup(builder) {
+    builder.onLoad({filter:/baya(Bundle\.ts|ActiveModel\.json)$/}, ({path:file})=>({
+      contents:snapshot['ml/'+path.basename(file)],loader:file.endsWith('.ts')?'ts':'json',
+    }));
+  }}] : [],
   stdin: {
     contents: `export * from './apps/mobile/ml/writingRecognition';
 export {validateShape} from './apps/mobile/ml/referenceBank';
@@ -24,6 +33,7 @@ export {reference_embeddings, similarity_policy} from './apps/mobile/ml/bayaBund
 export {assessRecognition, canAwardWritingMastery} from './apps/mobile/ml/recognitionReliability';
 export * from './apps/mobile/ml/bayaPreprocessing';
 export {disposeBayaModel,runHybridInference,getBayaModel} from './apps/mobile/ml/bayaModel';
+export {lessonWords} from './apps/mobile/modules/wordRecognition/language';
 export {evaluateWord} from './apps/mobile/modules/wordRecognition/alignment';
 export {recognizeImages,recognizeWord} from './apps/mobile/modules/wordRecognition/service';`,
     resolveDir: process.cwd(),
@@ -48,6 +58,7 @@ const server = http.createServer((req, res) => {
   if (disconnected) return res.writeHead(503).end();
   if (url === '/' && !preparing)
     return res.end('<!doctype html><title>BAYA verification</title>');
+  if (modelFailure === 'corrupt' && url.endsWith('.tflite')) return res.end('damaged');
   if (referenceFailure === 'corrupt' && url.includes('reference_templates/')) return res.end('damaged');
   if (url === '/assessment.js') {
     res.setHeader('Content-Type', 'text/javascript');
@@ -145,19 +156,35 @@ try {
       }
       return {...top,inkHash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',p.ink)),v=>v.toString(16).padStart(2,'0')).join('')};
     };
+    window.probeReference=async()=>{
+      const p=await prepare('/fixture/valid-vowel.png');
+      const {embedding}=await api.runHybridInference(p.imageData);
+      await api.validateShape(p.ink,embedding,'a');
+    };
     try{await grade('/fixture/valid-vowel.png','a');}catch{return;}
     throw Error('Model failure did not prevent recognition');
   })()`);
+  modelFailure = 'corrupt';
+  await evaluate(`(async()=>{try{await grade('/fixture/valid-vowel.png','a');}catch{return;}throw Error('Corrupt model passed');})()`);
   modelFailure = false;
   referenceFailure = true;
   await evaluate(
-    `(async()=>{try{await grade('/fixture/valid-vowel.png','a');}catch(e){return;}throw Error('Missing reference passed');})()`
+    `(async()=>{try{await probeReference();}catch(e){return;}throw Error('Missing reference passed');})()`
   );
   referenceFailure = 'corrupt';
-  await evaluate(`(async()=>{try{await grade('/fixture/valid-vowel.png','a');}catch{return;}throw Error('Corrupt reference passed');})()`);
+  await evaluate(`(async()=>{try{await probeReference();}catch{return;}throw Error('Corrupt reference passed');})()`);
   await evaluate(`(async()=>{try{api.preprocessBayaImageWithTransform(new ImageData(32,32));}catch(e){if(e.code==='INSUFFICIENT_INPUT')return;throw e;}throw Error('Blank passed');})()`);
   referenceFailure = false;
-  if (process.env.BAYA_VALIDATION_REPORT) {
+  if (process.env.BAYA_COMMON_REPLAY) {
+    const { replay } = await import('./handwriting/v6-replay.mjs');
+    await replay({evaluate, active});
+  } else if (active.id === 'v6-final') {
+    const { verifyV6 } = await import('./handwriting/verify-v6.mjs');
+    await verifyV6({evaluate,directory});
+  } else if (process.env.BAYA_GENERAL_AUDIT) {
+    const { replay } = await import('./handwriting/general/replay.mjs');
+    await replay({evaluate, active, directory, classes});
+  } else if (process.env.BAYA_VALIDATION_REPORT) {
     const { audit } = await import('./handwriting/validation-audit.mjs');
     await audit({evaluate, active, directory, classes});
   } else {
@@ -175,7 +202,7 @@ try {
       const [top]=await api.recognizeWriting(strokes,{width:1140,height:613},1,{expectedCharacter:'e_i'});
       return {label:top.label,accepted:!!top.shape?.passed};
     })()`);
-    if (['ocr_snn_ssim_structure','ocr_snn_ssim_local'].includes(active.profile) && sketch.accepted) throw Error('Incomplete E/I was accepted');
+    if (['ocr_snn_ssim_structure','ocr_snn_ssim_local','ocr_snn_ssim_generalized'].includes(active.profile) && sketch.accepted) throw Error('Incomplete E/I was accepted');
     console.log('Incomplete E/I sketch',sketch);
   } else {
   const {verifyStrokes} = await import('./v5-cases.mjs');
@@ -233,27 +260,6 @@ try {
       top.label === item.target && top.shape.passed ? 'accepted' : 'retry'
     );
   }
-  // Exercise the generated release worker with the host unreachable and the compiled model discarded.
-  if (process.env.BAYA_VERIFY_OFFLINE) {
-    preparing=true;
-    const state=await evaluate(`(async()=>{
-      await navigator.serviceWorker.register('/sw.js');
-      const {active}=await navigator.serviceWorker.ready;
-      const channel=new MessageChannel();
-      const result=new Promise(resolve=>channel.port1.onmessage=e=>resolve(e.data));
-      active.postMessage({type:'BAYA_PREPARE'},[channel.port2]);
-      const report=await result;
-      await api.disposeBayaModel();
-      return [report.phase,report.verifiedFiles,report.totalFiles,report.error];
-    })()`);
-    if(state[0]!=='validating'||state[1]!==state[2])throw Error(JSON.stringify(state));
-    disconnected=true;
-    try {
-      const top=await evaluate(`grade('/${directory}/reference_templates/ta/00.png','ta')`);
-      if(top.label!=='ta'||!top.shape.passed)throw Error('Offline assessment failed');
-      console.log('Cold offline inference passed with '+state[1]+' verified release assets.');
-    } finally {disconnected=false;}
-  }
   let accepted = 0;
   for (const label of classes) {
     const top = await evaluate(
@@ -280,6 +286,29 @@ try {
   )
     throw Error('Reference or word checks failed');
   }
+  }
+  // Exercise the generated release worker with the host unreachable and the compiled model discarded.
+  if (process.env.BAYA_VERIFY_OFFLINE) {
+    const manifest=JSON.parse(fs.readFileSync(path.join(dist,'offline-manifest.json')));
+    if (manifest.model !== active.cacheKey) throw Error('Rebuild web export before testing offline.');
+    preparing=true;
+    const state=await evaluate(`(async()=>{
+      await navigator.serviceWorker.register('/sw.js');
+      const {active}=await navigator.serviceWorker.ready;
+      const channel=new MessageChannel();
+      const result=new Promise(resolve=>channel.port1.onmessage=e=>resolve(e.data));
+      active.postMessage({type:'BAYA_PREPARE'},[channel.port2]);
+      const report=await result;
+      await api.disposeBayaModel();
+      return [report.phase,report.verifiedFiles,report.totalFiles,report.error];
+    })()`);
+    if(state[0]!=='validating'||state[1]!==state[2])throw Error(JSON.stringify(state));
+    disconnected=true;
+    try {
+      const top=await evaluate(`window.gradeNormalized ? window.gradeNormalized('ta',0) : grade('/${directory}/reference_templates/ta/00.png','ta')`);
+      if(top.label!=='ta'||!top.shape.passed)throw Error('Offline assessment failed');
+      console.log('Cold offline inference passed with '+state[1]+' verified release assets.');
+    } finally {disconnected=false;}
   }
 } finally {
   ws?.close();

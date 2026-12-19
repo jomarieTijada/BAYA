@@ -1,3 +1,4 @@
+import type { HybridOutput } from './bayaOutputs';
 import { BayaModelError } from './BayaModelError';
 
 // Metro resolves bayaModel.web.ts in the PWA. Native never imports the browser LiteRT runtime.
@@ -26,7 +27,7 @@ export async function runBayaBenchmark(): Promise<never> {
   throw unsupported();
 }
 
-export async function runHybridInference(_imageData: Float32Array): Promise<{probabilities:Float32Array;embedding:Float32Array}> {
+export async function runHybridInference(_imageData: Float32Array): Promise<HybridOutput> {
   throw unsupported();
 }
 export async function disposeBayaModel(): Promise<void> {}

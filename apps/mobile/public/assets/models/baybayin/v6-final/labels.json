@@ -1,0 +1,359 @@
+{
+  "classes": [
+    "a",
+    "b",
+    "ba",
+    "be_bi",
+    "bo_bu",
+    "d",
+    "da_ra",
+    "de_di",
+    "do_du",
+    "e_i",
+    "g",
+    "ga",
+    "ge_gi",
+    "go_gu",
+    "h",
+    "ha",
+    "he_hi",
+    "ho_hu",
+    "k",
+    "ka",
+    "ke_ki",
+    "ko_ku",
+    "l",
+    "la",
+    "le_li",
+    "lo_lu",
+    "m",
+    "ma",
+    "me_mi",
+    "mo_mu",
+    "n",
+    "na",
+    "ne_ni",
+    "ng",
+    "nga",
+    "nge_ngi",
+    "ngo_ngu",
+    "no_nu",
+    "o_u",
+    "p",
+    "pa",
+    "pe_pi",
+    "po_pu",
+    "s",
+    "sa",
+    "se_si",
+    "so_su",
+    "t",
+    "ta",
+    "te_ti",
+    "to_tu",
+    "w",
+    "wa",
+    "we_wi",
+    "wo_wu",
+    "y",
+    "ya",
+    "ye_yi",
+    "yo_yu",
+    "no_class"
+  ],
+  "base_modifier_mapping": {
+    "a": [
+      "a",
+      "not_applicable"
+    ],
+    "b": [
+      "b",
+      "virama"
+    ],
+    "ba": [
+      "b",
+      "none"
+    ],
+    "be_bi": [
+      "b",
+      "above"
+    ],
+    "bo_bu": [
+      "b",
+      "below"
+    ],
+    "d": [
+      "d",
+      "virama"
+    ],
+    "da_ra": [
+      "d",
+      "none"
+    ],
+    "de_di": [
+      "d",
+      "above"
+    ],
+    "do_du": [
+      "d",
+      "below"
+    ],
+    "e_i": [
+      "e_i",
+      "not_applicable"
+    ],
+    "g": [
+      "g",
+      "virama"
+    ],
+    "ga": [
+      "g",
+      "none"
+    ],
+    "ge_gi": [
+      "g",
+      "above"
+    ],
+    "go_gu": [
+      "g",
+      "below"
+    ],
+    "h": [
+      "h",
+      "virama"
+    ],
+    "ha": [
+      "h",
+      "none"
+    ],
+    "he_hi": [
+      "h",
+      "above"
+    ],
+    "ho_hu": [
+      "h",
+      "below"
+    ],
+    "k": [
+      "k",
+      "virama"
+    ],
+    "ka": [
+      "k",
+      "none"
+    ],
+    "ke_ki": [
+      "k",
+      "above"
+    ],
+    "ko_ku": [
+      "k",
+      "below"
+    ],
+    "l": [
+      "l",
+      "virama"
+    ],
+    "la": [
+      "l",
+      "none"
+    ],
+    "le_li": [
+      "l",
+      "above"
+    ],
+    "lo_lu": [
+      "l",
+      "below"
+    ],
+    "m": [
+      "m",
+      "virama"
+    ],
+    "ma": [
+      "m",
+      "none"
+    ],
+    "me_mi": [
+      "m",
+      "above"
+    ],
+    "mo_mu": [
+      "m",
+      "below"
+    ],
+    "n": [
+      "n",
+      "virama"
+    ],
+    "na": [
+      "n",
+      "none"
+    ],
+    "ne_ni": [
+      "n",
+      "above"
+    ],
+    "ng": [
+      "ng",
+      "virama"
+    ],
+    "nga": [
+      "ng",
+      "none"
+    ],
+    "nge_ngi": [
+      "ng",
+      "above"
+    ],
+    "ngo_ngu": [
+      "ng",
+      "below"
+    ],
+    "no_nu": [
+      "n",
+      "below"
+    ],
+    "o_u": [
+      "o_u",
+      "not_applicable"
+    ],
+    "p": [
+      "p",
+      "virama"
+    ],
+    "pa": [
+      "p",
+      "none"
+    ],
+    "pe_pi": [
+      "p",
+      "above"
+    ],
+    "po_pu": [
+      "p",
+      "below"
+    ],
+    "s": [
+      "s",
+      "virama"
+    ],
+    "sa": [
+      "s",
+      "none"
+    ],
+    "se_si": [
+      "s",
+      "above"
+    ],
+    "so_su": [
+      "s",
+      "below"
+    ],
+    "t": [
+      "t",
+      "virama"
+    ],
+    "ta": [
+      "t",
+      "none"
+    ],
+    "te_ti": [
+      "t",
+      "above"
+    ],
+    "to_tu": [
+      "t",
+      "below"
+    ],
+    "w": [
+      "w",
+      "virama"
+    ],
+    "wa": [
+      "w",
+      "none"
+    ],
+    "we_wi": [
+      "w",
+      "above"
+    ],
+    "wo_wu": [
+      "w",
+      "below"
+    ],
+    "y": [
+      "y",
+      "virama"
+    ],
+    "ya": [
+      "y",
+      "none"
+    ],
+    "ye_yi": [
+      "y",
+      "above"
+    ],
+    "yo_yu": [
+      "y",
+      "below"
+    ],
+    "no_class": [
+      null,
+      "not_applicable"
+    ]
+  },
+  "input_size": 160,
+  "input_layout": "NCHW",
+  "input_dtype": "float32",
+  "input_channels": 3,
+  "rgb_mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "rgb_std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "no_class_label": "no_class",
+  "no_class_index": 59,
+  "embedding_dimension": 64,
+  "pytorch_output_order": [
+    "class_logits",
+    "embedding",
+    "validity_logit"
+  ],
+  "tflite_output_identification": "Use verified tensor indices from tflite_conversion_check.json; dimensions alone cannot distinguish equal-sized heads.",
+  "output_shapes": [
+    [
+      1,
+      60
+    ],
+    [
+      1,
+      64
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "label_aliases": {
+    "r": "d",
+    "ra": "da_ra",
+    "re_ri": "de_di",
+    "ro_ru": "do_du"
+  },
+  "excluded_source_labels": [
+    "r",
+    "ra",
+    "re_ri",
+    "ro_ru"
+  ],
+  "validity_activation": "sigmoid",
+  "minimum_raw_ocr_probability": 0.8,
+  "input_background": "white",
+  "architecture": "shared ResNet18 with classification, contrastive embedding and validity heads"
+}

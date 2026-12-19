@@ -4,7 +4,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { BayaDialog } from '../../../ui/BayaDialog';
 import { HintButton } from '../../rewards/HintButton';
 import { QuestionScreen } from '../QuestionScreen';
+import { WritingCanvas } from '../../writing/WritingCanvas';
 import { characterActivities } from '../../../../content/characterActivities';
+import { gavinoGuides } from '../../../../content/gavinoGuides';
 import type { SetAttempt } from '../../../../modules/characterActivities/assessment';
 import { characterActivityService as service } from '../../../../database/services/characterActivityService';
 import { recognizeQuizWriting } from '../../../../modules/characterActivities/quizWriting';
@@ -147,6 +149,7 @@ it('reveals a handwriting guide only after the quiz hint is redeemed', async () 
   fireEvent.press(screen.getByRole('button', {name:'Close reward guide'}));
   fireEvent.press(screen.getByText('Use hint'));
   await screen.findByText('Tracing guide');
+  expect(screen.UNSAFE_getByType(WritingCanvas).props.hintImage).toBe(gavinoGuides.ga.source);
 });
 
 it('shows the matching hint after confirming the ten-coin purchase without rendering raw text in the dialog', async () => {

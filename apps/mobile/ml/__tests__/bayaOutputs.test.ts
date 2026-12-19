@@ -4,7 +4,7 @@ import { BAYA_CLASS_LABELS, BAYA_BASE_LABELS, BAYA_MODIFIER_LABELS } from '../ba
 function heads(label = 'be_bi'): SpatialHeads {
   const expected = expectedAuxiliary(label);
   const logits = (length: number, index: number) => { const v = new Float32Array(length); v[index] = 15; return v; };
-  return { class_logits: logits(63, BAYA_CLASS_LABELS.indexOf(label)), base_logits: logits(18, BAYA_BASE_LABELS.indexOf(expected.base)),
+  return { class_logits: logits(BAYA_CLASS_LABELS.length, BAYA_CLASS_LABELS.indexOf(label)), base_logits: logits(BAYA_BASE_LABELS.length, BAYA_BASE_LABELS.indexOf(expected.base)),
     modifier_logits: logits(5, BAYA_MODIFIER_LABELS.indexOf(expected.modifier)),
     kudlit_xy: new Float32Array([.4, .2]), body_bbox: new Float32Array([.1, .3, .8, .9]) };
 }
@@ -30,7 +30,7 @@ it.each([NaN, Infinity, -Infinity])('rejects nonfinite output %s', value => {
   expect(() => decodeSpatialHeads(h)).toThrow();
 });
 it('rejects malformed tensors and spatial bounds', () => {
-  expect(() => decodeSpatialHeads({ ...heads(), base_logits: new Float32Array(17) })).toThrow();
+  expect(() => decodeSpatialHeads({ ...heads(), base_logits: new Float32Array(BAYA_BASE_LABELS.length - 1) })).toThrow();
   expect(() => decodeSpatialHeads({ ...heads(), kudlit_xy: new Float32Array([-1, .5]) })).toThrow();
   expect(() => decodeSpatialHeads({ ...heads(), body_bbox: new Float32Array([.8, .1, .2, .9]) })).toThrow();
 });

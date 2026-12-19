@@ -1,0 +1,2656 @@
+{
+  "sampleHash": "59c507f2c09a9d976662aa769bbe55e806722baf59f7b068494b85ce355b656f",
+  "samples": 1919,
+  "backend": "webgpu",
+  "android": false,
+  "baseline": {
+    "bundle": "v6-final-58ba715c3a263403",
+    "medianMs": 83.05,
+    "p95Ms": 163.99,
+    "originalMatches": 392,
+    "originalConfidentMatches": 310,
+    "originalValidityPasses": 300,
+    "originalOutcomes": {
+      "invalid-handwriting": 10,
+      "extra-ink": 13,
+      "pass": 184,
+      "shape": 63,
+      "low-confidence": 167,
+      "validated-non-baybayin": 52,
+      "missing-ink": 40,
+      "wrong-character": 61
+    },
+    "wordOutcomes": {
+      "guided": {
+        "uncertain": 17
+      },
+      "freehand": {
+        "uncertain": 17
+      }
+    }
+  },
+  "trial": {
+    "bundle": "v6-final-306fae950ecb018e",
+    "medianMs": 82.65,
+    "p95Ms": 162.84,
+    "originalMatches": 392,
+    "originalConfidentMatches": 310,
+    "originalValidityPasses": 300,
+    "originalOutcomes": {
+      "invalid-handwriting": 10,
+      "extra-ink": 14,
+      "pass": 161,
+      "shape": 84,
+      "low-confidence": 167,
+      "validated-non-baybayin": 52,
+      "missing-ink": 41,
+      "wrong-character": 61
+    },
+    "wordOutcomes": {
+      "guided": {
+        "uncertain": 17
+      },
+      "freehand": {
+        "uncertain": 17
+      }
+    }
+  },
+  "groups": {
+    "originals": {
+      "n": 590,
+      "baseline": {
+        "accepted": 184,
+        "rate": 0.311864
+      },
+      "trial": {
+        "accepted": 161,
+        "rate": 0.272881
+      }
+    },
+    "variations": {
+      "n": 487,
+      "baseline": {
+        "accepted": 136,
+        "rate": 0.279261
+      },
+      "trial": {
+        "accepted": 121,
+        "rate": 0.24846
+      }
+    },
+    "combinedValid": {
+      "n": 1077,
+      "baseline": {
+        "accepted": 320,
+        "rate": 0.297122
+      },
+      "trial": {
+        "accepted": 282,
+        "rate": 0.261838
+      }
+    },
+    "structural": {
+      "n": 657,
+      "baseline": {
+        "accepted": 19,
+        "rate": 0.028919
+      },
+      "trial": {
+        "accepted": 4,
+        "rate": 0.006088
+      }
+    },
+    "matchedStructural": {
+      "n": 126,
+      "baseline": {
+        "accepted": 19,
+        "rate": 0.150794
+      },
+      "trial": {
+        "accepted": 4,
+        "rate": 0.031746
+      }
+    },
+    "insufficient": {
+      "n": 2,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "invalid": {
+      "n": 783,
+      "baseline": {
+        "accepted": 19,
+        "rate": 0.024266
+      },
+      "trial": {
+        "accepted": 4,
+        "rate": 0.005109
+      }
+    },
+    "ambiguous": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 16,
+        "rate": 0.271186
+      }
+    }
+  },
+  "below95": {
+    "baseline": [
+      "a",
+      "b",
+      "ba",
+      "bo_bu",
+      "d",
+      "da_ra",
+      "de_di",
+      "do_du",
+      "e_i",
+      "g",
+      "ga",
+      "ge_gi",
+      "go_gu",
+      "h",
+      "ha",
+      "he_hi",
+      "ho_hu",
+      "k",
+      "ka",
+      "ke_ki",
+      "ko_ku",
+      "l",
+      "la",
+      "le_li",
+      "lo_lu",
+      "m",
+      "ma",
+      "me_mi",
+      "mo_mu",
+      "n",
+      "ne_ni",
+      "ng",
+      "nga",
+      "nge_ngi",
+      "ngo_ngu",
+      "no_nu",
+      "o_u",
+      "p",
+      "pa",
+      "pe_pi",
+      "po_pu",
+      "s",
+      "sa",
+      "se_si",
+      "so_su",
+      "t",
+      "ta",
+      "te_ti",
+      "to_tu",
+      "w",
+      "wa",
+      "we_wi",
+      "wo_wu",
+      "y",
+      "ya",
+      "ye_yi",
+      "yo_yu"
+    ],
+    "trial": [
+      "a",
+      "b",
+      "ba",
+      "bo_bu",
+      "d",
+      "da_ra",
+      "de_di",
+      "do_du",
+      "e_i",
+      "g",
+      "ga",
+      "ge_gi",
+      "go_gu",
+      "h",
+      "ha",
+      "he_hi",
+      "ho_hu",
+      "k",
+      "ka",
+      "ke_ki",
+      "ko_ku",
+      "l",
+      "la",
+      "le_li",
+      "lo_lu",
+      "m",
+      "ma",
+      "me_mi",
+      "mo_mu",
+      "n",
+      "ne_ni",
+      "ng",
+      "nga",
+      "nge_ngi",
+      "ngo_ngu",
+      "no_nu",
+      "o_u",
+      "p",
+      "pa",
+      "pe_pi",
+      "po_pu",
+      "s",
+      "sa",
+      "se_si",
+      "so_su",
+      "t",
+      "ta",
+      "te_ti",
+      "to_tu",
+      "w",
+      "wa",
+      "we_wi",
+      "wo_wu",
+      "y",
+      "ya",
+      "ye_yi",
+      "yo_yu"
+    ]
+  },
+  "subtypes": {
+    "angular": {
+      "n": 59,
+      "baseline": {
+        "accepted": 13,
+        "rate": 0.220339
+      },
+      "trial": {
+        "accepted": 12,
+        "rate": 0.20339
+      }
+    },
+    "bend": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "bold": {
+      "n": 59,
+      "baseline": {
+        "accepted": 18,
+        "rate": 0.305085
+      },
+      "trial": {
+        "accepted": 18,
+        "rate": 0.305085
+      }
+    },
+    "break": {
+      "n": 59,
+      "baseline": {
+        "accepted": 8,
+        "rate": 0.135593
+      },
+      "trial": {
+        "accepted": 2,
+        "rate": 0.033898
+      }
+    },
+    "bridge": {
+      "n": 59,
+      "baseline": {
+        "accepted": 8,
+        "rate": 0.135593
+      },
+      "trial": {
+        "accepted": 2,
+        "rate": 0.033898
+      }
+    },
+    "cross": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "duplicate": {
+      "n": 19,
+      "baseline": {
+        "accepted": 2,
+        "rate": 0.105263
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "extra": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "flatten": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "gentle": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 13,
+        "rate": 0.220339
+      }
+    },
+    "loop": {
+      "n": 59,
+      "baseline": {
+        "accepted": 1,
+        "rate": 0.016949
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "misplaced": {
+      "n": 19,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "missing-above": {
+      "n": 5,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "missing-below": {
+      "n": 5,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "missing-virama": {
+      "n": 5,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "multiple": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "omit": {
+      "n": 54,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "original": {
+      "n": 590,
+      "baseline": {
+        "accepted": 184,
+        "rate": 0.311864
+      },
+      "trial": {
+        "accepted": 161,
+        "rate": 0.272881
+      }
+    },
+    "pose": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 13,
+        "rate": 0.220339
+      }
+    },
+    "retrace": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 14,
+        "rate": 0.237288
+      }
+    },
+    "reverse": {
+      "n": 59,
+      "baseline": {
+        "accepted": 17,
+        "rate": 0.288136
+      },
+      "trial": {
+        "accepted": 16,
+        "rate": 0.271186
+      }
+    },
+    "scribble": {
+      "n": 63,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "small-offset": {
+      "n": 59,
+      "baseline": {
+        "accepted": 21,
+        "rate": 0.355932
+      },
+      "trial": {
+        "accepted": 19,
+        "rate": 0.322034
+      }
+    },
+    "spacing": {
+      "n": 15,
+      "baseline": {
+        "accepted": 3,
+        "rate": 0.2
+      },
+      "trial": {
+        "accepted": 3,
+        "rate": 0.2
+      }
+    },
+    "thin": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 13,
+        "rate": 0.220339
+      }
+    },
+    "touch-gap": {
+      "n": 59,
+      "baseline": {
+        "accepted": 16,
+        "rate": 0.271186
+      },
+      "trial": {
+        "accepted": 16,
+        "rate": 0.271186
+      }
+    },
+    "truncate": {
+      "n": 59,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "unrelated": {
+      "n": 63,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    },
+    "wrong-mark": {
+      "n": 19,
+      "baseline": {
+        "accepted": 0,
+        "rate": 0.0
+      },
+      "trial": {
+        "accepted": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "byClass": {
+    "a": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.6
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.6
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "b": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ba": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.4
+        },
+        "trial": {
+          "accepted": 4,
+          "rate": 0.4
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.125
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.125
+        }
+      },
+      "defects": {
+        "n": 9,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.111111
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.111111
+        }
+      }
+    },
+    "be_bi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 10,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 10,
+          "rate": 1.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 8,
+          "rate": 0.888889
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 0.888889
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.142857
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "bo_bu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.7
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.666667
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.555556
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.071429
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "d": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "da_ra": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "de_di": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 0.8
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.875
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.75
+        }
+      },
+      "defects": {
+        "n": 13,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "do_du": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 5,
+          "rate": 0.5
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.5
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.25
+        },
+        "trial": {
+          "accepted": 2,
+          "rate": 0.25
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "e_i": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 8,
+          "rate": 0.8
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 0.8
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 5,
+          "rate": 0.625
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.625
+        }
+      },
+      "defects": {
+        "n": 13,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.153846
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "g": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ga": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.25
+        },
+        "trial": {
+          "accepted": 2,
+          "rate": 0.25
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ge_gi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.6
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 8,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.875
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      }
+    },
+    "go_gu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.7
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.6
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.5
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "h": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ha": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 8,
+          "rate": 0.8
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.7
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.875
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.875
+        }
+      },
+      "defects": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "he_hi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 9,
+          "rate": 0.9
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.444444
+        },
+        "trial": {
+          "accepted": 4,
+          "rate": 0.444444
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.071429
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ho_hu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.4
+        },
+        "trial": {
+          "accepted": 4,
+          "rate": 0.4
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.111111
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.111111
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "k": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ka": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 5,
+          "rate": 0.5
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.5
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.75
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.75
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ke_ki": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.7
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.7
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.2
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      }
+    },
+    "ko_ku": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 0.8
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 8,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.875
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "l": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "la": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 5,
+          "rate": 0.5
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.5
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "le_li": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 5,
+          "rate": 0.5
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.5
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "lo_lu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.6
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.6
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "m": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ma": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.3
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.125
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "me_mi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.4
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.3
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.25
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.125
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "mo_mu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "n": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "na": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 10,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 10,
+          "rate": 1.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 8,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 1.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.3
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      }
+    },
+    "ne_ni": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.7
+        },
+        "trial": {
+          "accepted": 7,
+          "rate": 0.7
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.75
+        },
+        "trial": {
+          "accepted": 6,
+          "rate": 0.75
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 1,
+          "rate": 0.1
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ng": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "nga": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "nge_ngi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ngo_ngu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 13,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "no_nu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 9,
+          "rate": 0.9
+        },
+        "trial": {
+          "accepted": 9,
+          "rate": 0.9
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 8,
+          "rate": 1.0
+        },
+        "trial": {
+          "accepted": 8,
+          "rate": 1.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "o_u": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 7,
+          "rate": 0.7
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.3
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.75
+        },
+        "trial": {
+          "accepted": 4,
+          "rate": 0.5
+        }
+      },
+      "defects": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "p": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "pa": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "pe_pi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "po_pu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "s": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "sa": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.3
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.3
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "se_si": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.2
+        },
+        "trial": {
+          "accepted": 2,
+          "rate": 0.2
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 4,
+          "rate": 0.444444
+        },
+        "trial": {
+          "accepted": 4,
+          "rate": 0.444444
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "so_su": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "t": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ta": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.2
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 3,
+          "rate": 0.375
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.125
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "te_ti": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 8,
+          "rate": 0.8
+        },
+        "trial": {
+          "accepted": 5,
+          "rate": 0.5
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 6,
+          "rate": 0.75
+        },
+        "trial": {
+          "accepted": 3,
+          "rate": 0.375
+        }
+      },
+      "defects": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "to_tu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 13,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "w": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "wa": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "we_wi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "wo_wu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "y": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ya": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 8,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "ye_yi": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.2
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.1
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 2,
+          "rate": 0.222222
+        },
+        "trial": {
+          "accepted": 1,
+          "rate": 0.111111
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "yo_yu": {
+      "originals": {
+        "n": 10,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "variations": {
+        "n": 9,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      },
+      "defects": {
+        "n": 14,
+        "baseline": {
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "trial": {
+          "accepted": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

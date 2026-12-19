@@ -1,4 +1,12 @@
 import {BayaModelError} from './BayaModelError';
+export type HybridOutput = {
+  logits: Float32Array;
+  probabilities: Float32Array;
+  embedding: Float32Array;
+  validityLogit?: number;
+  validityProbability?: number;
+};
+
 export function softmax(logits: Float32Array): Float32Array {
   if (!logits.length || !logits.every(Number.isFinite)) throw new BayaModelError('INFERENCE_FAILED', 'Non-finite model logits.');
   const max = Math.max(...logits);

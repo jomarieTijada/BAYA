@@ -44,7 +44,7 @@ beforeEach(() => {
       label: 'ba',
       classIndex: writingClassId('ba'),
       probability: 0.99,
-      shape: { passed: true, reason: 'matched', fusion: 1, snn: 1, foregroundSSIM: 1 },
+      shape: matchedShape,
     },
   ]);
 });
@@ -243,11 +243,11 @@ test('ownership alone cannot validate a duplicate dot, misplaced mark or unfinis
   expect(check('below', [dot, dot], [single, { ...single, component: 3, strokeIds: [1] }])).toBe(true);
 });
 
-if (BAYA_MODEL_CONFIG.id === 'v5-hybrid') {
+if (BAYA_MODEL_CONFIG.id !== 'v4') {
   test('a No Class gap has no similarity, lookup or credit and only this box needs inference again', async () => {
     const run = (cache: FieldCache) => recognizeWord({mode:'guided',fields:[field,field]},undefined,cache);
     const cache: FieldCache = new Map();
-    (recognizePrepared as jest.Mock).mockResolvedValueOnce([{label:'no_class',classIndex:63,probability:1,rejection:'no_class'}]);
+    (recognizePrepared as jest.Mock).mockResolvedValueOnce([{label:'no_class',classIndex:BAYA_MODEL_CONFIG.classCount-1,probability:1,rejection:'no_class'}]);
     const result = await run(cache);
     expect(result.raw[0].shape).toBeNull();
     expect(result.segments[0].reason).toBe('no-class');

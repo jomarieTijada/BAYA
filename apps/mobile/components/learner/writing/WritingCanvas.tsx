@@ -1,4 +1,5 @@
-import { Image, AccessibilityView } from '../../../localization/components';
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
+import { AccessibilityView } from '../../../localization/components';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View, type GestureResponderEvent, type ViewStyle } from 'react-native';
 import { WRITING_INPUT_LIMITS } from '../../../content/writingCanvasValidation';
@@ -115,7 +116,7 @@ export function WritingCanvas({ strokes, onChange, onInputFault, onStrokeActive,
     testID="writing-canvas"
   >
     {hintImage !== undefined && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Image accessibilityLabel="Malabong gabay para sundan ang simbolo" resizeMode="contain" source={hintImage} style={styles.traceImage} testID="writing-trace-guide" />
+      <GavinoGlyph accessibilityLabel="Malabong gabay para sundan ang simbolo" source={hintImage} style={styles.traceImage} testID="writing-trace-guide" />
     </View>}
     <Svg height="100%" pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} viewBox="0 0 1000 1000" width="100%">
       {strokes.map((stroke, index) => <Path key={index} d={stroke.length===1 ? strokePath(stroke)+' l0.01,0' : strokePath(stroke)} fill="none" stroke={Colors.textPrimary} strokeLinecap="round" strokeLinejoin="round" vectorEffect={uniformPen ? "non-scaling-stroke" : undefined} strokeWidth={(() => {
@@ -136,5 +137,5 @@ const styles = StyleSheet.create({
   canvasCompact: { aspectRatio: 1.45, minHeight: 220 },
   fillHeight: { flex: 1 },
   denseCanvas: { minHeight: 145 },
-  traceImage: { height: '96%', left: '2%', opacity: 0.13, position: 'absolute', top: '2%', width: '96%' },
+  traceImage: { height: '100%', width: '100%', opacity: 0.16 },
 });

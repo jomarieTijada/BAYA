@@ -1,3 +1,4 @@
+import {canonicalTarget} from '../../ml/bayaClassLabels';
 import type {DatabaseConnection} from '../../database/types';
 import {performanceRating, rewardPolicy, writingPoints} from './policy';
 import {findCheckpoint} from '../../content/characterActivities/checkpoints';
@@ -34,18 +35,19 @@ export async function rewardTopic(db:DatabaseConnection, learner:string, topicId
   if (writing) {
     const rows=await db.getAllAsync<{character_id:string;result_status:string}>(`SELECT w.character_id,a.result_status
       FROM activity_attempts a JOIN writing_attempts w USING(attempt_id)
-      WHERE a.learner_profile_id=? AND a.activity_id=? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5')
+      WHERE a.learner_profile_id=? AND a.activity_id=? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6')
       AND a.result_status IN ('valid','invalid') ORDER BY a.attempted_at,a.attempt_id`,[learner,topicId]);
     // Each full traversal has its own score. Additional samples for an already
     // mastered character cannot improve another traversal.
     let target=0, successes=0, misses=0, points=0;
     const maximum=writing.exercises.length*REQUIRED_SUCCESSFUL_TRIALS*10;
     for(const row of rows) {
-      if(target>0 && row.character_id===writing.exercises[0].characterId &&
-          row.character_id!==writing.exercises[target-1].characterId) {
+      const id = canonicalTarget(row.character_id);
+      if(target>0 && id===writing.exercises[0].characterId &&
+          id!==writing.exercises[target-1].characterId) {
         target=0; successes=0; misses=0; points=0;
       }
-      if(row.character_id!==writing.exercises[target].characterId) continue;
+      if(id!==writing.exercises[target].characterId) continue;
       if(row.result_status==='invalid') { misses++; continue; }
       points+=writingPoints(misses);
       misses=0;

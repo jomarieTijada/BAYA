@@ -3,7 +3,9 @@ import {
   reference_embeddings as embeddings,
   preprocessing as cfg,
 } from './bayaBundle';
+import { compareSkeletons, describe, generalizedProfile, referenceSkeleton, structuralFailures } from './generalizedStructure';
 import model from './bayaActiveModel.json';
+import { describeTopology, topologyEvidence, topologyProfile, type TopologyEvidence } from './v6Topology';
 import { compareReference, eiStructure, learnerFields, type ShapeAssessment } from './handwritingShape';
 
 const bank: Record<string, { image: string; embedding: number[] }[]> = embeddings;
@@ -53,7 +55,8 @@ export async function validateShape(
   const entries = bank[label];
   if (!Array.isArray(entries) || !entries.length) throw Error('Missing model reference bank.');
   const legacy = model.profile === 'v4';
-  const local = model.profile === 'ocr_snn_ssim_local';
+  const skeleton = model.profile === generalizedProfile ? describe(ink) : undefined;
+  const local = !!skeleton || model.profile === 'ocr_snn_ssim_local';
   const structural = legacy || local || model.profile === 'ocr_snn_ssim_structure';
   const a = learnerFields(ink, structural, local);
   const parts = a.components.length > 2 && a.regions?.length === 2 ? a.regions : a.components;
@@ -69,6 +72,8 @@ export async function validateShape(
   let isolatedExtra = true;
   let isolatedMissing = true;
   let best: ShapeAssessment | undefined;
+  const evidence: TopologyEvidence[] = [];
+  let topology: ReturnType<typeof describeTopology> | undefined;
   for (const [i, entry] of entries.entries()) {
     if (
       !entry.image.startsWith('reference_templates/' + label + '/') ||
@@ -77,14 +82,33 @@ export async function validateShape(
       Math.abs(Math.hypot(...entry.embedding) - 1) > 0.001
     )
       throw Error('Invalid model reference embedding');
+    const template = await reference(entry.image);
     const metrics = compareReference(
       a,
       embedding,
-      await reference(entry.image),
+      template,
       entry.embedding,
       i,
       model.profile
     );
+    if (model.profile === topologyProfile && metrics.passed) {
+      topology ??= describeTopology(ink);
+      const check = topologyEvidence(topology, template, metrics);
+      evidence.push(check);
+      if (check.failures.length) {
+        metrics.passed = false;
+        metrics.reason = 'shape';
+      }
+    }
+    if (skeleton) {
+      const scores = compareSkeletons(skeleton, referenceSkeleton(template), metrics.dx, metrics.dy);
+      const failures = structuralFailures(scores, metrics);
+      metrics.generalized = { scores, failures };
+      if (failures.length) {
+        metrics.passed = false;
+        metrics.reason = 'shape';
+      }
+    }
     if (metrics.passed && (!firstPassing || (!legacy && metrics.fusion > firstPassing.fusion)))
       firstPassing = metrics;
     if (!best || metrics.fusion > best.fusion) best = metrics;
@@ -124,7 +148,11 @@ export async function validateShape(
     }
     if (legacy && firstPassing && !extraBranch && !extraComponent && !missingBranch && (!__DEV__ || !diagnostic)) break;
   }
-  if (!structural) return firstPassing ?? best!;
+  if (!structural) {
+    const result = firstPassing ?? best!;
+    if (evidence.length) result.topology = evidence;
+    return result;
+  }
   // A local veto needs agreement across the bank. The numeric checks still
   // have to pass together on a single reference.
   const result = firstPassing ?? best!;

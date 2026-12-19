@@ -1,3 +1,4 @@
+import { isV6 } from '../../ml/bayaModelConfig';
 import { matchedShape } from '../../test-utils/v4Shape';
 import { DatabaseSync } from 'node:sqlite';
 import type { DatabaseConnection } from '../types';
@@ -83,6 +84,18 @@ describe('profile-owned activity resume (real SQLite)', () => {
     expect(await resume.acceptedCounts(c, db)).toEqual({ a: 2 });
     await expect(localLearnerService.recordWritingAttempt(c.topicId, sample, db, 'other')).rejects.toThrow('Learner changed');
     expect((await db.getAllAsync('SELECT * FROM activity_attempts')).length).toBe(4);
+  });
+  if (isV6) it('resumes legacy RA under DA/RA once and leaves historical attempts intact', async () => {
+    const c = checkpoint('topic-3-2');
+    const sample = { characterId: 'da_ra', strokeData: [[{ x: .1, y: .2 }, { x: .5, y: .7 }]], imageData: null,
+      recognizedClassId: 'da_ra', attemptedAt: '2026-11-01T00:00:01.000Z', shape: matchedShape, confidence: .9, result: 'valid' as const };
+    await localLearnerService.recordWritingAttempt(c.topicId,sample,db,owner);
+    await db.runAsync("UPDATE writing_attempts SET character_id='ra', scoring_method='baya_v5'");
+    await db.runAsync("UPDATE activity_attempts SET recognized_result='ra'");
+    expect(await resume.acceptedCounts(c,db)).toEqual({da_ra:1});
+    for(let n=0;n<2;n++) await localLearnerService.recordWritingAttempt(c.topicId,sample,db,owner);
+    expect(await resume.acceptedCounts(c,db)).toEqual({da_ra:2});
+    expect(await db.getAllAsync("SELECT character_id FROM writing_attempts WHERE character_id='ra'")).toHaveLength(1);
   });
   it('offers the most recently changed unfinished topic and hides completed topics', async () => {
     const a = checkpoint('topic-1-1'), b = { ...checkpoint('topic-1-2'), savedAt: '2026-11-02T00:00:00.000Z' };

@@ -2,7 +2,7 @@ import type { StrokeData } from '../../content/writingEngine';
 import { preprocessBayaImageWithTransform } from '../../ml/bayaPreprocessing';
 import {
   CAPTURE_SIZE, MIN_RECOGNIZABLE_EXTENT,
-  captureStrokeWidth, captureWritingRgba, recognizePrepared, strokeExtent,
+  rasterPenWidth, captureWritingRgba, recognizePrepared, strokeExtent,
   type BayaPrediction, type WritingCanvasGeometry,
 } from '../../ml/writingRecognition';
 import { characterFrame } from '../../ml/characterFrame';
@@ -26,10 +26,10 @@ export async function recognizeQuizWriting(
     data: captureWritingRgba(frame.strokes, frame.geometry),
   };
   if (strokes.length > 1) {
-    // Check the same bitmap that V4 will see. A detached kudlit can belong
+    // Check the same bitmap that the model will see. A detached kudlit can belong
     // to its base. Only flag a clear horizontal gap after mark assignment.
     const { groups } = segment(image, previewMethod);
-    const pen = captureStrokeWidth(frame.strokes, frame.geometry);
+    const pen = rasterPenWidth(frame.strokes, frame.geometry);
     const boxes = groups.map(g => g.box).sort((a, b) => a.left - b.left);
     let right = boxes[0]?.right;
     for (const box of boxes.slice(1)) {

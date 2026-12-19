@@ -100,7 +100,10 @@ function failure(r: WordResult, s: Unit, error: unknown, signal?: AbortSignal) {
 function record(r: WordResult, s: Unit, p: Prediction) {
   s.predictionIndex = r.raw.length;
   r.raw.push(p);
-  if (!p.shape) s.reason = p.primary.rejection === 'low-confidence' ? 'low-confidence' : 'no-class';
+  if (!p.shape) {
+    if (p.primary.rejection === 'invalid-handwriting') s.reason = 'shape';
+    else s.reason = p.primary.rejection === 'low-confidence' ? 'low-confidence' : 'no-class';
+  }
   else if (!p.shape.passed) s.reason = p.shape.reason;
   else if (!token(p.primary.label).curriculum) s.reason = 'unsupported';
 }

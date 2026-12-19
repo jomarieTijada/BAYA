@@ -19,7 +19,7 @@ export type RecognitionState =
   | { status: 'success'; prediction: TopPrediction; accepted: boolean; shapeReason?: BayaPrediction['shape'] }
   | { status: 'empty' }
   | { status: 'uncertain' }
-  | { status: 'rejected'; reason?: 'wrong-character' | 'low-confidence' | 'validated-non-baybayin' }
+  | { status: 'rejected'; reason?: 'invalid-handwriting' | 'wrong-character' | 'low-confidence' | 'validated-non-baybayin' }
   | { status: 'too-small' }
   | { status: 'separate-ink' }
   | { status: 'error' };
@@ -86,6 +86,8 @@ export function resolveWritingFeedback(
     case 'separate-ink': return { message: 'Check for a stray stroke. Write one character.' };
     case 'uncertain':
     case 'rejected':
+      if (recognition.status === 'rejected' && recognition.reason === 'invalid-handwriting')
+        return { message: 'Check the shape of your handwriting and try again.' };
       return { message: recognition.status === 'rejected' && recognition.reason === 'wrong-character'
         ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
     case 'analyzing': return { message: 'Sinusuri ang sulat' };
@@ -94,7 +96,10 @@ export function resolveWritingFeedback(
       const reason = ocrRejection(recognition.prediction, targetClass);
       if (reason) return { message: reason === 'wrong-character'
         ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
-      if (recognition.accepted) return { message: feedback || 'Mahusay!', prediction: recognition.prediction };
+      const shape = recognition.shapeReason;
+      if (recognition.accepted && (!shape || (shape.passed && shape.reason === 'matched'))) {
+        return { message: feedback || 'Mahusay!', prediction: recognition.prediction };
+      }
       if (guided && !assessment) {
         switch (recognition.shapeReason?.vowelIssue) {
           case 'lower-wave': return { message: 'Make two waves in the lower stroke.' };

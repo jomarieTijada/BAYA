@@ -1,10 +1,10 @@
-import { BAYA_MODEL_CONFIG } from './bayaModelConfig';
+import { BAYA_MODEL_CONFIG, isV6 } from './bayaModelConfig';
 import type { StrokeData, TouchPoint } from '../content/writingEngine';
 import { runHybridInference } from './bayaModel';
-import { BAYA_OUTPUT_LABELS } from './bayaClassLabels';
+import { canonicalTarget, BAYA_OUTPUT_LABELS } from './bayaClassLabels';
 import { preprocessBayaImageWithTransform } from './bayaPreprocessing';
 import { recognitionReport } from './recognitionDiagnostics';
-import { ocrRejection } from '../content/writingMastery';
+import { ocrRejection, validityPasses } from '../content/writingMastery';
 import { validateShape } from './referenceBank';
 import type { ShapeAssessment } from './handwritingShape';
 import { validateBayaProbabilities } from './bayaProbabilities';
@@ -108,7 +108,8 @@ export type BayaPrediction = {
   probability: number;
   classIndex: number;
   shape?: ShapeAssessment;
-  rejection?: ReturnType<typeof ocrRejection>;
+  validityProbability?: number;
+  rejection?: ReturnType<typeof ocrRejection> | 'invalid-handwriting';
 };
 export type WritingCanvasGeometry = { width: number; height: number };
 export type BayaRecognitionObserver = {
@@ -120,6 +121,30 @@ export type BayaRecognitionObserver = {
   onInferenceCompleted?: () => void;
 };
 const DEFAULT_GEOMETRY: WritingCanvasGeometry = { width: 1, height: 1 };
+
+// V6 training medians (3,245 drawings). Rasterize vectors directly at the
+// collector's sampling density, including all disconnected marks. No bitmap
+// resampling or second crop before the single Pillow-compatible transform.
+const V6_PATH_EXTENT = 123.4;
+const V6_PEN_WIDTH = 7.2;
+export function rasterPenWidth(strokes: StrokeData, geometry: WritingCanvasGeometry) {
+  return isV6 ? V6_PEN_WIDTH : captureStrokeWidth(strokes, geometry);
+}
+
+function rasterFrame(strokes: StrokeData, geometry: WritingCanvasGeometry) {
+  if (!isV6) return { scale: CAPTURE_SIZE / Math.max(geometry.width, geometry.height), x: 0, y: 0 };
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  for (const line of strokes) for (const p of line) {
+    const x = p.x * geometry.width, y = p.y * geometry.height;
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  const scale = V6_PATH_EXTENT / Math.max(right - left, bottom - top);
+  if (!Number.isFinite(scale)) throw new Error('Insufficient drawing extent.');
+  return { scale, x: (CAPTURE_SIZE - (left + right) * scale) / 2, y: (CAPTURE_SIZE - (top + bottom) * scale) / 2 };
+}
 
 /** Rasterize active writing strokes to RGBA */
 export function captureWritingRgba(
@@ -157,7 +182,7 @@ export function captureWritingRgba(
   }
   if (typeof document === 'undefined')
     throw new Error('BAYA drawing capture is available in the web runtime.');
-  const strokeWidth = captureStrokeWidth(strokes, geometry);
+  const strokeWidth = rasterPenWidth(strokes, geometry);
   const canvas = document.createElement('canvas');
   canvas.width = CAPTURE_SIZE;
   canvas.height = CAPTURE_SIZE;
@@ -172,8 +197,7 @@ export function captureWritingRgba(
   context.lineWidth = strokeWidth;
   context.lineCap = 'round';
   context.lineJoin = 'round';
-  const sourceScale =
-    CAPTURE_SIZE / Math.max(geometry.width, geometry.height, 1);
+  const frame = rasterFrame(strokes, geometry);
   for (const stroke of strokes) {
     if (stroke.length === 0) continue;
     // Touch-down and release can record the same point twice. Canvas may
@@ -182,8 +206,8 @@ export function captureWritingRgba(
     if (stroke.every((p: TouchPoint) => p.x === point.x && p.y === point.y)) {
       context.beginPath();
       context.arc(
-        point.x * geometry.width * sourceScale,
-        point.y * geometry.height * sourceScale,
+        point.x * geometry.width * frame.scale + frame.x,
+        point.y * geometry.height * frame.scale + frame.y,
         strokeWidth / 2,
         0,
         Math.PI * 2
@@ -193,13 +217,13 @@ export function captureWritingRgba(
     }
     context.beginPath();
     context.moveTo(
-      stroke[0].x * geometry.width * sourceScale,
-      stroke[0].y * geometry.height * sourceScale
+      stroke[0].x * geometry.width * frame.scale + frame.x,
+      stroke[0].y * geometry.height * frame.scale + frame.y
     );
     for (let index = 1; index < stroke.length; index += 1) {
       context.lineTo(
-        stroke[index].x * geometry.width * sourceScale,
-        stroke[index].y * geometry.height * sourceScale
+        stroke[index].x * geometry.width * frame.scale + frame.x,
+        stroke[index].y * geometry.height * frame.scale + frame.y
       );
     }
     context.stroke();
@@ -242,7 +266,7 @@ export async function recognizePrepared(
   observer?: BayaRecognitionObserver
 ): Promise<BayaPrediction[]> {
   observer?.onInferenceStarted?.();
-  const { probabilities, embedding } = await runHybridInference(prepared.imageData);
+  const { probabilities, embedding, validityProbability } = await runHybridInference(prepared.imageData);
   validateBayaProbabilities(probabilities);
   observer?.onInferenceCompleted?.();
   const bestIndices = Array.from(probabilities, (_probability, index) => index)
@@ -252,22 +276,23 @@ export async function recognizePrepared(
     )
     .slice(0, Math.min(Math.max(1, topK), BAYA_OUTPUT_LABELS.length));
   const predicted = BAYA_OUTPUT_LABELS[bestIndices[0]];
-  const target = observer?.expectedCharacter?.trim().toLowerCase().replace(/\s*\/\s*/g, '_');
+  const target = observer?.expectedCharacter === undefined ? undefined : canonicalTarget(observer.expectedCharacter);
   const rejection = ocrRejection({
     label: predicted, classIndex: bestIndices[0], probability: probabilities[bestIndices[0]],
-  }, target);
+  }, target) ?? (validityPasses(validityProbability) ? undefined : 'invalid-handwriting');
   const shape = rejection ? undefined : await validateShape(
     prepared.ink,
     embedding,
     target ?? predicted,
     __DEV__ && !observer?.expectedCharacter ? {predicted, confidence: probabilities[bestIndices[0]]} : undefined
   );
+
   const ranked: BayaPrediction[] = bestIndices.map((classIndex, index) => ({
-    ...(index === 0 ? { shape, rejection } : {}),
+    ...(index === 0 ? { shape: shape && validityProbability !== undefined ? { ...shape, validityProbability } : shape, rejection, validityProbability } : {}),
     classIndex,
     label: BAYA_OUTPUT_LABELS[classIndex],
     probability: probabilities[classIndex],
   }));
-  if (__DEV__ && target) console.info('[BAYA validation]', JSON.stringify(recognitionReport(ranked, target, observer?.assessment)));
+  if (__DEV__ && target && !observer?.assessment) console.info('[BAYA validation]', JSON.stringify(recognitionReport(ranked, target, observer?.assessment)));
   return ranked;
 }

@@ -1,13 +1,19 @@
+import { inkComponents } from './inkComponents';
 import { similarity_policy as policy, preprocessing as config } from './bayaBundle';
 import { localDifferences } from './localStructure';
+import { generalizedProfile, type compareSkeletons } from './generalizedStructure';
 import { inkTips } from './inkTips';
+import { topologyProfile, type TopologyEvidence } from './v6Topology';
 
 const size = config.image_size,
   pixels = size * size;
 type Limits = typeof policy.selected_policy.spatial_limits;
 export type ShapeAssessment = Limits & {
   passed: boolean;
+  validityProbability?: number;
   profilePassed?: boolean;
+  generalized?: { scores: ReturnType<typeof compareSkeletons>; failures: string[] };
+  topology?: TopologyEvidence[];
   local?: ReturnType<typeof localDifferences>;
   localConsensus?: ReturnType<typeof localDifferences> & {
     depthVotes: number;
@@ -34,7 +40,7 @@ export type ShapeAssessment = Limits & {
 };
 
 function field(ink: Uint8Array) {
-  if (ink.length !== pixels) throw Error('Invalid V4 image');
+  if (ink.length !== pixels) throw Error('Invalid normalized image');
   const points: number[] = [];
   let sx = 0,
     sy = 0;
@@ -74,33 +80,6 @@ function even(v: number) {
   const base = Math.floor(v);
   return v - base === 0.5 ? base + (base % 2 !== 0 ? 1 : 0) : Math.round(v);
 }
-function* inkComponents(points: number[]) {
-  const mask = new Uint8Array(pixels);
-  for (const i of points) mask[i] = 1;
-  for (const i of points) {
-    if (!mask[i]) continue;
-    const queue = [i];
-    mask[i] = 0;
-    for (const index of queue) {
-      const x = index % size;
-      const y = Math.floor(index / size);
-      for (let yy = Math.max(0, y - 1); yy <= Math.min(size - 1, y + 1); yy++)
-        for (
-          let xx = Math.max(0, x - 1);
-          xx <= Math.min(size - 1, x + 1);
-          xx++
-        ) {
-          const n = yy * size + xx;
-          if (mask[n]) {
-            mask[n] = 0;
-            queue.push(n);
-          }
-        }
-    }
-    yield queue;
-  }
-}
-
 function residualSpan(points: number[]) {
   let largest = 0;
   for (const component of inkComponents(points)) {
@@ -350,10 +329,10 @@ export function compareReference(
   const missing =
     m.missing_fraction > lim.missing_fraction ||
     missing_span > lim.missing_span;
-  const spatial = profile === 'v4' || profile === 'ocr_snn_ssim_spatial';
+  const spatial = profile === 'v4' || profile === 'ocr_snn_ssim_spatial' || profile === 'ocr_validity_snn_ssim_spatial' || profile === generalizedProfile || profile === topologyProfile;
   const threshold = spatial ? policy.selected_policy.threshold : policy.validation_metrics.ocr_snn_ssim.threshold;
   const passed = fusion >= threshold && (!spatial || (!extra && !missing));
-  if (profile !== 'v4' && profile !== 'ocr_snn_ssim_structure' && profile !== 'ocr_snn_ssim_local') {
+  if (profile !== 'v4' && profile !== 'ocr_snn_ssim_structure' && profile !== 'ocr_snn_ssim_local' && profile !== generalizedProfile) {
     const reason = spatial && extra !== missing ? (extra ? 'extra-ink' : 'missing-ink') : 'shape';
     return { passed, reason: passed ? 'matched' : reason, fusion, snn, foregroundSSIM,
       dx:m.dx, dy:m.dy, referenceIndex, extra_span,missing_span,

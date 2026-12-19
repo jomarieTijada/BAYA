@@ -1,0 +1,60 @@
+{
+  "approved_for_production": false,
+  "variant": "Final_ResNet18_Validity_SNN_SSIM",
+  "class_count": 60,
+  "known_class_count": 59,
+  "no_class_index": 59,
+  "excluded_source_labels": [
+    "r",
+    "ra",
+    "re_ri",
+    "ro_ru"
+  ],
+  "source_attempts": 4725,
+  "excluded_r_attempts": 300,
+  "synthetic_unknowns_are_proxies": true,
+  "synthetic_validity_negatives_are_proxies": true,
+  "unknown_by_evidence": {
+    "synthetic_proxy": {
+      "n": 150,
+      "no_class_recall": 1.0,
+      "any_known_false_acceptance": 0.0
+    }
+  },
+  "participant_disjoint_from_owner_declaration": true,
+  "unreviewed_positive_labels_allowed": true,
+  "reviewed_counts": {
+    "unknown": 4425
+  },
+  "regression_positive_acceptance": 0.9966101694915255,
+  "regression_negative_acceptance": 0.011663889550107118,
+  "genuine_reviewed_new_learner_test": "not established by provisional dataset",
+  "app_offline_parity": "not run",
+  "conversion": {
+    "attempted": true,
+    "verified": true,
+    "format": "LiteRT/TFLite",
+    "samples": 195,
+    "class_agreement": 1.0,
+    "decision_agreement": 1.0,
+    "max_logit_error": 4.2438507080078125e-05,
+    "max_embedding_l2_error": 5.743068868468981e-06,
+    "max_validity_logit_error": 3.933906555175781e-05,
+    "tensor_indices": {
+      "class_logits": 93,
+      "embedding": 99,
+      "validity_logit": 101
+    },
+    "tensor_names": {
+      "class_logits": "serving_default_output_0_output",
+      "embedding": "serving_default_output_1_output",
+      "validity_logit": "serving_default_output_2_output"
+    },
+    "output_positions": {
+      "class_logits": 0,
+      "embedding": 1,
+      "validity_logit": 2
+    }
+  },
+  "best_epoch": 39
+}

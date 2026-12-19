@@ -1,0 +1,26 @@
+{
+  "attempted": true,
+  "verified": true,
+  "format": "LiteRT/TFLite",
+  "samples": 195,
+  "class_agreement": 1.0,
+  "decision_agreement": 1.0,
+  "max_logit_error": 4.2438507080078125e-05,
+  "max_embedding_l2_error": 5.743068868468981e-06,
+  "max_validity_logit_error": 3.933906555175781e-05,
+  "tensor_indices": {
+    "class_logits": 93,
+    "embedding": 99,
+    "validity_logit": 101
+  },
+  "tensor_names": {
+    "class_logits": "serving_default_output_0_output",
+    "embedding": "serving_default_output_1_output",
+    "validity_logit": "serving_default_output_2_output"
+  },
+  "output_positions": {
+    "class_logits": 0,
+    "embedding": 1,
+    "validity_logit": 2
+  }
+}

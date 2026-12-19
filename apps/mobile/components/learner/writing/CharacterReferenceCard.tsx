@@ -1,4 +1,5 @@
-import { Image, Pressable, Text } from '../../../localization/components';
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
+import { Pressable, Text } from '../../../localization/components';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Colors, FontFamily, Radius, Spacing } from '../../../constants/theme';
@@ -14,7 +15,7 @@ export function CharacterReferenceCard({ exercise, prompt, fullHeight = false, c
   return <View style={[styles.card, compact && styles.compactCard, fullHeight && styles.fullHeight]} testID="writing-reference-card">
     <Text style={styles.eyebrow}>SIMBOLO</Text>
     {prompt ?? <View style={[styles.glyphFrame, compact && styles.compactGlyphFrame, dense && styles.denseGlyphFrame]}>
-      <Image accessibilityLabel={`Simbolo ng ${exercise.romanization}`} resizeMode="contain" source={exercise.referenceImage} style={styles.glyph} />
+      <GavinoGlyph testID="writing-reference-glyph" accessibilityLabel={`Simbolo ng ${exercise.romanization}`} source={exercise.referenceImage} style={styles.glyph} />
     </View>}
     <View style={styles.labelRow}>
       <View style={styles.labelText}>

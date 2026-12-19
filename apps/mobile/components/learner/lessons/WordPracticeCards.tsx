@@ -1,5 +1,6 @@
+import { GavinoGlyph } from '../../ui/GavinoGlyph';
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Colors, FontFamily, Radius } from '../../../constants/theme';
 import { baybayinAssets } from '../../../content/baybayinAssets';
@@ -19,7 +20,7 @@ function Sample({ mode, size }: { mode: PracticeMode; size: number }) {
   const { color, paper } = details[mode];
   const frame = { borderColor: color, height: size, borderRadius: size / 5 };
   const glyph = (id: 'ba' | 'ta') => (
-    <Image source={baybayinAssets[id]} resizeMode="contain" style={{ width: size * 0.76, height: size * 0.76 }} />
+    <GavinoGlyph source={baybayinAssets[id]} style={{ width: size * 0.76, height: size * 0.76 }} />
   );
   return (
     <View aria-hidden style={[styles.sample, { backgroundColor: paper, height: size * 1.55 }]}>

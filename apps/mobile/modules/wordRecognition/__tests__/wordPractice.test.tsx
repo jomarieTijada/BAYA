@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor, act } from '@testing-library/react-native';
 import WordPractice from '../../../app/learner/word-practice';
+import { gavinoGuides } from '../../../content/gavinoGuides';
 import { recognizeWord } from '../service';
 import { savePractice } from '../practice';
 import { localLearnerService } from '../../../database/services/localLearnerService';
@@ -76,6 +77,8 @@ test.each([
     render(<WordPractice />);
     await screen.findByText(label);
     expect(screen.getAllByTestId('writing-canvas')).toHaveLength(count);
+    const hints = screen.queryAllByTestId('writing-trace-guide').map(image => image.props.source);
+    expect(hints).toEqual(mode === 'guided' ? [gavinoGuides.ba.source, gavinoGuides.ta.source] : []);
     expect(mockSave).not.toHaveBeenCalled();
   }
 );
@@ -105,9 +108,10 @@ test('free writing interprets without grade or persistence', async () => {
   await enter();
   fireEvent.press(screen.getByText('Write freely'));
   draw(0);
-  mockRecognize.mockResolvedValue({ status: 'recognized', unicode: 'ᜊᜆ', candidates: ['bata', 'other'] });
+  mockRecognize.mockResolvedValue({ status: 'recognized', tokens: ['ba', 'ta'], unicode: 'ᜊᜆ', candidates: ['bata', 'other'] });
   fireEvent.press(screen.getByText('Read my writing'));
   await screen.findByText(/bata · other/);
+  expect(screen.getByLabelText('ᜊᜆ')).toBeTruthy();
   expect(mockSave).not.toHaveBeenCalled();
   expect(screen.queryByText(/Great work/)).toBeNull();
 });

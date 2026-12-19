@@ -1,5 +1,6 @@
+import { GavinoGlyph } from '../../components/ui/GavinoGlyph';
 import React, { useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { kudlitVariant } from '../../content/traditionalCharacters';
 import { Colors } from '../../constants/theme';
 import { getBaybayinTracingGuide } from '../../content/baybayinTracingGuides';
@@ -23,7 +24,7 @@ export function KudlitRecordings({ characterId, position, iconOnly = false }: { 
       <Text style={{ color: Colors.accent }}>{language === 'tl' ? 'Mga tunog na may kudlit' : 'Sounds with kudlit'} {expanded ? '−' : '+'}</Text>
     </Pressable>}
     {(expanded || position) && glyphs.map(id => <View key={id} style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 8, paddingVertical: 4 }}>
-      {!iconOnly && <Image source={getBaybayinTracingGuide(id)} accessibilityLabel={variant?.label ?? entries.filter(e => e.characterId === id).map(e => e.label).join(' / ')} style={{ width: 44, height: 44 }} resizeMode="contain" />}
+      {!iconOnly && <GavinoGlyph source={getBaybayinTracingGuide(id)} accessibilityLabel={variant?.label ?? entries.filter(e => e.characterId === id).map(e => e.label).join(' / ')} style={{ width: 44, height: 44 }} />}
       {entries.filter(e => e.characterId === id).map(entry => <PronunciationButton key={entry.id} audioId={entry.id} label={entry.label} iconOnly={false} />)}
       {!entries.some(e => e.characterId === id) && <Text>{language === 'tl' ? 'Hinihintay ang pagpapatunay ng recording.' : 'Recording awaiting validation.'}</Text>}
     </View>)}

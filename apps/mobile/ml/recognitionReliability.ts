@@ -1,5 +1,5 @@
 import { validWritingCanvas } from '../content/writingCanvasValidation';
-import { isValidWritingResult, ocrRejection, validPredictions } from '../content/writingMastery';
+import { isValidWritingResult, ocrRejection, validPredictions, validityPasses } from '../content/writingMastery';
 import type { StrokeData } from '../content/writingEngine';
 import type { BayaPrediction } from './writingRecognition';
 
@@ -8,7 +8,7 @@ export type RecognitionDecision =
   | { status: 'recognized'; prediction: BayaPrediction; accepted: boolean }
   | { status: 'uncertain'; reason: 'missing-structural-assessment' }
   | { status: 'insufficient-input' }
-  | { status: 'rejected'; reason: 'validated-non-baybayin' | 'low-confidence' | 'wrong-character' }
+  | { status: 'rejected'; reason: 'invalid-handwriting' | 'validated-non-baybayin' | 'low-confidence' | 'wrong-character' }
   | { status: 'error' };
 
 /** Preserve the raw prediction for feedback only after structural assessment. */
@@ -20,6 +20,9 @@ export function assessRecognition(predictions: readonly BayaPrediction[], target
   if (typeof top.shape?.passed !== 'boolean') {
     return { status: 'uncertain', reason: 'missing-structural-assessment' };
   }
+  if (!validityPasses(top.shape.validityProbability) ||
+      (top.validityProbability !== undefined && top.validityProbability !== top.shape.validityProbability))
+    return { status: 'rejected', reason: 'invalid-handwriting' };
   return { status: 'recognized', prediction: { ...top }, accepted: isValidWritingResult(target ?? top.label, [top]) };
 }
 

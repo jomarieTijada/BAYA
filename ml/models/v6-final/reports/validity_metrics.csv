@@ -1,0 +1,16 @@
+case,evidence,positive,n,validity_pass
+added_bridge,synthetic_proxy,False,589,0.003395585738539898
+correct_target,prompt_label_proxy,True,590,0.9966101694915255
+crossing,synthetic_proxy,False,506,0.003952569169960474
+extra_connected,synthetic_proxy,False,590,0.0
+extra_loop,synthetic_proxy,False,589,0.0
+flattened_region,synthetic_proxy,False,590,0.03559322033898305
+major_break,synthetic_proxy,False,590,0.02711864406779661
+missing_region,synthetic_proxy,False,590,0.03728813559322034
+no_class_cross,synthetic_proxy,False,25,0.0
+no_class_isolated_curve,synthetic_proxy,False,25,0.0
+no_class_isolated_line,synthetic_proxy,False,25,0.0
+no_class_scattered_marks,synthetic_proxy,False,25,0.0
+no_class_scribble,synthetic_proxy,False,25,0.0
+no_class_zigzag,synthetic_proxy,False,25,0.0
+valid_variation,synthetic_proxy,True,590,1.0

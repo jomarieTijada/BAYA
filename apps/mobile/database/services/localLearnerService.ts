@@ -5,6 +5,7 @@ import { refreshAchievements } from '../../modules/achievements/service';
 /** Local learner identity and progress, backed by the ERD tables. */
 import { approvedCurriculum } from '../../content/approvedCurriculum';
 import { getWritingTopic } from '../../content/writingLessonData';
+import { canonicalTarget } from '../../ml/bayaClassLabels';
 import { writingClassId, isValidWritingResult, type ModelWritingAttempt } from '../../content/writingMastery';
 import { WRITING_INPUT_LIMITS } from '../../content/writingCanvasValidation';
 import type { Module } from '../../content/modules/catalog';
@@ -85,7 +86,7 @@ export const localLearnerService = {
   /** Store a validated raw model assessment and its original canvas metadata. */
   async recordWritingAttempt(topicId: string, attempt: ModelWritingAttempt, dbOverride?: DatabaseConnection, expectedProfileId?: string): Promise<void> {
     const topic = getWritingTopic(topicId);
-    if (!topic?.exercises.some(exercise => exercise.characterId === attempt.characterId)) throw new Error('Unknown writing exercise.');
+    if (!topic?.exercises.some(exercise => exercise.characterId === canonicalTarget(attempt.characterId))) throw new Error('Unknown writing exercise.');
     const pointCount = attempt.strokeData.reduce((total, stroke) => total + stroke.length, 0);
     if (!pointCount || pointCount > WRITING_INPUT_LIMITS.maxPoints || !Number.isFinite(attempt.confidence) || attempt.confidence < 0 || attempt.confidence > 1) throw new Error('Invalid writing attempt.');
     if (attempt.strokeData.some(stroke => stroke.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y) || point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))) throw new Error('Invalid stroke coordinates.');
@@ -118,7 +119,7 @@ export const localLearnerService = {
       await transactionDb.runAsync(
         `INSERT INTO writing_attempts (attempt_id, character_id, stroke_json, image_data, scoring_method)
          VALUES (?, ?, ?, NULL, ?);`,
-        [attemptId, attempt.characterId, JSON.stringify(attempt.strokeData), writingMethod]
+        [attemptId, canonicalTarget(attempt.characterId), JSON.stringify(attempt.strokeData), writingMethod]
       );
     });
     await refreshAchievements(db);

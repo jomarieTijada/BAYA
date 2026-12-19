@@ -1,4 +1,5 @@
 import { completeObservation, type Observation } from './evidence';
+import { canonicalTarget } from '../../ml/bayaClassLabels';
 import { token } from './language';
 export type Edit = { kind: 'match' | 'substitute' | 'insert' | 'delete'; expected?: string; actual?: string };
 
@@ -41,6 +42,7 @@ export function evaluateWord(result: Observation, accepted: readonly (readonly s
   if (!completeObservation(result)) return { status: 'uncertain' as const, alignment: null };
   if (!accepted.length || accepted.some((seq) => !seq.length || seq.some((id) => !token(id).curriculum)))
     throw Error('Missing expected sequence');
+  accepted = accepted.map(sequence => sequence.map(canonicalTarget));
   const exact = accepted.find(
     (seq) => seq.length === result.tokens.length && seq.every((id, i) => id === result.tokens[i])
   );

@@ -2,10 +2,11 @@ import { matchingPair, matchingBoards } from '../../content/characterActivities/
 import { glyphClass, questionRecording, type CharacterQuestion } from '../../content/characterActivities';
 import { getAssessmentSet } from '../../content/characterActivities/checkpoints';
 import { assessRecognition } from '../../ml/recognitionReliability';
-import { MIN_OCR_CONFIDENCE, writingClassId, validPredictions } from '../../content/writingMastery';
+import history from '../../ml/bayaQuizHistory.json';
+import { MIN_OCR_CONFIDENCE, validShape } from '../../content/writingMastery';
 import type { BayaPrediction } from '../../ml/writingRecognition';
 
-export type Answer = { kind: 'mascot-match-v3'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction; rubric?: 'ocr-floor-v1' } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
+export type Answer = { kind: 'mascot-match-v3'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction; rubric?: 'ocr-floor-v1' | 'v6-validity-v1' } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
 export type Response = { questionId: string; answer: Answer; correct: boolean | null; answeredAt: string };
 export type SetAttempt = {
   version: 1; id: string; profileId: string; activityId: string; setId: string;
@@ -46,6 +47,22 @@ export function evaluateAnswer(q: CharacterQuestion, answer: Answer): boolean | 
 export const score = (a: SetAttempt) => a.responses.filter(r => r.correct).length;
 export const attemptedCount = (a: SetAttempt) => a.responses.filter(r => r.correct !== null).length;
 export const complete = (a: SetAttempt) => attemptedCount(a) === getAssessmentSet(a.setId).set.questions.length;
+// Read-only compatibility for previous attempts. Never route new submissions here.
+function savedWritingScore({ prediction: p, rubric }: Extract<Answer, {kind:'writing'}>, target: string) {
+  const v6 = rubric === 'v6-validity-v1';
+  const labels = v6 ? history.v6 : history.legacy;
+  if ((rubric !== undefined && !v6 && rubric !== 'ocr-floor-v1') ||
+      !Number.isInteger(p.classIndex) || labels[p.classIndex] !== p.label || !p.label ||
+      !Number.isFinite(p.probability) || p.probability < 0 || p.probability > 1)
+    throw Error('Invalid saved writing prediction');
+  if (p.rejection || p.label !== target) return false;
+  // Pre-V4 classifier records and the later pre-floor shape rubric were distinct.
+  if (!rubric && !p.shape) return p.probability >= MIN_OCR_CONFIDENCE;
+  if (rubric && p.probability < MIN_OCR_CONFIDENCE) return false;
+  if (v6 && p.validityProbability !== undefined && p.validityProbability !== p.shape?.validityProbability) return false;
+  return validShape(p.shape, history.v6Policy, v6);
+}
+
 /** Validate persisted state before resuming, including recomputing assessment correctness. */
 export function parseAttempt(value: string, profileId: string): SetAttempt {
   const a: SetAttempt = JSON.parse(value);
@@ -60,18 +77,10 @@ export function parseAttempt(value: string, profileId: string): SetAttempt {
     const historicalDeferral = ['character-1-q-06', 'character-1-q-10'].includes(r.questionId)
       && r.answer.kind === 'unavailable' && r.answer.reason === 'recording-pending-validation' && r.correct === null;
     const question = set.questions[i];
-    // Persisted pre-V4 responses used the original classifier-only rubric.
-    const historicalWriting = question.type === 'handwriting' && r.answer.kind === 'writing' && !r.answer.prediction.shape;
-    // Recorded before the shared OCR floor. Preserve earned scores on resume
-    // without allowing a new low-confidence submission through evaluateAnswer.
-    const priorShape = question.type === 'handwriting' && r.answer.kind === 'writing' &&
-      !r.answer.rubric && r.answer.prediction.shape && r.answer.prediction.probability < MIN_OCR_CONFIDENCE;
-    const correct = priorShape && r.answer.kind === 'writing' && question.type === 'handwriting'
-      ? validPredictions([r.answer.prediction]) && !r.answer.prediction.rejection &&
-        r.answer.prediction.classIndex === writingClassId(glyphClass(question.expectedGlyph)) && r.answer.prediction.shape?.passed === true
-      : historicalWriting && r.answer.kind === 'writing' && question.type === 'handwriting'
-      ? validPredictions([r.answer.prediction]) && r.answer.prediction.probability >= MIN_OCR_CONFIDENCE && r.answer.prediction.classIndex === writingClassId(glyphClass(question.expectedGlyph))
-      : historicalDeferral ? null : evaluateAnswer(question, r.answer);
+    const correct = historicalDeferral ? null :
+      question.type === 'handwriting' && r.answer.kind === 'writing'
+        ? savedWritingScore(r.answer, glyphClass(question.expectedGlyph))
+        : evaluateAnswer(question, r.answer);
     if (r.questionId !== question.id || r.correct !== correct
         || !Number.isFinite(Date.parse(r.answeredAt))) throw new Error('Invalid saved response');
   });

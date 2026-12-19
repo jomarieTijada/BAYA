@@ -119,8 +119,8 @@ it('keeps stable class-index ties and supplies the image tensor only', async () 
 });
 
 
-if (BAYA_MODEL_CONFIG.id === 'v5-hybrid') {
-  it.each([[63, 'no_class'], [2, 'wrong-character']] as const)(
+if (BAYA_MODEL_CONFIG.id !== 'v4') {
+  it.each([[BAYA_MODEL_CONFIG.classCount-1, 'no_class'], [2, 'wrong-character']] as const)(
     'rejects a confident non-target at index %i without matching templates',
     async (index, rejection) => {
       installCapture();
@@ -131,7 +131,7 @@ if (BAYA_MODEL_CONFIG.id === 'v5-hybrid') {
       expect(ranked[0].rejection).toBe(rejection);
       expect(validateShape).not.toHaveBeenCalled();
       expect(isValidWritingResult('a',ranked)).toBe(false);
-      if (index===63) {
+      if (rejection==='no_class') {
         expect(writingClassId('no_class')).toBe(-1);
         expect(assessRecognition(ranked).status).toBe('rejected');
         expect(isValidWritingResult('no_class',ranked)).toBe(false);

@@ -13,21 +13,23 @@ it('preserves the supplied model and metadata bytes', () => {
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(hash);
   }
 });
-it('preserves complete ordered label maps and the two-head contract', () => {
-  expect(BAYA_CLASS_LABELS).toHaveLength(63);
-  expect(new Set(BAYA_CLASS_LABELS).size).toBe(63);
-  expect(BAYA_BASE_LABELS).toHaveLength(18);
+it('preserves complete ordered label maps and the selected output contract', () => {
+  const v6 = BAYA_MODEL_CONFIG.id === 'v6-final';
+  expect(BAYA_CLASS_LABELS).toHaveLength(v6 ? 59 : 63);
+  expect(new Set(BAYA_CLASS_LABELS).size).toBe(BAYA_CLASS_LABELS.length);
+  expect(BAYA_BASE_LABELS).toHaveLength(v6 ? 17 : 18);
   expect(BAYA_MODIFIER_LABELS).toEqual(['none', 'above', 'below', 'virama', 'not_applicable']);
   expect(BAYA_MODEL_CONFIG.logicalInputs[0].shape).toEqual([1, 3, 160, 160]);
   expect(BAYA_MODEL_CONFIG.outputs.map((o) => o.shape)).toEqual([
     [1, BAYA_MODEL_CONFIG.classCount],
     [1, 64],
+    ...(v6 ? [[1, 1]] : []),
   ]);
 });
 
 it('keeps each registered bundle intact and the baseline out of grading', () => {
   const root = path.resolve(__dirname, '../../model-bundles');
-  for (const id of ['v4', 'v5-hybrid', 'v5-resnet18-only'] as const) {
+  for (const id of ['v4', 'v5-hybrid', 'v5-resnet18-only', 'v6-final'] as const) {
     const bundle = models[id];
     const dir = path.resolve(root, '..', bundle.directory);
     const hashes = JSON.parse(fs.readFileSync(path.join(root, bundle.integrity), 'utf8'));
@@ -39,9 +41,12 @@ it('keeps each registered bundle intact and the baseline out of grading', () => 
       ).toBe(hash);
     }
     const labels = JSON.parse(fs.readFileSync(path.join(dir, 'labels.json'), 'utf8'));
-    expect(labels.classes.slice(0, 63)).toEqual(BAYA_CLASS_LABELS);
+    const legacy = JSON.parse(fs.readFileSync(path.resolve(root,'..',models.v4.directory,'labels.json'),'utf8')).classes;
+    const known = id === 'v6-final' ? legacy.filter((k:string) => !(k in labels.label_aliases)) : legacy;
+    expect(labels.classes.slice(0, known.length)).toEqual(known);
+    if (id === BAYA_MODEL_CONFIG.id) expect(known).toEqual(BAYA_CLASS_LABELS);
     expect(labels.classes.length).toBe(bundle.classCount);
-    if (id !== 'v4') expect(labels.classes[63]).toBe('no_class');
+    if (id !== 'v4') expect(labels.classes[known.length]).toBe('no_class');
   }
   expect(models['v5-resnet18-only'].profiles).toEqual([]);
 });

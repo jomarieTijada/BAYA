@@ -18,6 +18,7 @@ export const en = {
   "Check your strokes and try again.": "Check your strokes and try again.",
   "Try writing the requested character.": "Try writing the requested character.",
   "Next trial": "Next trial",
+  "Check the shape of your handwriting and try again.": "Check the shape of your handwriting and try again.",
   "Try writing the character more clearly.": "Try writing the character more clearly.",
   "Let's try again! Write {character}.": "Let's try again! Write {character}.",
   "Let's try again!": "Let's try again!",

@@ -1,6 +1,6 @@
 import { traditionalGroupForClass } from '../../content/traditionalCharacters';
 import { baybayinCharacters } from '../../content/baybayinCharactersData';
-import { BAYA_CLASS_LABELS, expectedAuxiliary } from '../../ml/bayaClassLabels';
+import { canonicalTarget, BAYA_CLASS_LABELS, expectedAuxiliary } from '../../ml/bayaClassLabels';
 
 export const orthographyVersion = 'lesson-modern-1';
 const glyphs = new Map(baybayinCharacters.map((c) => [expectedAuxiliary(c.id).base, c.unicodeSymbol]));
@@ -28,7 +28,7 @@ export const registry = BAYA_CLASS_LABELS.map((id, classIndex) => {
 const byUnicode = new Map(registry.map((token) => [token.unicode, token]));
 const byId = new Map(registry.map((token) => [token.id, token]));
 export function token(id: string) {
-  const value = byId.get(id);
+  const value = byId.get(canonicalTarget(id));
   if (!value) throw Error('Unknown recognition token ' + id);
   return value;
 }
@@ -88,6 +88,7 @@ export function indexWords(entries: readonly { word: string; tokens: readonly st
 const dictionary = indexWords(lessonWords);
 
 export function reconstruct(ids: readonly string[], index = dictionary) {
+  ids = ids.map(canonicalTarget);
   const units = ids.map(token);
   let readings = [''];
   let truncated = false;

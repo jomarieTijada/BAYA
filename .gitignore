@@ -97,6 +97,18 @@ ml/deployment/onnx/artifacts/
 /baybayin_guides_1024/
 /Baybayin_EfficientNetB0_ExternalFirst_v2_labels.json
 /BAYA_model_v5.tflite
+# Original verified V6 delivery retained locally. Versioned copies live under ml/ and apps/mobile/.
+/BAYA_V6_Final_ResNet18_Validity_Siamese.tflite
+/baya_v6_final_resnet18_validity_siamese.pt
+/labels.json
+/preprocessing.json
+/similarity_policy.json
+/reference_embeddings.json
+/reference_templates/
+/tflite_conversion_check.json
+/RELEASE_STATUS.json
+/word_lexicon_provisional.json
+/README.txt
 
 # Local build snapshots, CLI state and collector source archives
 /tmp/

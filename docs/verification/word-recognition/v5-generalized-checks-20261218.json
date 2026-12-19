@@ -1,0 +1,144 @@
+{
+  "scope": "Desktop browser. No device inference measurements.",
+  "sha256": {
+    "index.html": "9559890df7cdae2368ecf0367cb5ee9f61e021c59378bdb1296928074b490ee2",
+    "_expo/static/js/web/entry-c5b1a92f231f088fbb9a8c8c27d5caa2.js": "5a066764d69381c92caa0a650be3a1c07e41c78f19275b150e3ebbecced5d17e",
+    "assets/models/baybayin/v5-hybrid/BAYA_model_v5.tflite": "02e783bc84d661b00865672eae5b860fbf2fe0e88755b1c2774deb7bfbbaa470"
+  },
+  "bundle": "v5-hybrid-df6c06e28b25142b",
+  "browser": {
+    "profile": "ocr_snn_ssim_generalized",
+    "backend": "webgpu",
+    "known": 63,
+    "knownAccepted": 63,
+    "modelMsMedian": 220.73500001430511,
+    "compared": 35,
+    "logitError": 3.4332275390625e-05,
+    "embeddingError": 8.578055646204682e-06,
+    "metricError": 4.030242188646227e-06,
+    "errors": []
+  },
+  "originalLatencyMs": {
+    "p50": 130.72,
+    "p95": 223.62
+  },
+  "additionalReferences": 189,
+  "additionalAccepted": 189,
+  "controls": [
+    {
+      "label": "no_class",
+      "passed": false
+    },
+    {
+      "label": "no_class",
+      "passed": false
+    },
+    {
+      "label": "no_class",
+      "passed": false
+    }
+  ],
+  "strokeRegression": {
+    "original": {
+      "n": 12,
+      "accepted": 12
+    },
+    "third bar": {
+      "n": 2,
+      "accepted": 0
+    },
+    "right bar": {
+      "n": 2,
+      "accepted": 0
+    },
+    "missing bar": {
+      "n": 2,
+      "accepted": 1
+    },
+    "detached cross": {
+      "n": 2,
+      "accepted": 0
+    },
+    "missing virama": {
+      "n": 2,
+      "accepted": 0
+    },
+    "diagonal branch": {
+      "n": 2,
+      "accepted": 0
+    },
+    "misplaced kudlit": {
+      "n": 2,
+      "accepted": 0
+    },
+    "duplicated kudlit": {
+      "n": 2,
+      "accepted": 0
+    }
+  },
+  "words": {
+    "guided": {
+      "exact": 16,
+      "edits": 1,
+      "total": 48,
+      "candidates": 14,
+      "correct": 14,
+      "uncertain": 3,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 3,
+      "n": 48,
+      "latencyMs": {
+        "p50": 611.0,
+        "p95": 3523.6
+      }
+    },
+    "png": {
+      "exact": 2,
+      "edits": 34,
+      "total": 48,
+      "candidates": 0,
+      "correct": 0,
+      "uncertain": 17,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 43,
+      "n": 46,
+      "latencyMs": {
+        "p50": 186.0,
+        "p95": 440.0
+      }
+    },
+    "canvas": {
+      "exact": 17,
+      "edits": 0,
+      "total": 48,
+      "candidates": 16,
+      "correct": 16,
+      "uncertain": 1,
+      "wrong": 0,
+      "technical": 0,
+      "failShape": 1,
+      "n": 48,
+      "latencyMs": {
+        "p50": 427.0,
+        "p95": 771.4
+      }
+    }
+  },
+  "invalidControls": {
+    "needs-practice": 9,
+    "uncertain": 7
+  },
+  "offline": [
+    {
+      "mode": "guided",
+      "status": "correct"
+    },
+    {
+      "mode": "freehand",
+      "status": "correct"
+    }
+  ],
+  "verifiedAssets": 519
+}

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BAYA V6 character annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sampleId",
+    "writerId",
+    "sessionId",
+    "sourceGroupId",
+    "source",
+    "promptMode",
+    "intendedCharacter",
+    "observedIdentity",
+    "validity",
+    "defects",
+    "width",
+    "height",
+    "strokes",
+    "captureVersion",
+    "reviewStatus",
+    "reviewerIds",
+    "rubricVersion",
+    "partition"
+  ],
+  "properties": {
+    "sampleId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "writerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceGroupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "enum": [
+        "original",
+        "synthetic_edit",
+        "reconstruction"
+      ]
+    },
+    "promptMode": {
+      "enum": [
+        "tracing",
+        "independent",
+        "quiz",
+        "guided_word",
+        "continuous_word",
+        "freehand"
+      ]
+    },
+    "intendedCharacter": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/character"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observedIdentity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/character"
+        },
+        {
+          "enum": [
+            "no_class",
+            "unclear"
+          ]
+        }
+      ]
+    },
+    "validity": {
+      "enum": [
+        "valid",
+        "recognizable_malformed",
+        "no_class",
+        "pending"
+      ]
+    },
+    "defects": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "enum": [
+          "missing_stroke",
+          "extra_stroke",
+          "broken_connection",
+          "incorrect_connection",
+          "abnormal_curve",
+          "additional_loop",
+          "missing_loop",
+          "wrong_modifier",
+          "missing_modifier",
+          "misplaced_modifier",
+          "duplicate_modifier",
+          "incomplete",
+          "other"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "width": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "height": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "strokes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "tMs"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "tMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "pressure": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "captureVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewStatus": {
+      "enum": [
+        "pending",
+        "disputed",
+        "expert_confirmed",
+        "adjudicated"
+      ]
+    },
+    "reviewerIds": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "rubricVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partition": {
+      "enum": [
+        "quarantine",
+        "train",
+        "validation",
+        "test"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "validity": {
+            "const": "valid"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observedIdentity": {
+            "$ref": "#/$defs/character"
+          },
+          "defects": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validity": {
+            "const": "recognizable_malformed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observedIdentity": {
+            "$ref": "#/$defs/character"
+          },
+          "defects": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validity": {
+            "const": "no_class"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observedIdentity": {
+            "const": "no_class"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "partition": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reviewStatus": {
+            "enum": [
+              "expert_confirmed",
+              "adjudicated"
+            ]
+          },
+          "reviewerIds": {
+            "minItems": 1
+          },
+          "validity": {
+            "not": {
+              "const": "pending"
+            }
+          },
+          "source": {
+            "const": "original"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "character": {
+      "enum": [
+        "a",
+        "b",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "d",
+        "da_ra",
+        "de_di",
+        "do_du",
+        "e_i",
+        "g",
+        "ga",
+        "ge_gi",
+        "go_gu",
+        "h",
+        "ha",
+        "he_hi",
+        "ho_hu",
+        "k",
+        "ka",
+        "ke_ki",
+        "ko_ku",
+        "l",
+        "la",
+        "le_li",
+        "lo_lu",
+        "m",
+        "ma",
+        "me_mi",
+        "mo_mu",
+        "n",
+        "na",
+        "ne_ni",
+        "ng",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "no_nu",
+        "o_u",
+        "p",
+        "pa",
+        "pe_pi",
+        "po_pu",
+        "r",
+        "ra",
+        "re_ri",
+        "ro_ru",
+        "s",
+        "sa",
+        "se_si",
+        "so_su",
+        "t",
+        "ta",
+        "te_ti",
+        "to_tu",
+        "w",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "y",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    }
+  }
+}

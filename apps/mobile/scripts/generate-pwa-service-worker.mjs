@@ -8,7 +8,10 @@ const outputRoot = path.resolve(appRoot, process.env.BAYA_WEB_OUTPUT_DIR ?? 'dis
 const activeModel = JSON.parse(await readFile(path.join(appRoot, 'ml/bayaActiveModel.json'), 'utf8'));
 const modelPath = activeModel.modelUrl;
 const modelDirectoryUrl = path.posix.dirname(modelPath) + '/';
-const metadataPaths = Object.keys(activeModel.sha256).map(file => modelDirectoryUrl + file);
+// Verify the entire archive during selection. Provisional vocabularies are research-only.
+const metadataPaths = Object.keys(activeModel.sha256)
+  .filter(file => file !== 'word_lexicon_provisional.json')
+  .map(file => modelDirectoryUrl + file);
 const runtimePaths = activeModel.runtimeFiles.map(name => activeModel.runtimeBaseUrl + name);
 
 function localPath(url) {
@@ -43,20 +46,22 @@ function category(url) {
 }
 
 async function buildServiceWorker() {
-  const modelDirectory = path.join(outputRoot, 'models/baya');
-  if (await stat(modelDirectory).then(() => true, error => { if(error.code === "ENOENT") return false; throw error; })) {
-    const resolvedOutput = await realpath(outputRoot);
-    const resolvedModels = await realpath(modelDirectory);
-    if (!resolvedModels.startsWith(resolvedOutput + path.sep) || resolvedOutput === await realpath(path.join(appRoot, 'public'))) {
-      throw new Error('Refusing to prune model files outside the export directory.');
-    }
-    const selectedFiles = new Set([modelPath, ...metadataPaths]);
-    for (const url of await exportedFiles('models/baya')) {
-      if (selectedFiles.has(url)) continue;
-      if (process.argv.includes('--check')) throw new Error(`Unselected model artifact in export: ${url}`);
-      const target = await realpath(path.join(outputRoot, url));
-      if (!target.startsWith(resolvedModels + path.sep)) throw new Error('Model artifact escaped the export directory.');
-      await unlink(target);
+  for (const folder of ['models/baya', 'assets/models/baybayin']) {
+    const modelDirectory = path.join(outputRoot, folder);
+    if (await stat(modelDirectory).then(() => true, error => { if(error.code === "ENOENT") return false; throw error; })) {
+      const resolvedOutput = await realpath(outputRoot);
+      const resolvedModels = await realpath(modelDirectory);
+      if (!resolvedModels.startsWith(resolvedOutput + path.sep) || resolvedOutput === await realpath(path.join(appRoot, 'public')) || resolvedModels.startsWith(await realpath(path.join(appRoot, 'public')) + path.sep)) {
+        throw new Error('Refusing to prune model files outside the export directory.');
+      }
+      const selectedFiles = new Set([modelPath, ...metadataPaths]);
+      for (const url of await exportedFiles(folder)) {
+        if (selectedFiles.has(url)) continue;
+        if (process.argv.includes('--check')) throw new Error(`Unselected model artifact in export: ${url}`);
+        const target = await realpath(path.join(outputRoot, url));
+        if (!target.startsWith(resolvedModels + path.sep)) throw new Error('Model artifact escaped the export directory.');
+        await unlink(target);
+      }
     }
   }
   const indexPath = path.join(outputRoot, 'index.html');

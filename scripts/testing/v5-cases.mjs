@@ -15,7 +15,7 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
   ['a', 'a', 'a', 'o_u', 'ka'].forEach((label, i) => {
     targets['mobile-variation-' + (i + 1)] = label;
   });
-  const input = { allForms: process.env.BAYA_VERIFY_ALL_FORMS === '1', names, directory, labels: classes.slice(0, -1), targets };
+  const input = { generalized: active.profile === 'ocr_snn_ssim_generalized', allForms: process.env.BAYA_VERIFY_ALL_FORMS === '1', names, directory, labels: classes.slice(0, -1), targets };
   const result = await evaluate('(' + browserCases.toString() + ')(' + JSON.stringify(input) + ')');
   result.strokesReplay = await verifyStrokes(evaluate);
   const summary = {
@@ -32,11 +32,12 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
   for (const row of result.samples) {
     if (oracle) {
       const expected = oracle[row.name],
-        decision = expected[['ocr_snn_ssim_structure','ocr_snn_ssim_local'].includes(active.profile) ? 'ocr_snn_ssim' : active.profile];
+        comparison = row.numeric ?? row.shape,
+        decision = expected[input.generalized ? 'ocr_snn_ssim_spatial' : ['ocr_snn_ssim_structure','ocr_snn_ssim_local'].includes(active.profile) ? 'ocr_snn_ssim' : active.profile];
       if (
         expected.inkHash !== row.inkHash ||
         expected.label !== row.label ||
-        decision.passed !== (row.shape?.profilePassed ?? !!row.shape?.passed)
+        decision.passed !== (comparison?.profilePassed ?? !!comparison?.passed)
       )
         errors.push(row.name);
       logitError = Math.max(logitError, ...row.logits.map((n, i) => Math.abs(n - expected.logits[i])));
@@ -45,7 +46,7 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
         Math.hypot(...row.embedding.map((n, i) => n - expected.embedding[i]))
       );
       const m = decision.metrics;
-      if (m && row.shape) {
+      if (m && comparison) {
         for (const [key, source] of Object.entries({
           snn: 'snn_similarity',
           foregroundSSIM: 'foreground_ssim',
@@ -58,7 +59,7 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
           extra_span: 'extra_span',
           missing_span: 'missing_span',
         }))
-          metricError = Math.max(metricError, Math.abs(row.shape[key] - m[source]));
+          metricError = Math.max(metricError, Math.abs(comparison[key] - m[source]));
       }
     }
     delete row.logits;
@@ -73,7 +74,7 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
     });
   assert.equal(result.known.length, 63);
   assert.equal(summary.known, 63);
-  if (['ocr_snn_ssim_structure','ocr_snn_ssim_local'].includes(active.profile)) {
+  if (input.generalized || ['ocr_snn_ssim_structure','ocr_snn_ssim_local'].includes(active.profile)) {
     assert.equal(summary.knownAccepted, 63);
     assert.equal(result.strokesReplay.filter(r=>r.variant==='original' && r.accepted).length,12);
     const remaining = result.strokesReplay.filter(r => r.variant !== 'original' && r.accepted);
@@ -84,7 +85,7 @@ export async function verifyV5({ evaluate, active, cases, fixtures, directory, c
   assert(logitError < 0.0002 && embeddingError < 0.0002 && metricError < 0.0002, 'Notebook parity failed');
 }
 
-async function browserCases({ names, directory, labels, targets, allForms }) {
+async function browserCases({ names, directory, labels, targets, allForms, generalized }) {
   const { api, prepare, readImage } = window;
   const known = [],
     samples = [],
@@ -109,7 +110,23 @@ async function browserCases({ names, directory, labels, targets, allForms }) {
       const [wrong] = await api.recognizePrepared(p, 3, { expectedCharacter: target });
       if (wrong.shape || !wrong.rejection || wrong.label !== label) throw Error('Mismatch bypass');
     }
+    // The exported oracle knows B's numeric policy. F additionally requires
+    // one coherent structural match and can select a different reference.
+    let numeric;
+    if (generalized && shape) {
+      const fields = api.learnerFields(p.ink, false);
+      const scores = [];
+      for (const [i, ref] of api.reference_embeddings[label].entries()) {
+        const bitmap = await readImage('/' + directory + '/' + ref.image);
+        const pixels = Uint8Array.from({length: bitmap.width * bitmap.height}, (_, k) => 255 - bitmap.data[k*4]);
+        scores.push(api.compareReference(fields, embedding, pixels, ref.embedding, i, 'ocr_snn_ssim_spatial'));
+      }
+      scores.sort((a,b) => b.fusion - a.fusion);
+      numeric = scores.find(r => r.passed) ?? scores[0];
+      if (shape.passed && !numeric.passed) throw Error('Structural assessment bypassed spatial checks');
+    }
     samples.push({
+      numeric,
       name,
       target,
       label,

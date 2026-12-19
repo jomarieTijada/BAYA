@@ -16,6 +16,13 @@ import { Glyph, s } from './QuestionParts';
 import { presentation } from './ActivityPresentation';
 import { useCharacterCopy } from './copy';
 
+// A matching response can include both the reading and the selected symbol.
+function ReviewValue({ value = '' }: { value?: string }) {
+  return <>{value.split(/([ᜀ-ᜌᜎ-ᜑ][ᜒᜓ]?)/u).map((part, index) =>
+    !part ? null : index % 2 ? <Glyph key={index} glyph={part} label={part} size={30} />
+      : <Text key={index} style={[s.body, { flexShrink: 1 }]}>{part}</Text>)}</>;
+}
+
 export function AttemptReview({attempts,history,wallet}: {wallet?:Wallet|null;attempts: readonly SetAttempt[];history: readonly SetAttempt[]}) {
   const copy=useCharacterCopy();
   const { language } = useLocalization();
@@ -28,7 +35,21 @@ export function AttemptReview({attempts,history,wallet}: {wallet?:Wallet|null;at
       const hint=wallet?.rows.find(row=>row.kind==='hint' && row.source_id===attempt.id+':'+r.questionId);
       const expected=q.type==='handwriting'?q.expectedGlyph:q.options.find(o=>o.letter===q.correctLetter)?.label;
       const pair=q.type==='multiple-choice'?matchingPair(q.id):null;
-      return <View key={r.questionId} style={[presentation.reviewRow,{flexDirection:'row',alignItems:'center',gap:8}]}>{pair&&<Glyph glyph={pair.glyph} label={pair.reading} size={34}/>}<Text style={[s.body,{flex:1}]}>{copy.question} {findCheckpoint(attempt.setId) ? index + 1 : q.number}: {q.prompt} · {label} · {language==='tl'?'Tamang sagot':'Expected'} {expected} · {hint?.assistance==='answer-revealed'?(language==='tl'?'Ipinakita ang sagot':'Answer revealed'):hint?(language==='tl'?'May pahiwatig':'Hint used'):(language==='tl'?'Walang pahiwatig':'Unaided')} · {r.correct===null?copy.deferred:r.correct?copy.correctCount:copy.incorrectCount}</Text></View>;
+      const help = hint?.assistance === 'answer-revealed' ? (language === 'tl' ? 'Ipinakita ang sagot' : 'Answer revealed')
+        : hint ? (language === 'tl' ? 'May pahiwatig' : 'Hint used') : (language === 'tl' ? 'Walang pahiwatig' : 'Unaided');
+      const outcome = r.correct === null ? copy.deferred : r.correct ? copy.correctCount : copy.incorrectCount;
+      return <View key={r.questionId} style={[presentation.reviewRow,{flexDirection:'row',alignItems:'center',gap:8}]}>
+        {pair && <Glyph glyph={pair.glyph} label={pair.reading} size={34} />}
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4 }}>
+          <Text style={s.body}>{copy.question} {findCheckpoint(attempt.setId) ? index + 1 : q.number}:</Text>
+          <ReviewValue value={q.prompt} />
+          <Text style={s.body}>·</Text>
+          <ReviewValue value={label} />
+          <Text style={s.body}>· {language === 'tl' ? 'Tamang sagot' : 'Expected'}</Text>
+          <ReviewValue value={expected} />
+          <Text style={s.body}>· {help} · {outcome}</Text>
+        </View>
+      </View>;
     })}
     <Text style={s.eyebrow}>{copy.history}: {history.filter(a=>a.setId===attempt.setId&&a.cursor===getAssessmentSet(a.setId).set.questions.length).map(a=>`${score(a)}/${attemptedCount(a)} ${copy.scored}`).join(' · ')}</Text>
   </View>)}</View>;

@@ -1,3 +1,4 @@
+import { getBaybayinTracingGuide } from '../../../../content/baybayinTracingGuides';
 import { translateText } from '../../../../localization/core';
 import React, { useState } from 'react';
 import { fireEvent, render as renderComponent, screen, waitFor, within } from '@testing-library/react-native';
@@ -62,7 +63,7 @@ describe('CharacterViewer', () => {
     expect(screen.getByTestId('character-example-latin').props.accessibilityLabel).toBe(word);
     expect(screen.getByTestId('character-example-syllable').props.children).toBe(syllable);
     expect(StyleSheet.flatten(screen.getByTestId('character-example-syllable').props.style).color).toBe(Colors.rolePrimary);
-    expect(screen.getByTestId('character-example-highlighted-glyph').props.children).toBe(glyph);
+    expect(within(within(screen.getByTestId('character-example-baybayin')).getAllByLabelText(glyph)[0]).getByTestId('character-example-highlighted-glyph').props.source).toBe(character.imageAsset);
     expect(screen.getByTestId('character-glyph').props.source).toBe(character.imageAsset);
     expect(screen.getByTestId('character-example-baybayin').props.accessibilityLabel).toBe(`Baybayin: ${character.example.baybayinWord}`);
     expect(StyleSheet.flatten(screen.getByTestId('character-example-highlighted-glyph').props.style).textDecorationLine).toBeUndefined();
@@ -82,15 +83,13 @@ describe('CharacterViewer', () => {
         fireEvent.press(screen.getByTestId(`character-chip-${character.id}`));
         expect(screen.getAllByTestId('character-example-guide-line')).toHaveLength(1);
         expect(StyleSheet.flatten(screen.getByTestId('character-example-guide-line').props.style)).toEqual(expect.objectContaining({ backgroundColor: Colors.textMuted, height: 1 }));
-        const cancellationMarks = screen.queryAllByTestId('character-example-cancellation-mark', { includeHiddenElements: true });
-        expect(cancellationMarks).toHaveLength((() => {
-          if (character.example.baybayinWord.includes('᜔')) {
-            return 1;
-          } else {
-            return 0;
-          }
-        })());
-        for (const mark of cancellationMarks) expect(mark.props.children).toBe('×');
+        if (character.example.baybayinWord.endsWith('᜔')) {
+          const endingGlyph = character.example.baybayinWord.slice(-2);
+          const finalConsonant: Record<string, string> = { 'ᜈ᜔': 'n', 'ᜌ᜔': 'y', 'ᜐ᜔': 's', 'ᜆ᜔': 't' };
+          const ending = screen.getByLabelText(endingGlyph);
+          expect(within(ending).getByTestId('character-example-glyph').props.source)
+            .toBe(getBaybayinTracingGuide(finalConsonant[endingGlyph]));
+        }
       }
       view.unmount();
     }
@@ -102,13 +101,12 @@ describe('CharacterViewer', () => {
     fireEvent.press(screen.getByTestId('character-chip-ka'));
     const spelling = screen.getByTestId('character-example-baybayin');
     const ending = within(spelling).getByLabelText('ᜈ᜔');
-    expect(within(ending).getByText('ᜈ')).toBeTruthy();
-    expect(within(ending).getByTestId('character-example-cancellation-mark', { includeHiddenElements: true }).props.children).toBe('×');
-    expect(within(spelling).queryByText('᜔')).toBeNull();
-    fireEvent(spelling, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 217.625, height: 64 } } });
+    expect(within(ending).getByTestId('character-example-glyph').props.source).toBe(getBaybayinTracingGuide('n'));
+    expect(within(spelling).queryByText('×')).toBeNull();
     fireEvent(screen.getByTestId('character-example-container'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 177, height: 128 } } });
-    const fittedFont = StyleSheet.flatten(screen.getByTestId('character-example-highlighted-glyph').props.style).fontSize;
-    expect(fittedFont).toBeLessThan(48);
+    const cell = screen.getByLabelText('ᜃ');
+    expect(StyleSheet.flatten(cell.props.style).width).toBe(35);
+    expect(within(cell).getByTestId('character-example-highlighted-glyph').props.source).toBe(getBaybayinTracingGuide('ka'));
     expect(within(spelling).getByLabelText('ᜈ᜔')).toBeTruthy();
     expect(StyleSheet.flatten(screen.getByTestId('character-example-guide-line').props.style).height).toBe(1);
   });

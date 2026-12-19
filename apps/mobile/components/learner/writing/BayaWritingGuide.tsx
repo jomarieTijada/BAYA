@@ -38,7 +38,7 @@ export function BayaWritingGuide({ recognition, feedback, targetClass, mascotSiz
     <View accessibilityLiveRegion="polite" onLayout={event => { const width = event.nativeEvent.layout.width; setBubbleHeight(event.nativeEvent.layout.height); if (Math.abs(width - bubbleWidth) > 1) setBubbleWidth(width); }} style={[styles.bubble, dense && styles.denseBubble, checked && styles.resultBubble, checked && density !== 'regular' && styles.compactResultBubble, checked && density === 'tight' && styles.tightResultBubble]} testID="baya-result-bubble">
       {prediction ? (
         <View style={[styles.resultContent, density !== 'regular' && styles.compactResultContent]}>
-          <RecognitionMatchRow showGlyph={false} showConfidence={!assessment} density={density} prediction={prediction} />
+          {!assessment && <RecognitionMatchRow showGlyph={false} showConfidence density={density} prediction={prediction} />}
           <Text verbatim style={[styles.status, density !== 'regular' && styles.compactStatus, styles.correctStatus]} testID="baya-correctness-message">
             {displayMessage}
           </Text>

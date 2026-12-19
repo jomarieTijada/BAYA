@@ -1,3 +1,4 @@
+import { isV6 } from '../../ml/bayaModelConfig';
 import {rewardCheckpoint} from '../../modules/rewards/awards';
 import { refreshAchievements, recordAchievementEvent } from '../../modules/achievements/service';
 import { observeOfflineCompletion } from '../../modules/achievements/offline';
@@ -73,7 +74,7 @@ export const characterActivityService = {
       const now = new Date().toISOString();
       const correct = evaluateAnswer(q, answer);
       if (answer.kind === 'writing' && !correct) throw new Error('Recognition needs another try.');
-      a.responses.push({ questionId, answer: answer.kind === 'writing' ? { ...answer, rubric: 'ocr-floor-v1' } : answer, correct, answeredAt: now });
+      a.responses.push({ questionId, answer: answer.kind === 'writing' ? { ...answer, rubric: isV6 ? 'v6-validity-v1' : 'ocr-floor-v1' } : answer, correct, answeredAt: now });
       a.updatedAt = now; await write(tx, a); return a;
     });
     await refreshAchievements(db,result);

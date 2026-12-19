@@ -67,7 +67,8 @@
         "ocr_snn_ssim",
         "ocr_snn_ssim_spatial",
         "ocr_snn_ssim_structure",
-        "ocr_snn_ssim_local"
+        "ocr_snn_ssim_local",
+        "ocr_snn_ssim_generalized"
       ],
       "logicalInputs": [
         {
@@ -139,6 +140,63 @@
       ],
       "approvedForProduction": false,
       "integrity": "v5-resnet18-only.sha256.json"
+    },
+    "v6-final": {
+      "directory": "public/assets/models/baybayin/v6-final",
+      "model": "BAYA_V6_Final_ResNet18_Validity_Siamese.tflite",
+      "modelVersion": "baya-v6-final-validity-snn-ssim-spatial",
+      "architecture": "shared ResNet18 with classification, contrastive embedding and validity heads",
+      "classCount": 60,
+      "profiles": [
+        "ocr_validity_snn_ssim_spatial",
+        "ocr_validity_snn_ssim_spatial_topology"
+      ],
+      "logicalInputs": [
+        {
+          "name": "args_0",
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "head": "class_logits",
+          "name": "output_0",
+          "dtype": "float32",
+          "shape": [
+            1,
+            60
+          ],
+          "tensorIndex": 93
+        },
+        {
+          "head": "embedding",
+          "name": "output_1",
+          "dtype": "float32",
+          "shape": [
+            1,
+            64
+          ],
+          "tensorIndex": 99
+        },
+        {
+          "head": "validity_logit",
+          "name": "output_2",
+          "dtype": "float32",
+          "shape": [
+            1,
+            1
+          ],
+          "tensorIndex": 101
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v6-final.sha256.json"
     }
   }
 }

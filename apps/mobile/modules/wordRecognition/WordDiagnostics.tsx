@@ -149,8 +149,6 @@ export function WordDiagnostics({ check, language }: { check: WordCheck; languag
             {'\n'}
             {report.reasons.join(' · ')}
             {'\n'}
-            {copy('Raw tokens', 'Mga token')} · {report.rawTokens.map((id) => id ?? '—').join(' / ')}
-            {'\n'}
             {copy('Validated', 'Napatunayan')} · {report.validatedTokens.map((id) => id ?? '—').join(' / ')}
             {'\n'}
             {copy('Complete sequence', 'Buong pagkakasunod')} · {report.reliableTokens.join(' / ') || '—'}
@@ -199,7 +197,7 @@ export function WordDiagnostics({ check, language }: { check: WordCheck; languag
               </Svg>
             </View>
           )}
-          {report.segments.map(({ kind, strokeIds, reason, shape, token: id, modifier, box, parts }, i) => (
+          {report.segments.map(({ kind, strokeIds, reason, shape, validatedToken: id, modifier, box, parts }, i) => (
             <Text
               key={i}
               selectable
@@ -208,7 +206,7 @@ export function WordDiagnostics({ check, language }: { check: WordCheck; languag
                 { borderLeftWidth: 4, paddingLeft: 8, borderLeftColor: palette[i % palette.length] },
               ]}
             >
-              {i + 1} · {kind} · {id ?? '—'} · {copy('predicted', 'hula')} {modifier ?? '—'} ·{' '}
+              {i + 1} · {kind} · {id ?? '—'} · {copy('predicted', 'hula')} {id ? modifier : '—'} ·{' '}
               {reason ?? shape?.reason ?? kind}
               {'\n'}
               {copy('Stroke IDs', 'Mga ID ng guhit')} {strokeIds.join(', ') || '—'}
