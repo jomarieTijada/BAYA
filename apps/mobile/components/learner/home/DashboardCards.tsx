@@ -1,3 +1,4 @@
+import { router as adventureRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { AccessibilityView, Text } from '../../../localization/components';
 import React from 'react';
@@ -169,12 +170,11 @@ export function DashboardCards({
                 return 'compact';
               }
             })()}
-            disabled
             fullWidth
             icon="lock"
             iconPosition="leading"
-            label={FilipinoLabels.locked}
-            onPress={() => undefined}
+            label= "Simulan"
+            onPress={() => adventureRouter.push('/learner/adventure')}
             pill
             tone="muted"
           />
