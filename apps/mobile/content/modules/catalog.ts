@@ -1,8 +1,9 @@
 import { getApprovedStorybookActivity } from '../approvedStorybook';
+import { modifierLesson } from '../modifierLessons';
 import { getBaybayinCharacterTopic } from '../baybayinCharactersData';
 import { getWritingTopic } from '../writingLessonData';
 import { approvedCurriculum } from "../approvedCurriculum";
-import type { AppIconName } from "../../components/ui/AppIcon";
+import type { AppIconName } from "../../types/AppIconName";
 
 export type ModuleStatus = "current" | "locked" | "completed";
 export type LessonStatus = ModuleStatus;
@@ -104,7 +105,7 @@ export function createApprovedModules(): Module[] {
         }
       })(),
       completed: false,
-      contentAvailable: getApprovedStorybookActivity(topic.id) !== null || getBaybayinCharacterTopic(topic.id) !== null || getWritingTopic(topic.id) !== null,
+      contentAvailable: !!modifierLesson(topic.id) || getApprovedStorybookActivity(topic.id) !== null || getBaybayinCharacterTopic(topic.id) !== null || getWritingTopic(topic.id) !== null,
     })),
     get activities() {
       return this.topics;

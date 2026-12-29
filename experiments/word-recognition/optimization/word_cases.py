@@ -34,7 +34,7 @@ def cases(mixed,capture,out):
             ('missing-modifier','ibon',['e_i','ba','n']),('extra-modifier','bata',['be_bi','ta']),
             ('different-valid-word','bata',['ma','ta']),('empty','bata',[]),
             ('ambiguous-ink','bata',['ba','ta','unassigned-mark']),('unsupported-form','bata',['ra','ta'])]
-        bank['ra']=[Path('baybayin_guides_1024/ra.png')]
+        bank['ra']=[Path(__file__).resolve().parents[3] / 'apps/mobile/assets/illustrations/baybayin/guides-1024/ra.png']
         for index,(scenario,target,written) in enumerate(cases):
             for variant in range(6 if written else 1):
                 rng=random.Random(8301+index*6+variant)

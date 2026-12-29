@@ -1,1 +1,1 @@
-export { LearnerCloudAccount as default } from "../../../components/learner/LearnerCloudAccount";
+export { LearnerCloudAccount as default } from "../../../presentation/components/learner/LearnerCloudAccount";

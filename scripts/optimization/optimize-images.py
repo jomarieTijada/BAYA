@@ -8,7 +8,7 @@ from PIL import Image, ImageChops, features
 
 ROOT=Path(__file__).resolve().parents[2]
 APP=ROOT/'apps/mobile'
-REGISTRY=APP/'components/branding/baya/frameSources.ts'
+REGISTRY=APP/'presentation/components/branding/baya/frameSources.ts'
 MANIFEST=ROOT/'scripts/optimization/mascot-derivatives.json'
 DOC=ROOT/'docs/optimization'
 

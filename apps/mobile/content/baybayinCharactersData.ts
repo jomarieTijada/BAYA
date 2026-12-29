@@ -1,12 +1,15 @@
+import { modifierExample } from './modifierExamples';
+import { characterForms, type CharacterForm } from './characterForms';
+import { getBaybayinTracingGuide } from './baybayinTracingGuides';
+import { characterLabel } from './traditionalCharacters';
+import { BAYA_CLASS_LABELS, expectedAuxiliary } from '../ml/bayaClassLabels';
 import { baybayinAssets } from './baybayinAssets';
 
 export interface BaybayinExample {
   word: string;
-  /** Modern spelling: U+1714 cancels the inherent vowel of ending consonants. */
   baybayinWord: string;
-  /** Zero-based syllable index in the example. */
   highlightIndex: number;
-  /** Latin spelling of that syllable; Baybayin and Latin do not share code-point boundaries. */
+
   highlightedSyllable: string;
 }
 
@@ -16,18 +19,23 @@ export interface BaybayinCharacter {
   latinEquivalent: string;
   unicodeSymbol: string;
   imageAsset: number;
-  /** Legacy slot. Recorded pronunciation is resolved by ID in modules/audio/manifest. No TTS fallback. */
   audioSrc: string | null;
   example: BaybayinExample;
 }
+
+export type ModifiedCharacter = BaybayinCharacter & {
+  baseId: string;
+  form: CharacterForm;
+};
+export type LessonCharacter = BaybayinCharacter | ModifiedCharacter;
 
 export interface BaybayinCharacterTopic {
   id: string;
   title: string;
   description: string;
   category: BaybayinCharacter['category'];
-  characters: readonly BaybayinCharacter[];
-  kudlit?: 'upper' | 'lower';
+  characters: readonly LessonCharacter[];
+  form?: CharacterForm;
 }
 
 const vowels: readonly BaybayinCharacter[] = [
@@ -41,7 +49,6 @@ const consonants: readonly BaybayinCharacter[] = [
   { id: 'ka', category: 'katinig', latinEquivalent: 'Ka', unicodeSymbol: 'ᜃ', imageAsset: baybayinAssets.ka, audioSrc: null, example: { word: 'KAibigan', baybayinWord: 'ᜃᜁᜊᜒᜄᜈ᜔', highlightIndex: 0, highlightedSyllable: 'Ka' } },
   { id: 'da_ra', category: 'katinig', latinEquivalent: 'Da / Ra', unicodeSymbol: 'ᜇ', imageAsset: baybayinAssets.da_ra, audioSrc: null, example: { word: 'DAhon', baybayinWord: 'ᜇᜑᜓᜈ᜔', highlightIndex: 0, highlightedSyllable: 'Da' } },
   { id: 'ga', category: 'katinig', latinEquivalent: 'Ga', unicodeSymbol: 'ᜄ', imageAsset: baybayinAssets.ga, audioSrc: null, example: { word: 'GAtas', baybayinWord: 'ᜄᜆᜐ᜔', highlightIndex: 0, highlightedSyllable: 'Ga' } },
-  // Teacher-selected HALAMAN: ha-la-ma-n; U+1714 cancels the final na vowel.
   { id: 'ha', category: 'katinig', latinEquivalent: 'Ha', unicodeSymbol: 'ᜑ', imageAsset: baybayinAssets.ha, audioSrc: null, example: { word: 'HAlaman', baybayinWord: 'ᜑᜎᜋᜈ᜔', highlightIndex: 0, highlightedSyllable: 'Ha' } },
   { id: 'la', category: 'katinig', latinEquivalent: 'La', unicodeSymbol: 'ᜎ', imageAsset: baybayinAssets.la, audioSrc: null, example: { word: 'LAwa', baybayinWord: 'ᜎᜏ', highlightIndex: 0, highlightedSyllable: 'La' } },
   { id: 'ma', category: 'katinig', latinEquivalent: 'Ma', unicodeSymbol: 'ᜋ', imageAsset: baybayinAssets.ma, audioSrc: null, example: { word: 'MAta', baybayinWord: 'ᜋᜆ', highlightIndex: 0, highlightedSyllable: 'Ma' } },
@@ -54,11 +61,20 @@ const consonants: readonly BaybayinCharacter[] = [
   { id: 'ya', category: 'katinig', latinEquivalent: 'Ya', unicodeSymbol: 'ᜌ', imageAsset: baybayinAssets.ya, audioSrc: null, example: { word: 'YAman', baybayinWord: 'ᜌᜋᜈ᜔', highlightIndex: 0, highlightedSyllable: 'Ya' } },
 ];
 
-/** Existing resources, with independent topic completion and resume records. */
-const kudlitTopics: readonly BaybayinCharacterTopic[] = [
-  { id: 'topic-kudlit-upper', title: 'Kudlit sa Itaas', category: 'katinig', description: '', characters: consonants, kudlit: 'upper' },
-  { id: 'topic-kudlit-lower', title: 'Kudlit sa Ibaba', category: 'katinig', description: '', characters: consonants, kudlit: 'lower' },
-];
+export const modifiedTopics = characterForms.map(form => ({
+  id: form.topicId, title: form.title, category: 'katinig' as const, description: form.tl, form,
+  characters: consonants.map((character): ModifiedCharacter => {
+    const { base } = expectedAuxiliary(character.id);
+    const id = BAYA_CLASS_LABELS.find(label => {
+      const mapping = expectedAuxiliary(label);
+      return mapping.base === base && mapping.modifier === form.modifier;
+    });
+    if (!id) throw Error('Missing character form for ' + character.id + ' / ' + form.modifier);
+    const latinEquivalent = characterLabel(id);
+    return { id, category: 'katinig', baseId: character.id, form, latinEquivalent, example: modifierExample(id),
+      unicodeSymbol: character.unicodeSymbol + form.mark, imageAsset: getBaybayinTracingGuide(id), audioSrc: null };
+  }),
+}));
 
 export const baybayinCharacterTopics: readonly BaybayinCharacterTopic[] = [
   {
@@ -75,6 +91,10 @@ export const baybayinCharacterTopics: readonly BaybayinCharacterTopic[] = [
 
 export const baybayinCharacters = [...vowels, ...consonants] as const;
 
+export const lessonCharacters: readonly LessonCharacter[] = [...baybayinCharacters, ...modifiedTopics.flatMap(t => t.characters)];
+
+export function getBaybayinCharacterTopic(id: 'topic-2-1' | 'topic-2-2'): Omit<BaybayinCharacterTopic, 'characters'> & { characters: readonly BaybayinCharacter[] };
+export function getBaybayinCharacterTopic(id: string): BaybayinCharacterTopic | null;
 export function getBaybayinCharacterTopic(id: string): BaybayinCharacterTopic | null {
-  return [...baybayinCharacterTopics, ...kudlitTopics].find(topic => topic.id === id) ?? null;
+  return [...baybayinCharacterTopics, ...modifiedTopics].find(topic => topic.id === id) ?? null;
 }

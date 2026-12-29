@@ -1,7 +1,7 @@
-import { OfflinePackageProvider } from '../components/learner/OfflinePackageProvider';
-import { OfflineLearningStatus } from '../components/learner/OfflineLearningStatus';
-import { LocalizationProvider } from '../localization/LocalizationProvider';
-import { pronunciation } from '../modules/audio/usePronunciation';
+import { OfflinePackageProvider } from '../presentation/components/learner/OfflinePackageProvider';
+import { OfflineLearningStatus } from '../presentation/components/learner/OfflineLearningStatus';
+import { LocalizationProvider } from '../presentation/localization/LocalizationProvider';
+import { pronunciation } from '../application/audio/playback';
 /**
  * app/_layout.tsx
  *
@@ -22,29 +22,42 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Colors } from '../constants/theme';
-import { useResponsiveLayout } from '../hooks/useResponsiveLayout';
-import { getReadyDatabase } from '../database';
-import { registerBayaPwa } from '../ml/registerBayaPwa';
-import { LandscapeGuard } from '../components/layout/LandscapeGuard';
-import { BayaNotifications } from '../components/ui/BayaNotifications';
-import { CloudProvider } from '../modules/cloud/CloudProvider';
+import { useResponsiveLayout } from '../presentation/hooks/useResponsiveLayout';
+import { initializeLocalLearning } from '../application/services/localLearning';
+import { modifierLesson } from '../content/modifierLessons';
+import { characterForms } from '../content/characterForms';
+import { getWritingTopic } from '../content/writingLessonData';
+import { installLandscapeLock } from '../presentation/components/layout/orientationPolicy';
+import { LandscapeGuard } from '../presentation/components/layout/LandscapeGuard';
+import { BayaNotifications } from '../presentation/components/ui/BayaNotifications';
+import { CloudProvider } from '../presentation/cloud/CloudProvider';
 
 let hasTriggeredMlSmoke = false;
 let hasTriggeredMlBenchmark = false;
 
 export default function RootLayout() {
   const pathname = usePathname();
+  const topicId = pathname.replace('/learner/activities/', '');
+  const modifierTopic = !!modifierLesson(topicId) || characterForms.some(form => form.topicId === topicId);
+  const allowPortrait = [
+    '/learner/workspaces', '/learner/workspaces/lobby', '/learner/workspaces/join',
+    '/mentor/workspaces', '/mentor/workspaces/create', '/mentor/workspaces/manage',
+    '/learner/profile', '/mentor/profile', '/learner/character-activities', '/learner/achievements', '/learner/word-level',
+  ].includes(pathname) || !!getWritingTopic(topicId) || modifierTopic;
   const { isPhoneLandscape } = useResponsiveLayout();
   useEffect(() => () => pronunciation.stop(), [pathname]);
 
   useEffect(() => {
     // Non-blocking database initialization on startup
-    getReadyDatabase().catch((err) => {
+    initializeLocalLearning().catch((err) => {
       console.warn('[BAYA Database] Initialization warning:', err);
     });
   }, []);
 
-  useEffect(() => { registerBayaPwa(); }, []);
+  // A fullscreen PWA may rotate while comparing modifier forms.
+  useEffect(() => {
+    if (Platform.OS === 'web' && typeof window !== 'undefined') return installLandscapeLock(window, modifierTopic);
+  }, [modifierTopic]);
 
   useEffect(() => {
     if (!__DEV__ || Platform.OS !== 'web' || typeof window === 'undefined'
@@ -81,7 +94,9 @@ export default function RootLayout() {
         hidden={isPhoneLandscape}
         style="dark"
       />
-      <LocalizationProvider><CloudProvider><BayaNotifications><OfflineLearningStatus /><OfflinePackageProvider><LandscapeGuard allowPortrait={pathname === "/learner/character-activities" || pathname === "/learner/achievements"}><Stack
+      <LocalizationProvider><CloudProvider><BayaNotifications><OfflineLearningStatus /><OfflinePackageProvider
+        allowUpdate={['/', '/learner/home', '/mentor/workspaces', '/learner/settings', '/mentor/settings'].includes(pathname)}
+      ><LandscapeGuard allowPortrait={allowPortrait}><Stack
         screenOptions={{
           animation: 'fade',
           contentStyle: { backgroundColor: Colors.background, flex: 1 },

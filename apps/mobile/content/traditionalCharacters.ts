@@ -10,6 +10,10 @@ export const traditionalGroupForClass = (id: string) => traditionalDrGroups.find
 export const traditionalGroupForGlyph = (glyph: string) => traditionalDrGroups.find(g => g.glyph === glyph);
 export const traditionalGroupForSyllable = (syllable: string) => traditionalDrGroups.find(g => (g.syllables as readonly string[]).includes(syllable.toLowerCase()));
 
+export function characterLabel(id: string) {
+  return traditionalGroupForClass(id)?.label ?? (id === 'd' ? 'D/R' : id.replaceAll('_', '/').toUpperCase());
+}
+
 /** Traditional consonant variant IDs match the existing tracing/model registry. */
 export function kudlitVariant(baseId: string, position: 'upper' | 'lower') {
   const stem = baseId === 'da_ra' ? 'd' : baseId.slice(0, -1);

@@ -1,0 +1,95 @@
+{
+  "backend": "webgpu",
+  "wide": {
+    "canvas": true,
+    "practice": "too-small",
+    "quizFramed": true
+  },
+  "Validation": {
+    "original": {
+      "n": 590,
+      "practice": 582,
+      "quiz": 570,
+      "practiceOnly": 12,
+      "quizOnly": 0,
+      "separate": 12,
+      "canvasBlocked": 0,
+      "alignedPractice": 0
+    },
+    "virama": {
+      "n": 140,
+      "practice": 140,
+      "quiz": 128,
+      "lastTwoCross": 139,
+      "indeterminate": 0
+    },
+    "acceptedDefect": {
+      "n": 24,
+      "practice": 21,
+      "quiz": 19,
+      "practiceOnly": 2,
+      "quizOnly": 0,
+      "separate": 2,
+      "canvasBlocked": 0,
+      "alignedPractice": 0
+    }
+  },
+  "Regression": {
+    "original": {
+      "n": 590,
+      "practice": 586,
+      "quiz": 581,
+      "practiceOnly": 5,
+      "quizOnly": 0,
+      "separate": 5,
+      "canvasBlocked": 0,
+      "alignedPractice": 0
+    },
+    "virama": {
+      "n": 140,
+      "practice": 140,
+      "quiz": 135,
+      "lastTwoCross": 138,
+      "indeterminate": 0
+    },
+    "acceptedDefect": {
+      "n": 27,
+      "practice": 23,
+      "quiz": 23,
+      "practiceOnly": 0,
+      "quizOnly": 0,
+      "separate": 0,
+      "canvasBlocked": 0,
+      "alignedPractice": 0
+    }
+  },
+  "External": {
+    "original": {
+      "n": 590,
+      "practice": 166,
+      "quiz": 166,
+      "practiceOnly": 0,
+      "quizOnly": 0,
+      "separate": 0,
+      "canvasBlocked": 0,
+      "alignedPractice": 5
+    },
+    "virama": {
+      "n": 140,
+      "practice": 0,
+      "quiz": 0,
+      "lastTwoCross": 138,
+      "indeterminate": 0
+    },
+    "acceptedDefect": {
+      "n": 4,
+      "practice": 4,
+      "quiz": 4,
+      "practiceOnly": 0,
+      "quizOnly": 0,
+      "separate": 0,
+      "canvasBlocked": 0,
+      "alignedPractice": 0
+    }
+  }
+}

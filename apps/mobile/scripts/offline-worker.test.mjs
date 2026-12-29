@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { Buffer } from 'node:buffer';
 import assert from 'node:assert/strict';
 import { webcrypto, createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -27,10 +28,12 @@ function setup() {
     async delete(name) { return stores.delete(name); },
   };
   const listeners = {}, requests = [], messages = [];
-  let failUrl, quota = 1e9;
+  let failUrl, quota = 1e9, switches = 0;
+  const windows = [{ id: 'app', postMessage: message => messages.push(structuredClone(message)) }];
   const nav = { onLine: true, storage: { estimate: async () => ({ quota, usage: 0 }) } };
   const context = {
-    self: { location: { origin }, navigator: nav, clients: { claim: async () => {}, matchAll: async () => [{ postMessage: message => messages.push(structuredClone(message)) }] },
+    self: { location: { origin }, navigator: nav, clients: { claim: async () => {}, matchAll: async () => windows },
+      registration: { waiting: {} }, skipWaiting: async () => { switches++; },
       addEventListener: (name, cb) => { listeners[name] = cb; } },
     caches, crypto: webcrypto, URL, Response, ReadableStream, AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
     Request: class extends Request { constructor(url, options) { super(new URL(url, origin), options); } },
@@ -43,8 +46,14 @@ function setup() {
   const constants = `const CACHE_NAME = 'baya-pwa-current'; const MANIFEST = ${JSON.stringify({ version: 'baya-pwa-current', assets, totalBytes: assets.reduce((n, a) => n + a.sizeBytes, 0) })}; const SHELL_SCRIPTS=['/entry.js']; const BOOTSTRAP_URLS=['/','/entry.js']; const ASSET_INTEGRITY={};`;
   runInNewContext(constants + readFileSync(new URL('./offline-worker.js', import.meta.url), 'utf8'), context);
   return { caches, stores, requests, messages, offline: () => { nav.onLine = false; }, fail: url => { failUrl = url; }, quota: value => { quota = value; },
-    async lifecycle(name) { let work; listeners[name]({ waitUntil: value => { work = value; } }); await work; },
-    async message(type) { let work, result; listeners.message({ data: { type }, ports: [{ postMessage: value => { result = structuredClone(value); } }], waitUntil: value => { work = value; } }); await work; return result; },
+    async lifecycle(name) {
+      if (name === 'activate') context.self.registration.waiting = null;
+      let work;
+      listeners[name]({ waitUntil: value => { work = value; } });
+      await work;
+    },
+    switches: () => switches, windows,
+    async message(type) { let work, result; listeners.message({ source: windows[0], data: { type }, ports: [{ postMessage: value => { result = structuredClone(value); } }], waitUntil: value => { work = value; } }); await work; return result; },
     async fetch(path, headers = {}) { let result; listeners.fetch({ request: new Request(origin + path, { headers }), respondWith: value => { result = value; } }); return result; },
   };
 }
@@ -104,4 +113,39 @@ test('updates reuse only checksum-matching previous assets', async () => {
   await old.put('/video.mp4', new Response('stale'));
   await app.message('BAYA_PREPARE');
   assert(!app.requests.includes('/model.tflite')); assert(app.requests.includes('/video.mp4'));
+});
+
+test('only a complete, explicitly accepted update can switch a single open window', async () => {
+  const app = setup();
+  await app.lifecycle('install');
+  assert.equal((await app.message('BAYA_APPLY_UPDATE')).error, 'INCOMPLETE');
+  app.offline(); app.fail('/video.mp4');
+  assert.equal((await app.message('BAYA_PREPARE')).phase, 'interrupted');
+  assert.equal((await app.message('BAYA_APPLY_UPDATE')).error, 'INCOMPLETE');
+  app.fail(undefined);
+  assert.equal((await app.message('BAYA_PREPARE')).phase, 'validating');
+  app.windows.push({ id: 'lesson', postMessage() {} });
+  assert.equal((await app.message('BAYA_APPLY_UPDATE')).error, 'OTHER_WINDOWS');
+  assert.equal(app.switches(), 0);
+  app.windows.pop();
+  assert.equal((await app.message('BAYA_APPLY_UPDATE')).applied, true);
+  assert.equal(app.switches(), 1);
+});
+
+test('browser activation after a deferral keeps the verified version until update and runtime confirmation', async () => {
+  const app = setup();
+  const old = await app.caches.open('baya-pwa-old');
+  await old.put('/__baya_offline_verified__', new Response(JSON.stringify({ runtimeVerified: true, supportsUpdates: true })));
+  await old.put('/', new Response('previous shell'));
+  await old.put('/entry.js', new Response('previous script'));
+  await app.lifecycle('activate');
+  assert.equal((await app.message('BAYA_PACKAGE_MANIFEST')).previous, 'baya-pwa-old');
+  await app.message('BAYA_PREPARE');
+  assert.equal(await (await app.fetch('/entry.js')).text(), 'previous script');
+  assert.ok((await app.message('BAYA_CONFIRM_READY')).error);
+  await app.message('BAYA_APPLY_UPDATE');
+  assert.equal(await (await app.fetch('/entry.js')).text(), resources['/entry.js']);
+  assert.ok(app.stores.has('baya-pwa-old'));
+  await app.message('BAYA_CONFIRM_READY');
+  assert.ok(!app.stores.has('baya-pwa-old'));
 });

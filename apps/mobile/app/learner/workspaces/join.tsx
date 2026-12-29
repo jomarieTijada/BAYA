@@ -1,1 +1,1 @@
-export { LearnerJoinWorkspaceScreen as default } from "../../../components/learner/LearnerWorkspaceScreens";
+export { LearnerJoinWorkspaceScreen as default } from "../../../presentation/components/learner/LearnerWorkspaceScreens";

@@ -1,3 +1,6 @@
+import { build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
+import { verifyProgressGateway } from './testing/progress-gateway.mjs';
 import { PGlite } from '@electric-sql/pglite';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -14,8 +17,26 @@ try {
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema public,auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;`);
  for(const migration of ['202610210001_baya_cloud.sql','202610210002_learning_progress.sql','202611300003_kudlit_progress.sql']) await db.exec(await readFile(new URL('../supabase/migrations/'+migration,import.meta.url),'utf8'));
- const source=await readFile(new URL('../apps/mobile/content/approvedCurriculum.ts',import.meta.url),'utf8');
- const manifest=[...source.matchAll(/id: "([^"]+)"\s*,\s*title: "([^"]+)"/g)].map(x=>({key:x[1],title:x[2]}));
+ // Load the evaluated manifest, including entries produced by characterForms.map.
+ // This fixture uses the 202611300003 schema, which predates six local topics.
+ const bundle = await build({
+   entryPoints: [fileURLToPath(new URL('../apps/mobile/content/approvedCurriculum.ts',import.meta.url))],
+   bundle: true, format: 'esm', platform: 'node', write: false,
+ });
+ const { approvedCurriculum } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+ const extensions = new Set(['topic-kudlit-intro','topic-pangkaltas-intro','topic-kudlit-virama','topic-3-3','topic-3-4','topic-3-5']);
+ const manifest = approvedCurriculum.flatMap(module => [module, ...module.topics])
+   .filter(entry => !extensions.has(entry.id)).map(({id, title}) => ({key:id, title}));
+ // Verify both the current display names and the original names for the same keys.
+ for (const [key, current, archived] of [
+   ['module-3', 'Assessment', 'Pagsusulat ng Baybayin'],
+   ['topic-kudlit-upper', 'Kudlit sa Itaas (E/I)', 'Kudlit sa Itaas'],
+   ['topic-kudlit-lower', 'Kudlit sa Ibaba (O/U)', 'Kudlit sa Ibaba'],
+ ]) {
+   const entry = manifest.find(item => item.key === key);
+   assert.equal(entry.title, current);
+   entry.title = archived;
+ }
  const actual=(await db.query(`select source_key as key,title from public.lessons union all select source_key as key,title from public.activities`)).rows;
  assert.deepEqual(actual.sort((a,b)=>a.key.localeCompare(b.key)),manifest.sort((a,b)=>a.key.localeCompare(b.key)));checks++;
  await db.exec(`insert into auth.users(id,is_anonymous,email_confirmed_at) values ('${mentor}',false,now()),('${other}',false,now()),('${learner}',true,null);`);
@@ -43,6 +64,8 @@ try {
  check(await scalar(`select count(*)::int as value from public.activity_attempts`)===1,'Retry does not duplicate completion');
  await sync([]);
  check(await scalar(`select count(*)::int as value from public.activity_attempts`)===1,'Stale snapshot cannot remove completion');
+ await verifyProgressGateway({ user, scalar, learner, mentor, workspace: w.workspace_id, topic: one });
+ await user(learner);
  await denied(`insert into public.activity_attempts(learner_profile_id,activity_id,result_status) values('${profile}','30000000-0000-4000-8000-000000000102','completed')`);
  await user(mentor);
  const dashboard=await scalar(`select public.get_progress_dashboard($1) as value`,[w.workspace_id]);

@@ -1,8 +1,8 @@
 import { glyphClass } from '../../content/characterActivities';
 import { topicCheckpoints } from '../../content/characterActivities/checkpoints';
 import { isValidWritingResult, writingClassId } from '../../content/writingMastery';
-import { parseAttempt } from '../../modules/characterActivities/assessment';
-import { reconstruct, token } from '../../modules/wordRecognition/language';
+import { parseAttempt } from '../../application/characterActivities/assessment';
+import { reconstruct, token } from '../../application/wordRecognition/language';
 import { matchedShape } from '../../test-utils/v4Shape';
 import history from '../bayaQuizHistory.json';
 import { BAYA_CLASS_LABELS } from '../bayaClassLabels';

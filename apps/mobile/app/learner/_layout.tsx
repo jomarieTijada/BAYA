@@ -1,6 +1,7 @@
-import { AchievementNotice } from '../../components/learner/achievements/AchievementNotice';
+import { AchievementNotice } from '../../presentation/components/learner/achievements/AchievementNotice';
+import { LearnerSyncProvider } from '../../presentation/cloud/LearnerSyncProvider';
 import React from 'react';
-import { dashboardForEntry } from '../../modules/cloud/learnerEntry';
+import { dashboardForEntry } from '../../application/cloud/learnerEntry';
 import { Redirect, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
 
 import { Colors } from '../../constants/theme';
@@ -14,16 +15,16 @@ import { Colors } from '../../constants/theme';
  */
 export default function LearnerLayout() {
   const path = usePathname();
-  const { mode } = useGlobalSearchParams();
+  const { mode, reauthenticate } = useGlobalSearchParams();
   const signIn = path === '/learner/password' && mode !== 'change' && mode !== 'setup';
   const recovery = path === '/learner/recovery' && mode !== 'create';
   const dashboard = dashboardForEntry();
-  const onboarding = signIn || path === '/learner' || path === '/learner/welcome' || path === '/learner/setup';
+  const onboarding = (signIn && reauthenticate !== '1') || path === '/learner' || path === '/learner/welcome' || path === '/learner/setup';
   if (dashboard && (onboarding || dashboard === '/mentor/workspaces')) return <Redirect href={dashboard} />;
   if (!dashboard && !signIn && !recovery && path !== '/learner/setup') {
     return <Redirect href="/learner/password" />;
   }
-  return (
+  const screens = (
     <><Stack
       screenOptions={{
         animation: 'fade',
@@ -32,4 +33,6 @@ export default function LearnerLayout() {
       }}
     /><AchievementNotice /></>
   );
+  if (dashboard !== '/learner/home' || signIn || recovery) return screens;
+  return <LearnerSyncProvider>{screens}</LearnerSyncProvider>;
 }

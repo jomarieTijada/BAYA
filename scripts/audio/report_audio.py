@@ -29,8 +29,7 @@ for name in ['chrome','edge']:
 
 review=[]; cards=[]
 for r,m in zip(inv,mapping):
-    entry=next((e for e in manifest if e['sourcePath']==r['source']),None)
-    optimized='apps/mobile/assets/audio/baya/'+entry['filename'] if entry else '.codex-tmp/audio/benchmark/'+m['audio_id']+'-aac64.m4a'
+    optimized='.codex-tmp/audio/benchmark/'+m['audio_id']+'-aac64.m4a'
     review.append(dict(original=r['source'],optimized=optimized,intended=m['variant'],character_id=m['character_id'],duration=r['duration'],setting=SETTINGS,mapping_confidence=m['confidence'],integration_status=m['integration_status'],reviewer_status='PENDING',notes=r['flags']+'; '+m['notes']))
     def player(relative): return f'<audio controls preload="none" src="{html.escape(quote("../../"+relative))}"></audio>'
     variants=''.join(f'<div>{codec} {rate} kbps {player(".codex-tmp/audio/benchmark/"+m["audio_id"]+"-"+codec+str(rate)+"."+ext)}</div>' for codec,rate,ext in [('libopus',24,'webm'),('libopus',32,'webm'),('libopus',40,'webm'),('aac',48,'m4a'),('aac',64,'m4a')])
@@ -120,9 +119,9 @@ for group,items in groups.items():
         cases.append({'Test Case ID':f'AUD-{group}{index:02}','Description':description,'Steps':steps,'Expected Results':expected,'Actual Results':actual,'Status':status})
 csvfile('BAYA_AUDIO_TEST_CASES.csv',cases)
 
-modified=['apps/mobile/app/_layout.tsx','apps/mobile/components/landing/StorybookVisual.tsx','apps/mobile/components/learner/characters/CharacterViewer.tsx','apps/mobile/components/learner/characters/__tests__/CharacterViewer.test.tsx','apps/mobile/components/learner/characters/useCharacterPronunciation.ts','apps/mobile/components/learner/story/StoryGuide.tsx','apps/mobile/components/learner/story/StoryMascot.tsx','apps/mobile/components/learner/writing/CharacterReferenceCard.tsx','apps/mobile/content/baybayinCharactersData.ts','apps/mobile/jest.setup-media.js','apps/mobile/scripts/generate-pwa-service-worker.mjs','apps/mobile/scripts/__tests__/pwaCache.test.ts']
+modified=['apps/mobile/app/_layout.tsx','apps/mobile/presentation/components/landing/StorybookVisual.tsx','apps/mobile/presentation/components/learner/characters/CharacterViewer.tsx','apps/mobile/presentation/components/learner/characters/__tests__/CharacterViewer.test.tsx','apps/mobile/presentation/components/learner/characters/useCharacterPronunciation.ts','apps/mobile/presentation/components/learner/story/StoryGuide.tsx','apps/mobile/presentation/components/learner/story/StoryMascot.tsx','apps/mobile/presentation/components/learner/writing/CharacterReferenceCard.tsx','apps/mobile/content/baybayinCharactersData.ts','apps/mobile/jest.setup-media.js','apps/mobile/scripts/generate-pwa-service-worker.mjs','apps/mobile/scripts/__tests__/pwaCache.test.ts']
 files=[dict(path=p,change='MODIFIED',notes='Audio-specific edits; existing unrelated edits preserved') for p in modified]
-for folder in ['apps/mobile/modules/audio','apps/mobile/assets/audio/baya','scripts/audio','docs/audio']:
+for folder in ['apps/mobile/application/audio','apps/mobile/assets/audio/pronunciation','apps/mobile/content/audio','scripts/audio','docs/audio']:
     for p in sorted((ROOT/folder).rglob('*')):
         if p.is_file() and '__pycache__' not in p.parts and p.name!='BAYA_AUDIO_FILES.csv': files.append(dict(path=p.relative_to(ROOT).as_posix(),change='CREATED',notes='Generated output' if p.suffix in ('.m4a','.csv','.json','.html','.png') else 'Audio implementation/documentation'))
 files.extend([dict(path='docs/BAYA-AUDIO-INTEGRATION.md',change='CREATED',notes='Implementation and limitations'),dict(path='docs/audio/BAYA_AUDIO_FILES.csv',change='CREATED',notes='This inventory')])

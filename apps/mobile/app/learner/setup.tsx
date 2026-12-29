@@ -1,7 +1,7 @@
 import React from 'react';
 import { router } from 'expo-router';
-import { FeatureScreen } from '../../components/mentor/FeatureScreen';
-import { LearnerPasswordForm } from '../../components/learner/LearnerPasswordForm';
+import { FeatureScreen } from '../../presentation/components/mentor/FeatureScreen';
+import { LearnerPasswordForm } from '../../presentation/components/learner/LearnerPasswordForm';
 
 export default function LearnerSetupScreen() {
   return (

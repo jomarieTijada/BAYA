@@ -1,7 +1,7 @@
 import source from './questions.json';
 import { BAYA_CLASS_LABELS } from '../../ml/bayaClassLabels';
-import { resolvePronunciation } from '../../modules/audio/pronunciationMapping';
-import { traditionalGroupForGlyph } from '../traditionalCharacters';
+import { resolvePronunciation } from '../audio';
+import { lessonCharacters } from '../baybayinCharactersData';
 import { getBaybayinTracingGuide } from '../baybayinTracingGuides';
 
 export type OptionLetter = 'A' | 'B' | 'C';
@@ -21,19 +21,11 @@ function freeze<T>(value: T): T {
   return value;
 }
 export const characterActivities = freeze(source as unknown as readonly CharacterActivity[]);
-const bases: Record<string, string> = { 'ᜀ': 'a', 'ᜁ': 'e_i', 'ᜂ': 'o_u', 'ᜃ': 'ka', 'ᜄ': 'ga', 'ᜅ': 'nga', 'ᜆ': 'ta', 'ᜇ': 'da_ra', 'ᜈ': 'na', 'ᜉ': 'pa', 'ᜊ': 'ba', 'ᜋ': 'ma', 'ᜌ': 'ya', 'ᜎ': 'la', 'ᜏ': 'wa', 'ᜐ': 'sa', 'ᜑ': 'ha' };
-/** Source uses traditional DA/RA. The separate modern RA model class is never substituted. */
+const byGlyph = new Map(lessonCharacters.map(c => [c.unicodeSymbol, c.id]));
 export function glyphClass(glyph: string): string {
-  const traditional = traditionalGroupForGlyph(glyph);
-  if (traditional) return traditional.modelClass;
-  const [base, mark, extra] = Array.from(glyph);
-  const id = bases[base];
-  if (!id || extra || (mark && !['ᜒ', 'ᜓ'].includes(mark))) throw new Error(`Unknown source glyph: ${glyph}`);
-  if (!mark) return id;
-  const stem = id.slice(0, -1);
-  const result = mark === 'ᜒ' ? `${stem}e_${stem}i` : `${stem}o_${stem}u`;
-  if (!BAYA_CLASS_LABELS.includes(result)) throw new Error(`Unknown model class: ${result}`);
-  return result;
+  const id = byGlyph.get(glyph);
+  if (!id || !BAYA_CLASS_LABELS.includes(id)) throw new Error('Unknown source glyph: ' + glyph);
+  return id;
 }
 export const glyphAsset = (glyph: string) => getBaybayinTracingGuide(glyphClass(glyph));
 // Shared-character listening questions may use an explicitly approved combined clip.

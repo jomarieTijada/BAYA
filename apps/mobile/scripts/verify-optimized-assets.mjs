@@ -8,7 +8,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export async function verifyOptimizedAssets(repository = root) {
   const manifest = JSON.parse(await readFile(path.join(repository, 'scripts/optimization/mascot-derivatives.json'), 'utf8'));
-  const registryPath = path.join(repository, 'apps/mobile/components/branding/baya/frameSources.ts');
+  const registryPath = path.join(repository, 'apps/mobile/presentation/components/branding/baya/frameSources.ts');
   const canonical = await readFile(registryPath, 'utf8');
   const web = await readFile(registryPath.replace(/\.ts$/, '.web.ts'), 'utf8');
   const references = [...canonical.matchAll(/require\('([^']+\.png)'\)/g)].map(match => match[1]);
@@ -18,7 +18,7 @@ export async function verifyOptimizedAssets(repository = root) {
   for (const [state, sequence] of Object.entries(animation.sequences)) {
     const expectedReferences = sequence.frames.map((frame, index) => {
       if (frame.index !== index || frame.file !== `frame-${String(index).padStart(3, '0')}.png`) throw new Error('Invalid animation frame order.');
-      return `../../../assets/branding/baya/animations/v1.1/${state}/${frame.file}`;
+      return `../../../../assets/branding/baya/animations/v1.1/${state}/${frame.file}`;
     });
     const actual = references.filter(reference => reference.includes(`/v1.1/${state}/`));
     if (sequence.frameCount !== expectedReferences.length || JSON.stringify(actual) !== JSON.stringify(expectedReferences)) throw new Error('Animation registry differs from the v1.1 manifest.');

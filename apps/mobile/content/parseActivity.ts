@@ -7,7 +7,7 @@ import type {
   TopicActivityData,
   VideoStepContent,
 } from "./types";
-import type { MediaSource } from "../components/media/MediaSource";
+import type { MediaSource } from "./mediaTypes";
 import { isValidRemoteUrl } from "./mediaPolicy";
 import { baybayinVideoCredit } from './baybayinIntroduction';
 

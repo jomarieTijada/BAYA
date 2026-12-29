@@ -2,6 +2,18 @@
 
 BAYA is a monorepo for a landscape-first Baybayin learning PWA, mentor workspaces, handwriting recognition and supporting thesis research tooling.
 
+## Explore the offline-first app
+
+Open this repository in VS Code and expand [apps/mobile](apps/mobile/). The three folders below contain the learner app. Start with the [five-minute walkthrough](docs/architecture/README.md) or jump to the [architecture diagram](docs/architecture/three-tier.md#logical-architecture).
+
+| Layer | Follow a reading lesson | Main folders in `apps/mobile` |
+|---|---|---|
+| 01 · Presentation | Shows the story and receives the learner's tap | [presentation](apps/mobile/presentation/) · [Expo routes](apps/mobile/app/) |
+| 02 · Application | Checks prerequisites and decides what the learner earns | [application](apps/mobile/application/) · [services](apps/mobile/application/services/) |
+| 03 · Data | Saves progress and reward receipts on the device | [data](apps/mobile/data/) · [SQLite](apps/mobile/data/database/) · [cloud](apps/mobile/data/cloud/) |
+
+After online setup, a returning learner with a matching saved session can practice and save work offline. The service worker caches the application and model. SQLite stores progress. Connected accounts can synchronize eligible records with Supabase.
+
 ## Repository structure
 
 - `apps/mobile/` — Expo SDK 57 application; the deployed learner recognition path is the web/PWA build.
@@ -68,27 +80,40 @@ configuration audit, loading rules, security boundaries, and verification comman
 
 ## Mobile architecture
 
+Read the [three-tier architecture and defense guide](docs/architecture/three-tier.md) for the layer diagram, directory map and six worked examples. The [audit and verification report](docs/architecture/three-tier-audit.md) lists the changed files and remaining boundaries. Run `npm run check:architecture --workspace=apps/mobile` to check imports, cycles and direct storage access.
+
 See [the content architecture guide](apps/mobile/content/README.md) for adding approved modules, topics, activity types and local/remote media. [The cleanup report](docs/CODEBASE-CLEANUP-REPORT.md) records asset moves, experiments retained outside production, and verification results.
 
 ## Local research files
 
 Training notebooks (`*.ipynb`) are kept locally and excluded from GitHub. Historical reports may name these notebooks as provenance; reproducing notebook-based model exports requires the original local research files. Runtime models, model contracts, and test fixtures remain versioned.
 
-## Current architecture
+## Recognition and deployment
 
-Production recognition uses BAYA_ResNet18_spatial.tflite. Its sole selection manifest is apps/mobile/ml/bayaActiveModel.json.
+Local development and Netlify export use the same checked-in selection in
+`apps/mobile/ml/bayaActiveModel.json`. The current selection is V6 Final with
+`ocr_validity_snn_ssim_spatial_topology`. The export checks the selection and
+its asset hashes before bundling. See the [recognition guide](apps/mobile/ml/README.md)
+for verification and the limits of the evaluation. Selecting this model for the
+thesis build does not establish independent validation or production approval.
+
+Word practice unlocks in the web app once the active learner completes all
+the topics in the approved curriculum. Practice has no quiz points
+or wallet rewards. See the [word writing guide](docs/word-recognition/WORD_WRITING.md).
 
 | Responsibility | Location |
 |---|---|
 | Expo routes and guards | apps/mobile/app |
-| Lessons and approved content | apps/mobile/components/learner, apps/mobile/content |
-| Canvas and recognition feedback | apps/mobile/components/learner/writing |
+| Lessons and approved content | apps/mobile/presentation/components/learner, apps/mobile/content |
+| Canvas and recognition feedback | apps/mobile/presentation/components/learner/writing |
 | Preprocessing and LiteRT runtime | apps/mobile/ml |
-| Local profiles, attempts and progress | apps/mobile/database |
-| Supabase/auth/workspace service boundary | apps/mobile/modules/cloud |
-| Shared loading/presentation | apps/mobile/modules/progress |
-| Mentor approval and workspace screens | apps/mobile/components/mentor |
-| Shared dialogs, menus, buttons, notifications | apps/mobile/components/ui |
+| Local learning use cases | apps/mobile/application/services |
+| SQLite profiles, attempts and progress | apps/mobile/data/database |
+| Account, workspace and progress rules | apps/mobile/application/cloud, apps/mobile/application/progress |
+| Remote requests, clients and session storage | apps/mobile/data/cloud |
+| Shared loading and progress displays | apps/mobile/presentation/progress |
+| Mentor approval and workspace screens | apps/mobile/presentation/components/mentor |
+| Shared dialogs, menus, buttons, notifications | apps/mobile/presentation/components/ui |
 | PostgreSQL schema and RLS history | supabase/migrations |
 | Original training artifacts | research/models, research/notebooks, ml/training |
 | Recoverable legacy runtime models | ml/rollback |

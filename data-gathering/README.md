@@ -51,7 +51,7 @@ Recovered by reading Git objects on `feature/data-collection` at `a3aa3c80e6e64d
 - **59 Gavino PNGs** are byte-for-byte copies from `Gavino_Baybayin_PNG/Gavino Baybayin Characters SMALL`. Vowels use A, IE and OU. Consonants use the A, IE, OU and x artworks for inherent vowel, upper kudlit, lower kudlit and virama respectively. Traditional D/R uses the DR series. The P series uses the same PA form as the curriculum. Complete artwork is scaled uniformly.
 - **Four modern R guides** (`r`, `ra`, `re_ri`, `ro_ru`) come from the historical collector's `apps/mobile/assets/baybayin-guides`. They are marked **Legacy R** in the UI and `collector-a3aa3c8` in the dataset. Gavino authorship is unverified for these four. Filter by `referenceSources` when a study requires a single artwork source.
 - `assets/registry.json` snapshots the class order and base/modifier pairs in `apps/mobile/public/assets/models/baybayin/labels.json`. It includes the source names, hashes, Unicode lookup values and 17 examples from `apps/mobile/content/baybayinCharactersData.ts`, tokenized as in `modules/wordRecognition/language.ts` (`lesson-modern-1`). Unicode is metadata only. At startup the server checks each PNG's SHA-256, and the browser decodes all references before enabling capture.
-- The icon is copied from BAYA's `assets/branding/app/favicon.png`. The collector uses the learning app's cream, dark brown and orange palette.
+- The icon is copied from BAYA's `public/favicon.png`. The collector uses the learning app's cream, dark brown and orange palette.
 
 ## Project files
 

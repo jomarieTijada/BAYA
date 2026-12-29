@@ -3,7 +3,7 @@ import { isValidWritingResult, ocrRejection, validPredictions, validityPasses } 
 import type { StrokeData } from '../content/writingEngine';
 import type { BayaPrediction } from './writingRecognition';
 
-/** Application decision. Non-recognized outcomes carry no guess. */
+
 export type RecognitionDecision =
   | { status: 'recognized'; prediction: BayaPrediction; accepted: boolean }
   | { status: 'uncertain'; reason: 'missing-structural-assessment' }
@@ -11,7 +11,7 @@ export type RecognitionDecision =
   | { status: 'rejected'; reason: 'invalid-handwriting' | 'validated-non-baybayin' | 'low-confidence' | 'wrong-character' }
   | { status: 'error' };
 
-/** Preserve the raw prediction for feedback only after structural assessment. */
+  // interpret the model output and determine if valid handwriting
 export function assessRecognition(predictions: readonly BayaPrediction[], target?: string): RecognitionDecision {
   if (!validPredictions(predictions)) return { status: 'error' };
   const top = [...predictions].sort((a, b) => b.probability - a.probability || a.classIndex - b.classIndex)[0];
@@ -26,9 +26,7 @@ export function assessRecognition(predictions: readonly BayaPrediction[], target
   return { status: 'recognized', prediction: { ...top }, accepted: isValidWritingResult(target ?? top.label, [top]) };
 }
 
-/** Final award barrier. A recognized class is not a validated input-validity claim.
- * Non-recognized decisions never reach target/confidence-based mastery.
- */
+//check the recognition if it is match to the target
 export function canAwardWritingMastery(input: {
   strokes: StrokeData;
   geometry: { width: number; height: number };

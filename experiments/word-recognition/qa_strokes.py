@@ -10,7 +10,8 @@ from skimage.morphology import skeletonize
 
 
 def paths(label):
-    glyph = Image.open(Path("baybayin_guides_1024") / (label+".png")).convert("RGBA")
+    guides = Path(__file__).resolve().parents[2] / "apps/mobile/assets/illustrations/baybayin/guides-1024"
+    glyph = Image.open(guides / (label+".png")).convert("RGBA")
     paper = Image.new("L",glyph.size,255)
     paper.paste(glyph.convert("L"),mask=glyph.getchannel("A"))
     binary = np.asarray(paper) < 160

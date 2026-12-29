@@ -1,3 +1,4 @@
+import { loadModelBytes } from './modelAssets';
 import * as liteRtRuntime from '@litertjs/core';
 import type { CompiledModel, Tensor, TensorDetails } from '@litertjs/core';
 import type { HybridOutput } from './bayaOutputs';
@@ -41,11 +42,7 @@ export function validateModelMetadata(model: Pick<CompiledModel, 'getInputDetail
   }
 }
 async function compile(rt: Runtime, backend: 'webgpu' | 'wasm'): Promise<LoadedModel> {
-  // Fetch integrity also validates a service-worker response, including stale/corrupt cached bytes.
-  // Pass the downloaded buffer directly; do not retain an additional model-byte cache.
-  const response = await fetch(config.modelUrl, { integrity: config.modelIntegrity });
-  if (!response.ok) throw new Error(`Model download failed (${response.status}).`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
+  const bytes = await loadModelBytes();
   const model = await rt.loadAndCompile(bytes, { accelerator: backend, gpuOptions: { precision: 'fp32' } });
   try { validateModelMetadata(model); } catch (error) { model.delete(); throw error; }
   creations++;
@@ -81,8 +78,6 @@ async function execute(loaded: LoadedModel, data: Float32Array): Promise<HybridO
 
     if (outputs.length !== config.outputs.length)
       throw new BayaModelError('INFERENCE_FAILED', 'Unexpected output count.');
-    // LiteRT exposes signature names. V5 head sizes are identical and
-    // backends may enumerate outputs in different orders.
     const details = loaded.model.getOutputDetails();
     const heads = {} as Record<string,Float32Array>;
     for (const expected of config.outputs) {
@@ -112,11 +107,11 @@ async function execute(loaded: LoadedModel, data: Float32Array): Promise<HybridO
     outputs.forEach(tensor => { if (tensor && !tensor.deleted) tensor.delete(); });
   }
 }
+// validate the input image, run model
 export function runHybridInference(imageData: Float32Array): Promise<HybridOutput> {
   if (!(imageData instanceof Float32Array) || imageData.length !== 3 * 160 * 160 || !imageData.every(Number.isFinite)) {
     return Promise.reject(new BayaModelError('INVALID_INPUT', 'Expected a finite float32 [1,3,160,160] image.'));
   }
-  // Snapshot before queuing so a caller cannot mutate a pending input.
   const data = new Float32Array(imageData);
   return exclusive(async () => {
     let loaded = await load();
@@ -141,7 +136,7 @@ export function runHybridInference(imageData: Float32Array): Promise<HybridOutpu
 export async function runBayaInference(imageData: Float32Array): Promise<Float32Array> {
   return (await runHybridInference(imageData)).probabilities;
 }
-/** Shared session survives screen changes; explicit cleanup waits for in-flight work. */
+
 export function disposeBayaModel(): Promise<void> {
   return exclusive(async () => {
     const pending = modelPromise; modelPromise = null;
@@ -167,5 +162,4 @@ export async function runBayaBenchmark() {
     executionProvider: loaded.backend, fallbackReason: loaded.fallbackReason, runtimeVersion: config.runtimeVersion };
 }
 
-// Historical replay scripts use this export.
 export { runHybridInference as runV4Inference };

@@ -1,0 +1,158 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "selected": [
+      [
+        0.075,
+        true,
+        false,
+        false
+      ],
+      [
+        0.099,
+        true,
+        false,
+        false
+      ],
+      [
+        0.1,
+        true,
+        true,
+        true
+      ],
+      [
+        0.15,
+        true,
+        true,
+        true
+      ],
+      [
+        0.88,
+        true,
+        true,
+        true
+      ]
+    ],
+    "digest": "155ee3ae9c7b65548bc98f3f79aafe46a8df2fc48283fd0ed0ca7e902b59b6c8",
+    "n": 59
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "dpr": 3,
+    "selected": [
+      [
+        0.075,
+        false,
+        false,
+        false
+      ],
+      [
+        0.099,
+        false,
+        false,
+        false
+      ],
+      [
+        0.1,
+        false,
+        false,
+        true
+      ],
+      [
+        0.15,
+        false,
+        false,
+        true
+      ],
+      [
+        0.88,
+        true,
+        true,
+        true
+      ]
+    ],
+    "digest": "155ee3ae9c7b65548bc98f3f79aafe46a8df2fc48283fd0ed0ca7e902b59b6c8",
+    "n": 59
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "dpr": 2,
+    "selected": [
+      [
+        0.075,
+        true,
+        false,
+        false
+      ],
+      [
+        0.099,
+        true,
+        false,
+        false
+      ],
+      [
+        0.1,
+        true,
+        true,
+        true
+      ],
+      [
+        0.15,
+        true,
+        true,
+        true
+      ],
+      [
+        0.88,
+        true,
+        true,
+        true
+      ]
+    ],
+    "digest": "155ee3ae9c7b65548bc98f3f79aafe46a8df2fc48283fd0ed0ca7e902b59b6c8",
+    "n": 59
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "dpr": 2,
+    "selected": [
+      [
+        0.075,
+        false,
+        false,
+        false
+      ],
+      [
+        0.099,
+        true,
+        false,
+        false
+      ],
+      [
+        0.1,
+        true,
+        true,
+        true
+      ],
+      [
+        0.15,
+        true,
+        true,
+        true
+      ],
+      [
+        0.88,
+        true,
+        true,
+        true
+      ]
+    ],
+    "digest": "155ee3ae9c7b65548bc98f3f79aafe46a8df2fc48283fd0ed0ca7e902b59b6c8",
+    "n": 59
+  }
+]

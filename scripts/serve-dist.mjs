@@ -17,6 +17,9 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.webp': 'image/webp',
   '.mp4': 'video/mp4',
 };
 

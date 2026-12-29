@@ -2,9 +2,9 @@ import { appendTouchPoint, clampTouchPoint, strokePath } from '../writingEngine'
 import { writingTopics } from '../writingLessonData';
 
 describe('Module 3 writing data and local feedback', () => {
-  it('reuses all 17 bundled character exercises in topic order', () => {
-    expect(writingTopics.map(topic => topic.exercises.length)).toEqual([3, 14]);
-    expect(new Set(writingTopics.flatMap(topic => topic.exercises.map(exercise => exercise.characterId))).size).toBe(17);
+  it('reuses all 59 bundled character exercises in topic order', () => {
+    expect(writingTopics.map(topic => topic.exercises.length)).toEqual([3, 14, 14, 14, 14]);
+    expect(new Set(writingTopics.flatMap(topic => topic.exercises.map(exercise => exercise.characterId))).size).toBe(59);
     expect(writingTopics[1].exercises.find(exercise => exercise.characterId === 'ka')?.character).toBe('ᜃ');
   });
 

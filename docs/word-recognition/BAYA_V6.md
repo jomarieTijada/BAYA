@@ -1,6 +1,6 @@
-# BAYA V6 Final development candidate
+# BAYA V6 Final recognition model
 
-**V6 remains selected for development.** The default V6 policy accepted 589 of 590 unreviewed originals and 118 of 781 invalid proxies. The [separate topology experiment](BAYA_V6_TOPOLOGY.md) keeps the original policy and network intact. The supplied release status and production selection are unchanged. No model was retrained or deployed.
+**Local development and Netlify export use the checked-in V6 topology selection.** The default V6 policy accepted 589 of 590 unreviewed originals and 118 of 781 invalid proxies. The [separate topology experiment](BAYA_V6_TOPOLOGY.md) keeps the original policy and network intact. The supplied release metadata still marks V6 as unapproved for production. These earlier replay results describe the original profile and do not validate the current build.
 
 [Detailed per-class and subtype results](../verification/word-recognition/v6-comparison.json) · [Exported policy](../../apps/mobile/public/assets/models/baybayin/v6-final/similarity_policy.json) · [Training and evaluation reports](../../ml/models/v6-final/reports)
 
@@ -10,18 +10,18 @@ Run these PowerShell commands from the repository root. Model selection generate
 
 ~~~powershell
 Set-Location C:\BAYA
-node apps/mobile/scripts/select-model.mjs v6-final
+node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology
 node apps/mobile/scripts/select-model.mjs --check
 npm.cmd run export:web --workspace=apps/mobile
 node apps/mobile/scripts/generate-pwa-service-worker.mjs --check
 ~~~
 
-For an Android phone, connect one USB debugging device, authorize it and confirm `adb devices` shows `device`. Run this in a fresh PowerShell window. The preview flag enables unscored word practice and diagnostics. Omit the flag for an ordinary build.
+For an Android phone, connect one USB debugging device, authorize it and confirm `adb devices` shows `device`. Run this in a fresh PowerShell window. The preview flag allows early word practice and diagnostics. Omit it in ordinary builds, where word practice unlocks after all lessons.
 
 ~~~powershell
 Set-Location C:\BAYA
 adb devices
-node apps/mobile/scripts/select-model.mjs v6-final
+node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology
 $env:EXPO_PUBLIC_BAYA_WORD_PREVIEW = '1'
 $env:BAYA_WEB_OUTPUT_DIR = Join-Path $env:TEMP 'baya-v6-phone'
 $env:BAYA_QA_PORT = '5074'
@@ -45,7 +45,7 @@ Stop the server and use one selection command in a fresh PowerShell window.
 
 ~~~powershell
 Set-Location C:\BAYA
-# Production fallback
+# Historical V4 fallback
 node apps/mobile/scripts/select-model.mjs v4
 # Alternatively, default V5 hybrid
 node apps/mobile/scripts/select-model.mjs v5-hybrid
@@ -53,7 +53,7 @@ node apps/mobile/scripts/select-model.mjs v5-hybrid
 node apps/mobile/scripts/select-model.mjs v5-hybrid ocr_snn_ssim_structure
 ~~~
 
-After the chosen command, run `node apps/mobile/scripts/select-model.mjs --check` and `npm.cmd run export:web --workspace=apps/mobile`. For the phone, rerun the preview block with the desired selection. The available V5 profiles are `ocr_snn_ssim`, `ocr_snn_ssim_spatial`, `ocr_snn_ssim_structure`, `ocr_snn_ssim_local` and `ocr_snn_ssim_generalized`. The classifier-only baseline cannot grade. Netlify production explicitly selects V4.
+After the chosen command, run `node apps/mobile/scripts/select-model.mjs --check` and `npm.cmd run export:web --workspace=apps/mobile`. For the phone, rerun the preview block with the desired selection. The available V5 profiles are `ocr_snn_ssim`, `ocr_snn_ssim_spatial`, `ocr_snn_ssim_structure`, `ocr_snn_ssim_local` and `ocr_snn_ssim_generalized`. The classifier-only baseline cannot grade. Netlify exports the checked-in selection. After testing a rollback, restore the thesis profile with `node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology`.
 
 ## Files and compatibility
 
@@ -149,6 +149,7 @@ Use Node 22 with the workspace dependencies, Chrome, Python with PyTorch, torchv
 
 ~~~powershell
 Set-Location C:\BAYA
+# Historical replay uses the exported spatial profile.
 node apps/mobile/scripts/select-model.mjs v6-final
 node apps/mobile/scripts/select-model.mjs --check
 node node_modules/typescript/bin/tsc --noEmit -p apps/mobile
@@ -173,6 +174,7 @@ foreach ($id in 'v4','v5-hybrid','v6-final') {
 }
 python "$tools/v6-report.py" $work "$work/comparison.json"
 Remove-Item Env:BAYA_COMMON_REPLAY
+node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology
 ~~~
 
 The comparison uses verified in-memory selections and leaves the development build unchanged. The historical capture result is included only when the earlier private replay is available. Without the dataset, run the selector, tests, export and browser harness with only `BAYA_VERIFY_OFFLINE` enabled for reference, asset and offline checks.

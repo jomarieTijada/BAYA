@@ -15,7 +15,9 @@ const registry = json('model-bundles/registry.json');
 const verify = process.argv.includes('--check');
 const current = verify && json('ml/bayaActiveModel.json');
 const snapshot = process.argv[2] === '--snapshot';
-const [id, requested] = verify ? [current.id, current.profile] : process.argv.slice(snapshot ? 3 : 2);
+const [id, requested, requestedCapture] = verify
+  ? [current.id, current.profile, current.capture]
+  : process.argv.slice(snapshot ? 3 : 2);
 const bundle = registry.models[id];
 if (!bundle?.profiles?.length)
   throw Error('Select v4, v5-hybrid or v6-final. Classifier-only weights cannot grade handwriting.');
@@ -84,8 +86,11 @@ if (id === 'v5-hybrid') {
   assert.deepEqual(policy.selected_policy, policy.validation_metrics.ocr_snn_ssim_spatial);
 }
 const base = directory.slice('public/'.length);
-const capture = id === 'v6-final' ? 'collector-train-medians-v1' : undefined;
 const topology = profile === 'ocr_validity_snn_ssim_spatial_topology' ? json('ml/v6TopologyLimits.json') : undefined;
+const capture = id === 'v6-final' ? (requestedCapture ?? 'collector-train-medians-v1') : undefined;
+assert(requestedCapture === undefined || (id === 'v6-final' &&
+  (capture === 'collector-train-medians-v1' || (topology && capture === 'relative-pen-v2'))),
+  'Unsupported capture for selected profile');
 const key = sha(JSON.stringify({ sha256, profile, capture, topology })).slice(0, 16);
 const active = {
   ...registry.runtime,

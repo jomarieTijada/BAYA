@@ -35,13 +35,17 @@ export function describeTopology(ink: Uint8Array) {
 
 type Descriptor = ReturnType<typeof describeTopology>;
 const references = new WeakMap<Uint8Array, Descriptor>();
-export function topologyEvidence(a: Descriptor, template: Uint8Array,
-  pair: { dx: number; dy: number; referenceIndex: number }) {
+export function referenceTopology(template: Uint8Array) {
   let b = references.get(template);
   if (!b) {
     b = describeTopology(template);
     references.set(template, b);
   }
+  return b;
+}
+export function topologyEvidence(a: Descriptor, template: Uint8Array,
+  pair: { dx: number; dy: number; referenceIndex: number }) {
+  const b = referenceTopology(template);
   const { endpoints, forks, localExtra, localMissing } =
     compareSkeletons(a.skeleton, b.skeleton, pair.dx, pair.dy);
   // A small gap is only suspicious if it coincides with substantial loss

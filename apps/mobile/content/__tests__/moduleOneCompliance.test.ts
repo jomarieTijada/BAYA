@@ -2,8 +2,8 @@ import { getApprovedStorybookActivities } from '../approvedStorybook';
 import { topic11ActivityData } from '../topics/topic-1-1';
 import { topic12ActivityData } from '../topics/topic-1-2';
 import type { SlideStepContent } from '../types';
-import { translateText } from '../../localization/core';
-import { storyParagraphs, storyTextSegments } from '../../components/learner/story/storyText';
+import { translateText } from '../../presentation/localization/core';
+import { storyParagraphs, storyTextSegments } from '../../presentation/components/learner/story/storyText';
 
 const activities = getApprovedStorybookActivities();
 const body = (index: number) => activities[index].steps[0].content as SlideStepContent;

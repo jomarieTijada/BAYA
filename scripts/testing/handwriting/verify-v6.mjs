@@ -12,6 +12,7 @@ export async function verifyV6({evaluate,directory}) {
   }
   await evaluate(`(${install.toString()})(${JSON.stringify(directory)})`);
   const stats=await evaluate('checkReferences()');
+  if(process.env.BAYA_FORCE_WASM) assert.equal(stats.backend,'wasm');
   assert.equal(stats.count,236);
   assert.equal(stats.classes,59);
   assert(stats.maxL2<.0002);
@@ -46,7 +47,7 @@ export async function verifyV6({evaluate,directory}) {
   }
 }
 
-async function install(directory){
+export async function install(directory){
   const {api}=window;
   const size=160*160;
   const hash=async values=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',values)),v=>v.toString(16).padStart(2,'0')).join('');

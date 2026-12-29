@@ -1,16 +1,18 @@
+import { modifierLesson } from '../../../content/modifierLessons';
+import { getBaybayinCharacterTopic } from '../../../content/baybayinCharactersData';
+import { getWritingTopic } from '../../../content/writingLessonData';
 import React from 'react';
-import { ActivityResumeBoundary } from '../../../modules/resume/ActivityResumeBoundary';
+import { ActivityResumeBoundary } from '../../../presentation/resume/ActivityResumeBoundary';
 import { useLocalSearchParams } from 'expo-router';
-import { StorybookTopicScreen } from '../../../components/learner/story/StorybookTopicScreen';
-import { CharacterTopicScreen, Topic2_1Screen, Topic2_2Screen } from '../../../components/learner/characters/CharacterTopicScreen';
-import { WritingPracticeScreen } from '../../../components/learner/writing/WritingPracticeScreen';
+import { StorybookTopicScreen } from '../../../presentation/components/learner/story/StorybookTopicScreen';
+import { CharacterTopicScreen } from '../../../presentation/components/learner/characters/CharacterTopicScreen';
+import { WritingPracticeScreen } from '../../../presentation/components/learner/writing/WritingPracticeScreen';
 
 function ActivityContent() {
   const { topicId, lessonPage } = useLocalSearchParams<{ topicId: string; lessonPage?: string }>();
-  if (topicId === 'topic-kudlit-upper' || topicId === 'topic-kudlit-lower') return <CharacterTopicScreen topicId={topicId} />;
-  if (topicId === 'topic-2-1') return <Topic2_1Screen />;
-  if (topicId === 'topic-2-2') return <Topic2_2Screen />;
-  if (topicId === 'topic-3-1' || topicId === 'topic-3-2') return <WritingPracticeScreen topicId={topicId} />;
+  if (modifierLesson(topicId) || getBaybayinCharacterTopic(topicId)) return <CharacterTopicScreen topicId={topicId} />;
+  const writing = getWritingTopic(topicId);
+  if (writing) return <WritingPracticeScreen topicId={writing.id} />;
   return <StorybookTopicScreen topicId={topicId ?? ''} initialPage={(() => {
     if (lessonPage === 'content') {
       return 'content';
@@ -21,6 +23,6 @@ function ActivityContent() {
 }
 
 export default function TopicActivityRoute() {
-  const { topicId, lessonPage, writingIndex } = useLocalSearchParams<{ topicId: string; lessonPage?: string; writingIndex?: string }>();
-  return <ActivityResumeBoundary initialWritingIndex={writingIndex} initialPage={lessonPage} key={topicId} topicId={topicId ?? ""}><ActivityContent /></ActivityResumeBoundary>;
+  const { topicId, lessonPage } = useLocalSearchParams<{ topicId: string; lessonPage?: string }>();
+  return <ActivityResumeBoundary initialPage={lessonPage} key={topicId} topicId={topicId ?? ""}><ActivityContent /></ActivityResumeBoundary>;
 }

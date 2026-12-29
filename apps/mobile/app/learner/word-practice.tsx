@@ -1,78 +1,40 @@
-import { GavinoGlyph } from '../../components/ui/GavinoGlyph';
 import React, { useCallback, useRef, useState } from 'react';
-import { Pressable, ScrollView, View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { Pressable, Modal, Platform, Text, View, StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { useResponsiveLayout } from '../../presentation/hooks/useResponsiveLayout';
+import { TracingHintButton, WritingToolbar } from '../../presentation/components/learner/writing/WritingToolbar';
+import { WritingNavigation } from '../../presentation/components/learner/writing/WritingNavigation';
+import { BackButton } from '../../presentation/components/ui/BackButton';
+import { WordTarget } from '../../presentation/components/learner/writing/WordTarget';
+import { WordPaper } from '../../presentation/components/learner/writing/WordPaper';
+import { Tool, styles } from '../../presentation/components/learner/writing/WordControls';
+import { WordGuide, WordResults, type Reading } from '../../presentation/components/learner/writing/WordPanels';
+import { PendingScreen } from '../../presentation/components/ui/PendingIndicator';
+import { AppIcon } from '../../presentation/components/ui/AppIcon';
+import { lineField, wordGuide } from '../../application/wordRecognition/notebook';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { WritingCanvas, type WritingCanvasSize } from '../../components/learner/writing/WritingCanvas';
-import { WritingToolbar } from '../../components/learner/writing/WritingToolbar';
-import { curriculumService } from '../../database/services/curriculumService';
-import { localLearnerService } from '../../database/services/localLearnerService';
-import { useLocalization } from '../../localization/LocalizationProvider';
+import { type WritingCanvasSize } from '../../presentation/components/learner/writing/WritingCanvas';
+import { checkWord, openPractice } from '../../application/wordRecognition/session';
+import { useLocalization } from '../../presentation/localization/LocalizationProvider';
 import type { StrokeData } from '../../content/writingEngine';
-import { secureId } from '../../modules/secureId';
-import { getBaybayinTracingGuide } from '../../content/baybayinTracingGuides';
-import { lessonWords, token } from '../../modules/wordRecognition/language';
-import { developmentPreview } from '../../modules/wordRecognition/gates';
-import { WordDiagnostics, type WordCheck } from '../../modules/wordRecognition/WordDiagnostics';
+import { preloadBayaModel } from '../../ml/bayaModel';
+import { lessonWords, token } from '../../application/wordRecognition/language';
+import { WordReview } from '../../presentation/components/learner/writing/WordReview';
+import { type WordCheck } from '../../presentation/wordRecognition/WordDiagnostics';
 import {
-  recognizeWord,
   type Field,
   type FieldCache,
   type WordInput,
-} from '../../modules/wordRecognition/service';
-import { canPractice, latestPractice, savePractice } from '../../modules/wordRecognition/practice';
-import { LearnerPageHeader } from '../../components/learner/LearnerPageHeader';
-import { AppButton } from '../../components/ui/AppButton';
-import { BayaMascot } from '../../components/branding/BayaMascot';
+} from '../../application/wordRecognition/service';
 
-import { feedback, message } from '../../modules/wordRecognition/feedback';
-import { Colors, FontFamily } from '../../constants/theme';
+import { characterReview, feedback, message } from '../../application/wordRecognition/feedback';
+import { Colors } from '../../constants/theme';
 
 import {
   practiceLabels,
   practiceModes,
   type PracticeMode,
-} from '../../modules/wordRecognition/practiceModes';
-
-function Button({
-  title,
-  onPress,
-  disabled,
-  primary,
-}: {
-  title: string;
-  onPress: () => void;
-  disabled?: boolean;
-  primary?: boolean;
-}) {
-  return (
-    <AppButton
-      compact
-      style={styles.button}
-      fullWidth={false}
-      label={title}
-      accessibilityLabel={title}
-      tone={primary ? 'primary' : 'outlinePrimary'}
-      onPress={onPress}
-      disabled={disabled}
-    />
-  );
-}
-
-// Removing a message at pen-down can clamp the scroll offset mid-stroke.
-// Retain its measured space until the next check or prompt, without stale text.
-function FeedbackSpace({ children }: { children: React.ReactNode }) {
-  const [height, setHeight] = useState(0);
-  return (
-    <View
-      style={children ? undefined : { height }}
-      onLayout={({ nativeEvent }) => {
-        if (children) setHeight(nativeEvent.layout.height);
-      }}
-    >
-      {children}
-    </View>
-  );
-}
+} from '../../application/wordRecognition/practiceModes';
 
 export default function WordPractice() {
   const router = useRouter();
@@ -91,16 +53,60 @@ export default function WordPractice() {
   const [busy, setBusy] = useState(false);
   const [drawing, setDrawing] = useState(false);
   const [notice, setNotice] = useState<ReturnType<typeof feedback> | null>(null);
-  const [reading, setReading] = useState<{ tokens: readonly string[]; unicode: string; latin?: string } | null>(null);
+  const [reading, setReading] = useState<Reading | null>(null);
   const [check, setCheck] = useState<WordCheck | null>(null);
   const [checked, setChecked] = useState(false);
-  const { width, height } = useWindowDimensions();
-  const compact = width < 380 || height < 450;
-  const padding = compact ? 8 : 16;
+  const [panel, setPanel] = useState<'guide' | 'results' | null>(null);
+  const [hint, setHint] = useState(mode === 'guided');
+  const hinted = useRef(false);
+  const [active, setActive] = useState(0);
+  const [matched, setMatched] = useState<number[]>([]);
+  const [outcome, setOutcome] = useState<WordCheck['assessment']>(null);
+  const [partial, setPartial] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const insets = React.useContext(SafeAreaInsetsContext);
+  const viewport = useResponsiveLayout();
+  // Mirror the camera cutout so the canvas and prompt share the screen center.
+  const sideInset = Math.max(insets?.left ?? 0, insets?.right ?? 0);
+  const width = viewport.width - 2 * sideInset;
+  const height = viewport.height - (insets?.top ?? 0) - (insets?.bottom ?? 0);
+  const short = height < 510 && width > height;
+  const stacked = width < (short ? 600 : 680);
+  const narrow = short && width < 660;
+  const gap = narrow ? 4 : short ? 6 : stacked ? 8 : 12;
+  const boxes = mode === 'guided';
+  const free = mode === 'open';
+  const safe = {
+    paddingTop: insets?.top,
+    paddingBottom: insets?.bottom,
+    paddingHorizontal: sideInset,
+  };
   const word = lessonWords[index];
-  const count = mode === 'guided' ? word.tokens.length : 1;
+  const review = React.useMemo(
+    () =>
+      check?.assessment && check.assessment.status !== 'technical-error'
+        ? characterReview(word.tokens, check.result, check.assessment, boxes)
+        : [],
+    [word, check, boxes]
+  );
+  const count = boxes ? word.tokens.length : 1;
 
-  const reset = useCallback(() => {
+  React.useEffect(() => {
+    if (Platform.OS !== 'web' || !owner) return;
+    void preloadBayaModel().catch(error => {
+      if (__DEV__) console.warn('[BAYA ML] Preload failed; recognition can retry.', error);
+    });
+  }, [owner]);
+
+  const reset = useCallback((nextMode?: PracticeMode) => {
+    setRevision((n) => n + 1);
+    setPanel(null);
+    setActive(0);
+    setMatched([]);
+    setOutcome(null);
+    setPartial(false);
+    if (nextMode) setHint(nextMode === 'guided');
+    hinted.current = false;
     request.current?.abort();
     request.current = null;
     cache.current.clear();
@@ -109,6 +115,7 @@ export default function WordPractice() {
     setBusy(false);
     setDrawing(false);
     setInk([]);
+
     setCheck(null);
     setChecked(false);
     setNotice(null);
@@ -117,35 +124,59 @@ export default function WordPractice() {
   useFocusEffect(
     useCallback(() => {
       const session = new AbortController();
-      reset();
+      const root = typeof document !== 'undefined' ? document.documentElement : null;
+      let ownsFullscreen = false;
+      const releaseFullscreen = () => {
+        if (ownsFullscreen && document.fullscreenElement === root) {
+          void document.exitFullscreen().catch(() => {});
+        }
+      };
+      if (
+        root &&
+        document.fullscreenEnabled &&
+        !document.fullscreenElement &&
+        navigator.userActivation?.isActive &&
+        window.matchMedia?.('(pointer: coarse)').matches
+      ) {
+        void root
+          .requestFullscreen({ navigationUI: 'hide' })
+          .then(() => {
+            ownsFullscreen = true;
+            if (session.signal.aborted) releaseFullscreen();
+          })
+          .catch(() => {});
+      }
+      reset(initialMode ?? 'guided');
       setOwner('');
       setMode(initialMode ?? 'guided');
       setIndex(3);
       (async () => {
-        const modules = await curriculumService.getCurriculumModules();
-        const learner = await localLearnerService.getActiveLearner();
+        const practice = await openPractice(session.signal);
         if (session.signal.aborted) return;
-        if (!canPractice(modules) || !learner) {
+        if (!practice) {
           router.replace('/learner/lessons');
           return;
         }
-        const last = await latestPractice(learner.profile_id);
-        if (session.signal.aborted) return;
-        const position = lessonWords.findIndex((entry) => entry.word === last?.word);
+        const { position, last } = practice;
         if (position >= 0 && last) {
           setIndex(position);
-          if (!initialMode) setMode(last.mode === 'freehand' ? 'freehand' : 'guided');
+          if (!initialMode) {
+            setMode(last.mode);
+            setHint(last.mode === 'guided');
+          }
         }
-        setOwner(learner.profile_id);
+        setOwner(practice.owner);
       })().catch(() => {
         if (!session.signal.aborted) setNotice({ reason: 'technical', fields: {} });
       });
       const entries = cache.current;
       return () => {
         session.abort();
+        releaseFullscreen();
         request.current?.abort();
         request.current = null;
         entries.clear();
+
         setCheck(null);
       };
     }, [initialMode, reset, router])
@@ -154,16 +185,29 @@ export default function WordPractice() {
   function invalidate(i: number) {
     request.current?.abort();
     request.current = null;
-    cache.current.delete(i);
+    if (boxes) cache.current.delete(i);
+    setOutcome(null);
+    setPartial(false);
+    setMatched((prev) => prev.filter((n) => n !== i));
     setBusy(false);
     setNotice(null);
     setReading(null);
+
     setCheck(null);
     setChecked(false);
   }
   function change(i: number, value: StrokeData) {
     invalidate(i);
-    if (!value.length) faults.current[i] = undefined;
+    if (!value.length) {
+      faults.current[i] = undefined;
+      if (!boxes) cache.current.clear();
+    }
+    if (faults.current[i])
+      setNotice({
+        reason: faults.current[i]!,
+        fields: boxes ? { [i]: faults.current[i]! } : {},
+      });
+    if (hint && value.length) hinted.current = true;
     setInk((prev) => {
       const next = [...prev];
       next[i] = value;
@@ -171,12 +215,12 @@ export default function WordPractice() {
     });
   }
   function resize(i: number, size: WritingCanvasSize) {
+    if (size.width <= 1 || size.height <= 1) return;
     const old = sizes.current[i];
+    if (old && old.width === old.height && size.width === size.height) return;
     sizes.current[i] = size;
     if (!old || (old.width === size.width && old.height === size.height)) return;
-    invalidate(i);
-    // Preserve distances and aspect ratio on rotation. Do not stretch
-    // a landscape drawing to fill the portrait canvas.
+    if (request.current) invalidate(i);
     setInk((previous) => {
       if (!previous[i]?.length) return previous;
       const scale = Math.min(size.width / old.width, size.height / old.height);
@@ -191,6 +235,8 @@ export default function WordPractice() {
       return next;
     });
   }
+
+  // collects canvas and request a check
   async function submit() {
     if (!owner || request.current || drawing || checked) return;
     const controller = new AbortController();
@@ -199,39 +245,54 @@ export default function WordPractice() {
     setBusy(true);
     try {
       const fields = Array.from({ length: count }, (_, i) => ({
-        geometry: sizes.current[i],
-        strokes: ink[i] ?? [],
+        ...(boxes
+          ? { geometry: sizes.current[i], strokes: ink[i] ?? [] }
+          : lineField(ink[i] ?? [], sizes.current[i])),
         fault: faults.current[i],
       }));
       const input: WordInput = mode === 'guided' ? { mode, fields } : { mode: 'freehand', field: fields[0] };
-      const result = await recognizeWord(input, signal, cache.current);
+      const checkedWord = await checkWord(input, {
+        owner, word, mode, signal, cache: cache.current, hintUsed: hinted.current,
+      });
       signal.throwIfAborted();
-      const learner = await localLearnerService.getActiveLearner();
-      signal.throwIfAborted();
-      if (learner?.profile_id !== owner) {
+      if (!checkedWord) {
         reset();
         setOwner('');
         router.replace('/learner/lessons');
         return;
       }
-      let assessment: WordCheck['assessment'] = null;
-      if (mode === 'open') {
+      const { result, grade: assessment } = checkedWord;
+      setPartial(checkedWord.partial);
+      if (!assessment) {
         if (result.status === 'recognized') {
           const possibilities = result.candidates.length
             ? result.candidates.join(' · ')
             : result.truncated
               ? result.tokens.map((id) => token(id).readings.join('/')).join(' · ')
               : result.readings.join(' · ');
-          setReading({ tokens: result.tokens, unicode: result.unicode, latin: possibilities });
+          setReading({
+            tokens: result.tokens,
+            unicode: result.unicode,
+            latin: possibilities,
+          });
+          setPanel('results');
         } else setNotice(feedback(result, { status: result.status, alignment: null }, 'freehand'));
       } else {
-        const grade = await savePractice(owner, secureId(), word, mode, result, undefined, signal);
-        signal.throwIfAborted();
-        assessment = grade;
-        setNotice(feedback(result, grade, mode));
+        const { grade, response, passed } = checkedWord;
+        setOutcome(grade);
+        if (grade.status !== 'technical-error') {
+          if (grade.status !== 'correct') setHint(false);
+          setPanel('results');
+        }
+        if (boxes && grade.status !== 'technical-error') {
+          setMatched(passed);
+          const first = Object.keys(response.fields)[0];
+          if (first !== undefined) setActive(Number(first));
+        }
+        setNotice(response);
         if (grade.status === 'correct') setReading({ tokens: result.tokens, unicode: result.unicode });
       }
-      if (developmentPreview)
+      if (mode !== 'open' || __DEV__)
         setCheck({
           input,
           result,
@@ -241,7 +302,9 @@ export default function WordPractice() {
         });
       setChecked(result.status !== 'technical-error');
     } catch {
-      if (!signal.aborted) setNotice({ reason: 'technical', fields: {} });
+      if (!signal.aborted) {
+        setNotice({ reason: 'technical', fields: {} });
+      }
     } finally {
       if (request.current === controller) {
         request.current = null;
@@ -249,233 +312,337 @@ export default function WordPractice() {
       }
     }
   }
-  const labels = practiceLabels[language];
-  const inlineModes = width >= 640;
-  const modes = owner ? (
-    <View style={[styles.modes, inlineModes && { width: Math.min(450, width * 0.58) }]}>
-      {practiceModes.map((choice) => (
-        <Pressable
-          key={choice}
-          accessibilityRole="button"
-          accessibilityLabel={labels[choice]}
-          accessibilityState={{ selected: choice === mode, disabled: busy || drawing }}
-          disabled={busy || drawing}
-          onPress={() => {
-            if (choice !== mode) {
-              reset();
-              setMode(choice);
-            }
-          }}
-          style={({ pressed }) => [
-            styles.mode,
-            choice === mode && styles.selected,
-            pressed && { opacity: 0.7 },
-          ]}
-        >
-          <Text style={[styles.modeText, choice === mode && styles.activeText]}>{labels[choice]}</Text>
-        </Pressable>
-      ))}
-    </View>
-  ) : null;
-  return (
-    <ScrollView
-      testID="word-practice"
-      scrollEnabled={!drawing}
-      contentContainerStyle={[styles.page, { padding, gap: compact ? 8 : 12 }]}
-    >
-      <LearnerPageHeader
-        action={inlineModes ? modes : undefined}
-        title={copy('Word writing', 'Pagsulat ng salita')}
-        subtitle={copy('Preview · No scores', 'Paunang subok · Walang puntos')}
-        onBack={() => router.dismissTo('/learner/lessons')}
-      />
-      {!!owner && (
-        <>
-          {!inlineModes && modes}
-          <View style={styles.prompt}>
-            <BayaMascot size={compact ? 32 : 52} decorative />
-            <Text accessibilityRole="header" style={[styles.title, compact && { fontSize: 18 }]}>
-              {mode === 'open'
-                ? copy('Write a Baybayin word', 'Sumulat ng salita sa Baybayin')
-                : copy(
-                    'Write ' + word.word.toUpperCase() + ' in Baybayin',
-                    'Isulat ang ' + word.word.toUpperCase() + ' sa Baybayin'
-                  )}
-            </Text>
-          </View>
-          {width < 480 && mode !== 'guided' && (mode === 'open' || word.tokens.length > 3) && (
-            <Text style={styles.label}>
-              {copy('For more room, turn your phone sideways.', 'Ihiga ang telepono para mas maluwag.')}
-            </Text>
-          )}
-          <View style={styles.row}>
-            {Array.from({ length: count }, (_, i) => {
-              const issue = notice?.fields[i];
-              return (
-                <View
-                  key={mode + '-' + index + '-' + i}
-                  style={[
-                    styles.field,
-                    mode !== 'guided' && { padding: 0, borderWidth: 0 },
-                    {
-                      width:
-                        mode === 'guided' ? Math.min(260, Math.floor((width - 2 * padding - 8) / 2)) : '100%',
-                    },
-                    issue && styles.review,
-                  ]}
-                >
-                  {mode === 'guided' && (
-                    <Text style={styles.label}>
-                      {copy('Character', 'Simbolo')} {i + 1}
-                    </Text>
-                  )}
-                  <View
-                    style={{
-                      height:
-                        mode === 'guided'
-                          ? compact
-                            ? 145
-                            : 160
-                          : Math.max(150, Math.min(260, height * 0.47)),
-                    }}
-                  >
-                    <WritingCanvas
-                      compact
-                      dense
-                      fillHeight
-                      hintImage={mode === 'guided' ? getBaybayinTracingGuide(word.tokens[i]) : undefined}
-                      uniformPen={mode !== 'guided'}
-                      disabled={busy}
-                      strokes={ink[i] ?? []}
-                      onSizeChange={(size) => resize(i, size)}
-                      onChange={(value) => change(i, value)}
-                      onStrokeActive={setDrawing}
-                      onInputFault={(fault) => {
-                        invalidate(i);
-                        faults.current[i] = fault;
-                      }}
-                    />
-                  </View>
-                  <WritingToolbar
-                    dense
-                    canEdit={!busy && !drawing && !!ink[i]?.length}
-                    onClear={() => change(i, [])}
-                    onUndo={() => change(i, ink[i].slice(0, -1))}
-                  />
-                  <FeedbackSpace>
-                    {issue ? <Text style={styles.label}>{message(issue, language)}</Text> : null}
-                  </FeedbackSpace>
-                </View>
-              );
-            })}
-          </View>
-          <View style={styles.row}>
-            <Button
-              primary
-              disabled={busy || drawing || checked || !ink.some((s) => s?.length)}
-              title={
-                busy
-                  ? copy('Checking…', 'Sinusuri…')
-                  : mode === 'open'
-                    ? copy('Read my writing', 'Basahin ang sulat')
-                    : copy('Check my word', 'Suriin ang salita')
-              }
-              onPress={submit}
+  const lock = drawing || busy;
+  const hasInk = ink.some((value) => value?.length);
+  const success = notice?.reason === 'correct';
+  const issues = Object.keys(notice?.fields ?? {}).map(Number);
+  const guide = React.useMemo(() => wordGuide(word), [word]);
+  const target = free ? practiceLabels[language].open : word.word.toUpperCase();
+  const unavailable = notice?.reason === 'technical';
+  const failed = checked && !reading;
+  const editable = !!ink[active]?.length && !matched.includes(active) && !lock;
+
+  function advance() {
+    if (!success || lock) return;
+    reset();
+    setIndex((index + 1) % lessonWords.length);
+  }
+  function retry() {
+    if (!boxes) {
+      const keep = new Set(review.filter((unit) => unit.matched).flatMap((unit) => unit.strokeIds));
+      if (keep.size && keep.size < (ink[0]?.length ?? 0)) {
+        setPanel(null);
+        change(
+          0,
+          ink[0].filter((_, i) => keep.has(i))
+        );
+      } else if (keep.size) {
+        setPanel(null);
+        invalidate(0);
+      } else reset();
+      return;
+    }
+    const again = Array.from({ length: count }, (_, i) => i).filter((i) => !matched.includes(i));
+    if (!again.length) return;
+    again.forEach((i) => change(i, []));
+    setActive(again[0]);
+    setPanel(null);
+  }
+  const title = busy
+    ? copy('Checking…', 'Sinusuri…')
+    : unavailable
+      ? copy('Check unavailable', 'Hindi masuri')
+      : success
+        ? copy('Great work!', 'Magaling!')
+        : reading
+          ? copy('Possible readings', 'Mga posibleng basa')
+          : partial
+            ? copy('Almost there!', 'Kaunti na lang!')
+            : outcome?.status === 'needs-practice'
+              ? copy('Try again', 'Subukang muli')
+              : notice
+                ? copy('Let’s take a look', 'Suriin natin')
+                : drawing || hasInk
+                  ? copy('Keep writing', 'Ituloy ang pagsulat')
+                  : copy('Ready to write?', 'Handa ka na ba?');
+  const detail = busy
+    ? copy('Looking at your strokes…', 'Sinusuri ang mga guhit…')
+    : issues.length
+      ? copy('Check box ', 'Suriin ang kahon ') + issues.map((i) => i + 1).join(', ')
+      : notice
+        ? message(notice.reason, language)
+        : reading
+          ? ''
+          : free
+            ? copy(
+                'Write any word. BAYA will show possible readings without a score.',
+                'Isulat ang anumang salita. Ipapakita ang mga posibleng basa nang walang puntos.'
+              )
+            : copy('Tap Analyze when you’re done.', 'Pindutin ang Suriin kapag tapos na.');
+  const closeMenu = () => setPanel(null);
+  const guideLabel = copy('Word guide', 'Gabay');
+  const action = (
+    <WritingNavigation
+      largeTouch
+      phase={busy ? 'checking' : reading ? 'complete' : failed ? 'retry' : 'ready'}
+      busy={busy}
+      canAdvance={!lock}
+      canCheck={hasInk && !lock}
+      canEdit={!lock}
+      compact={short}
+      isLast={false}
+      labels={{
+        check: free ? copy('Read', 'Basahin') : copy('Analyze', 'Suriin'),
+        retry: copy('Retry', 'Ulitin'),
+        next: free ? copy('New word', 'Bago') : copy('Next word', 'Susunod'),
+        checking: copy('Checking…', 'Sinusuri…'),
+      }}
+      onCheck={submit}
+      onNext={() => (free ? reset() : advance())}
+      onRetry={retry}
+    />
+  );
+  const tracingHint = !free && (
+    <TracingHintButton
+      largeTouch
+      hintActive={hint}
+      hintDisabled={lock}
+      onTracingHint={() => {
+        hinted.current = true;
+        setHint(!hint);
+      }}
+    />
+  );
+  const toolbar = (
+    <WritingToolbar
+      largeTouch
+      canEdit={editable}
+      onUndo={() => change(active, ink[active].slice(0, -1))}
+      onClear={() => change(active, [])}
+    />
+  );
+  const actionWidth = narrow ? 94 : 110;
+  const targetWidth = width - 4 * gap - 2 * (stacked ? 48 : 96 + gap + actionWidth);
+  const resultsButton = review.length > 0 && (
+    <Tool
+      label={copy('Results', 'Resulta')}
+      testID="word-feedback"
+      icon="circleCheck"
+      disabled={lock}
+      onPress={() => setPanel('results')}
+      hideText={stacked || narrow}
+      style={{ maxWidth: 100 }}
+    />
+  );
+  function menu() {
+    if (!panel) return null;
+    const showReview = panel === 'results' && check && review.length > 0;
+    const panelWidth = Math.min(
+      width - 20,
+      panel === 'guide' ? Math.max(510, guide.units.length * 138) : showReview ? 740 : 430
+    );
+    return (
+      <Modal transparent animationType="fade" onRequestClose={closeMenu}>
+        <View style={[local.shade, safe]}>
+          <Pressable style={StyleSheet.absoluteFill} accessible={false} onPress={closeMenu} />
+          <View
+            style={[
+              styles.panel,
+              {
+                width: panelWidth,
+                maxHeight: height - 20,
+                gap: 8,
+              },
+              (short || width < 360) && { padding: 10 },
+            ]}
+          >
+            <Tool
+              label={copy('Close', 'Isara')}
+              icon="close"
+              hideText
+              style={{ position: 'absolute', right: 10, top: 8, zIndex: 1 }}
+              onPress={closeMenu}
             />
-            {mode !== 'open' && (
-              <Button
-                disabled={busy || drawing}
-                title={copy('Next word', 'Susunod na salita')}
-                onPress={() => {
-                  reset();
-                  setIndex((index + 1) % lessonWords.length);
+            {panel === 'guide' ? (
+              <WordGuide
+                dense={height < 490}
+                title={target}
+                guide={guide}
+                copy={copy}
+                active={boxes ? active : undefined}
+                matched={matched}
+                issues={issues}
+              />
+            ) : showReview && check ? (
+              <WordReview
+                {...{ target, guide, copy, language, review, success, height }}
+                width={panelWidth}
+                input={check.input}
+                onAction={success ? advance : retry}
+              />
+            ) : (
+              <WordResults
+                {...{
+                  copy,
+                  language,
+                  notice,
+                  reading,
+                  title,
+                  detail,
+                  check: __DEV__ ? check : null,
+                  success,
                 }}
+                size={short ? 0 : 110}
               />
             )}
           </View>
-        </>
-      )}
-      <FeedbackSpace key={mode + '-' + index}>
-        {notice || reading || check ? (
-          <View style={{ gap: 8 }}>
-            {notice && (
-              <Text accessibilityLiveRegion="polite" style={styles.label}>
-                {Object.keys(notice.fields).length
-                  ? copy('Check box ', 'Suriin ang kahon ') +
-                    Object.keys(notice.fields)
-                      .map((i) => Number(i) + 1)
-                      .join(', ')
-                  : mode === 'freehand' && notice.reason === 'wrong'
-                    ? copy('Try writing ', 'Subukang isulat muli ang ') +
-                      word.word.toUpperCase() +
-                      copy(' again.', '.')
-                    : message(notice.reason, language)}
-              </Text>
-            )}
-            {!!reading && (
-              <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
-                <View accessible accessibilityLabel={reading.unicode} style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  {reading.tokens.map((id, i) => (
-                    <GavinoGlyph key={i} source={getBaybayinTracingGuide(id)} style={{ width: 38, height: 38 }} />
-                  ))}
+        </View>
+      </Modal>
+    );
+  }
+  return (
+    <View style={[local.root, safe]} testID="word-practice">
+      <View style={{ flex: 1, padding: gap }}>
+        {!owner ? (
+          notice ? (
+            <Text style={styles.body}>{detail}</Text>
+          ) : (
+            <PendingScreen label={copy('Loading…', 'Sandali…')} />
+          )
+        ) : (
+          <>
+            <View testID="word-header" style={{ gap, marginBottom: gap, zIndex: 1 }}>
+              <View style={[styles.row, { gap, minHeight: short || stacked ? 48 : 56 }]}>
+                <View style={[styles.row, { flex: 1, gap }]}>
+                  <BackButton
+                    size="compact"
+                    accessibilityLabel={copy('Back', 'Bumalik')}
+                    onPress={() => router.dismissTo('/learner/lessons')}
+                  />
+                  {!stacked && (
+                    <>
+                      {tracingHint}
+                      {resultsButton}
+                    </>
+                  )}
                 </View>
-                {!!reading.latin && <Text style={styles.title}>{reading.latin}</Text>}
+                <WordTarget
+                  title={target}
+                  maxWidth={targetWidth}
+                  label={guideLabel}
+                  compact={short || stacked}
+                  disabled={lock}
+                  onPress={
+                    free
+                      ? undefined
+                      : () => {
+                          hinted.current = true;
+                          setPanel('guide');
+                        }
+                  }
+                />
+                <View style={[styles.row, { flex: 1, gap, justifyContent: 'flex-end' }]}>
+                  {!stacked && (
+                    <>
+                      {toolbar}
+                      <View style={{ width: actionWidth }}>{action}</View>
+                    </>
+                  )}
+                </View>
               </View>
-            )}
-            {developmentPreview && check && <WordDiagnostics check={check} language={language} />}
-          </View>
-        ) : null}
-      </FeedbackSpace>
-    </ScrollView>
+              {stacked && (
+                <View style={[styles.row, { justifyContent: 'center', gap: width < 350 ? 4 : 8 }]}>
+                  {tracingHint}
+                  {resultsButton}
+                  {toolbar}
+                  <View style={{ flex: 1, maxWidth: 110 }}>{action}</View>
+                </View>
+              )}
+              {!drawing && !review.length && (notice || reading) && (
+                <View style={[local.banner, { paddingTop: gap + 6 }]} pointerEvents="box-none">
+                  <Pressable
+                    testID="word-feedback"
+                    accessibilityRole="button"
+                    accessibilityLabel={copy('Check results', 'Resulta')}
+                    disabled={lock}
+                    onPress={() => setPanel('results')}
+                    style={[styles.row, local.feedback]}
+                  >
+                    <AppIcon
+                      name={reading ? 'circleCheck' : 'help'}
+                      size={18}
+                      color={reading ? 'success' : 'accent'}
+                    />
+                    <Text
+                      accessibilityLiveRegion="polite"
+                      style={[styles.caption, { fontSize: 14 }]}
+                      numberOfLines={2}
+                    >
+                      {notice && !success ? detail : title}
+                    </Text>
+                  </Pressable>
+                </View>
+              )}
+            </View>
+            <WordPaper
+              key={mode + index + '-' + revision}
+              {...{
+                mode,
+                copy,
+                hint,
+                busy,
+                drawing,
+                active,
+                ink,
+                issues,
+                matched,
+                change,
+                resize,
+                setDrawing,
+              }}
+              ids={free ? [] : word.tokens}
+              select={setActive}
+              fault={(i, value) => {
+                invalidate(i);
+                faults.current[i] = value;
+                setNotice({
+                  reason: value,
+                  fields: boxes ? { [i]: value } : {},
+                });
+              }}
+            />
+            {menu()}
+          </>
+        )}
+      </View>
+    </View>
   );
 }
-const styles = StyleSheet.create({
-  modes: {
-    flexDirection: 'row',
-    backgroundColor: Colors.surface,
+
+const local = StyleSheet.create({
+  root: { flex: 1, backgroundColor: Colors.surface },
+  banner: {
+    position: 'absolute',
+    top: '100%',
+    left: 8,
+    right: 8,
+    alignItems: 'center',
+  },
+  feedback: {
+    maxWidth: '100%',
+    backgroundColor: '#FFF5E3',
     borderColor: Colors.border,
     borderWidth: 1,
-    borderRadius: 24,
-    padding: 2,
-    alignSelf: 'center',
-    width: '100%',
+    borderRadius: 18,
+    minHeight: 40,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    gap: 6,
   },
-  mode: {
+  shade: {
     flex: 1,
-    minHeight: 44,
-    paddingHorizontal: 4,
-    alignItems: 'center',
+    backgroundColor: 'rgba(41,30,18,.38)',
     justifyContent: 'center',
-    borderRadius: 22,
+    alignItems: 'center',
   },
-  selected: { backgroundColor: Colors.accent },
-  modeText: {
-    fontFamily: FontFamily.rounded,
-    fontSize: 14,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: Colors.textSecondary,
-  },
-  activeText: { color: Colors.primary },
-  button: { paddingHorizontal: 12, maxWidth: '100%' },
-  page: { backgroundColor: Colors.background, flexGrow: 1 },
-  prompt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  title: {
-    fontFamily: FontFamily.rounded,
-    fontSize: 23,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-    textAlign: 'center',
-    flexShrink: 1,
-  },
-  label: {
-    fontFamily: FontFamily.body,
-    fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'center',
-    color: Colors.textPrimary,
-  },
-  field: { padding: 6, borderWidth: 2, borderColor: 'transparent', borderRadius: 18, gap: 4 },
-  review: { borderColor: Colors.accent, backgroundColor: '#FFF2DB' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
 });

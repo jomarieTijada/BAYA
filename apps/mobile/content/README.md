@@ -2,11 +2,13 @@
 
 ## Ownership and current content
 
-`approvedCurriculum.ts` owns the approved module/topic IDs, titles and order. The approved data currently contains Module 1 and five topics. The three sections that used to be slides in Topic 3 are now separate topic pages. The architecture has no six-module, 19-topic or numeric-ID limit; those planned counts must not be confused with approval of teaching material.
+`approvedCurriculum.ts` defines 17 Character Level topics in four modules. The five introductory stories lead to vowels and base consonants, then Introduction to Kudlit, Upper Kudlit, Lower Kudlit, Introduction to Pangkaltas and Krus-Kudlit (X). Writing practice covers all five groups in the same order. Pantig is reserved for syllable formation and recognition. Salita retains the unscored web word preview.
 
-`modules/catalog.ts` derives view models from that manifest. The database seed and curriculum service use the same authority. Historical rows are retained. Adding an approved Module 7 or Topic 20 is a manifest/data change; `lessons/[id]` and `activities/[topicId]` stay data-driven. Topic 2 remains locked on the lesson map while the storybook navigation presents each topic as one page.
+`characterForms.ts` pairs the three modified topics with their writing topics. `baybayinCharactersData.ts` resolves each family from the selected model's base and modifier metadata. The two three-page introductions live in `modifierLessons.ts`. Legacy completions of Upper Kudlit and Krus-Kudlit credit their formerly embedded introductions without writing attempts or issuing rewards. The 42 exploration examples in `modifierExamples.ts` are separate from the word bank and await teacher review where newly authored. The 17 foundation examples remain the source of the word preview. The 100 source questions keep their original IDs, order and checkpoint membership. Additional prompts come directly from character labels and approved artwork, with 14 virama matches and 42 independent writing prompts. They are separate from the source document.
 
-`topics/` preserves pre-existing teaching previews. Their original comments do not prove validator approval. The learner route uses `database/services/activityContentService.ts`. The built-in `approvedStorybook.ts` source contains the five supplied story pages, takes precedence over stored previews, and works offline.
+`modules/catalog.ts` derives view models from that manifest. The database seed and curriculum service use the same IDs. Historical rows are retained. `application/services/localLearnerService.ts` applies completion and unlocks the next topic. When adding a topic, also check its screen in `app/learner/activities/[topicId].tsx`, assessment placement, reward rules and Supabase progress migrations.
+
+`topics/` preserves pre-existing teaching previews. Their original comments do not prove validator approval. The learner route uses `application/services/activityContentService.ts`. The built-in `approvedStorybook.ts` source contains the five supplied story pages, takes precedence over stored previews, and works offline.
 
 ## Runtime pipeline
 
@@ -59,9 +61,9 @@ Add an actual BAYA-controlled HTTPS origin to `mediaOrigins.ts` before enabling 
 
 ## Presentation
 
-`components/ui/cards/` owns card surface, sizes, variants, theme, accessibility and header/content/footer slots. `components/learner/cards/` composes lesson, topic, activity, story and media cards. Existing lesson/topic screens and the activity renderer use those components. Thin old-path exports are temporary compatibility boundaries, not separate implementations.
+`presentation/components/ui/cards/` owns card surface, sizes, variants, theme, accessibility and header/content/footer slots. `presentation/components/learner/cards/` composes lesson, topic, activity, story and media cards. Existing lesson/topic screens and the activity renderer use those components. Thin old-path exports are temporary compatibility boundaries, not separate implementations.
 
-`components/learner/story/StoryPage` is the single presentation template for topics and story activities. It composes StorybookTopicLayout, StoryIllustration, StoryContent and StoryGuide. Videos, approved illustrations and placeholders share the same centered 16:9 visual frame. Titles, paragraphs, optional examples and BAYA messages come from content; topic data cannot select mascot sizes or alternate layouts. Topic identity belongs in the app header. The template uses a two-column spread when both columns fit and stacks when space is narrow. New topics require approved content, not new UI components.
+`presentation/components/learner/story/StoryPage` is the single presentation template for topics and story activities. It composes StorybookTopicLayout, StoryIllustration, StoryContent and StoryGuide. Videos, approved illustrations and placeholders share the same centered 16:9 visual frame. Titles, paragraphs, optional examples and BAYA messages come from content; topic data cannot select mascot sizes or alternate layouts. Topic identity belongs in the app header. The template uses a two-column spread when both columns fit and stacks when space is narrow. New topics require approved content, not new UI components.
 
 ## Validation
 

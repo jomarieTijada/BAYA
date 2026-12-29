@@ -12,6 +12,14 @@ The baseline gives partial credit for matching foreground even if a writer break
 - Count enclosed 4-connected white regions covering at least 49 pixels. Reject additional holes. An extra disconnected part before expansion or a missing hole also triggers a check for more than 10% loss of centerline pixels.
 - Compare thinned ink under the existing reference translation. Allow differences of at most two endpoints and two junctions. Each direction's largest local average distance to the other centerline must be at most 21 normalized pixels. The [limits](../../apps/mobile/ml/v6TopologyLimits.json) apply identically across the 59 classes.
 
+## Natural handwriting in the preview
+
+Practice and assessments share a [second shape comparison](../../apps/mobile/ml/handwritingAlignment.ts) for the topology profile. A character still needs at least 0.80 raw OCR confidence, the correct class and 0.85 validity. If all four references fail, the comparison considers references within 0.03 of the required fusion score or higher. This margin only selects candidates. The final fusion threshold stays at 0.76.
+
+The comparison ranks small changes in proportions (±15% per axis) and slant (a shear of ±0.16 on one axis) by distances between the two centerlines. It transforms one entire reference, keeping the learner's ink, embedding and probabilities unchanged. The number of parts and holes must agree before and after the transform. The selected reference must pass the full spatial, similarity and topology checks. The result records the transform in `shape.alignment`.
+
+The frozen results below predate this change. A targeted desktop replay examined 628 prior rejections with the expected class and sufficient confidence and validity. The second comparison accepted two more variations in validation, one in regression and seven in the external set, plus five unreviewed external originals. No additional labeled synthetic negative passed in those samples. This check does not establish accuracy on new writers.
+
 ## Validation and freeze
 
 Only the validation sessions informed parameter selection. The earlier regression failures motivated which types of errors to examine. The validation replay contained 590 unreviewed originals, 485 transformed examples, 774 synthetic negatives and 59 ambiguous small gaps. The gaps were excluded from both rates.

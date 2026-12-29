@@ -11,13 +11,13 @@ const publicRoot = path.resolve('apps/mobile/public');
 const api = (
   await build({
     stdin: {
-      contents: `export * from './apps/mobile/modules/wordRecognition/service';
-export * from './apps/mobile/modules/wordRecognition/segmentation';
-export * from './apps/mobile/modules/wordRecognition/alignment';
-export * from './apps/mobile/modules/wordRecognition/language';
+      contents: `export * from './apps/mobile/application/wordRecognition/service';
+export * from './apps/mobile/application/wordRecognition/segmentation';
+export * from './apps/mobile/application/wordRecognition/alignment';
+export * from './apps/mobile/application/wordRecognition/language';
 export * from './apps/mobile/ml/writingRecognition';
 export {BAYA_MODEL_CONFIG} from './apps/mobile/ml/bayaModelConfig';
-export {quizFrame} from './apps/mobile/modules/characterActivities/quizWriting';
+export {quizFrame} from './apps/mobile/application/characterActivities/quizWriting';
 export {preprocessing as captureConfig} from './apps/mobile/ml/bayaBundle';
 export * from './apps/mobile/ml/bayaPreprocessing';
 export * from './apps/mobile/content/writingCanvasValidation';

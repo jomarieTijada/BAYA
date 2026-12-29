@@ -7,7 +7,7 @@ import type { StrokeData } from './writingEngine';
 
 export const MIN_OCR_CONFIDENCE = 0.80;
 
-// Raw model probabilities only. Do not round or apply this to similarity metrics.
+//Raw model probabilitiese no class
 export function ocrRejection(top: Pick<BayaPrediction, 'label' | 'classIndex' | 'probability'>, target?: string) {
   if (top.label === 'no_class') return 'no_class';
   if (!(top.probability >= MIN_OCR_CONFIDENCE)) return 'low-confidence';
@@ -19,7 +19,6 @@ export function validityPasses(value?: number) {
   return !isV6 || (typeof value === 'number' && value <= 1 && validityThreshold !== undefined && value >= validityThreshold);
 }
 
-// Evidence can cross serialization boundaries in quizzes and word recognition.
 export function validShape(shape: BayaPrediction['shape'], rule: Pick<typeof policy.selected_policy, 'threshold' | 'spatial_limits'> &
     { validity_threshold?: number } = policy.selected_policy, requireValidity = isV6) {
   if (shape?.passed !== true || shape.reason !== 'matched') return false;
@@ -39,7 +38,7 @@ export function validShape(shape: BayaPrediction['shape'], rule: Pick<typeof pol
 export const REQUIRED_SUCCESSFUL_TRIALS = 2;
 export const BAYA_WRITING_MASTERY_POLICY = Object.freeze({ requiredValidAttempts: REQUIRED_SUCCESSFUL_TRIALS });
 
-/** IDs are model output indices, never a target-biased display-label comparison. */
+
 export function writingClassId(label: string): number {
   return BAYA_CLASS_LABELS.indexOf(canonicalTarget(label));
 }
@@ -52,7 +51,6 @@ export function validPredictions(predictions: readonly BayaPrediction[]): boolea
       && typeof p.probability === 'number' && Number.isFinite(p.probability) && p.probability >= 0 && p.probability <= 1);
 }
 
-/** Input must be ranked by the inference layer's stable descending order. */
 export function isValidWritingResult(target: string, ranked: readonly BayaPrediction[]): boolean {
   if (BAYA_MODEL_CONFIG.profile === topologyProfile) {
     const shape = ranked?.[0]?.shape;

@@ -7,9 +7,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { openTestBrowser } from './device-browser.mjs';
 
 const publicRoot = path.resolve('apps/mobile/public');
-const selected = process.env.BAYA_COMMON_REPLAY && process.argv[2];
+// Historical Python fixtures are for the exported spatial profile only.
+const selected = process.env.BAYA_V6_ORACLE ? ['v6-final'] :
+  (process.env.BAYA_COMMON_REPLAY || process.env.BAYA_OPTIMIZATION || process.env.BAYA_WORD_PROBE)
+    && process.argv[2] && process.argv.slice(2);
 const snapshot = selected && JSON.parse(execFileSync(process.execPath,
-  ['apps/mobile/scripts/select-model.mjs', '--snapshot', ...process.argv.slice(2)]));
+  ['apps/mobile/scripts/select-model.mjs', '--snapshot', ...selected]));
 const active = JSON.parse(snapshot ? snapshot['ml/bayaActiveModel.json'] : fs.readFileSync('apps/mobile/ml/bayaActiveModel.json'));
 const directory = path.posix.dirname(active.model);
 const fixtures = path.resolve('scripts/testing/handwriting/fixtures');
@@ -27,15 +30,21 @@ const bundle = await build({
   }}] : [],
   stdin: {
     contents: `export * from './apps/mobile/ml/writingRecognition';
+export {assessPracticeWriting,assessQuizWriting} from './apps/mobile/application/characterActivities/writingAssessment';
+export {recognizeQuizWriting} from './apps/mobile/application/characterActivities/quizWriting';
 export {validateShape} from './apps/mobile/ml/referenceBank';
+export {reference} from './apps/mobile/ml/modelAssets';
+export {describeTopology} from './apps/mobile/ml/v6Topology';
+export {validWritingCanvas} from './apps/mobile/content/writingCanvasValidation';
+export {labels} from './apps/mobile/ml/bayaBundle';
 export {compareReference, learnerFields, eiStructure} from './apps/mobile/ml/handwritingShape';
 export {reference_embeddings, similarity_policy} from './apps/mobile/ml/bayaBundle';
 export {assessRecognition, canAwardWritingMastery} from './apps/mobile/ml/recognitionReliability';
 export * from './apps/mobile/ml/bayaPreprocessing';
 export {disposeBayaModel,runHybridInference,getBayaModel} from './apps/mobile/ml/bayaModel';
-export {lessonWords} from './apps/mobile/modules/wordRecognition/language';
-export {evaluateWord} from './apps/mobile/modules/wordRecognition/alignment';
-export {recognizeImages,recognizeWord} from './apps/mobile/modules/wordRecognition/service';`,
+export {lessonWords} from './apps/mobile/application/wordRecognition/language';
+export {evaluateWord} from './apps/mobile/application/wordRecognition/alignment';
+export {recognizeImages,recognizeWord} from './apps/mobile/application/wordRecognition/service';`,
     resolveDir: process.cwd(),
   },
   resolveExtensions: ['.web.ts', '.ts', '.js', '.json'],
@@ -125,6 +134,12 @@ try {
       throw Error(JSON.stringify(error ?? result.exceptionDetails));
     return result.result.value;
   };
+  if (process.env.BAYA_FORCE_WASM) await evaluate("Object.defineProperty(navigator,'gpu',{value:undefined}) && true");
+  const memory = async stage => {
+    if(process.env.BAYA_REPORT_MEMORY)
+      console.log(stage,JSON.stringify((await call('Runtime.getHeapUsage')).result));
+  };
+  await memory('Before module');
   await evaluate(`(async()=>{
     const originalInfo = console.info;
     console.info = (message, ...args) => {
@@ -175,7 +190,19 @@ try {
   await evaluate(`(async()=>{try{await probeReference();}catch{return;}throw Error('Corrupt reference passed');})()`);
   await evaluate(`(async()=>{try{api.preprocessBayaImageWithTransform(new ImageData(32,32));}catch(e){if(e.code==='INSUFFICIENT_INPUT')return;throw e;}throw Error('Blank passed');})()`);
   referenceFailure = false;
-  if (process.env.BAYA_COMMON_REPLAY) {
+  if (process.env.BAYA_TOPOLOGY_ORACLE) {
+    const {verifyTopology} = await import('./handwriting/optimization/oracle.mjs');
+    await verifyTopology({evaluate,active,directory});
+  } else if (process.env.BAYA_WORD_PROBE) {
+    const {words} = await import('./handwriting/optimization/words.mjs');
+    await words(evaluate, active);
+  } else if (process.env.BAYA_OPTIMIZATION) {
+    const { probe } = await import('./handwriting/optimization/probe.mjs');
+    await probe(evaluate, active);
+  } else if (process.env.BAYA_CHARACTER_FORMS) {
+    const { verifyForms } = await import('./handwriting/character-forms.mjs');
+    await verifyForms(evaluate);
+  } else if (process.env.BAYA_COMMON_REPLAY) {
     const { replay } = await import('./handwriting/v6-replay.mjs');
     await replay({evaluate, active});
   } else if (active.id === 'v6-final') {
@@ -289,6 +316,7 @@ try {
   }
   // Exercise the generated release worker with the host unreachable and the compiled model discarded.
   if (process.env.BAYA_VERIFY_OFFLINE) {
+    await memory('After checks');
     const manifest=JSON.parse(fs.readFileSync(path.join(dist,'offline-manifest.json')));
     if (manifest.model !== active.cacheKey) throw Error('Rebuild web export before testing offline.');
     preparing=true;
@@ -307,6 +335,7 @@ try {
     try {
       const top=await evaluate(`window.gradeNormalized ? window.gradeNormalized('ta',0) : grade('/${directory}/reference_templates/ta/00.png','ta')`);
       if(top.label!=='ta'||!top.shape.passed)throw Error('Offline assessment failed');
+      await memory('After offline reload');
       console.log('Cold offline inference passed with '+state[1]+' verified release assets.');
     } finally {disconnected=false;}
   }

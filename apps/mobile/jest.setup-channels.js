@@ -7,5 +7,5 @@ if (NativeBroadcastChannel) {
     constructor(...args) { super(...args); channels.add(this); }
     close() { channels.delete(this); return super.close(); }
   };
-  afterAll(() => { for (const channel of channels) channel.close(); });
+  globalThis.afterAll(() => { for (const channel of channels) channel.close(); });
 }

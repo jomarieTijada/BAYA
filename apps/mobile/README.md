@@ -1,30 +1,29 @@
-# Mobile
+# BAYA · Offline-first learner app
 
-## Purpose
+Open `C:\BAYA` in VS Code and expand `apps/mobile`. These directories contain the three layers of the same Expo application.
 
-Defines the local-first Expo and React Native mobile application boundary planned for BAYA.
+| Folder | Responsibility | Start here |
+|---|---|---|
+| [presentation/](presentation/) | Screens, hooks, text, interactions and feedback | [Storybook screen](presentation/components/learner/story/StorybookTopicScreen.tsx) |
+| [application/](application/) | Learning, accounts, assessment, rewards and synchronization | [Local learner service](application/services/localLearnerService.ts) |
+| [data/](data/) | SQLite, migrations, repositories, offline preferences and remote requests | [Reward repository](data/database/repositories/rewardRepository.ts) |
 
-## Responsibilities
+Expo Router uses [app/](app/) for route discovery. The [approved curriculum](content/README.md) and [model pipeline](ml/README.md) retain their release paths. The production handwriting target is the web PWA. [Scripts](scripts/) build and verify the offline package.
 
-Owns learner navigation, offline learning, handwriting capture, on-device evaluation when applicable, controlled feedback, gamification, and progress presentation.
+## Follow a save
 
-## Allowed Contents
+The screen requests completion. The application checks ownership and prerequisites, calculates rewards and coordinates a transaction. SQLite commits the attempt and each unique reward. After online installation and sign-in, the learner can resume offline when the saved session matches. Eligible uploads run separately.
 
-Route documentation, feature-first Clean Architecture areas, shared mobile presentation resources, and future mobile implementation artifacts.
+## Checks
 
-## Excluded Contents
+Run from this directory after reading [AGENTS.md](AGENTS.md).
 
-Backend business modules, ML experiment notebooks, server migrations, credentials, and unrestricted chatbot behavior.
+```powershell
+npm run check:architecture
+npx tsc --noEmit
+npm run lint
+npm test -- --runInBand --forceExit
+npm run export:web
+```
 
-## Dependencies
-
-May consume versioned contracts and backend APIs. Feature dependencies must point inward from presentation through application to domain, with infrastructure implementing inner contracts.
-
-## Related BAYA Requirements
-
-Supports the complete learner-facing BAYA experience, including offline practice and later retry-safe synchronization.
-
-## Future Implementation Notes
-
-The app uses Expo/React Native Web, local SQLite, and browser-only LiteRT handwriting inference. See `ml/README.md` for the active model and offline runtime contract.
-
+[Code walkthrough](../../docs/architecture/README.md) · [Architecture and flows](../../docs/architecture/three-tier.md) · [Routes](../../docs/architecture/routes.md) · [Verification](../../docs/architecture/three-tier-audit.md)

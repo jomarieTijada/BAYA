@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 
-import { AchievementsScreen } from '../../components/learner/achievements/AchievementsScreen';
+import { AchievementsScreen } from '../../presentation/components/learner/achievements/AchievementsScreen';
 
 export default function LearnerAchievementsRoute() {
   return (

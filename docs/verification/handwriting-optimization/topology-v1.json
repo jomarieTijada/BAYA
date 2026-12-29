@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "profile": "ocr_validity_snn_ssim_spatial_topology",
+  "bundle": "v6-final-306fae950ecb018e",
+  "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+  "spatialInput": "012b9ee2e95cbd78e32063a63794e0fba2b7838dc19d947f58be3263fd8b1d9a",
+  "strokeInput": "59c507f2c09a9d976662aa769bbe55e806722baf59f7b068494b85ce355b656f",
+  "cases": 118,
+  "changed": 3,
+  "aligned": 5,
+  "topology": "17c2d35e6d13cf2fd9c4f9ed56fc2cebdf761c9fd5448d8ef3622e6b5b37d73c",
+  "alignment": "0ac5f7b0c957ad3f0e138061edab0a1ceda2e6da5776bfce453aaf841d541b49"
+}

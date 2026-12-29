@@ -58,7 +58,7 @@ def main():
             p=Path(base)/name
             if p.suffix in {'.ts','.tsx','.js','.mjs','.cjs','.json','.css'}:
                 source_text.append((p.relative_to(ROOT).as_posix(),p.read_text(encoding='utf-8',errors='replace')))
-    roots=['apps/mobile/assets','apps/mobile/public','sounds','baybayin_guides_1024','Gavino_Baybayin_PNG','ml']
+    roots=['apps/mobile/assets','apps/mobile/public','sounds','Gavino_Baybayin_PNG','ml']
     inventory=[]
     for folder in roots:
         for p in files(ROOT/folder):

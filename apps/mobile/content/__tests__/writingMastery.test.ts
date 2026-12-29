@@ -1,6 +1,7 @@
+import { rankPredictions } from '../../application/characterActivities/writingAssessment';
 import { matchedShape } from '../../test-utils/v4Shape';
 import { BAYA_WRITING_MASTERY_POLICY, isValidWritingResult, nextValidCount, validPredictions, writingClassId } from '../writingMastery';
-import { rankPredictions, getConfidencePresentation } from '../../components/learner/writing/recognitionPresentation';
+import { getConfidencePresentation } from '../../presentation/components/learner/writing/recognitionPresentation';
 import { writingTopics } from '../writingLessonData';
 
 const prediction = (label: string, probability: number) => ({ shape: matchedShape, label, probability, classIndex: writingClassId(label) });

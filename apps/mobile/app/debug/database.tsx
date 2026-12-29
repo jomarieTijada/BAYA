@@ -5,7 +5,7 @@
  * Protected by EXPO_PUBLIC_ENABLE_DB_INSPECTOR feature flag.
  */
 import { Text, View, StyleSheet } from 'react-native';
-import DatabaseInspector from '../../components/debug/DatabaseInspector';
+import DatabaseInspector from '../../presentation/components/debug/DatabaseInspector';
 
 export default function DebugDatabaseRoute() {
   // Expo inlines static dot notation. Missing/invalid values keep the tool disabled.

@@ -1,8 +1,8 @@
 import type {
   VideoMetadata,
   VideoSource,
-} from "../components/media/MediaSource";
-import type { AppIconName } from "../components/ui/AppIcon";
+} from "./mediaTypes";
+import type { AppIconName } from "../types/AppIconName";
 
 export type { VideoMetadata, VideoSource };
 
@@ -54,11 +54,11 @@ export interface SlideStepContent {
   examples?: string;
   examplesLabel?: string;
   /** Legacy alias for illustration. */
-  imageSource?: import("../components/media/MediaSource").MediaSource;
+  imageSource?: import("./mediaTypes").MediaSource;
   badge?: string;
   content: string;
   highlightWords?: string[];
-  illustration?: import("../components/media/MediaSource").MediaSource;
+  illustration?: import("./mediaTypes").MediaSource;
   illustrationPlaceholder?: string;
   illustrationTheme?:
     | "origin"
@@ -90,11 +90,11 @@ export interface ActivityStep {
 
 export interface SlideItem {
   /** Legacy alias for illustration. */
-  imageSource?: import("../components/media/MediaSource").MediaSource;
+  imageSource?: import("./mediaTypes").MediaSource;
   content: string;
   highlightWords?: string[];
   id: string;
-  illustration?: import("../components/media/MediaSource").MediaSource;
+  illustration?: import("./mediaTypes").MediaSource;
   illustrationPlaceholder?: string;
   illustrationTheme?:
     | "origin"

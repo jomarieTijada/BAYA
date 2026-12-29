@@ -12,7 +12,7 @@ const root=path.resolve(process.argv[2]);
 const label=process.argv[3];
 const out=path.resolve('docs/optimization/browser',label);
 fs.mkdirSync(out,{recursive:true});
-const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.ttf':'font/ttf','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.css':'text/css','.ico':'image/x-icon'};
+const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.ttf':'font/ttf','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.mp3': 'audio/mpeg', '.m4a':'audio/mp4','.mp4':'video/mp4','.css':'text/css','.ico':'image/x-icon'};
 const served=new Map();
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost').pathname;
@@ -64,7 +64,7 @@ for(let run=0;run<Number(process.argv[4]??3);run++){
   if(run===0){
    report.images=await ev(`(async()=>{const urls=${JSON.stringify(report.cache.urls.filter(u=>/\.(png|jpg|jpeg|webp|avif)$/.test(u)))};const results=[];for(const url of urls){const start=performance.now();const im=new Image();im.src=url;try{await im.decode();results.push({url,width:im.naturalWidth,height:im.naturalHeight,decodeMs:performance.now()-start,ok:true})}catch(e){results.push({url,ok:false,error:String(e)})}}return results})()`);
    assert(report.images.every(r=>r.ok));
-   report.audio=await ev(`(async()=>{const ctx=new AudioContext();const results=[];for(const url of ${JSON.stringify(report.cache.urls.filter(u=>u.endsWith('.m4a')))}){try{const b=await(await fetch(url)).arrayBuffer();const a=await ctx.decodeAudioData(b);results.push({url,duration:a.duration,ok:true})}catch(e){results.push({url,ok:false,error:String(e)})}}await ctx.close();return results})()`);
+   report.audio=await ev(`(async()=>{const ctx=new AudioContext();const results=[];for(const url of ${JSON.stringify(report.cache.urls.filter(u=>/\.(m4a|mp3)$/.test(u)))}){try{const b=await(await fetch(url)).arrayBuffer();const a=await ctx.decodeAudioData(b);results.push({url,duration:a.duration,ok:true})}catch(e){results.push({url,ok:false,error:String(e)})}}await ctx.close();return results})()`);
    assert(report.audio.every(r=>r.ok));
    report.playback=[];
    for(const url of report.cache.urls.filter(u=>/baya-(a-ba|e-be|i-bi)\./.test(u))){

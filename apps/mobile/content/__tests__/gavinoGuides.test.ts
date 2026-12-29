@@ -10,7 +10,10 @@ it('shares one Gavino original across lesson cards, practice, quiz hints and mat
   for (const exercise of writingTopics.flatMap(topic => topic.exercises)) {
     const source = getBaybayinTracingGuide(exercise.characterId);
     expect(exercise.referenceImage).toBe(source);
-    expect(baybayinAssets[exercise.characterId as keyof typeof baybayinAssets]).toBe(source);
+    expect(exercise.pronunciation.imageAsset).toBe(source);
+    if (!('form' in exercise.pronunciation)) {
+      expect(baybayinAssets[exercise.characterId as keyof typeof baybayinAssets]).toBe(source);
+    }
     expect(glyphAsset(exercise.character)).toBe(source);
   }
   expect(glyphAsset('ᜊᜒ')).toBe(gavinoGuides.be_bi.source);

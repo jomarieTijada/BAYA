@@ -1,0 +1,74 @@
+BAYA Character Level verification
+
+Jest regression run
+npm test -- --maxWorkers=3 --silent
+Test Suites: 119 passed, 119 total
+Tests:       1427 passed, 1427 total
+Snapshots:   0 total
+Time:        91.652 s, estimated 99 s
+
+Expo web export without the preview route
+[BAYA PWA] Wrote C:\BAYA\.codex-tmp\kudlit\web\sw.js (baya-pwa-5a92a0f779c1558c; 482 assets).
+
+Headless Chrome preview with the network disabled
+Asset verification and audio playback (playback position advanced)
+preparing package
+{ phase: 'validating', verified: 482, total: 482 }
+Play Be pronunciation baya-e-be
+Play Bi pronunciation baya-i-bi
+Play Ke pronunciation baya-e-ke
+Play Ki pronunciation baya-i-ki
+Play De / Re pronunciation baya-e-dere
+Play Di / Ri pronunciation baya-i-diri
+Play Ge pronunciation baya-e-ge
+Play Gi pronunciation baya-i-gi
+Play He pronunciation baya-e-he
+Play Hi pronunciation baya-i-hi
+Play Le pronunciation baya-e-le
+Play Li pronunciation baya-i-li
+Play Me pronunciation baya-e-me
+Play Mi pronunciation baya-i-mi
+Play Ne pronunciation baya-e-ne
+Play Ni pronunciation baya-i-ni
+Play Nge pronunciation baya-e-nge
+Play Ngi pronunciation baya-i-ngi
+Play Pe pronunciation baya-e-pe
+Play Pi pronunciation baya-i-pi
+Play Se pronunciation baya-e-se
+Play Si pronunciation baya-i-si
+Play Te pronunciation baya-e-te
+Play Ti pronunciation baya-i-ti
+Play We pronunciation baya-e-we
+Play Wi pronunciation baya-i-wi
+Play Ye pronunciation baya-e-ye
+Play Yi pronunciation baya-i-yi
+upper 14 forms offline OK
+Play Bo pronunciation baya-o-bo
+Play Bu pronunciation baya-u-bu
+Play Ko pronunciation baya-o-ko
+Play Ku pronunciation baya-u-ku
+Play Go pronunciation baya-o-go
+Play Gu pronunciation baya-u-gu
+Play Ho pronunciation baya-o-ho
+Play Hu pronunciation baya-u-hu
+Play Lo pronunciation baya-o-lo
+Play Lu pronunciation baya-u-lu
+Play Mo pronunciation baya-o-mo
+Play Mu pronunciation baya-u-mu
+Play No pronunciation baya-o-no
+Play Nu pronunciation baya-u-nu
+Play Ngo pronunciation baya-o-ngo
+Play Ngu pronunciation baya-u-ngu
+Play Po pronunciation baya-o-po
+Play Pu pronunciation baya-u-pu
+Play So pronunciation baya-o-so
+Play Su pronunciation baya-u-su
+Play To pronunciation baya-o-to
+Play Tu pronunciation baya-u-tu
+Play Wo pronunciation baya-o-wo
+Play Wu pronunciation baya-u-wu
+Play Yo pronunciation baya-o-yo
+Play Yu pronunciation baya-u-yu
+lower 14 forms offline OK
+virama 14 forms offline OK
+screenshots complete

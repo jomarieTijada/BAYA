@@ -15,7 +15,7 @@ const model = original.assets.find(a => a.category === 'Handwriting model').url;
 const picture = original.assets.find(a => a.category === 'Character illustrations' && a.url.startsWith('/assets/') && a.url.endsWith('.png')).url;
 let failModel = false, failPicture = false, modelStarted = false;
 const activeModelResponses = new Set(), hits = [];
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.png': 'image/png', '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.ttf': 'font/ttf', '.webp': 'image/webp' };
+const mime = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.png': 'image/png', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ttf': 'font/ttf', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost').pathname;
   hits.push(url);

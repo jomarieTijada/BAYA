@@ -1,7 +1,7 @@
 import React from 'react';
 import { router,useLocalSearchParams } from 'expo-router';
-import { LearnerPasswordForm,type PasswordMode } from '../../components/learner/LearnerPasswordForm';
-import { FeatureScreen, TextAction } from '../../components/mentor/FeatureScreen';
+import { LearnerPasswordForm,type PasswordMode } from '../../presentation/components/learner/LearnerPasswordForm';
+import { FeatureScreen, TextAction } from '../../presentation/components/mentor/FeatureScreen';
 export default function LearnerPassword(){
   const param=useLocalSearchParams().mode;
   const mode:PasswordMode=param==='change'||param==='setup'||param==='reset'?param:'login';

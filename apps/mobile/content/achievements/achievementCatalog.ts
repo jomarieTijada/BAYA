@@ -490,11 +490,11 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Mananaliksik ng Kudlit"
     },
     "description": {
-      "en": "Completed both kudlit lessons.",
+      "en": "Completed the Kudlit and Pangkaltas lessons.",
       "tl": "Tapusin ang lahat ng kinakailangang aralin sa Kudlit."
     },
     "requirement": {
-      "en": "Complete both Upper Kudlit and Lower Kudlit instructional topics.",
+      "en": "Complete the Kudlit module through Krus-Kudlit (X).",
       "tl": "Tapusin ang lahat ng kinakailangang aralin sa Kudlit."
     },
     "category": "baybayin-discovery",
@@ -521,8 +521,8 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tapusin ang Writing Pathfinder."
     },
     "requirement": {
-      "en": "Complete Writing Baybayin — Vowels using its current completion policy.",
-      "tl": "Tapusin ang Writing Pathfinder."
+      "en": "Complete the Vowels topic in Assessment.",
+      "tl": "Tapusin ang Mga Patinig sa Pagsusulit."
     },
     "category": "baybayin-discovery",
     "iconKey": "trail-sign-outline",
@@ -550,8 +550,8 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tapusin ang Writing Foundation."
     },
     "requirement": {
-      "en": "Complete Writing Baybayin — Consonants using its current completion policy.",
-      "tl": "Tapusin ang Writing Foundation."
+      "en": "Complete the Consonants topic in Assessment.",
+      "tl": "Tapusin ang Mga Katinig sa Pagsusulit."
     },
     "category": "baybayin-discovery",
     "iconKey": "journal-outline",

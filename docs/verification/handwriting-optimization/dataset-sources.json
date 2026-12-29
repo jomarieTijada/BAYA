@@ -1,0 +1,468 @@
+{
+  "legacy-c1f2fe8d59": {
+    "sha256": "c1f2fe8d5977eaf7c5bca20f74fb40f9ecceb9111a838747d5fd3224d63fcdcf",
+    "nested": 14,
+    "png": 0,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 4410,
+      "guideSource": 4410,
+      "participantId": 4410,
+      "reviewStatus": 0
+    },
+    "rows": 4410,
+    "classes": 63,
+    "min_count": 70,
+    "max_count": 70,
+    "legacy_r": 280,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-035b396de5": {
+    "sha256": "035b396de536867a5851f41b5e09e00397b4ffd3ca3693d5a5745ff3f0fcfbcb",
+    "nested": 0,
+    "png": 63,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 63,
+      "guideSource": 63,
+      "participantId": 63,
+      "reviewStatus": 0
+    },
+    "rows": 63,
+    "classes": 63,
+    "min_count": 1,
+    "max_count": 1,
+    "legacy_r": 4,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 63,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 63,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 63,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-55c04b46f2": {
+    "sha256": "55c04b46f2ad71ce43032ce770e387ccc6be332ce0a0bab30382eb23304a6241",
+    "nested": 0,
+    "png": 1,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 1,
+      "guideSource": 1,
+      "participantId": 1,
+      "reviewStatus": 0
+    },
+    "rows": 1,
+    "classes": 1,
+    "min_count": 1,
+    "max_count": 1,
+    "legacy_r": 0,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 1,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 1,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 1,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-a03cdb4699": {
+    "sha256": "a03cdb469970919f479124c2f6fe089a48337e23dee28c79335fdd3c4cc460bf",
+    "nested": 0,
+    "png": 315,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 315,
+      "guideSource": 315,
+      "participantId": 315,
+      "reviewStatus": 0
+    },
+    "rows": 315,
+    "classes": 63,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 20,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 315
+    },
+    "path": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 315
+    },
+    "id": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 315
+    }
+  },
+  "legacy-c33693f360": {
+    "sha256": "c33693f3600ce56c55c60627e6e604e38fa0615d8988c7c6afc9ed2fce3622f9",
+    "nested": 0,
+    "png": 315,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 315,
+      "guideSource": 315,
+      "participantId": 315,
+      "reviewStatus": 0
+    },
+    "rows": 315,
+    "classes": 63,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 20,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-cb4f396c97": {
+    "sha256": "cb4f396c97834a794eaebe4f62c375ced50e01f58f91cf59ab76a06d2297b4fd",
+    "nested": 0,
+    "png": 315,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 315,
+      "guideSource": 315,
+      "participantId": 315,
+      "reviewStatus": 0
+    },
+    "rows": 315,
+    "classes": 63,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 20,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 315,
+      "matched_primary": 0,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-8c95fa904b": {
+    "sha256": "8c95fa904bae4d7fa14202847dc8eb3504afac059f075f6731eef6bab17e1164",
+    "nested": 0,
+    "png": 315,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 315,
+      "guideSource": 315,
+      "participantId": 315,
+      "reviewStatus": 0
+    },
+    "rows": 315,
+    "classes": 63,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 20,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 315,
+      "matched_primary": 6,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 315,
+      "matched_primary": 6,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 315,
+      "matched_primary": 6,
+      "matched_external": 295,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-baf6643e1a": {
+    "sha256": "baf6643e1aa8773aa698a33d4834a251e6ee428b1060434db5cacdca30d639cd",
+    "nested": 0,
+    "png": 5,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 5,
+      "guideSource": 5,
+      "participantId": 5,
+      "reviewStatus": 0
+    },
+    "rows": 5,
+    "classes": 1,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 0,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-a2351f8a2b": {
+    "sha256": "a2351f8a2b7c8d26924aae686af2fe5bccd40e12ecd109276b9d184933fe5bf6",
+    "nested": 0,
+    "png": 5,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 5,
+      "guideSource": 5,
+      "participantId": 5,
+      "reviewStatus": 0
+    },
+    "rows": 5,
+    "classes": 1,
+    "min_count": 5,
+    "max_count": 5,
+    "legacy_r": 0,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "path": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    },
+    "id": {
+      "distinct": 5,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "legacy-41128a1b32": {
+    "sha256": "41128a1b32484eb4ee82118b1669cbe3e12ee4525e22208d3ce986b3fb10f2f2",
+    "nested": 0,
+    "png": 4414,
+    "jpg": 0,
+    "source_type": {
+      "external_handwritten": 3978,
+      "original_baya": 432
+    },
+    "split": {
+      "validation": 630,
+      "train": 3150,
+      "test": 630
+    },
+    "source_groups": 16,
+    "multi_split_source_groups": 16,
+    "rows": 4410,
+    "classes": 63,
+    "min_count": 70,
+    "max_count": 70,
+    "legacy_r": 280,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 0
+    }
+  },
+  "BAYA_DATASETS_new_real.zip": {
+    "sha256": "110d4640e5ce2edc27c3bb51a5b5e6cc202c22e63b37c86e7f31e8fdcf6331c6",
+    "nested": 3,
+    "png": 0,
+    "jpg": 0
+  },
+  "legacy-b2c3e8ab51": {
+    "sha256": "b2c3e8ab51cc3187a5e4c3df31e6ccd30c4441db33079ba90e467fb87b69f1c9",
+    "nested": 14,
+    "png": 0,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 4410,
+      "guideSource": 4410,
+      "participantId": 4410,
+      "reviewStatus": 0
+    },
+    "rows": 4410,
+    "classes": 63,
+    "min_count": 70,
+    "max_count": 70,
+    "legacy_r": 280,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 4410
+    },
+    "path": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 4410
+    },
+    "id": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 4410
+    }
+  },
+  "BAYA_NEW_DATASETS.zip": {
+    "sha256": "ed98c6faa277a22504078f4d4f0769f88639eeb517ab527d630a5db37a8ead6a",
+    "nested": 15,
+    "png": 0,
+    "jpg": 0
+  },
+  "legacy-f719b13716": {
+    "sha256": "f719b1371693ddfeea4bd59742bca9ef88946d167ba278bc3a72d088b7080881",
+    "nested": 0,
+    "png": 4410,
+    "jpg": 0,
+    "source_type": {
+      "external_handwritten": 3978,
+      "original_baya": 432
+    },
+    "split": {
+      "train": 3150,
+      "validation": 630,
+      "test": 630
+    },
+    "source_groups": 15,
+    "multi_split_source_groups": 15,
+    "rows": 4410,
+    "classes": 63,
+    "min_count": 70,
+    "max_count": 70,
+    "legacy_r": 280,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 4410,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 4130
+    }
+  },
+  "legacy-04651dfd2b": {
+    "sha256": "04651dfd2b62478e736fb584f7e5a92fac64edd3260b2c1a7086b3c93359d3f9",
+    "nested": 9,
+    "png": 0,
+    "jpg": 0,
+    "missing": {
+      "strokeWidth": 2835,
+      "guideSource": 2835,
+      "participantId": 2835,
+      "reviewStatus": 0
+    },
+    "rows": 2835,
+    "classes": 63,
+    "min_count": 45,
+    "max_count": 45,
+    "legacy_r": 180,
+    "unmapped": 0,
+    "image_sha256": {
+      "distinct": 2835,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 2835
+    },
+    "path": {
+      "distinct": 2835,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 2835
+    },
+    "id": {
+      "distinct": 2835,
+      "matched_primary": 0,
+      "matched_external": 0,
+      "matched_prior_legacy": 2835
+    }
+  }
+}

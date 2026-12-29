@@ -1,6 +1,6 @@
 /* Compare group geometry before any model calls or target-based selection. */
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript'),{PNG}=require('pngjs');
-const modulePath=path.resolve('apps/mobile/modules/wordRecognition/segmentation.ts');
+const modulePath=path.resolve('apps/mobile/application/wordRecognition/segmentation.ts');
 const compiled=ts.transpileModule(fs.readFileSync(modulePath,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const local={exports:{}};
 new Function('exports','module',compiled)(local.exports,local);

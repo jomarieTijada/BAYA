@@ -1,0 +1,17 @@
+split,profile,group,n,metric,before,after,median_difference
+frozen,trial,structure,1,foregroundSSIM,0.1902596,0.264764,0.07450441
+frozen,trial,structure,1,fusion,0.7535148,0.7721409,0.0186261
+frozen,trial,structure,1,extra_fraction,0.1479876,0.08916409,-0.05882353
+frozen,trial,structure,1,missing_fraction,0.2230333,0.2158273,-0.007205914
+replay,trial,structure,1,foregroundSSIM,0.1471688,0.2323965,0.08522765
+replay,trial,structure,1,fusion,0.7570284,0.7783353,0.02130691
+replay,trial,structure,1,extra_fraction,0.2013158,0.2069079,0.005592105
+replay,trial,structure,1,missing_fraction,0.2735918,0.2145167,-0.0590751
+external,desktop,originals,5,foregroundSSIM,0.2022644,0.2452817,0.04745491
+external,desktop,originals,5,fusion,0.7750873,0.7675193,0.01186373
+external,desktop,originals,5,extra_fraction,0.2329317,0.09457944,-0.1097724
+external,desktop,originals,5,missing_fraction,0.2073828,0.1096096,-0.1057321
+external,trial,originals,7,foregroundSSIM,0.1976817,0.2297302,0.0475475
+external,trial,originals,7,fusion,0.7574209,0.7723231,0.01188687
+external,trial,originals,7,extra_fraction,0.202682,0.08165195,-0.09388097
+external,trial,originals,7,missing_fraction,0.1696392,0.1052805,-0.06546777

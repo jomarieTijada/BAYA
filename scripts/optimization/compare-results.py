@@ -167,8 +167,8 @@ Limitations: no connected physical Android device (`adb devices` returned none),
 ''')
 
 created=[p.relative_to(ROOT).as_posix() for folder in [ROOT/'scripts/optimization',ROOT/'apps/mobile/assets/branding/baya-web',DOC] for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-created+=['apps/mobile/components/branding/baya/frameSources.ts','apps/mobile/components/branding/baya/frameSources.web.ts','apps/mobile/scripts/verify-optimized-assets.mjs']
-modified=['apps/mobile/components/branding/baya/animationAssets.ts','apps/mobile/components/landing/StorybookVisual.tsx (preserved earlier audio changes)','apps/mobile/package.json','apps/mobile/ml/README.md']
+created+=['apps/mobile/presentation/components/branding/baya/frameSources.ts','apps/mobile/presentation/components/branding/baya/frameSources.web.ts','apps/mobile/scripts/verify-optimized-assets.mjs']
+modified=['apps/mobile/presentation/components/branding/baya/animationAssets.ts','apps/mobile/presentation/components/landing/StorybookVisual.tsx (preserved earlier audio changes)','apps/mobile/package.json','apps/mobile/ml/README.md']
 save('implementation-files.json',json.dumps(dict(created=sorted(set(created)),modified=modified,deleted_source_files=[],generated_output='apps/mobile/dist refreshed by production export'),indent=2))
 save('BAYA_ASSET_OPTIMIZATION_FINAL_REPORT.md',f'''# BAYA asset optimization implementation
 

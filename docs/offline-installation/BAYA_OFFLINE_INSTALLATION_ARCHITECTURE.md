@@ -30,9 +30,11 @@ Storage estimates are checked before downloads. Quota failures retain completed 
 
 ## Updates
 
-Updates use a new versioned cache. Settings checks the registration, downloads an available waiting worker's package, and reuses checksum-matching old resources. No `skipWaiting`, forced reload, or mid-lesson activation occurs. The existing worker and cache remain usable during a failed staged download. After all windows close, the browser can activate the new worker; it validates runtime before deleting obsolete BAYA resource caches. Unrelated caches remain untouched.
+Production web builds check for a new service worker at launch, on reconnect, when the app returns to the foreground and every 15 minutes while visible. A waiting release prompts on the landing page, learner Home, mentor workspace list or Settings. An obsolete setup download can also offer the update. The install welcome and active lessons do not display update prompts.
 
-A browser may activate an incompletely staged worker after all windows close. Its bootstrap remains usable, previous caches remain available for verified reuse, and setup offers repair/available lessons. This is not a guaranteed whole-application rollback when newly changed required files were never downloaded. Low storage may prevent holding both packages; old resources are not deleted to force an update.
+**Update now** prepares a separate cache, reuses matching resources and verifies the complete file list. The worker only accepts `BAYA_APPLY_UPDATE` once verification succeeds and no other window is open. Only this request can call `skipWaiting`. The requesting page waits for its new controller before reloading. The new version performs runtime checks before removing older BAYA resource caches. **Later** defers the offer for this session. An interrupted download retains verified files for retry.
+
+If the browser activates a deferred or incomplete worker after all tabs close, the worker serves the previous verified package until the user accepts the update. Installations that predate the prompt need all BAYA windows closed once and an online launch to load the new interface. Keep the deployed origin and worker path stable. Deploy the complete web export together, including `sw.js`, HTML and all hashed assets. Never clear site data to update the app.
 
 ## Onboarding and platforms
 

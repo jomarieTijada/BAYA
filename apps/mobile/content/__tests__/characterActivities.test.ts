@@ -2,7 +2,7 @@ import { matchedShape } from '../../test-utils/v4Shape';
 import fs from 'node:fs';
 import path from 'node:path';
 import { characterActivities, validateCharacterContent, glyphClass, glyphAsset, questionRecording } from '../characterActivities';
-import { evaluateAnswer } from '../../modules/characterActivities/assessment';
+import { evaluateAnswer } from '../../application/characterActivities/assessment';
 import { writingClassId } from '../writingMastery';
 
 const extraction = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../../docs/activities/source-extraction.json'), 'utf8'));

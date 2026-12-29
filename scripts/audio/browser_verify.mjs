@@ -5,12 +5,13 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
+// Legacy full lesson/codec checks for the pre-account UI. Use verify_offline.mjs for current builds.
 // Isolated browser profile, local exported app, real generated worker; no user data.
-const root=path.resolve('apps/mobile/dist'), port=5067, base=`http://127.0.0.1:${port}`;
+const root=path.resolve(process.env.BAYA_WEB_OUTPUT_DIR || 'apps/mobile/dist'), port=5067, base=`http://127.0.0.1:${port}`;
 const name=process.argv[2] || 'chrome';
 const executable=name==='edge' ? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' : 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const out=path.resolve('docs/audio/browser'); fs.mkdirSync(out,{recursive:true});
-const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.m4a':'audio/mp4','.webm':'audio/webm','.png':'image/png','.ttf':'font/ttf','.svg':'image/svg+xml','.mp4':'video/mp4'};
+const out=path.resolve('.codex-tmp/audio/browser'); fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.mp3': 'audio/mpeg', '.m4a':'audio/mp4','.webm':'audio/webm','.png':'image/png','.ttf':'font/ttf','.svg':'image/svg+xml','.mp4':'video/mp4'};
 let networkBlocked=false;
 const blockedRequests=[];
 const server=http.createServer((req,res)=>{
@@ -50,20 +51,23 @@ try {
   await wait('navigator.serviceWorker.controller',120000);
   const status=await ev(`new Promise((resolve,reject)=>{const channel=new MessageChannel();const t=setTimeout(()=>reject(Error('readiness timeout')),15000);channel.port1.onmessage=e=>{clearTimeout(t);resolve(e.data)};navigator.serviceWorker.controller.postMessage({type:'BAYA_OFFLINE_STATUS'},[channel.port2])})`);
   if(!status.ready)throw Error('Incomplete offline preparation');record('offline preparation',status);
-  const worker=fs.readFileSync(path.join(root,'sw.js'),'utf8');const precache=JSON.parse(worker.match(/const PRECACHE_URLS = (\[.*\]);/)[1]);
-  const urls=precache.filter(u=>u.includes('/audio/baya/')&&u.endsWith('.m4a'));
-  if(urls.length!==69)throw Error('Missing audio in precache '+urls.length);
+  const worker=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+  const manifest=path.join(root,'offline-manifest.json');
+  const precache=fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest,'utf8')).assets.map(a=>a.url)
+    : JSON.parse(worker.match(/const PRECACHE_URLS = (\[.*\]);/)[1]);
+  const urls=precache.filter(u=>u.includes('/audio/') && /\.(m4a|mp3)$/.test(u));
+  if(urls.length!==(fs.existsSync(manifest)?71:69))throw Error('Missing audio in precache '+urls.length);
   results.cacheBytes=precache.reduce((sum,u)=>sum+fs.statSync(path.join(root,u==='/'?'index.html':u.slice(1))).size,0);
   results.audioBytes=urls.reduce((sum,u)=>sum+fs.statSync(path.join(root,u.slice(1))).size,0);
   results.browserVersion=await send('Browser.getVersion');
   // Web Audio checks full buffers; HTMLMediaElement verifies actual advancing playback.
   async function decodeAndPlay(list){return ev(`(async()=>{const ctx=new AudioContext();const rows=[];for(const url of ${JSON.stringify(list)}){const start=performance.now();const response=await fetch(url);if(!response.ok)throw Error('fetch '+url);const decoded=await ctx.decodeAudioData(await response.arrayBuffer());const a=new Audio(url);await a.play();for(let i=0;i<30&&a.currentTime<=0;i++)await new Promise(r=>setTimeout(r,50));if(a.paused||a.currentTime<=0||a.error)throw Error('playback '+url);rows.push({url,duration:decoded.duration,channels:decoded.numberOfChannels,timeline:a.currentTime,loadAndPlayMs:performance.now()-start,mime:response.headers.get('Content-Type')});a.pause();a.removeAttribute('src');a.load();}await ctx.close();return rows})()`);}
-  record('all 69 browser decode and playback',{rows:await decodeAndPlay(urls)});
+  record('all '+urls.length+' browser decode and playback',{rows:await decodeAndPlay(urls)});
   const trials=fs.readdirSync('.codex-tmp/audio/benchmark').filter(f=>/baya-(a-ba|e-be|i-bi|o-bo|u-bu|vowel-eoi|vowel-oou|katinig-b)-/.test(f)).map(f=>'/__benchmark/'+f);
   record('five codec candidates browser playback',{rows:await decodeAndPlay(trials)});
   networkBlocked=true;
   await send('Network.setCacheDisabled',{cacheDisabled:true});await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  record('all 69 offline decode and playback',{rows:await decodeAndPlay(urls)});
+  record('all '+urls.length+' offline decode and playback',{rows:await decodeAndPlay(urls)});
   await nav('/learner/activities/topic-2-2');await wait('document.querySelector("[data-testid=baya-pronunciation-button]")');
   await ev('document.querySelector("[data-testid=baya-pronunciation-button]").click()');await wait('__audioQa.media.some(a=>a.currentTime>0&&!a.paused)');
   record('offline lesson control BA',{source:await ev('__audioQa.media.at(-1).src')});

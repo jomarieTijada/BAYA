@@ -5,6 +5,15 @@ import { createHash } from 'node:crypto';
 import { BAYA_MODEL_CONFIG } from '../bayaModelConfig';
 import { BAYA_CLASS_LABELS, BAYA_BASE_LABELS, BAYA_MODIFIER_LABELS } from '../bayaClassLabels';
 
+it('exports the verified working selection without a Netlify model override', () => {
+  const config = fs.readFileSync(path.resolve(__dirname, '../../../../netlify.toml'), 'utf8');
+  const commands = config.split(/\r?\n/).filter(line => /^\s*command\s*=/.test(line));
+  expect(commands).toHaveLength(1);
+  expect(commands[0].trim()).toBe('command = "npm run export:web --workspace=apps/mobile"');
+  const { scripts } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'));
+  expect(scripts['preexport:web']).toContain('select-model.mjs --check');
+});
+
 it('preserves the supplied model and metadata bytes', () => {
   for (const [file, hash] of Object.entries(BAYA_MODEL_CONFIG.sha256)) {
     const bytes = fs.readFileSync(

@@ -1,13 +1,13 @@
-import { hasEnteredLearnerAccount, rememberEntry } from '../../modules/cloud/learnerEntry';
+import { hasEnteredLearnerAccount, rememberEntry } from '../../application/cloud/learnerEntry';
 import React, { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text } from '../../localization/components';
-import { AppTextInput } from '../../components/ui/AppTextInput';
-import { AppButton } from '../../components/ui/AppButton';
-import { FeatureScreen, Notice, TextAction, s } from '../../components/mentor/FeatureScreen';
-import { useCloudServices } from '../../modules/cloud/services';
-import { useOperation } from '../../modules/cloud/useOperation';
+import { Text } from '../../presentation/localization/components';
+import { AppTextInput } from '../../presentation/components/ui/AppTextInput';
+import { AppButton } from '../../presentation/components/ui/AppButton';
+import { FeatureScreen, Notice, TextAction, s } from '../../presentation/components/mentor/FeatureScreen';
+import { useCloudServices } from '../../presentation/cloud/services';
+import { useOperation } from '../../presentation/cloud/useOperation';
 
 export default function LearnerRecovery() {
   const create = useLocalSearchParams().mode === 'create';

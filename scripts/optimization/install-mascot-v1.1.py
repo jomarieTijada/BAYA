@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / 'apps/mobile'
 DOC = ROOT / 'docs/animations'
 DEST = APP / 'assets/branding/baya/animations/v1.1'
-REGISTRY = APP / 'components/branding/baya/frameSources.ts'
+REGISTRY = APP / 'presentation/components/branding/baya/frameSources.ts'
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 
 def install():
@@ -47,7 +47,7 @@ def install():
                 thumb = im.copy(); thumb.thumbnail((200, 200))
                 sheet.paste(thumb, ((i%5)*200, (i//5)*220), thumb)
                 draw.text(((i%5)*200+5, (i//5)*220+202), f'{state} {i:03}', fill='black')
-                registry += f"  require('../../../assets/branding/baya/animations/v1.1/{state}/{name}'),\n"
+                registry += f"  require('../../../../assets/branding/baya/animations/v1.1/{state}/{name}'),\n"
         assert len(sizes) == 1, 'Inconsistent canvas dimensions'
         registry += '];\n\n'
         sequences[state] = dict(frameCount=len(files), dimensions=list(sizes.pop()), frameDurationMs=60, timingSource='existing application cadence; no supplied timing metadata', loopPolicy='caller-controlled; greeting plays once', staticFrame='blink/frame-000.png', frames=frames)

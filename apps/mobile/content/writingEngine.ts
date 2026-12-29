@@ -18,11 +18,11 @@ export function clampTouchPoint(x: number, y: number, t?: number): TouchPoint {
 }
 
 /** Adds a touchpoint to the current stroke, respecting point spacing and the total point limit. */
-export function appendTouchPoint(strokes: StrokeData, point: TouchPoint): StrokeData {
+export function appendTouchPoint(strokes: StrokeData, point: TouchPoint, xScale = 1): StrokeData {
   if (!strokes.length || strokes.reduce((count, stroke) => count + stroke.length, 0) >= MAX_POINTS) return strokes;
   const last = strokes[strokes.length - 1];
   const previous = last[last.length - 1];
-  if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) < WRITING_INPUT_LIMITS.pointSpacing) return strokes;
+  if (previous && Math.hypot((point.x - previous.x) * xScale, point.y - previous.y) < WRITING_INPUT_LIMITS.pointSpacing) return strokes;
   return [...strokes.slice(0, -1), [...last, point]];
 }
 

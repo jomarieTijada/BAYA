@@ -1,6 +1,39 @@
 /* App-controlled offline preparation. Embedded after build-specific constants. */
+/* global MANIFEST, CACHE_NAME, SHELL_SCRIPTS, ASSET_INTEGRITY */
 const ASSETS = new Map(MANIFEST.assets.map(asset => [asset.url, asset]));
 const META_URL = '/__baya_offline_verified__';
+const RELEASE_URL = '/__baya_release__';
+let release;
+function readRelease() {
+  return release ??= caches.open(CACHE_NAME).then(cache => cache.match(RELEASE_URL))
+    .then(response => response ? response.json() : {});
+}
+
+async function saveRelease(value) {
+  await (await caches.open(CACHE_NAME)).put(RELEASE_URL, new Response(JSON.stringify(value)));
+  release = Promise.resolve(value);
+}
+
+// Browsers can activate a waiting worker when the last tab closes, even after
+// "Later" or a failed download. Keep serving the last verified app as a unit.
+async function activateRelease() {
+  const cache = await caches.open(CACHE_NAME);
+  if (!(await readRelease()).staged && !await cache.match(META_URL)) {
+    for (const name of (await caches.keys()).reverse()) {
+      if (name === CACHE_NAME || !name.startsWith('baya-pwa-')) continue;
+      const old = await caches.open(name);
+      const meta = await old.match(META_URL);
+      if (!meta || !await old.match('/')) continue;
+      const saved = await meta.json();
+      if (!saved.runtimeVerified) continue;
+      // Legacy shells cannot show an update prompt. Bootstrap the new UI
+      // from the network when available, keeping the old shell for offline use.
+      await saveRelease({ previous: name, legacy: !saved.supportsUpdates });
+      break;
+    }
+  }
+  await self.clients.claim();
+}
 let running;
 let state = { phase: 'not-started', version: CACHE_NAME, verifiedBytes: 0, receivedBytes: 0,
   totalBytes: MANIFEST.totalBytes, verifiedFiles: 0, totalFiles: ASSETS.size, files: {}, missing: [], ready: false };
@@ -114,25 +147,45 @@ async function prepare(repair) {
   return state;
 }
 
+async function applyUpdate(event) {
+  if (running || state.verifiedFiles !== ASSETS.size || !['validating', 'ready'].includes(state.phase)) {
+    return { error: 'INCOMPLETE' };
+  }
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  if (!event.source || windows.some(client => client.id !== event.source.id)) return { error: 'OTHER_WINDOWS' };
+  await saveRelease({ staged: true });
+  if (self.registration.waiting) await self.skipWaiting();
+  return { applied: true };
+}
+
 self.addEventListener('message', event => {
   const type = event.data?.type;
   const port = event.ports?.[0];
   const reply = value => port?.postMessage(value);
-  if (type === 'BAYA_PACKAGE_MANIFEST') { reply(MANIFEST); return; }
+  if (type === 'BAYA_PACKAGE_MANIFEST') {
+    event.waitUntil(readRelease().then(info => reply({ ...MANIFEST, previous: info.previous }), () => reply(MANIFEST)));
+    return;
+  }
+  if (type === 'BAYA_APPLY_UPDATE') {
+    event.waitUntil(applyUpdate(event).then(reply, () => reply({ error: 'ACTIVATION_FAILED' })));
+    return;
+  }
   if (type === 'BAYA_OFFLINE_STATUS') { reply(state); return; }
   if (type === 'BAYA_CONFIRM_READY') {
     event.waitUntil((async () => {
-      if (state.verifiedFiles !== ASSETS.size || running) { reply({ error: 'Package is incomplete' }); return; }
+      if (state.verifiedFiles !== ASSETS.size || running || (await readRelease()).previous) { reply({ error: 'Package is incomplete' }); return; }
       const lastVerified = new Date().toISOString();
-      await (await caches.open(CACHE_NAME)).put(META_URL, new Response(JSON.stringify({ runtimeVerified: true, lastVerified })));
+      await (await caches.open(CACHE_NAME)).put(META_URL, new Response(JSON.stringify({ runtimeVerified: true, supportsUpdates: true, lastVerified })));
       await publish({ phase: 'ready', ready: true, lastVerified });
       // Called only through the controlling worker after the app's runtime checks.
       // Waiting updates never receive this command and never remove the usable set.
       for (const name of await caches.keys()) {
-        if (name.startsWith('baya-pwa-') && name !== CACHE_NAME) await caches.delete(name);
+        if (name.startsWith('baya-pwa-') && name !== CACHE_NAME && !self.registration.waiting && !self.registration.installing) {
+          await caches.delete(name);
+        }
       }
       reply(state);
-    })());
+    })().catch(error => reply({ error: error.name === 'QuotaExceededError' ? 'STORAGE_FULL' : 'CONFIRM_FAILED' })));
     return;
   }
   if (type !== 'BAYA_PREPARE' && type !== 'BAYA_VERIFY') return;
@@ -150,12 +203,11 @@ self.addEventListener('message', event => {
 self.addEventListener('install', () => {
   // Registration/native installation must not wait for any resource downloads.
   // The opened app sends BAYA_PREPARE, including its shell and UI assets.
-  // Never skipWaiting: existing windows keep their matching application version.
+  // Only an explicit, verified update request may switch an open app.
 });
 
 self.addEventListener('activate', event => {
-  // Keep the previous installation while the new package is incomplete.
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(activateRelease());
 });
 
 self.addEventListener('fetch', event => {
@@ -164,10 +216,17 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname === '/sw.js') return;
   const navigation = request.mode === 'navigate' || request.destination === 'document';
   const asset = ASSETS.get(navigation ? '/' : url.pathname);
-  if (!asset) return; // Cloud and external resources are never put in a learning cache.
+  if (!asset && !/^\/(?:_expo|assets|models|litert|videos)\//.test(url.pathname)) return;
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(asset.url);
+    const info = await readRelease();
+    const cache = await caches.open(info.previous || CACHE_NAME);
+    const cached = await cache.match(navigation ? '/' : url.pathname);
+    if (info.legacy && navigation && self.navigator.onLine !== false) {
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) return fresh;
+      } catch { /* use the previously verified shell */ }
+    }
     if (!cached) {
       try { return await fetch(request); }
       catch { return new Response('Learning materials are not prepared', { status: 503 }); }

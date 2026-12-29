@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAYA · Handwriting review</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:#172d40;background:#f4f6fa;--teal:#05665e;--line:#d6dfe7}
+[hidden]{display:none!important}
+body{max-width:1520px;margin:auto;padding:0 clamp(10px,3vw,42px) 60px}
+button,select{font:inherit;font-weight:600;color:inherit;border-radius:8px;background:white;border:1px solid var(--line);cursor:pointer;padding:8px 12px;min-height:38px}
+button:hover:not(:disabled),select:hover{border-color:#637f92;filter:brightness(.965)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2878d6;outline-offset:2px}
+header,.row,.tools,.page,.marks,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px;color:var(--teal)}
+#mode{border-left:1px solid #c2cfda;padding-left:14px}
+#save{margin-left:auto;color:var(--teal);font-weight:600}
+header button,.page button{min-height:34px;padding:5px 11px}
+.tools{justify-content:space-between;padding:14px 0}
+#guide{height:80px;width:90px;object-fit:contain;background:white;border:1px solid var(--line);border-radius:12px}
+h1{font-size:clamp(21px,2.3vw,30px);margin:0;letter-spacing:-.5px}
+small,.muted,.legend{color:#54697b;font-size:13px}
+#count{font-size:14px;color:#455e73}
+.page{margin-bottom:10px;justify-content:space-between}
+.legend{gap:14px}
+kbd{font:600 12px/1.7 system-ui;border-radius:4px;background:white;border:1px solid var(--line);padding:1px 5px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.card{position:relative;min-width:0;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #12354d09;padding:6px;scroll-margin:74px}
+.card.active{outline:3px solid #2567c7;outline-offset:1px}
+.card.selected{border-color:var(--teal);background:#e3f5f1}
+.drawing{display:block;position:relative;border:0;background:white;width:100%;padding:0;height:clamp(90px,25vh - 118px,162px);overflow:hidden}
+.drawing img{width:100%;height:100%;object-fit:contain}
+.tick,.serial,.details,.tag{position:absolute;top:10px;z-index:1;font-size:12px;line-height:20px;border-radius:5px}
+.tick,.serial{top:4px;left:4px;padding:0 4px;color:#536c80;background:#f1f5f9eb}
+.tick:before{content:"";display:inline-block;width:12px;height:12px;vertical-align:-2px;border:1px solid #8ca2ac;border-radius:3px;margin-right:4px;background:white}
+.selected .tick{background:var(--teal);color:white}
+.selected .tick:before{content:"✓";background:transparent;border:none;vertical-align:0}
+.tag{right:4px;top:4px;background:#fff3dc;color:#8f5211;padding:0 6px}
+.details{right:10px;padding:0 6px;min-height:23px}
+.marks{gap:4px;flex-wrap:nowrap;margin-top:5px}
+[data-mark]{border:1px solid transparent;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px;padding:4px 2px;min-height:34px;flex:1}
+[data-mark=accept]{background:#e4f5ed;color:#086047}
+[data-mark=reject]{background:#fff0ef;color:#a12c3a}
+[data-mark=uncertain]{background:#f1f2f8;color:#465476}
+[data-mark=accept][aria-pressed=true]{background:#087453;color:white}
+[data-mark=reject][aria-pressed=true]{background:#b53342;color:white}
+[data-mark=uncertain][aria-pressed=true]{background:#495880;color:white}
+#bulk{position:sticky;top:5px;z-index:3;padding:8px 12px;border-radius:10px;color:white;background:#183750;margin:10px 0;box-shadow:0 4px 15px #0c244833}
+#bulk .marks{margin:0;flex:auto;max-width:420px}
+#bulk button:last-child:not([data-mark]){margin-left:auto;color:#163950}
+#empty,#error{text-align:center;background:white;border-radius:12px;padding:24px}
+#error{color:#9c1c29}
+dialog{max-width:min(94vw,430px);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit}
+dialog::backdrop{background:#10243880}
+dialog select,dialog img{width:100%;display:block}
+dialog img{height:min(38vh,320px);object-fit:contain}
+dialog label{display:block;margin:12px 0}
+.primary{background:var(--teal);color:white}
+#edit h2,#welcome h2{margin:0}
+@media(min-width:1240px){.tools{padding:8px 0}.page{margin-bottom:7px}#grid{gap:9px}.card{padding:5px}}
+@media(max-width:1239px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1070px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.legend{display:none}
+ .tools{position:sticky;top:0;z-index:2;background:#f4f6fa}.card{scroll-margin-top:150px}}
+@media(max-width:650px){
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ header{gap:7px;font-size:12px;padding:10px 0}.brand{font-size:15px}
+ #mode{padding-left:7px}#guide{height:61px;width:65px}#selectors{width:100%;flex-wrap:nowrap}
+ select{min-width:0;font-size:14px;flex:auto;padding:8px}
+ #bulk{gap:5px;padding:8px;font-size:13px}#bulk .marks{order:3;max-width:none;width:100%}
+ .card{padding:4px}.drawing{height:122px}.marks{gap:3px}
+ [data-mark]{font-size:11px;min-height:40px;flex-direction:column;gap:0;line-height:1.2}
+ [data-mark] b{font-size:14px}.page{font-size:13px;gap:5px}.row{gap:6px}
+ .details{top:8px;right:8px}.tools{padding:10px 0}#count{font-size:12px}
+}
+</style>
+<header><span class="brand">BAYA</span><strong id="mode">Review</strong>
+<span id="save" role="status">Loading…</span><button id="undo" title="Undo last action (Z)" disabled>↶ Undo</button></header>
+<p id="error" role="alert" hidden></p>
+<main hidden>
+<div class="tools">
+  <div class="row"><img id="guide" alt="Approved Gavino reference" hidden>
+  <div><small id="context"></small><h1 id="heading"></h1><div id="count"></div></div></div>
+  <div class="row" id="selectors">
+    <select id="target" aria-label="Character" hidden></select>
+    <select id="filter" aria-label="Review status">
+      <option value="priority">Needs Review</option><option value="open">Unreviewed</option>
+      <option value="accept">Valid</option><option value="reject">Invalid</option>
+      <option value="uncertain">Unsure</option><option value="all">All Samples</option>
+    </select>
+  </div>
+</div>
+<div class="page">
+ <div class="legend"><span><kbd>A</kbd> Valid</span><span><kbd>D</kbd> Invalid</span><span><kbd>S</kbd> Unsure</span><span><kbd>Z</kbd> Undo</span><span>← ↑ ↓ → Navigate</span></div>
+ <small id="hint"></small>
+ <div class="row"><button id="prev" aria-label="Previous page">‹</button><span id="pages"></span><button id="next" aria-label="Next page">›</button></div>
+</div>
+<div id="bulk" class="row" hidden><strong id="selected"></strong><div class="marks"></div><button id="clear">Clear</button></div>
+<div id="grid"></div>
+<div id="empty" hidden><p></p><button id="more" class="primary">Show unreviewed</button></div>
+</main>
+<dialog id="welcome"><h2>Independent review</h2><p>By starting, I confirm I’m a qualified Baybayin reviewer and will judge each drawing independently.</p><button id="attest" class="primary">Start independent review</button></dialog>
+<dialog id="edit">
+<h2>Drawing details</h2><img alt="Enlarged drawing" id="zoom"><p id="reason" class="muted"></p>
+<label id="identity">Observed character<select id="observed"></select></label>
+<label id="issue">Defect<select id="defect"></select></label>
+<div class="row"><button id="cancel">Close</button><button class="primary" id="apply">Save details</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), grid=$("grid"), filter=$("filter"), target=$("target");
+const decisions={accept:["✓","Valid","A"],reject:["✕","Invalid","D"],uncertain:["?","Unsure","S"]};
+const size=24, selected=new Set(), byId=new Map();
+let state, curator, scope, list=[], index=0, editing, pending=0, chain=Promise.resolve(), failed=false;
+const current=()=>list[index], page=()=>Math.floor(index/size), visible=()=>list.slice(page()*size,(page()+1)*size);
+const status=c=>state.changes[c.id]?.decision;
+function buttons(box,card){
+  for(const [action,[icon,name,key]] of Object.entries(decisions)){
+    const b=document.createElement("button");
+    b.dataset.mark=action;b.title=name+" ("+key+")";b.setAttribute("aria-label",name);
+    b.innerHTML="<b aria-hidden='true'>"+icon+"</b><span>"+name+"</span>";
+    b.onclick=()=>mark(action,card);box.append(b);
+  }
+}
+function remember(){
+  const data={filter:filter.value,target:target.value,cursor:current()?.id,ids:list.map(c=>c.id),revision:state.revision};
+  try{localStorage.setItem(scope,JSON.stringify(data))}catch{}
+}
+function pool(){
+  return state.cards.filter(c=>!curator||c.target===target.value);
+}
+function matches(c){
+  switch(filter.value){
+    case "priority":return c.priority&&!status(c);
+    case "open":return !status(c);
+    case "all":return true;
+    default:return status(c)===filter.value;
+  }
+}
+function rebuild(){
+  list=pool().filter(matches);index=0;render();remember();
+}
+function move(i,scroll=true){
+  if(!list.length)return;
+  const old=page();
+  index=Math.max(0,Math.min(i,list.length-1));
+  if(page()!==old)render();
+  else{
+    grid.querySelector(".active")?.classList.remove("active");
+    grid.children[index%size].classList.add("active");
+  }
+  if(scroll)grid.children[index%size].scrollIntoView({block:"nearest"});
+  remember();
+}
+function selection(){
+  $("bulk").hidden=!selected.size;
+  $("selected").textContent=selected.size+" selected";
+  for(const el of grid.children){
+    el.classList.toggle("selected",selected.has(el.dataset.id));
+    if(curator)el.firstChild.setAttribute("aria-pressed",String(selected.has(el.dataset.id)));
+  }
+}
+function paint(el,c){
+  const d=status(c);
+  for(const button of el.querySelectorAll("[data-mark]")){
+    button.disabled=c.locked||!el.loaded;
+    button.setAttribute("aria-pressed",String(d===button.dataset.mark));
+  }
+  const detail=el.querySelector(".details");
+  detail.hidden=c.locked||!(d==="reject"||(!curator&&d==="accept"));
+  el.querySelector(".tag").hidden=!!d||!c.reason?.length;
+}
+function stats(){
+  const batch=visible();
+  $("count").textContent=batch.filter(status).length+" of "+batch.length+" reviewed on this page";
+  $("pages").textContent=(list.length?page()+1:0)+" / "+Math.ceil(list.length/size);
+  $("prev").disabled=!page();
+  $("next").disabled=(page()+1)*size>=list.length;
+  $("undo").disabled=!state.canUndo;
+}
+function render(){
+  selected.clear();grid.replaceChildren();
+  $("heading").textContent=curator?state.labels[target.value]:"Independent review";
+  if(curator){
+    $("guide").hidden=false;$("guide").src="guide/"+target.value;
+    $("guide").alt=state.labels[target.value]+" · Approved Gavino reference";
+  }
+  $("empty").hidden=!!list.length;
+  $("empty").querySelector("p").textContent="No drawings in this filter.";
+  $("more").hidden=filter.value==="open";
+  visible().forEach((c,i)=>{
+    const el=document.createElement("article");el.dataset.id=c.id;el.className="card";
+    if(c===current())el.classList.add("active");
+    el.innerHTML='<button class="drawing"><img alt=""><span></span><small class="tag">Flag</small></button><button class="details" hidden>Details</button><div class="marks"></div>';
+    const pic=el.firstChild,img=pic.firstChild,number=page()*size+i+1;
+    pic.setAttribute("aria-label",(curator?"Select":"Focus")+" drawing "+number);
+    pic.children[1].className=curator?"tick":"serial";pic.children[1].textContent=number;
+    pic.querySelector(".tag").title=c.reason?.[0]||"";
+    img.alt="Drawing "+number;
+    img.onload=()=>{el.loaded=true;paint(el,c)};
+    img.onerror=()=>{img.alt="Unavailable";el.loaded=false;paint(el,c)};
+    img.src="ink/"+encodeURIComponent(c.id);
+    pic.onclick=()=>{
+      move(list.indexOf(c),false);
+      if(curator&&el.loaded){selected.has(c.id)?selected.delete(c.id):selected.add(c.id);selection()}
+    };
+    el.querySelector(".details").onclick=()=>details(c);
+    buttons(el.lastChild,c);paint(el,c);grid.append(el);
+  });
+  selection();stats();
+}
+function details(c){
+  editing=c;const old=state.changes[c.id];
+  $("zoom").src="ink/"+c.id;
+  $("identity").hidden=curator;
+  $("issue").hidden=old.decision!=="reject";
+  $("observed").lastElementChild.disabled=old.decision!=="reject";
+  $("observed").value=old.observed||"";
+  $("defect").value=old.defect||"";
+  $("reason").textContent=curator?(c.reason||[]).join(" · "):"Optional identification for adjudication";
+  $("edit").showModal();
+}
+function failure(){
+  failed=true;$("save").textContent="Paused";
+  $("error").hidden=false;
+  $("error").textContent="Could not save or load. Reload to check saved progress before continuing.";
+  $("error").scrollIntoView({block:"nearest"});
+}
+async function post(payload){
+  const response=await fetch("action",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...payload,revision:state.revision})});
+  if(!response.ok)throw Error("Save failed");
+  const result=await response.json();
+  Object.assign(state.changes,result.changes);
+  state.revision=result.revision;state.canUndo=result.canUndo;
+  return Object.keys(result.changes);
+}
+function enqueue(job){
+  if(failed)return;
+  pending++;$("save").textContent="Saving…";
+  chain=chain.then(async()=>{if(!failed)await job()}).catch(failure).finally(()=>{
+    if(--pending===0&&!failed){$("save").textContent="Saved";remember()}
+  });
+}
+function advance(from){
+  if(["priority","open"].includes(filter.value)){
+    const next=list.findIndex((c,i)=>i>from&&!status(c));
+    const i=next<0?list.findIndex(c=>!status(c)):next;
+    if(i>=0){move(i);return}
+    if(curator){
+      const start=target.selectedIndex;
+      const remaining=new Set(state.cards.filter(matches).map(c=>c.target));
+      for(let j=1;j<target.length;j++){
+        const k=(start+j)%target.length;
+        if(remaining.has(target.options[k].value)){target.selectedIndex=k;rebuild();move(0);return}
+      }
+    }
+    $("count").textContent="Batch complete";
+  }else move(from+1);
+}
+function mark(action,card){
+  enqueue(async()=>{
+    const c=card||current();
+    if(!c||c.locked||!visible().includes(c))return;
+    const ids=(selected.size&&(!card||selected.has(c.id))?[...selected]:[c.id])
+      .filter(id=>state.changes[id]?.decision!==action);
+    if(!ids.length){selected.clear();selection();advance(list.indexOf(c));return}
+    // The next page may still be decoding when a fast reviewer presses a key.
+    for(const id of ids){
+      const tile=Array.from(grid.children).find(e=>e.dataset.id===id);
+      if(!tile)return;
+      if(!tile.loaded)await tile.querySelector("img").decode();
+    }
+    const from=Math.min(...ids.map(id=>list.indexOf(byId.get(id))));
+    await post({action,ids});
+    selected.clear();selection();
+    visible().forEach((item,i)=>paint(grid.children[i],item));stats();
+    advance(from);
+  });
+}
+function undo(){
+  enqueue(async()=>{
+    if(!state.canUndo)return;
+    const ids=await post({action:"undo"}),c=byId.get(ids[0]);
+    if(!list.includes(c)){
+      if(curator)target.value=c.target;
+      if(!matches(c))filter.value="all";
+      list=pool().filter(matches);
+    }
+    index=list.indexOf(c);render();move(index);
+  });
+}
+$("apply").onclick=()=>{
+  const c=editing,action=status(c),observed=curator?undefined:$("observed").value||undefined;
+  const defect=action==="reject"?$("defect").value||undefined:undefined;
+  if(action==="reject"&&observed&&!defect){$("defect").focus();return}
+  $("edit").close();
+  enqueue(async()=>{await post({action,ids:[c.id],defect,observed});stats()});
+};
+$("defect").onchange=()=>{
+  if($("defect").value==="unrelated")$("observed").value="no_class";
+  else if($("observed").value==="no_class")$("observed").value="";
+};
+$("observed").onchange=()=>{
+  if($("observed").value==="no_class")$("defect").value="unrelated";
+  else if($("defect").value==="unrelated")$("defect").value="";
+};
+$("cancel").onclick=()=>$("edit").close();
+$("undo").onclick=undo;
+$("clear").onclick=()=>{selected.clear();selection()};
+$("prev").onclick=()=>move((page()-1)*size);
+$("next").onclick=()=>move((page()+1)*size);
+$("more").onclick=()=>{filter.value="open";rebuild()};
+for(const control of [filter,target])control.onchange=()=>{control.blur();rebuild()};
+document.addEventListener("keydown",e=>{
+  if(!state||failed||document.querySelector("dialog[open]")||e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea"))return;
+  const key=e.key.toLowerCase(),action={a:"accept",d:"reject",s:"uncertain"}[key];
+  if(action||key==="z"){
+    e.preventDefault();if(e.repeat)return;
+    if(action)mark(action);else undo();
+  }else if(key.startsWith("arrow")){
+    e.preventDefault();
+    const n=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const step={arrowleft:-1,arrowright:1,arrowdown:n,arrowup:-n}[key];
+    enqueue(()=>move(index+step));
+  }
+});
+async function start(){
+  const reply=await fetch("gallery");if(!reply.ok)throw Error();
+  state=await reply.json();curator=state.mode==="curator";
+  scope="baya-review-"+state.scope;
+  for(const c of state.cards)byId.set(c.id,c);
+  $("mode").textContent=curator?"Curator":"Expert";
+  $("context").textContent=curator?"Approved reference · Gavino":"Blind review";
+  $("hint").textContent=curator?"Select drawings to mark together":"Individual decisions";
+  buttons($("bulk").querySelector(".marks"));
+  const targets=new Set(state.cards.map(c=>c.target));
+  for(const [id,name] of Object.entries(state.labels)){
+    if(curator&&targets.has(id))target.add(new Option(name,id));
+    $("observed").add(new Option(name,id));
+  }
+  $("observed").add(new Option("Unspecified",""),0);
+  $("observed").add(new Option("No Class","no_class"));
+  $("defect").add(new Option("Unspecified",""));
+  for(const d of state.defects)$("defect").add(new Option(d.replaceAll("-"," "),d));
+  target.hidden=!curator;
+  let stored;
+  try{stored=JSON.parse(localStorage.getItem(scope))}catch{}
+  if(stored&&stored.revision===state.revision&&stored.ids.every(id=>byId.has(id))){
+    filter.value=stored.filter;if(curator)target.value=stored.target;
+    list=stored.ids.map(id=>byId.get(id));
+    index=Math.max(0,list.indexOf(byId.get(stored.cursor)));
+  }else list=pool().filter(matches);
+  function openGallery(){
+    document.querySelector("main").hidden=false;
+    render();$("save").textContent="Saved";
+    if(index)move(index);
+  }
+  if(curator||state.attested)openGallery();
+  else{
+    $("welcome").oncancel=e=>e.preventDefault();
+    $("attest").onclick=async()=>{
+      try{await post({action:"attest"});$("welcome").close();openGallery()}catch{failure()}
+    };
+    $("welcome").showModal();
+  }
+}
+start().catch(failure);
+</script>
+</html>

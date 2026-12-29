@@ -2,7 +2,7 @@ import React from "react";
 import {
   MentorBoundary,
   CreateWorkspaceScreen,
-} from "../../../components/mentor/WorkspaceScreens";
+} from "../../../presentation/components/mentor/WorkspaceScreens";
 export default function Create() {
   return (
     <MentorBoundary>

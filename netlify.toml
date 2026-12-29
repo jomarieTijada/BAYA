@@ -8,9 +8,8 @@
   command = "npm run export:web --workspace=apps/mobile"
   publish = "apps/mobile/dist"
 
-# V5 and V6 remain development candidates pending independent mobile evaluation.
-[context.production]
-  command = "node apps/mobile/scripts/select-model.mjs v4 && npm run export:web --workspace=apps/mobile"
+# All contexts export the checked-in selection. preexport:web verifies the
+# manifest, generated imports and model bytes before Expo builds the PWA.
 
 [build.environment]
   NODE_VERSION = "22"

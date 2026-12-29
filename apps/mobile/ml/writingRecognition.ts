@@ -10,13 +10,7 @@ import type { ShapeAssessment } from './handwritingShape';
 import { validateBayaProbabilities } from './bayaProbabilities';
 
 export const CAPTURE_SIZE = 512;
-// Drawings whose capture extent is below this value are too small for reliable
-// recognition; the UI asks the learner to draw larger instead of guessing.
 export const MIN_RECOGNIZABLE_EXTENT = CAPTURE_SIZE * 0.1;
-// The reference templates and the supplied captures carry about 8.4 px of ink
-// at 160 (measured median stroke width). A fixed 3.3 px pen becomes only ~4.8 px
-// after the 1.34 crop, and the Siamese embedding collapses at that weight even
-// when the class head is confident. Size the capture pen from the drawing.
 export const MIN_STROKE_WIDTH = CAPTURE_SIZE * (13 / 1000);
 const REFERENCE_INK_WEIGHT = (8.4 * 1.34) / 160;
 const MAX_STROKE_WIDTH = CAPTURE_SIZE * 0.07;
@@ -47,7 +41,6 @@ export function captureInkExtent(
   inkOrRgba: any,
   size?: number
 ): number {
-  // Accept a Uint8ClampedArray RGBA (size inferred or passed), a Uint8Array ink
   // mask, or an object { data, width, height }.
   let data: any;
   let width = 0;
@@ -122,11 +115,9 @@ export type BayaRecognitionObserver = {
 };
 const DEFAULT_GEOMETRY: WritingCanvasGeometry = { width: 1, height: 1 };
 
-// V6 training medians (3,245 drawings). Rasterize vectors directly at the
-// collector's sampling density, including all disconnected marks. No bitmap
-// resampling or second crop before the single Pillow-compatible transform.
 const V6_PATH_EXTENT = 123.4;
-const V6_PEN_WIDTH = 7.2;
+// A build-time experiment on the normalized centerline, independent of the visible pen.
+const V6_PEN_WIDTH = (BAYA_MODEL_CONFIG as { capture?: string }).capture === 'relative-pen-v2' ? 9 : 7.2;
 export function rasterPenWidth(strokes: StrokeData, geometry: WritingCanvasGeometry) {
   return isV6 ? V6_PEN_WIDTH : captureStrokeWidth(strokes, geometry);
 }
@@ -200,8 +191,6 @@ export function captureWritingRgba(
   const frame = rasterFrame(strokes, geometry);
   for (const stroke of strokes) {
     if (stroke.length === 0) continue;
-    // Touch-down and release can record the same point twice. Canvas may
-    // omit a zero-length path, which would erase a tapped kudlit.
     const point = stroke[0];
     if (stroke.every((p: TouchPoint) => p.x === point.x && p.y === point.y)) {
       context.beginPath();
@@ -245,7 +234,7 @@ export function prepareBayaInputs(
 ) {
   return prepareCapturedInputs(captureWritingRgba(strokes, geometry));
 }
-
+// render the strokes to image
 export async function recognizeWriting(
   strokes: StrokeData,
   geometry: WritingCanvasGeometry = DEFAULT_GEOMETRY,

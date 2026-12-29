@@ -10,7 +10,7 @@ const root = path.resolve('apps/mobile/dist');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'offline-manifest.json')));
 const requests = [], held = [];
 let hold = true;
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.json': 'application/json', '.ttf': 'font/ttf' };
+const mime = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.json': 'application/json', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost').pathname; requests.push(url);
   const file = path.join(root, path.extname(url) ? url.slice(1) : 'index.html');

@@ -1,4 +1,4 @@
-import { baybayinCharacterTopics, type BaybayinCharacter } from './baybayinCharactersData';
+import { baybayinCharacterTopics, modifiedTopics, type LessonCharacter } from './baybayinCharactersData';
 
 /** The writing curriculum reuses the same bundled glyphs and pronunciation data as Module 2. */
 export interface WritingExercise {
@@ -8,16 +8,16 @@ export interface WritingExercise {
   romanization: string;
   sound: string;
   referenceImage: number;
-  pronunciation: BaybayinCharacter;
+  pronunciation: LessonCharacter;
 }
 
 export interface WritingTopic {
-  id: 'topic-3-1' | 'topic-3-2';
+  id: 'topic-3-1' | 'topic-3-2' | typeof modifiedTopics[number]['form']['writingId'];
   title: string;
   exercises: readonly WritingExercise[];
 }
 
-function toExercise(character: BaybayinCharacter): WritingExercise {
+function toExercise(character: LessonCharacter): WritingExercise {
   const romanization = character.latinEquivalent.toUpperCase();
   return {
     id: `write-${character.id}`,
@@ -30,23 +30,13 @@ function toExercise(character: BaybayinCharacter): WritingExercise {
   };
 }
 
-export const writingTopics: readonly WritingTopic[] = baybayinCharacterTopics.map((topic, index) => ({
-  id: (() => {
-    if (index === 0) {
-      return 'topic-3-1' as const;
-    } else {
-      return 'topic-3-2' as const;
-    }
-  })(),
-  title: (() => {
-    if (index === 0) {
-      return 'Mga Patinig';
-    } else {
-      return 'Mga Katinig';
-    }
-  })(),
-  exercises: topic.characters.map(toExercise),
-}));
+export const writingTopics: readonly WritingTopic[] = [
+  { id: 'topic-3-1', title: 'Mga Patinig', exercises: baybayinCharacterTopics[0].characters.map(toExercise) },
+  { id: 'topic-3-2', title: 'Mga Katinig', exercises: baybayinCharacterTopics[1].characters.map(toExercise) },
+  ...modifiedTopics.map(({ form, characters }) => ({
+    id: form.writingId, title: form.writingTitle, exercises: characters.map(toExercise),
+  })),
+];
 
 export function getWritingTopic(topicId: string): WritingTopic | null {
   return writingTopics.find(topic => topic.id === topicId) ?? null;

@@ -1,7 +1,7 @@
-import { dashboardForEntry } from '../modules/cloud/learnerEntry';
+import { dashboardForEntry } from '../application/cloud/learnerEntry';
 import React from 'react';
 import { Redirect, Stack, useRouter, usePathname } from 'expo-router';
-import { LandingHero } from '../components/landing/LandingHero';
+import { LandingHero } from '../presentation/components/landing/LandingHero';
 
 export default function HomeScreen() {
   const router = useRouter();

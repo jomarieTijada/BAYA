@@ -1,1 +1,1 @@
-export { AssessmentRoute as default } from '../../components/learner/characterActivities/AssessmentRoute';
+export { AssessmentRoute as default } from '../../presentation/components/learner/characterActivities/AssessmentRoute';

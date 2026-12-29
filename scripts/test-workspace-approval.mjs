@@ -58,6 +58,8 @@ for (const file of migrations.filter(f => f >= migration)) {
 await db.exec("alter table auth.users add column raw_app_meta_data jsonb, add column email text, add column encrypted_password text;");
 await db.query('update auth.users set is_anonymous=false,email_confirmed_at=now() where id in ($1,$2)', ids.slice(2));
 check((await db.query('select membership_id from public.workspace_memberships where membership_id=$1', [legacyMember.membership_id])).rows.length === 1, 'Migration preserves existing approved membership');
+check(scalar(await as(0, 'select public.get_workspace_details($1) result',
+  [legacyWorkspace.workspace_id])).visibility === 'private', 'Legacy workspace migrated privately');
 // Keep this legacy workspace archived so it does not authorize pending-only sync tests.
 await as(0, 'select public.update_workspace($1,$2,$3)', [legacyWorkspace.workspace_id, 'Existing approved workspace', 'archived']);
 const w = scalar(await as(0, "select public.create_workspace('Approval test') as result"));
@@ -102,7 +104,39 @@ await as(2, 'select public.sync_learning_progress($1,$2,$3)', ['version-baya-mod
 check((await as(1, 'select * from public.profiles where profile_id=$1', [profile(2)])).length === 0, 'Unrelated mentor cannot read approved learner profile');
 checks++; console.log('PASS Approved learner sync authorized');
 const zeroResults = scalar(await as(0, 'select public.get_progress_dashboard($1) as result', [w.workspace_id]));
-check(zeroResults.learners[0].percentage === 0 && zeroResults.learners[0].completedTopics === 0 && zeroResults.learners[0].totalTopics === 9, 'Empty synchronized snapshot establishes zero of nine topics');
+check(zeroResults.learners[0].percentage === 0 && zeroResults.learners[0].completedTopics === 0 && zeroResults.learners[0].totalTopics === 11, 'Empty synchronized snapshot includes both kudlit topics and starts at zero of eleven');
+// Visibility changes must also preserve an existing synchronized membership.
+const discover = async i => scalar(await as(i, 'select public.discover_workspaces() result'));
+const setVisibility = 'select public.update_workspace($1,$2,$3,$4,$5) result';
+const lobbyRequest = 'select public.request_public_workspace($1,$2) result';
+const change = (room, visibility, status = 'active') =>
+  [room.workspace_id, room.workspace_name, status, room.learner_capacity, visibility];
+check(w.visibility === 'private' && !(await discover(2)).length, 'Default private and archived rooms excluded');
+await denied(null, 'select public.discover_workspaces()', [], 'Signed-out discovery denied');
+await denied(0, 'select public.discover_workspaces()', [], 'Discovery limited to learners');
+await denied(1, setVisibility, change(w, 'public'), 'Another mentor cannot publish');
+await denied(2, setVisibility, change(w, 'public'), 'An active member cannot publish');
+await denied(2, "update public.workspaces set visibility='public'", [], 'Direct visibility writes denied');
+await denied(0, setVisibility, change(w, 'secret'), 'Invalid visibility rejected', '23514');
+const published = scalar(await as(0, setVisibility, change(w, 'public')));
+check(published.visibility === 'public' && published.workspace_code === code &&
+  published.mentor_profile_id === w.mentor_profile_id, 'Publishing preserves ownership and code');
+check((await discover(2))[0].membership === 'joined', 'Active membership recognized after publication');
+assert.deepEqual(await discover(3), [{workspace_id:w.workspace_id, workspace_name:w.workspace_name,
+  visibility:'public', membership:'none'}]);
+check(!(await as(3,'select * from public.workspaces')).length, 'Public listing gives no base table access');
+await denied(3,'select public.get_workspace_details($1)',[w.workspace_id],'Listing does not grant owner details');
+await denied(3,'select public.get_progress_dashboard($1)',[w.workspace_id],'Listing does not grant learner results');
+await denied(3,'select public.list_workspace_members($1)',[w.workspace_id],'Listing does not grant roster access');
+await as(0, setVisibility, change(w, 'private'));
+check(!(await discover(3)).length, 'Hidden immediately on refresh');
+await denied(3, lobbyRequest, [w.workspace_id,crypto.randomUUID()], 'Stale public request refused', 'P0002');
+check(!(await as(3,'select * from public.workspace_join_requests')).length, 'Stale request creates no rows');
+assert.deepEqual(scalar(await as(0, 'select public.get_progress_dashboard($1) result', [w.workspace_id])), zeroResults);
+check(scalar(await as(2, 'select public.list_my_memberships() result')).some(row =>
+  row.membership.membership_id === approved.membership.membership_id && row.membership.is_active),
+  'Unpublishing keeps the same active membership and progress');
+// The existing code path below must still work on this private workspace.
 const second = scalar(await as(3, 'select public.request_workspace_join($1) as result', [code])).request;
 await as(0, 'select public.review_workspace_join_request($1,$2)', [second.request_id, 'rejected']);
 check((await db.query('select * from public.workspace_memberships where learner_profile_id=$1', [profile(3)])).rows.length === 0, 'Rejection creates no membership');
@@ -121,6 +155,40 @@ check((await db.query('select status from public.workspace_join_requests where r
 // A separate verified Supabase session starts with a genuinely different profile.
 ids.push('10000000-1111-4111-8111-000000000005');
 await db.query('insert into auth.users values($1,true,null,$2)',[ids[4],JSON.stringify({display_name:'Returning learner'})]);
+const room = scalar(await as(0, "select public.create_workspace('Baybayin Workshop',15,'public') result"));
+const hidden = scalar(await as(0, "select public.create_workspace('Private Workshop',10,'private') result"));
+check(hidden.visibility === 'private' && (await discover(3)).length === 1 &&
+  (await discover(3))[0].workspace_id === room.workspace_id, 'Only explicitly public active workspace is listed');
+const noResize = scalar(await as(0, setVisibility, [hidden.workspace_id,hidden.workspace_name,'active',null,'public']));
+check(noResize.learner_capacity === 10 && noResize.visibility === 'public', 'Visibility-only change preserves capacity');
+await as(0, setVisibility, change(hidden, 'private'));
+const op = crypto.randomUUID();
+await denied(null, lobbyRequest, [room.workspace_id,op], 'Signed-out public request refused');
+await denied(1, lobbyRequest, [room.workspace_id,op], 'Mentor public request refused');
+await denied(4, lobbyRequest, [room.workspace_id,op], 'Unverified request refused by existing eligibility trigger','P0001');
+check(scalar(await as(3, lobbyRequest, [room.workspace_id,op])) === 'request_submitted' &&
+  (await discover(3))[0].membership === 'pending', 'Lobby submission awaits approval');
+for (const key of [op,crypto.randomUUID()]) {
+  check(scalar(await as(3,lobbyRequest,[room.workspace_id,key])) === 'already_pending', 'Replay deduplicated');
+}
+check((await discover(2))[0].membership === 'none', 'Pending status visible only to requester');
+const pendingLobby = scalar(await as(0,'select public.list_workspace_join_requests($1) result',[room.workspace_id]));
+check(pendingLobby.length === 1 && !(await as(3,'select * from public.workspace_memberships')).length,
+  'Exactly one pending row and no automatic membership');
+await as(0,setVisibility,change(room,'private'));
+await as(0,'select public.review_workspace_join_request($1,$2)',[pendingLobby[0].request_id,'rejected']);
+await as(0,setVisibility,change(room,'public'));
+check((await discover(3))[0].membership === 'rejected','Mentor can reject preserved pending request while private');
+await denied(3,lobbyRequest,[room.workspace_id,op],'Replayed operation cannot reapply after rejection','40001');
+await as(3,lobbyRequest,[room.workspace_id,crypto.randomUUID()]);
+const fresh = scalar(await as(0,'select public.list_workspace_join_requests($1) result',[room.workspace_id]))[0];
+await as(0,'select public.review_workspace_join_request($1,$2)',[fresh.request_id,'approved']);
+check((await discover(3))[0].membership === 'joined' &&
+  scalar(await as(3,lobbyRequest,[room.workspace_id,crypto.randomUUID()])) === 'already_member',
+  'Owner approval is reflected in discovery and repeat submission');
+await as(0,setVisibility,change(room,'public','archived'));
+check(!(await discover(3)).length, 'Archived public workspace excluded');
+await denied(2,lobbyRequest,[room.workspace_id,crypto.randomUUID()],'Archived public request denied','P0002');
 const card = scalar(await as(2,'select public.issue_learner_recovery_card() result'));
 const record = {attempt_id:'qa-attempt',activity_id:'qa-lesson',result_status:'completed',attempted_at:'2026-01-01T00:00:00Z'};
 await as(2,'select public.backup_learner_attempts($1,$2)',[profile(2),JSON.stringify([record])]);
@@ -133,8 +201,8 @@ const permit = '50000000-1111-4111-8111-000000000001';
 check(scalar(await as(2,'select public.claim_spending_installation($1) result',[permit])), 'Original installation claims spending');
 check(!scalar(await as(4,'select public.claim_spending_installation($1) result',[permit])), 'Recovered device cannot claim spending');
 const saveStars = 'select public.backup_learning_record($1,\'stars\',$2,$3)';
-const credit = {kind:'topic',source_id:'qa-topic',amount:2};
-const debit = {kind:'hint',source_id:'qa-hint',amount:-2};
+const credit = {kind:'topic',source_id:'topic-1-1:0',checkpoint_id:'topic-1-1',amount:10,policy_version:2};
+const debit = {kind:'hint',source_id:'qa-hint',level:'answer-revealed',amount:-10,policy_version:2};
 await as(2,saveStars,[profile(2),credit,permit]);
 await as(4,saveStars,[profile(2),credit,'']);
 await denied(4,saveStars,[profile(2),debit,''],'Recovered device cannot spend offline');
@@ -169,5 +237,65 @@ await denied(3,'select public.redeem_enrollment_code($1)',[enrollment],'Enrollme
 const claim=scalar(await as(2,'select public.redeem_enrollment_code($1) result',[enrollment]));
 const retry=scalar(await as(4,'select public.redeem_enrollment_code($1) result',[enrollment]));
 check(claim.request.status==='pending' && claim.request.request_id===retry.request.request_id,'Enrollment from two bound devices requires one mentor approval');
+// One learner may have independent requests and memberships with different mentors.
+const alpha = scalar(await as(0,"select public.create_workspace('Alpha',10,'public') result"));
+const beta = scalar(await as(1,"select public.create_workspace('Beta',10,'private') result"));
+const alphaOp = crypto.randomUUID();
+await as(3,lobbyRequest,[alpha.workspace_id,alphaOp]);
+await as(3,'select public.submit_workspace_request($1,gen_random_uuid())',[beta.workspace_code]);
+const myRequests = async () => scalar(await as(3,'select public.list_my_join_requests() result'));
+const myRooms = async () => scalar(await as(3,'select public.list_my_memberships() result'));
+const findRoom = async room => (await myRooms()).find(x => x.workspace.workspace_id===room.workspace_id);
+const requests = await myRequests();
+for (const [mentor,room] of [alpha,beta].entries()) {
+  const request = requests.find(r=>r.workspace_id===room.workspace_id);
+  check(request?.status==='pending','Independent pending approval for '+room.workspace_name);
+  await as(mentor,"select public.review_workspace_join_request($1,'approved')",[request.request_id]);
+}
+const syncBoth = () => as(3,'select public.sync_learning_progress($1,$2,$3)', ['version-baya-modules-1-to-3-v1','Multi learner','[]']);
+await syncBoth();
+const alphaMember = (await findRoom(alpha)).membership;
+const betaMember = (await findRoom(beta)).membership;
+check(alphaMember.is_active && betaMember.is_active && alphaMember.last_synced_at && betaMember.last_synced_at,
+  'Both approved memberships are active and synchronized');
+check(scalar(await as(0,'select baya_private.can_read_learner($1) result',[profile(3)])),'Active mentor has learner access');
+await as(3,'select public.issue_learner_recovery_card()');
+await as(3,'select public.backup_learner_attempts($1,$2)',[profile(3),JSON.stringify([record])]);
+const leave = 'select public.leave_workspace($1,$2) result';
+const enrollmentKey = [alphaMember.membership_id,alphaMember.joined_at];
+for (const actor of [null,0,2]) await denied(actor,leave,enrollmentKey,'Only the enrolled learner can leave');
+const departure = scalar(await as(3,leave,enrollmentKey));
+check(departure.is_active===false && departure.workspace_id===alpha.workspace_id && departure.left_at &&
+  scalar(await as(3,leave,enrollmentKey)).left_at===departure.left_at,'Leaving one workspace is retry-safe');
+check(!await findRoom(alpha) && !(await myRequests()).some(r=>r.workspace_id===alpha.workspace_id)
+  && !scalar(await as(0,'select public.list_workspace_members($1) result',[alpha.workspace_id])).length,
+  'Departure clears current membership, approval notice and mentor roster');
+check(!scalar(await as(0,'select baya_private.can_read_learner($1) result',[profile(3)])) &&
+  scalar(await as(1,'select baya_private.can_read_learner($1) result',[profile(3)])),
+  'Former mentor cannot read progress through a departed workspace');
+await syncBoth();
+check((await findRoom(beta)).membership.is_active && (await findRoom(beta)).membership.membership_id===betaMember.membership_id &&
+  scalar(await as(3,"select public.restore_learner_attempts($1,'') result",[profile(3)])).length===1,
+  'Leaving preserves personal progress and other workspace sync');
+await denied(3,lobbyRequest,[alpha.workspace_id,alphaOp],'Old request cannot rejoin after leaving','40001');
+await as(3,lobbyRequest,[alpha.workspace_id,crypto.randomUUID()]);
+await denied(0,'select public.set_workspace_member_active($1,$2,true)',[alpha.workspace_id,profile(3)],
+  'Mentor cannot restore a voluntary departure even while approval is pending','P0002');
+const alphaReapply=(await myRequests()).find(r=>r.workspace_id===alpha.workspace_id);
+check(alphaReapply?.status==='pending' && !await findRoom(alpha),'Fresh request required before rejoining');
+await as(0,"select public.review_workspace_join_request($1,'approved')",[alphaReapply.request_id]);
+await denied(3,leave,enrollmentKey,'Delayed leave cannot remove a new enrollment');
+check((await findRoom(alpha)).membership.is_active && (await findRoom(beta)).membership.is_active,
+  'Fresh approval restores the selected workspace alongside the other membership');
+// Operational rollback only disables the new entry points.
+await db.exec(await readFile('docs/verification/workspace-discovery/disable-discovery.sql', 'utf8'));
+await denied(3,leave,[betaMember.membership_id,betaMember.joined_at],'Rollback disables voluntary leave');
+await denied(2,'select public.discover_workspaces()',[],'Rollback disables discovery');
+await denied(2,lobbyRequest,[room.workspace_id,op],'Rollback disables lobby submissions');
+await denied(0,setVisibility,change(room,'public'),'Rollback disables publishing');
+await denied(0,"select public.create_workspace('New',20,'public')",[],'Rollback disables public creation');
+check(scalar(await as(2,'select public.submit_workspace_request($1,gen_random_uuid()) result',
+  [helperWorkspace.workspace_code])).request.request_id === claim.request.request_id,
+  'Rollback leaves the code path and pending request intact');
 console.log(`${checks} database/security checks passed. PGlite serializes calls; concurrent multi-connection race testing remains separate.`);
 await db.close();

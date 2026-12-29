@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 
-import { LessonScreen } from '../../components/learner/lessons/LessonScreen';
+import { LessonScreen } from '../../presentation/components/learner/lessons/LessonScreen';
 
 export default function LearnerLessonsRoute() {
   return (

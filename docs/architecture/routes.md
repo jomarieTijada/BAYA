@@ -1,14 +1,16 @@
 # Application routes
 
 `apps/mobile/app` is the Expo Router entry tree. Routes compose feature screens,
-read navigation parameters and connect navigation. Keep database operations in
-`database` and `modules/cloud`, recognition in `ml`, curriculum in `content`, and
-reusable presentation in `components`.
+read navigation parameters and connect navigation. Call the application services
+in `application/services` and the relevant feature modules. Keep SQL in the data
+layer, recognition in `ml` and the recognition modules, and reusable UI in
+`presentation/components`. See the [three-tier architecture](three-tier.md).
 
 - `_layout.tsx`: root providers and navigation.
 - `index.tsx`: role selection and saved learner entry.
 - `learner/`: onboarding, home, profile, achievements, settings, lessons,
   dynamic lesson/activity routes and workspace entry/account routes.
+- [`learner/workspaces/lobby`](../verification/workspace-discovery/README.md) lists public workspaces and reuses the ID join form.
 - `mentor/`: authentication, registration, verification, recovery and progress.
 - `mentor/workspaces/`: selection, creation, management and dynamic dashboard.
 - `debug/`: development diagnostics. Database inspection additionally requires

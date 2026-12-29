@@ -1,3 +1,13 @@
+import { kudlitIntro, pangkaltasIntro } from './modifierLessons';
+import { characterForms } from './characterForms';
+
+export const curriculumLevels = [
+  { id: 'characters', en: 'Characters', tl: 'Mga simbolo', status: 'active' },
+  { id: 'syllables', en: 'Syllables', tl: 'Pantig', status: 'pilot' },
+  { id: 'words', en: 'Words', tl: 'Salita', status: 'preview' },
+] as const;
+
+// All currently scored modules belong to Character Level.
 export interface ApprovedModule {
   readonly id: string;
   readonly title: string;
@@ -36,16 +46,20 @@ export const approvedCurriculum: readonly ApprovedModule[] = Object.freeze([
     id: "module-kudlit",
     title: "Kudlit",
     topics: Object.freeze([
-      Object.freeze({ id: "topic-kudlit-upper", title: "Kudlit sa Itaas" }),
-      Object.freeze({ id: "topic-kudlit-lower", title: "Kudlit sa Ibaba" }),
+      Object.freeze(kudlitIntro),
+      ...characterForms.flatMap(form => {
+        const topic = Object.freeze({ id: form.topicId, title: form.title });
+        return form.position === 'virama' ? [Object.freeze(pangkaltasIntro), topic] : [topic];
+      }),
     ]),
   }),
   Object.freeze({
     id: "module-3",
-    title: "Pagsusulat ng Baybayin",
+    title: "Assessment",
     topics: Object.freeze([
       Object.freeze({ id: "topic-3-1", title: "Mga Patinig" }),
       Object.freeze({ id: "topic-3-2", title: "Mga Katinig" }),
+      ...characterForms.map(form => Object.freeze({ id: form.writingId, title: form.writingTitle })),
     ]),
   }),
 ]);

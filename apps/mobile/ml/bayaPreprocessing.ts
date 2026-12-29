@@ -7,6 +7,7 @@ export type RgbaImage = {
   data: Uint8Array | Uint8ClampedArray;
 };
 const size = cfg.image_size;
+//converts the canvas image drawing to a normalized ink for inference
 export function preprocessBayaImageWithTransform({
   width,
   height,

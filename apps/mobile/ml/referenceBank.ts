@@ -1,3 +1,4 @@
+import { reference } from './modelAssets';
 import {
   similarity_policy as policy,
   reference_embeddings as embeddings,
@@ -5,47 +6,12 @@ import {
 } from './bayaBundle';
 import { compareSkeletons, describe, generalizedProfile, referenceSkeleton, structuralFailures } from './generalizedStructure';
 import model from './bayaActiveModel.json';
+import { alignedMatch, minimumCandidateFusion } from './handwritingAlignment';
 import { describeTopology, topologyEvidence, topologyProfile, type TopologyEvidence } from './v6Topology';
 import { compareReference, eiStructure, learnerFields, type ShapeAssessment } from './handwritingShape';
 
 const bank: Record<string, { image: string; embedding: number[] }[]> = embeddings;
-const hashes: Record<string, string> = model.sha256;
-const cache = new Map<string, Promise<Uint8Array>>();
-async function readReference(path: string) {
-  const hash = hashes[path];
-  if (!hash) throw Error('Unknown model reference');
-  const integrity = 'sha256-' + btoa(String.fromCharCode(...hash.match(/../g)!.map((v) => parseInt(v, 16))));
-  const response = await fetch(model.labelsUrl.slice(0, -'labels.json'.length) + path, {
-    integrity,
-  });
-  if (!response.ok) throw Error('Missing reference image');
-  const bitmap = await createImageBitmap(await response.blob());
-  try {
-    if (bitmap.width !== cfg.image_size || bitmap.height !== cfg.image_size)
-      throw Error('Invalid reference dimensions');
-    const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) throw Error('Canvas unavailable');
-    ctx.drawImage(bitmap, 0, 0);
-    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    return Uint8Array.from({ length: canvas.width * canvas.height }, (_, i) => 255 - data[i * 4]);
-  } finally {
-    bitmap.close();
-  }
-}
-function reference(path: string) {
-  let promise = cache.get(path);
-  if (!promise) {
-    promise = readReference(path).catch((error) => {
-      cache.delete(path);
-      throw error;
-    });
-    cache.set(path, promise);
-  }
-  return promise;
-}
+//compares the input against reference, validate shape
 export async function validateShape(
   ink: Uint8Array,
   embedding: Float32Array,
@@ -73,8 +39,9 @@ export async function validateShape(
   let isolatedMissing = true;
   let best: ShapeAssessment | undefined;
   const evidence: TopologyEvidence[] = [];
+  const comparisons: ShapeAssessment[] = [];
   let topology: ReturnType<typeof describeTopology> | undefined;
-  for (const [i, entry] of entries.entries()) {
+  for (const entry of entries) {
     if (
       !entry.image.startsWith('reference_templates/' + label + '/') ||
       entry.embedding.length !== embedding.length ||
@@ -82,7 +49,13 @@ export async function validateShape(
       Math.abs(Math.hypot(...entry.embedding) - 1) > 0.001
     )
       throw Error('Invalid model reference embedding');
-    const template = await reference(entry.image);
+  }
+
+  const templates = model.profile === topologyProfile
+    ? await Promise.all(entries.map(entry => reference(entry.image)))
+    : undefined;
+  for (const [i, entry] of entries.entries()) {
+    const template = templates ? templates[i] : await reference(entry.image);
     const metrics = compareReference(
       a,
       embedding,
@@ -91,6 +64,7 @@ export async function validateShape(
       i,
       model.profile
     );
+    if (templates) comparisons.push(metrics);
     if (model.profile === topologyProfile && metrics.passed) {
       topology ??= describeTopology(ink);
       const check = topologyEvidence(topology, template, metrics);
@@ -148,18 +122,20 @@ export async function validateShape(
     }
     if (legacy && firstPassing && !extraBranch && !extraComponent && !missingBranch && (!__DEV__ || !diagnostic)) break;
   }
+  if (templates && !firstPassing && best && best.fusion >= minimumCandidateFusion) {
+    const match = alignedMatch(a, topology ?? describeTopology(ink), embedding, templates, entries, comparisons);
+    if (match) return match;
+  }
   if (!structural) {
     const result = firstPassing ?? best!;
     if (evidence.length) result.topology = evidence;
     return result;
   }
-  // A local veto needs agreement across the bank. The numeric checks still
-  // have to pass together on a single reference.
+
   const result = firstPassing ?? best!;
   result.profilePassed = result.passed;
   result.structure = { extraBranch, missingBranch, extraComponent };
-  // Require less depth than even the shallowest accepted form and a
-  // loss exceeding the spatial tolerance on at least three of four.
+
   const flattened = local && depthLoss > 0 && depthVotes * 4 >= entries.length * 3;
   if (local) result.localConsensus = { broken, depthLoss, depthVotes, flattened, excessiveInk, deficientInk };
   const extraMark = extraBranch || extraComponent;

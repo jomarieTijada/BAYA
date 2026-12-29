@@ -1,0 +1,425 @@
+{
+  "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+  "audit": "29bef5f69d1090b53fd5257ae279fbb19ed2f3e261674ef8a19e2689f6daebd1",
+  "archive_hashes": {
+    "BAYA_NEW_DATASETS.zip": "ed98c6faa277a22504078f4d4f0769f88639eeb517ab527d630a5db37a8ead6a",
+    "BAYA_DATASETS_new_real.zip": "110d4640e5ce2edc27c3bb51a5b5e6cc202c22e63b37c86e7f31e8fdcf6331c6"
+  },
+  "reference_bank": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+  "active": "v6-final-306fae950ecb018e",
+  "trial": "v6-final-79866da20551fa0d",
+  "final_recognition_sources": {
+    "apps/mobile/application/characterActivities/assessment.ts": "3447498055b8f32353533ac55b7b40de96aed622314609d069ffaf600ab9e055",
+    "apps/mobile/application/characterActivities/completion.ts": "e302a78ac436d80429ebf2c9dcf47f43373ca41c9769f49952db41a65b9175c4",
+    "apps/mobile/application/characterActivities/curriculum.ts": "55b9063fae694228854f5cbd2383faf386dac802dd5105fb58c190108d164ae2",
+    "apps/mobile/application/characterActivities/introCredit.ts": "9b36dd7defbe651829b767704eba23ff7c6fa6c5ea629d42450d661e7386c847",
+    "apps/mobile/application/characterActivities/matching.test.ts": "26dbd1f230820ef1a2ec6af5059c6d88370c811b2c246f3e9ae3f1b6600b1b4c",
+    "apps/mobile/application/characterActivities/modifierValidation.ts": "625b25b6f7664174c342d67f92f473a7b075b7ad22ff0c92c5b3cbf82d420ded",
+    "apps/mobile/application/characterActivities/quizWriting.ts": "5ab5d42ccdec78b944e7c9ebd104944ad11b1e4f9abc90b79f628c1298c0ac24",
+    "apps/mobile/application/characterActivities/writingAssessment.ts": "69621b717a7a06efa5d75a0c58e87fe6cb5b3fb629cd616502453cf851fe5fbd",
+    "apps/mobile/application/characterActivities/writingSession.ts": "cdd8abca81d7a4d3b5f28b04c7ae424bb720e8d648d313c69a815146bf720fa9",
+    "apps/mobile/application/wordRecognition/alignment.ts": "99ae8d10eb042325f6f6ac717b7f9153aa80e1b990d64436b6ee90853e9f4ec2",
+    "apps/mobile/application/wordRecognition/evidence.ts": "e3b754a1f0110c4864e18f47dd06d2e196a4c7307195b9e4452aeaad024997ff",
+    "apps/mobile/application/wordRecognition/feedback.ts": "26373d674fcef660423383fd308b423d3e34aad01c81ba49f36b4944d0bc11b7",
+    "apps/mobile/application/wordRecognition/gates.ts": "370f899a3c578d5dfdb2f4d4561e3dd69b0530e6a595acbcee947ddc4d8d64e3",
+    "apps/mobile/application/wordRecognition/language.ts": "e372da9de0a9a20be54124de6a6818c853d47a30b8cdc66d5d86ac81164176a5",
+    "apps/mobile/application/wordRecognition/notebook.ts": "00f7a63799b2cd4790d490046dab790e341b8a0f8d9ccd3975b05840b6939478",
+    "apps/mobile/application/wordRecognition/practice.ts": "b2d0414aaee9a40bb1987f65cdf14bcdd582435bb14934d79c47500c2043012d",
+    "apps/mobile/application/wordRecognition/practiceModes.ts": "9b01bad94613aee0c074fb87cc783f2483b7f8d80f6f6e05c384d27012c31b13",
+    "apps/mobile/application/wordRecognition/segmentation.ts": "88a01bc41b3f8f247b719d4794d31abef09d54c30955c2b7ecded87f876f6d54",
+    "apps/mobile/application/wordRecognition/service.ts": "1e46ddc6cc8bfddc43385c4d3cc72af3ded05af77db8325bc8a5a14138bd0714",
+    "apps/mobile/application/wordRecognition/session.ts": "3d50f728a8445b45799005ca2e077f058cb407f8f42c836a707764b102a24490",
+    "apps/mobile/content/activities.ts": "e5ba82eee54ce4d54f909bb95f622e431f22d3baaed63cbafd209822a04a44e5",
+    "apps/mobile/content/activitySteps.ts": "4d08bb0698ab637296a6390145a87f9bcbb9aad0248311ad869464594ca78875",
+    "apps/mobile/content/approvedCurriculum.ts": "63748e96a7bd6fcd0bc8167532335bd650bf68abe10dcb98bd394abb120dc179",
+    "apps/mobile/content/approvedStorybook.ts": "2ef3ae29a5870f69e2bd18d6a19814580231aec1bc71b857c014d85edf449ba2",
+    "apps/mobile/content/baybayinAssets.ts": "ce3651cfae50683e4693a5b5529add9c6e3359687b1da734dbd6b7afa36ada5d",
+    "apps/mobile/content/baybayinCharactersData.ts": "5d0f2ce01da14febf89e2351ba542a86f3eb52fe5e667996fc849eeea5738503",
+    "apps/mobile/content/baybayinIntroduction.ts": "2ad47c125ca555823b79b1055344f0be19d64352b0b76eb9b45013773410d39c",
+    "apps/mobile/content/baybayinSyllabary.ts": "01dc5b5c3cfa0179ea116cd0ceefdca5c10552cad5eb195c863d9292bcadee4d",
+    "apps/mobile/content/baybayinTracingGuides.ts": "587500bf5f3bf3861e0e773ad26c58a3120e9918102b389c7fa3708ecf3ef023",
+    "apps/mobile/content/characterForms.ts": "b2bd3cd1414d4cc4be13473ef481904807d7ceee1c0fbbd6c26a96d632a3b6f6",
+    "apps/mobile/content/gavinoGuides.ts": "fadd15926f8d4f56c4bd9fc631b02e3aa50e8fc3b3beb6b33e891989db6e7f52",
+    "apps/mobile/content/mediaCatalog.ts": "013ece89b3ecea021fd1a6fb206ad72ce1bca6c9220f79c5070220e2ccd28398",
+    "apps/mobile/content/mediaOrigins.ts": "947da1c98568a75ec34998551573bb9216a240116080adb4a6ccc5d98caaedff",
+    "apps/mobile/content/mediaPolicy.ts": "3b5ab309c25d7cbc08d12365edc9be8eddaa7d21e2e0cc8274cfe433940200b5",
+    "apps/mobile/content/mediaTypes.ts": "99eb7494820c17d981510db0103eb5f11fe43abf175a089039972fa7367ba112",
+    "apps/mobile/content/modifierExamples.ts": "3d7cebada2b75296547e67d583b59abd6204c137c0f8d9bb2fdf7eaaaf6fc97b",
+    "apps/mobile/content/modifierLessons.ts": "d28492f58fc12e277528b34de12934791480c15ba08f64a53ba1a5d5555bd2f3",
+    "apps/mobile/content/parseActivity.ts": "0f3a9c7dc0b98a452cfef1ff9869f6383e74eae8d54d09c913d91ee92a80e739",
+    "apps/mobile/content/traditionalCharacters.ts": "5ed767caee0809c4d7f13096d6643ace2bc7bb1e2112755dad0fd0832ac43359",
+    "apps/mobile/content/types.ts": "1cc3a0c2ec2128b69aada820cb8ff0bec165ac58c4c93ad463cf6d0c821719f9",
+    "apps/mobile/content/wordLevel.ts": "7ee95ce360ee8c758cd5d1e74f5b681b6b554b43ce49ca5289cb6c18efbf01f6",
+    "apps/mobile/content/writingCanvasValidation.ts": "cc0b44f83f981ef86a878afd20773990d5f52c8971d21a926d52523be0f5b288",
+    "apps/mobile/content/writingEngine.ts": "29c355c1f18e93de92b18c435f31492f561ac584df0f7e1747565a03aeea138b",
+    "apps/mobile/content/writingLessonData.ts": "4984f8f6c63bb2a429f215eb30bc8b31f6e7490cdc9e2c3b15cc8ce04057538e",
+    "apps/mobile/content/writingMastery.ts": "5a8c6f3bca74cc8b7d8b568fdf144cb8cb1038ef1683ec2a7e1bc1037c202166",
+    "apps/mobile/ml/bayaActiveModel.json": "b2c2f03b1d3047018fbeab96df9d24bd3d35949f299b197dbc71739a33f23886",
+    "apps/mobile/ml/bayaBundle.ts": "2bdbab5e456f804910c05804848843267525146da889d8d0fcb6ca7766838528",
+    "apps/mobile/ml/bayaClassLabels.ts": "3c966a38eaad48674ae3d39d3abf175684ff6735ffce7b7bae91517dfd4aff07",
+    "apps/mobile/ml/bayaModel.ts": "5ff7603937c00804e9e5e4608713f4bd00dcd4a4f02f9dc617d6f313aad4e5d7",
+    "apps/mobile/ml/bayaModel.web.ts": "c51333cf7236652b50af6085ad48859194a453dc6041c2cc3cb7057b70e01999",
+    "apps/mobile/ml/bayaModelConfig.ts": "921b0030df52c54883efa90e9df43a46492900468cd018b7a93c60b6fe931c8d",
+    "apps/mobile/ml/BayaModelError.ts": "4a3516330411567788d4c82f854ace8f83940699dff368fb39b18c451ac6f268",
+    "apps/mobile/ml/bayaOutputs.ts": "2bd0398df17273a5c84bab0c8f270be090325b6203996557b9ca571597694a1e",
+    "apps/mobile/ml/bayaPreprocessing.ts": "ce19678dbfc6b7315a89b319046ef7cd817adb2001eb8b3ca4df15318efc988f",
+    "apps/mobile/ml/bayaProbabilities.ts": "d7a4fef9159f6b34170557fb0d99ec45ba2998a043293652174c33cd711194c9",
+    "apps/mobile/ml/bayaQuizHistory.json": "56282b835316aaa352999542cffbad272eef7d2443ac8857ac6888959b74fba1",
+    "apps/mobile/ml/bayaRuntimeDiagnostics.ts": "67cdf191b57249dbb42c0bc7c793fc1b4c644504c293430cb6db70e3f92c9cc6",
+    "apps/mobile/ml/captureReceiver.ts": "1383322f8786dd5c80e9c0bc1341a52d7a402ac41205b06f815abe3242ef6a89",
+    "apps/mobile/ml/characterFrame.ts": "782506b64d939400f269e8cb930c017dd6c40c0e219e77ef0147f442dc0a835b",
+    "apps/mobile/ml/generalizedLimits.json": "806ad1bbc53e991e74dee8e2e537e3344ee4e31934e14a4e2380890be1aeaa10",
+    "apps/mobile/ml/generalizedStructure.ts": "bae20f9465e8f23b2aca60b2300fc03ddeeb49b0135e330a39c11679b57bb845",
+    "apps/mobile/ml/handwritingAlignment.ts": "e97e523e9f5feb47c4aa186c6606fadfc09e60e9d554986999fb28f4fc628eec",
+    "apps/mobile/ml/handwritingShape.ts": "122f1824f048d48eb4a661635c00acac58141b8cfa97b3a8af3f11e9d802dbae",
+    "apps/mobile/ml/inkComponents.ts": "c1f7f63c4f59e504e245e63ff9e411f003e27a9d3a52c32e1a08d98622750daa",
+    "apps/mobile/ml/inkTips.ts": "23a7c614d5b7539f374165c6cdfe7583dee94345907743dd5a02b565c410ce48",
+    "apps/mobile/ml/localStructure.ts": "e7ceedcfcc91a1fe4b90a6409ff04223c226c4de83804a192a49045d8e99a237",
+    "apps/mobile/ml/modelAssets.ts": "cb12f97debee669ec708b02972c6b81b09751d402b902d5cb4e790457f63ed2a",
+    "apps/mobile/ml/recognitionDiagnostics.ts": "704e8a7b86212db49987e94d5b3df568dd5ba30eba928e9c4eb57fc79602cfd8",
+    "apps/mobile/ml/recognitionReliability.ts": "6131f026d18f103a3cfafdb63effe8af504c66d15c3415d6aba032b0e6ddeee4",
+    "apps/mobile/ml/referenceBank.ts": "f4d1799702abb2558dac1b5f02a38fd66ff97c4924aee93652e9d0cb80b22688",
+    "apps/mobile/ml/registerBayaPwa.ts": "f6b7caf27b562eec63d2384c2f4492b02f5d02218ca1cd9453fc786d1703bd9a",
+    "apps/mobile/ml/v6Topology.ts": "75a0637bd5217ef271e644e1aa11e468b81e80144d9ff86170fcb0c5b117f7b1",
+    "apps/mobile/ml/v6TopologyLimits.json": "dd0e664d68d36684c11197c08376a0fa51a7897fc72bac18ceafd70e0ec3cc5f",
+    "apps/mobile/ml/writingRecognition.ts": "0d80df55d4589c9d689e3716b586026b1e0a96d30db51c16842661adea6cb4b2",
+    "apps/mobile/model-bundles/registry.json": "f2819e4e8e689262529759fdc44a871af43f509d9fe2a3ee5a95da4b9dc32fee",
+    "apps/mobile/presentation/components/learner/writing/bayaCapture.ts": "dc20f97062195cc02bc5df539489daf720d5d1e91b1eee82abe97c5c5d6cc662",
+    "apps/mobile/presentation/components/learner/writing/BayaWritingGuide.tsx": "d51bded656722ac626af136fbe07e216dd2598c2e6fea03cfe951f79ac445eef",
+    "apps/mobile/presentation/components/learner/writing/CharacterNavigation.tsx": "24e76192d73dca70ca92039e8af44f3bf1dd18187827dd2d5de1ab66b32dabc9",
+    "apps/mobile/presentation/components/learner/writing/CharacterReferenceCard.tsx": "26281808f1ec144245eca2f96f14d503f304c539a02a0ff8017243dbd82c1cc5",
+    "apps/mobile/presentation/components/learner/writing/ConfidenceCard.tsx": "8df2787219c5085b170175896c3e607ca71a3804c565ed5ce3de25990da22bac",
+    "apps/mobile/presentation/components/learner/writing/RecognitionMatchRow.tsx": "8415bac6e39c4976661441bb3729687cf2dbbf499213c0bca832e01300173d4b",
+    "apps/mobile/presentation/components/learner/writing/recognitionPresentation.ts": "4513a087d60cd58ca44bfb1eea4b48ed7e14816cf898c874c8ad1362c565dfb1",
+    "apps/mobile/presentation/components/learner/writing/useLoadingEllipsis.ts": "e0c381755b38890143dce703451e97898254a9411b1b36d3921edadfce9f6ae3",
+    "apps/mobile/presentation/components/learner/writing/useWritingExit.ts": "039267e0aaaaaca5d031ad1471a1c5c4dc372370c73770127b14b4db1f910ddf",
+    "apps/mobile/presentation/components/learner/writing/WordControls.tsx": "ef0a6248a31348b9f3dbc7f46e1e272feaf1d1e4cd82160eba9583b2d9ae8eae",
+    "apps/mobile/presentation/components/learner/writing/WordPanels.tsx": "4777e7e4c6a23721b6e377d6d5ee4c77425846ad720168b015e6745b14d5a822",
+    "apps/mobile/presentation/components/learner/writing/WordPaper.tsx": "38c140b0579760529356697e387b764f501e723779bbae4354091ddbeba8a4c8",
+    "apps/mobile/presentation/components/learner/writing/WordReview.tsx": "64e253b71c5c7f96ddd9997c0e9cb62759e45702ac63cc80c13642f82e044576",
+    "apps/mobile/presentation/components/learner/writing/WordTarget.tsx": "49d7afeabf109bfe329d0e915c313388d4b81a11bac3affdaa73ce2f7c9b4fdd",
+    "apps/mobile/presentation/components/learner/writing/WritingCanvas.tsx": "18453c0482ddd2d55ee33ab1d403b520552645346432c6d4620a49f08ab637c8",
+    "apps/mobile/presentation/components/learner/writing/writingGuideLayout.ts": "124f5f2a85672bb46bf8ab338953ca151c0053c261e08a35d14a4d5b7ef962eb",
+    "apps/mobile/presentation/components/learner/writing/WritingHelpGuide.tsx": "00e6eb5722290b912f85e429f1db2ebaffb329aa8dd0633c3fad60957644582b",
+    "apps/mobile/presentation/components/learner/writing/WritingInstructions.tsx": "5ac0a299747e0610febc529b8f8cf67601a05a8dc5f72e5f084be5c3a23544b7",
+    "apps/mobile/presentation/components/learner/writing/writingLayout.ts": "f1d5e1f80cef816572f55fe758ca299b9dd530cfa918a59f7d3da85c54711e4f",
+    "apps/mobile/presentation/components/learner/writing/WritingMasteryIndicator.tsx": "761c8703260efbeda61635cdd816c174542a17f3b3406b3ea6190281053ec08e",
+    "apps/mobile/presentation/components/learner/writing/WritingMilestoneBadge.tsx": "2e7c8c806c13239b5618671eda75e15a06b79b65ae35de2d453c3d85e373d09c",
+    "apps/mobile/presentation/components/learner/writing/WritingNavigation.tsx": "230525ad6ca6994b039b19df334c0695d6fdf8b1c76aee78eb99442a0baa611d",
+    "apps/mobile/presentation/components/learner/writing/WritingPracticeLayout.tsx": "79fdaa82729bf2463367a72dbd3c0ccbdf351543563c55f785e287ea613f5691",
+    "apps/mobile/presentation/components/learner/writing/WritingPracticeScreen.tsx": "3886989fe66354531f9e2e2e9655ac76a18ffa1f4b6d8f0cd625054810db3e31",
+    "apps/mobile/presentation/components/learner/writing/WritingToolbar.tsx": "8bd0993c7d90ab8b18e7c657e52b2cfc6db4c049ed9ac9acea0df0f3bd2785b5",
+    "apps/mobile/scripts/select-model.mjs": "df16f4b0fc5dee22c5af6f25193ff9f1c0fde1f9977aae0be0be7f2d2d5c30ce",
+    "scripts/testing/handwriting/character-forms.mjs": "d8938e8ec93676e5ad8cf59af5f2402ee07c6ada065aba7241e821aa704de852",
+    "scripts/testing/handwriting/replay-structure.mjs": "ef7f63c8106cc415ede26ffa1883ace336152ff6423cee9a96b627ddb672cacc",
+    "scripts/testing/handwriting/replay-thickness.mjs": "fb6acb9eb969e57691467ca86b821f0e35741064786e7cb74d55d6d5615895cc",
+    "scripts/testing/handwriting/stress-cases.mjs": "b8c215d323b8167143b5b69118b12727bf87f253556149a7d9924e942afb6c90",
+    "scripts/testing/handwriting/stroke-cases.mjs": "48f3b6eb51bf67738d5ca3ef70217f8d25204c8e6b9c68338f3d804b09fec8f0",
+    "scripts/testing/handwriting/v6-replay.mjs": "e6230a8b4fa98c11c57288c3d2b294978bd5f8e645773b50077d022616602e2b",
+    "scripts/testing/handwriting/validation-audit.mjs": "29d942d20d9220ad146f472c44c65041018af9069a59c79eb8740e116231e038",
+    "scripts/testing/handwriting/verify-v6.mjs": "2e6dc3b0e03b93548e4326f852a4dde28e7a86ff26232e220f394a22c9796eae",
+    "scripts/testing/verify-v4.mjs": "a25076a1e53617d1a930f0f03333e2cb34aa3a4fc6ef792104359e9cb15329c4"
+  },
+  "private_replay": {
+    "desktop/external-capture.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "d60545b6225bfe1307dcb1cf58ff53881d53547c21537cae09f3189ca75c6ab6",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1062,
+      "output": "343f5b4dab2294b0b126aa109adb650b476c9a9b49a74ba48c2a2fd8c1273975"
+    },
+    "desktop/external-core.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "0961e42eb86200e67f7d68bbbd181eb5562ed6bfd5addd182c04724b33852a82",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1373,
+      "output": "061691d1c9112b4f6c23dc9a8ccca829e19efd1cc8d2098e3b023eec365dea1b"
+    },
+    "desktop/external-png.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "47fe7ac140bc619d249b52f090714641608b831e86407a43e982c13ff72d0007",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 118,
+      "output": "b47109a7dc769b154fb52ad78a56d26f9a975218f36a3af186d78fedd728e6ac"
+    },
+    "desktop/frozen-capture.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "31ab61130e3315d3df8e907ca44f9c179af0db1d88f8e332e46aa52f17fabc5c",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1062,
+      "output": "d7942d16b7379e9f70634e99ef5136be4b8ee743898857fcdd06a2a30de459dc"
+    },
+    "desktop/frozen-core.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "89b242786777eaeb1a6eab3029060fd7b5a8c92ce8f7cc2b90d0c9edd7bcfe05",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1364,
+      "output": "f64356f718094fa05afee2568375a6e1f5a53f39e636d740cd6fd9aec67e8f6a"
+    },
+    "desktop/frozen-png.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "49c36494a73b03aa2a0b97946f14ecc7e1f10f71f5469f65220f9395155fd1e9",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 236,
+      "output": "81ffab08239a1b5a1cd35d248883dc024223ae40f7be38fff9e3348b1719eff4"
+    },
+    "desktop/replay-capture.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "79043dda96dcca21d8c7424d37d3e380e587f0d10ad293aeabefadb75384c1ab",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1062,
+      "output": "4328d23ccd6a4d11a2005eb5f625d367d663517b2f57cf653210d52dbaa7efc0"
+    },
+    "desktop/replay-core.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "0316662157a212dfa5dc01c5e861e5b03a0c252481354ecf2b58096f0c4db3bc",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1371,
+      "output": "90c4088979f596622d2a700055f6f62d5bec9b05dfe066ee103e1db3379b12bb"
+    },
+    "desktop/replay-png.jsonl": {
+      "bundle": "v6-final-306fae950ecb018e",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "e5cdd70bb63de282acca350f55aa6c3831eb7bb140d610f36e6ac971c8e0e814",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 236,
+      "output": "efd927886f73f33521bf300a8c8f3929a7572c7197b74c49bc5076ebccb57be5"
+    },
+    "trial/external-core.jsonl": {
+      "bundle": "v6-final-79866da20551fa0d",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "0961e42eb86200e67f7d68bbbd181eb5562ed6bfd5addd182c04724b33852a82",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1373,
+      "output": "c9e466143eaa24bb2a5fee7b1684b540e5517570cf65b2e9f0f98c711c74938b"
+    },
+    "trial/frozen-core.jsonl": {
+      "bundle": "v6-final-79866da20551fa0d",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "89b242786777eaeb1a6eab3029060fd7b5a8c92ce8f7cc2b90d0c9edd7bcfe05",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1364,
+      "output": "fd9e4135e018511fab2038d737756274271663bea7d5bc55f4c1d9025f67c09b"
+    },
+    "trial/replay-core.jsonl": {
+      "bundle": "v6-final-79866da20551fa0d",
+      "model": "sha256-24JAoslKv2Vo+RKK0BcSO5qtc++ekI38W5M8QbLuWV4=",
+      "policy": "ocr_validity_snn_ssim_spatial_topology",
+      "reference": "e5772e5728819e9e9e2e0d0a5543cfb895432af94a1c96bdffd2193035316d84",
+      "revision": "8cce24dff21a34f639aabbdd991b9f4faac33259",
+      "probe": "e2e907eb73a425ba7b2eedbc9fb5c250872dc4b42b01531a6212df1a68c14c1a",
+      "input": "0316662157a212dfa5dc01c5e861e5b03a0c252481354ecf2b58096f0c4db3bc",
+      "backend": "webgpu",
+      "dpr": 1,
+      "viewport": [
+        762,
+        484
+      ],
+      "rows": 1371,
+      "output": "c3ca87e58f03b701b1e35b0f933ce67e1b1a16fb2b1c6a6059e74a621d5214af"
+    }
+  },
+  "devices": {
+    "phone": {
+      "count": 236.0,
+      "classes": 59.0,
+      "maxL2": 1.3000527811310167e-06,
+      "medianMs": 48.08499999999185,
+      "p95Ms": 51.68499999999767,
+      "backend": "webgpu",
+      "offline": true,
+      "memory_bytes": {
+        "Before module": {
+          "usedSize": 164816,
+          "totalSize": 786432,
+          "embedderHeapUsedSize": 1506880,
+          "backingStorageSize": 0
+        },
+        "After checks": {
+          "usedSize": 4481480,
+          "totalSize": 8388608,
+          "embedderHeapUsedSize": 2129944,
+          "backingStorageSize": 11711178
+        },
+        "After offline reload": {
+          "usedSize": 4011432,
+          "totalSize": 9437184,
+          "embedderHeapUsedSize": 1064360,
+          "backingStorageSize": 51050536
+        }
+      }
+    },
+    "desktop-final": {
+      "count": 236.0,
+      "classes": 59.0,
+      "maxL2": 1.5844082056496491e-06,
+      "medianMs": 48.63500000000931,
+      "p95Ms": 75.30499999999302,
+      "backend": "webgpu",
+      "offline": true,
+      "memory_bytes": {
+        "Before module": {
+          "usedSize": 464688,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 1383872,
+          "backingStorageSize": 6
+        },
+        "After checks": {
+          "usedSize": 4741224,
+          "totalSize": 8650752,
+          "embedderHeapUsedSize": 1581808,
+          "backingStorageSize": 8050583
+        },
+        "After offline reload": {
+          "usedSize": 3823000,
+          "totalSize": 13893632,
+          "embedderHeapUsedSize": 1166168,
+          "backingStorageSize": 49530557
+        }
+      }
+    },
+    "wasm": {
+      "count": 236.0,
+      "classes": 59.0,
+      "maxL2": 2.2736371094878333e-06,
+      "medianMs": 67.92499995231628,
+      "p95Ms": 104.52000021934509,
+      "backend": "wasm",
+      "offline": true,
+      "memory_bytes": {
+        "Before module": {
+          "usedSize": 488604,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 1383872,
+          "backingStorageSize": 6
+        },
+        "After checks": {
+          "usedSize": 4290580,
+          "totalSize": 9175040,
+          "embedderHeapUsedSize": 4277184,
+          "backingStorageSize": 74197690
+        },
+        "After offline reload": {
+          "usedSize": 3938328,
+          "totalSize": 8388608,
+          "embedderHeapUsedSize": 1042656,
+          "backingStorageSize": 5004017
+        }
+      }
+    }
+  },
+  "release": {
+    "version": "baya-pwa-833d976a4ffbb448",
+    "model": "v6-final-306fae950ecb018e",
+    "totalBytes": 109263358,
+    "assets": 464,
+    "manifest_sha256": "e74378030823fde488ec975b29c54d854a9ab9a98159ed8499c682a929bddf86"
+  }
+}

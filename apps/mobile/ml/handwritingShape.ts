@@ -9,6 +9,7 @@ const size = config.image_size,
   pixels = size * size;
 type Limits = typeof policy.selected_policy.spatial_limits;
 export type ShapeAssessment = Limits & {
+  alignment?: { aspect: number; shearX: number; shearY: number; distance: number };
   passed: boolean;
   validityProbability?: number;
   profilePassed?: boolean;

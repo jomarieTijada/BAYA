@@ -39,7 +39,8 @@ beforeEach(() => {
   write('_expo/static/js/web/entry-test.js', 'bundle v1');
   write('_expo/static/js/web/worker-test.js', 'worker');
   write('assets/reference.png', 'reference');
-  write('assets/assets/audio/baya/baya-a-ba.test.m4a', 'recorded pronunciation');
+  write('assets/assets/audio/pronunciation/baya-a-ba.test.m4a', 'recorded pronunciation');
+  write('assets/assets/audio/pronunciation/baya-e-be.test.mp3', 'cropped MP3');
   write('assets/assets/media/videos/baybayin-song.test.mp4', 'large video');
 });
 
@@ -64,7 +65,8 @@ it('exports and precaches only the active model, LiteRT WASM, and app shell', ()
   expect(worker).toContain('/_expo/static/js/web/entry-test.js');
   expect(worker).toContain('/_expo/static/js/web/worker-test.js');
   expect(worker).toContain('/assets/reference.png');
-  expect(worker).toContain('/assets/assets/audio/baya/baya-a-ba.test.m4a');
+  expect(worker).toContain('/assets/assets/audio/pronunciation/baya-a-ba.test.m4a');
+  expect(worker).toContain('/assets/assets/audio/pronunciation/baya-e-be.test.mp3');
   expect(worker).not.toContain('unselected.onnx');
   expect(worker).not.toContain('unused.tflite');
   expect(worker).not.toContain('word_lexicon_provisional.json');

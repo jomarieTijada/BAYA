@@ -1,8 +1,12 @@
 # BAYA handwriting recognition
 
-The active development candidate is [V6 Final](../../../docs/word-recognition/BAYA_V6.md). Its three heads produce 60 class logits, a unit embedding of length 64 and a handwriting validity logit. Only the 59 known classes are teachable. Both handwriting and segmented words use the final validation decision. The V4 production pin remains in place.
+The web app and Netlify export share the checked-in [V6 Final](../../../docs/word-recognition/BAYA_V6.md) selection with the [topology profile](../../../docs/word-recognition/BAYA_V6_TOPOLOGY.md). Its three heads produce 60 class logits, a unit embedding of length 64 and a handwriting validity logit. Only the 59 known classes are teachable. Both handwriting and segmented words use the final validation decision.
 
-V5 hybrid is available with the experimental `ocr_snn_ssim_structure` application profile. See [validation results, phone testing and rollback](../../../docs/word-recognition/BAYA_V5_VALIDATION.md). The [experimental local checks and replay results](../../../docs/word-recognition/BAYA_V5_LOCAL.md) are opt-in. The production build stays on V4. Run `node apps/mobile/scripts/select-model.mjs --check` from the repository root to verify the selection.
+From the repository root, verify the manifest and model files with `node apps/mobile/scripts/select-model.mjs --check`. To restore the thesis selection after testing a fallback, run `node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology`. Selecting V6 without a profile picks the original exported spatial policy. Restart the app or rebuild the web export after a selection change.
+
+The supplied V6 release metadata still marks this research model unapproved for production. The historical topology results predate the retry in `handwritingAlignment.ts`. The [separate alignment replay](../../../docs/word-recognition/BAYA_V6_TOPOLOGY.md#natural-handwriting-in-the-preview) covers a subset of previous rejections. New-learner accuracy remains unverified.
+
+V5 hybrid is available with the experimental `ocr_snn_ssim_structure` application profile. See [validation results, phone testing and rollback](../../../docs/word-recognition/BAYA_V5_VALIDATION.md). The [experimental local checks and replay results](../../../docs/word-recognition/BAYA_V5_LOCAL.md) are opt-in.
 
 [Profile F, all-class evaluation and rollback](../../../docs/word-recognition/BAYA_V5_GENERALIZED.md) covers the opt-in generalized structural experiment.
 
@@ -20,7 +24,7 @@ The browser and installed PWA use the ResNet18 Siamese TFLite export in `public/
 
 A correct submission requires the requested top-ranked character and one template that meets the fusion threshold and all four spatial limits together. The app also checks for added branches, separate marks and missing repeated branches. A local defect triggers a retry only when every template corroborates that type of defect. Guided and independent writing, handwritten assessments, and individual word segments share this comparison. Word exercises also check token order against the curriculum. An unavailable model, damaged reference, or blank input yields a retry. Existing valid attempts retain their earned progress.
 
-## Verification
+## V4 verification only
 
 Run `npm run export:web --workspace=apps/mobile` followed by `node scripts/testing/verify-v4.mjs` from the repository root. Set `BAYA_VERIFY_OFFLINE=1` to prepare the generated service worker, disconnect the origin and run inference with a freshly loaded model. Set `BAYA_ANDROID_SERIAL` to run the harness on a connected Android phone.
 
