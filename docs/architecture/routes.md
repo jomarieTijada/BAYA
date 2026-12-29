@@ -10,6 +10,10 @@ layer, recognition in `ml` and the recognition modules, and reusable UI in
 - `index.tsx`: role selection and saved learner entry.
 - `learner/`: onboarding, home, profile, achievements, settings, lessons,
   dynamic lesson/activity routes and workspace entry/account routes.
+- `learner/adventure` opens the five Values Adventure stories from learner home.
+  In development, `debug/adventure-preview` opens the same picker without signing in.
+  Edit [story text and illustrations](../../apps/mobile/content/adventureStories.ts)
+  or the [story player](../../apps/mobile/presentation/components/learner/adventure/AdventureScreen.tsx).
 - [`learner/workspaces/lobby`](../verification/workspace-discovery/README.md) lists public workspaces and reuses the ID join form.
 - `mentor/`: authentication, registration, verification, recovery and progress.
 - `mentor/workspaces/`: selection, creation, management and dynamic dashboard.

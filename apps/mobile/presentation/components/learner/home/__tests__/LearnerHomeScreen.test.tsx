@@ -45,6 +45,7 @@ jest.mock('../../../../hooks/useResponsiveLayout', () => ({
 }));
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
 
+const startAdventure = jest.fn();
 const noOpRewards = jest.fn();
 const noOpLessons = jest.fn();
 
@@ -53,6 +54,7 @@ function renderDashboard() {
     <DashboardCards
       adventure={learnerHomeDemo.adventure}
       dailyGoal={learnerHomeDemo.dailyGoal}
+      onStartAdventure={startAdventure}
       onGoToLessons={noOpLessons}
       onViewRewards={noOpRewards}
       recentAchievement={learnerHomeDemo.recentAchievement}
@@ -100,7 +102,8 @@ describe('Learner Home — English copy consistency', () => {
 
       // English labels that MUST appear
       expect(screen.queryByText('Lessons')).toBeNull();
-      expect(screen.getByText('Adventures Locked')).toBeTruthy();
+      fireEvent.press(screen.getByRole('button', { name: 'Choose a Story' }));
+      expect(startAdventure).toHaveBeenCalled();
       expect(screen.queryByText('Achievements')).toBeNull();
 
       // Filipino labels that must NOT appear
@@ -129,6 +132,7 @@ describe('Learner Home — English copy consistency', () => {
         <DashboardCards
           adventure={learnerHomeDemo.adventure}
           dailyGoal={learnerHomeDemo.dailyGoal}
+          onStartAdventure={startAdventure}
           onGoToLessons={noOpLessons}
           onViewRewards={noOpRewards}
           recentAchievement={{ title: 'First Steps', description: 'Completed your first lesson.' }}

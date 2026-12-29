@@ -120,6 +120,7 @@ export function LearnerHomeScreen() {
           <DashboardCards
             adventure={data.adventure}
             dailyGoal={data.dailyGoal}
+            onStartAdventure={() => router.push('/learner/adventure')}
             onGoToLessons={() => router.dismissTo('/learner/lessons')}
             onViewRewards={() => router.dismissTo('/learner/achievements')}
             recentAchievement={data.recentAchievement}

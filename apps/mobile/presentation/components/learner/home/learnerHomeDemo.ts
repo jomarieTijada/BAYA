@@ -74,8 +74,8 @@ export const learnerHomeDemo: LearnerHomeViewModel = {
     target: 3,
   },
   adventure: {
-    title: 'Adventures Locked',
-    description: 'Complete Baybayin Basics to unlock values stories.',
+    title: 'Choose a Story',
+    description: 'Read along and write words in Baybayin.',
   },
   recentAchievement: null,
 };

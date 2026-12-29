@@ -12,6 +12,7 @@ import type { LearnerHomeViewModel } from './learnerHomeDemo';
 type DashboardCardsProps = {
   adventure: LearnerHomeViewModel['adventure'];
   dailyGoal: LearnerHomeViewModel['dailyGoal'];
+  onStartAdventure: () => void;
   onGoToLessons: () => void;
   onViewRewards: () => void;
   recentAchievement: LearnerHomeViewModel['recentAchievement'];
@@ -21,6 +22,7 @@ type DashboardCardsProps = {
 export function DashboardCards({
   adventure,
   dailyGoal,
+  onStartAdventure,
   onGoToLessons,
   onViewRewards,
   recentAchievement,
@@ -137,6 +139,7 @@ export function DashboardCards({
 
       <DashboardCard
         compact={landscapeCompact}
+        onPress={onStartAdventure} accessibilityLabel={adventure.title}
         label="VALUES ADVENTURE"
         style={cardLayoutStyle}
         tone="adventure"
@@ -155,7 +158,7 @@ export function DashboardCards({
               landscapeCompact && styles.featureIconCompact,
             ]}
           >
-            <AppIcon color="adventure" name="lock" size={(() => {
+            <AppIcon color="adventure" name="play" size={(() => {
               if (landscapeCompact) {
                 return 21;
               } else {
