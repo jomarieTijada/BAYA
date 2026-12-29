@@ -1,55 +1,59 @@
 import { useEffect, useState } from 'react';
+import { Image } from 'react-native';
 import { localLearnerService } from '../../../../application/services/localLearnerService';
-import { Image, ScrollView, Text, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
-import { router } from 'expo-router';
-import { WritingCanvas } from '../writing/WritingCanvas';
-import { WritingToolbar } from '../writing/WritingToolbar';
-import { WritingFeedback } from '../writing/BayaWritingGuide';
-import { AppButton } from '../../ui/AppButton';
-import { Colors, Radius, Spacing } from '../../../../constants/theme';
-import type { StrokeData } from '../../../../content/writingEngine';
-
 import { stories, type Page } from '../../../../content/adventureStories';
+import { useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
+import { LearnerScreenContainer } from '../LearnerScreenContainer';
+import { TopicLayout } from '../activity/TopicLayout';
+import { LessonHeader } from '../lessons/LessonHeader';
+import { LessonMap } from '../lessons/LessonMap';
+import type { LessonItem, LessonTopic } from '../lessons/lessonData';
+import { StoryPage } from '../story/StoryPage';
+import { StoryNavigation } from '../story/StoryNavigation';
+import { AdventureWriting } from './AdventureWriting';
 
-const background = { backgroundColor: '#FFF9EE' };
-const content = { padding: Spacing.md, gap: Spacing.md, width: '100%' as const, maxWidth: 1100, alignSelf: 'center' as const };
-const card = { backgroundColor: Colors.surface, borderColor: Colors.border, borderWidth: 1, borderRadius: Radius.xl, padding: Spacing.md, gap: Spacing.sm };
-const center = { textAlign: 'center' as const };
-const heading = { fontSize: 22, fontWeight: 'bold' as const, color: Colors.textPrimary };
+const groups = [
+  { id: 'morning', title: 'Umaga at Tanghalian', indices: [0, 1, 2] },
+  { id: 'after-school', title: 'Pagkatapos ng Klase', indices: [3, 4] },
+];
+const storyId = (index: number) => 'story-' + (index + 1);
 
 export default function AdventureScreen() {
   const [selected, setSelected] = useState<number | null>(null);
-  if (selected !== null) return <StoryPlayer number={selected} onExit={() => setSelected(null)} />;
+  const [completed, setCompleted] = useState<string[]>([]);
+  if (selected !== null) {
+    return <StoryPlayer number={selected} onExit={() => setSelected(null)} onFinish={() => {
+      const id = storyId(selected);
+      if (!completed.includes(id)) setCompleted([...completed, id]);
+      setSelected(null);
+    }} />;
+  }
+
+  const lessons = groups.map(({ id, title, indices }, i): LessonItem => {
+    const topics = indices.map((index): LessonTopic => {
+      const done = completed.includes(storyId(index));
+      return {
+        id: storyId(index), title: stories[index].title, type: 'reading',
+        contentAvailable: true, completed: done, status: done ? 'completed' : 'available',
+      };
+    });
+    return { id, title, number: i + 1, topics, status: topics.every(row => row.completed) ? 'completed' : 'current' };
+  });
+  const open = (id: string) => setSelected(stories.findIndex((_, index) => storyId(index) === id));
   return (
-    <ScrollView style={background} contentContainerStyle={content}>
-      <AppButton label="Bumalik" accessibilityLabel="Bumalik" onPress={() => router.dismissTo('/learner/home')} tone="muted" pill />
-      <Text style={[heading, center]}>Pumili ng Kuwento</Text>
-      <Text style={[center, { color: Colors.textPrimary }]}>Ang Araw ng Isang Mag-aaral</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Spacing.md }}>
-        {stories.map((story, i) => (
-          <View key={story.title} style={[card, { width: 190, borderColor: Colors.accent, borderWidth: 2, alignItems: 'center', justifyContent: 'space-between' }]}>
-            <Picture source={story.pages[0]?.image} />
-            <Text style={[center, { fontSize: 17, fontWeight: 'bold', color: Colors.textPrimary }]}>{story.title}</Text>
-            <Text style={{ color: Colors.textPrimary }}>Kuwento {i + 1}</Text>
-            <AppButton label="Simulan" accessibilityLabel={`Simulan: ${story.title}`} onPress={() => setSelected(i)} fullWidth pill />
-          </View>
-        ))}
-      </View>
-    </ScrollView>
+    <LessonMap
+      header={<LessonHeader title="Pumili ng Kuwento" subtitle="Ang Araw ng Isang Mag-aaral"
+        progressPercentage={Math.round(100 * completed.length / stories.length)} />}
+      lessons={lessons}
+      onTopicPress={open}
+      onContinueLesson={({ topics }) => open((topics.find(row => !row.completed) ?? topics[0]).id)}
+    />
   );
 }
 
-// Shows a gray box until the Figma picture is added.
-function Picture({ source, height = 150 }: { source?: ImageSourcePropType; height?: number }) {
-  if (source) return <Image source={source} resizeMode="contain" style={{ width: '100%', height }} />;
-  return <View style={{ width: '100%', height: 150, borderRadius: Radius.xl, backgroundColor: '#EEE7DC' }} />;
-}
-
-function StoryPlayer({ number, onExit }: { number: number; onExit: () => void }) {
+function StoryPlayer({ number, onExit, onFinish }: { number: number; onExit: () => void; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
-  const [strokes, setStrokes] = useState<StrokeData>([]);
-  const [checked, setChecked] = useState(false);
-  const wide = useWindowDimensions().width >= 700;
+  const { short } = useLayoutMetrics();
   const story = stories[number];
   const [name, setName] = useState('');
   useEffect(() => {
@@ -62,56 +66,49 @@ function StoryPlayer({ number, onExit }: { number: number; onExit: () => void })
   const pages: Page[] = story.pages.flatMap(p => p.word ? [{ text: p.text }, p] : [p]);
   const page: Page = pages[index] ?? { text: 'Malapit na ang kuwentong ito.' };
   const last = index >= pages.length - 1;
-  const clear = () => { setStrokes([]); setChecked(false); };
 
   const next = () => {
-    if (page.word && !checked) { if (strokes.length) setChecked(true); return; }
-    if (last) { onExit(); return; }
-    setIndex(index + 1); clear();
+    if (last) onFinish();
+    else setIndex(index + 1);
   };
 
-  const nextLabel = page.word && !checked ? 'Tingnan ang sagot' : last ? 'Tapusin' : pages[index + 1]?.word ? 'Isulat ang salita' : 'Susunod';
+  const nextLabel = last ? 'Tapusin' : pages[index + 1]?.word ? 'Isulat ang salita' : 'Susunod';
+  const prompt = pages[index + 1];
+  const image = page.image ?? prompt?.image;
   return (
-    <ScrollView key={index} style={background} contentContainerStyle={content}>
-      <AppButton label="Mga Kuwento" accessibilityLabel="Mga Kuwento" onPress={onExit} tone="muted" pill />
-      <Text style={[heading, center]}>{story.title}</Text>
-      <Text style={[center, { color: Colors.textPrimary }]}>Hakbang {index + 1} ng {Math.max(pages.length, 1)}</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
-        {pages.map((_, i) => <View key={i} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: i <= index ? Colors.accent : Colors.border }} />)}
-      </View>
-      {!page.word ? (
-        <View style={{ flexDirection: wide ? 'row' : 'column', gap: Spacing.md }}>
-          <View style={[card, wide && { flex: 1 }]}>
-            <Picture source={page.image ?? pages[index + 1]?.image} height={300} />
-            <Text style={[center, { fontSize: 18, lineHeight: 28, color: Colors.textPrimary }]}>{page.text.replace('{intro}', () => intro)}</Text>
-          </View>
-          {pages[index + 1]?.word && (
-            <View style={[card, { alignItems: 'center', justifyContent: 'center' }, wide && { flex: 1 }]}>
-              <Text style={{ color: Colors.textPrimary }}>Salitang isusulat</Text>
-              <Text style={{ fontSize: 40, fontWeight: 'bold', color: Colors.accent }}>{pages[index + 1].word?.toUpperCase()}</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
-                {pages[index + 1].syllables?.map((syllable, i) => (
-                  <Text key={i} style={{ fontSize: 18, fontWeight: 'bold', padding: 10, borderRadius: 8, backgroundColor: '#FDEFC8', color: Colors.textPrimary }}>{syllable}</Text>
-                ))}
-              </View>
-            </View>
-          )}
-        </View>
+    <TopicLayout
+      title={groups.find(group => group.indices.includes(number))!.title}
+      subtitle={story.title}
+      currentStep={index + 1}
+      totalSteps={pages.length}
+      onBack={onExit}
+      floatingFooter={!page.word}
+      footer={!page.word && <StoryNavigation
+        onPrevious={index > 0 ? () => setIndex(index - 1) : undefined}
+        onNext={next} isLast={last}
+        previousAccessibilityLabel="Nakaraang hakbang"
+        nextAccessibilityLabel={nextLabel}
+      />}
+    >
+      {page.word !== undefined ? (
+        <LearnerScreenContainer key={index} verticalSpacing={short ? 4 : undefined}>
+          <AdventureWriting word={page.word} answer={page.answer} nextLabel={nextLabel} onNext={next} />
+        </LearnerScreenContainer>
       ) : (
-        <View style={{ flexDirection: wide ? 'row' : 'column', gap: Spacing.md }}>
-          <View style={[card, wide && { flex: 2 }]}>
-            <Text style={{ fontSize: 18, fontWeight: 'bold', color: Colors.textPrimary }}>Isulat sa Baybayin: {page.word}</Text>
-            <WritingToolbar canEdit={strokes.length > 0} onClear={clear} onUndo={() => { setStrokes(strokes.slice(0, -1)); setChecked(false); }} />
-            <WritingCanvas strokes={strokes} onChange={setStrokes} compact />
-            {checked && <Text style={{ fontSize: 40, textAlign: 'center', color: Colors.textPrimary }}>{page.answer}</Text>}
-          </View>
-          <View style={[card, { justifyContent: 'center' }, wide && { flex: 1 }]}>
-            <WritingFeedback checked={false} mascotSize={120}
-              displayMessage={checked ? 'Ihambing ang iyong sulat sa sagot.' : 'Isulat ang salita bago tingnan ang sagot.'} />
-          </View>
-        </View>
+        <StoryPage
+          key={index}
+          visualAspectRatio={4 / 3}
+          visual={<Image source={image} resizeMode="contain" style={{ width: '100%', height: '100%' }} />}
+          headerTitle={story.title}
+          content={{
+            number: index + 1, totalInDeck: pages.length,
+            title: prompt?.word?.toUpperCase() ?? story.title,
+            content: page.text.replace('{intro}', () => intro),
+            examplesLabel: 'Salitang isusulat',
+            examples: prompt?.syllables?.join(' · '),
+          }}
+        />
       )}
-      <AppButton label={nextLabel} accessibilityLabel={nextLabel} disabled={!!page.word && !checked && !strokes.length} onPress={next} fullWidth pill />
-    </ScrollView>
+    </TopicLayout>
   );
 }

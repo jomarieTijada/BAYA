@@ -1,4 +1,8 @@
-export type Page = { text: string; word?: string; answer?: string; syllables?: string[]; image?: number };
+export type Page = { text: string; image?: number } & (
+  | { word: string; answer: string; syllables: string[] }
+  | { word?: undefined; answer?: undefined; syllables?: undefined }
+);
+
 
 export const stories: { title: string; pages: Page[] }[] = [
   { title: 'Ang Paggising', pages: [

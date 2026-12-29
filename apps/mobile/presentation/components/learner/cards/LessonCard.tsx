@@ -137,7 +137,7 @@ export function LessonCard({
   if (isCompleted) {
     topicsButtonLabel = 'Balikan ang mga Paksa';
   } else {
-    if (completedTopicsCount > 0) {
+    if (completedTopicsCount > 0 || topics.some(topic => topic.status === 'in_progress')) {
       topicsButtonLabel = 'Magpatuloy sa mga Paksa';
     } else {
       topicsButtonLabel = 'Simulan ang mga Paksa';

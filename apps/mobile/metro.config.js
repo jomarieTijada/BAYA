@@ -1,8 +1,33 @@
 const { getDefaultConfig } = require('expo/metro-config');
 const path = require('node:path');
+const { createReadStream } = require('node:fs');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
+// Metro handles /assets before Expo's public directory. Serve the active
+// recognition bundle at the same URLs (and with the same bytes) as the PWA.
+const model = require('./ml/bayaActiveModel.json');
+const modelRoot = path.posix.dirname(model.labelsUrl);
+const recognitionAssets = new Set([
+  ...Object.keys(model.sha256).map(file => modelRoot + '/' + file),
+  ...model.runtimeFiles.map(file => model.runtimeBaseUrl + file),
+]);
+const enhance = config.server.enhanceMiddleware;
+const types = { '.png': 'image/png', '.wasm': 'application/wasm', '.js': 'text/javascript', '.json': 'application/json' };
+config.server.enhanceMiddleware = (middleware, server) => {
+  const metro = enhance ? enhance(middleware, server) : middleware;
+  return (req, res, next) => {
+    const url = req.url.split('?')[0];
+    if (!recognitionAssets.has(url) || !['GET', 'HEAD'].includes(req.method)) {
+      return metro(req, res, next);
+    }
+    res.setHeader('Content-Type', types[path.extname(url)] || 'application/octet-stream');
+    // Larger reads avoid hundreds of round trips through Metro's busy event loop.
+    const stream = createReadStream(path.join(__dirname, 'public', url), { highWaterMark: 2 * 1024 * 1024 });
+    res.on('close', () => stream.destroy());
+    stream.on('error', next).pipe(res);
+  };
+};
 // The lifecycle adapter needs the same patched worker singleton as Expo SQLite.
 // SDK 57 exposes package.json but has no public worker-disposal entry point.
 const sqliteWorkerModule = path.join(path.dirname(require.resolve('expo-sqlite/package.json')), 'web/SQLiteModule.ts');

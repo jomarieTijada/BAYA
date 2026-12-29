@@ -1,10 +1,16 @@
 import React from 'react';
 import { activityResumeService } from '../../../../../application/services/activityResumeService';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import { openPilot } from '../../../../../application/wordLevel/progress';
+import { initial } from '../../../../../application/wordLevel/session';
+import { order } from '../../../../../content/wordLevel';
 import { LessonScreen } from '../LessonScreen';
 import { curriculumService } from '../../../../../application/services/curriculumService';
 import { createApprovedModules } from '../lessonData';
 
+jest.mock('../../../../../application/services/localLearnerService', () => ({
+  localLearnerService: { getActiveLearner: async () => null },
+}));
 jest.mock('../../../../../application/services/characterActivityService', () => ({ characterActivityService: { list: async () => [] } }));
 
 jest.mock('../../../../../application/services/activityResumeService', () => ({ activityResumeService: { lastOpened: jest.fn() } }));
@@ -14,9 +20,14 @@ jest.mock('../../../../../application/services/activityResumeService', () => ({ 
 jest.setTimeout(15000);
 
 const mockPush = jest.fn();
+let mockSetParams: (params: { section?: string }) => void;
 jest.mock('expo-router', () => ({
-  useLocalSearchParams: () => ({}),
-  useRouter: () => ({ push: mockPush, replace: jest.fn(), dismissTo: jest.fn(), back: jest.fn(), canGoBack: () => false }),
+  useLocalSearchParams: () => {
+    const [params, setParams] = jest.requireActual('react').useState({});
+    mockSetParams = setParams;
+    return params;
+  },
+  useRouter: () => ({ setParams: mockSetParams, push: mockPush, replace: jest.fn(), dismissTo: jest.fn(), back: jest.fn(), canGoBack: () => false }),
   useFocusEffect: (callback: () => void | (() => void)) => {
     const React = jest.requireActual('react');
     React.useEffect(callback, [callback]);
@@ -32,6 +43,7 @@ jest.mock('../../../../hooks/useResponsiveLayout', () => ({
 jest.mock('../../../../../application/services/curriculumService', () => ({
   curriculumService: { getCurriculumModules: jest.fn() },
 }));
+jest.mock('../../../../../application/wordLevel/progress', () => ({ openPilot: jest.fn() }));
 const mockPreview = { enabled: false };
 jest.mock('../../../../../application/wordRecognition/gates', () => ({ canPractice: () => mockPreview.enabled }));
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
@@ -60,6 +72,7 @@ describe('Approved curriculum rendered in learner screens', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockPreview.enabled = false;
+    jest.mocked(openPilot).mockResolvedValue({ owner: 'test', preview: true, runs: order.map(initial) });
     jest.mocked(activityResumeService.lastOpened).mockResolvedValue(null);
     jest.mocked(curriculumService.getCurriculumModules).mockResolvedValue(createApprovedModules());
   });
@@ -93,20 +106,40 @@ describe('Approved curriculum rendered in learner screens', () => {
     expect(header.getByTestId('level-syllables').props.accessibilityState.disabled).toBe(false);
     fireEvent.press(header.getByTestId('level-syllables'));
     expect(header.getByTestId('level-syllables').props.accessibilityState.selected).toBe(true);
-    expect(screen.queryByTestId('lesson-journey')).toBeNull();
+    fireEvent.press(await screen.findByTestId('topic-card-p1'));
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/learner/word-level', params: { topic: 'p1' } });
+    expect(screen.getByTestId('lesson-journey')).toBeTruthy();
+    expect(screen.getAllByTestId(/^lesson-card-/)).toHaveLength(2);
+    expect(screen.getAllByTestId(/^topic-card-p[1-6]$/)).toHaveLength(6);
+    expect(screen.getByTestId('topic-card-p2')).toBeDisabled();
     fireEvent.press(header.getByTestId('level-words'));
     expect(header.getByTestId('level-words').props.accessibilityState.selected).toBe(true);
-    expect(header.getByText('Handwriting · Unscored')).toBeTruthy();
-    expect(screen.queryByTestId('lesson-header-progress')).toBeNull();
-    expect(screen.queryByTestId('lesson-journey')).toBeNull();
+    expect(screen.getByTestId('lesson-header-progress')).toBeTruthy();
+    expect(screen.getByTestId('lesson-journey')).toBeTruthy();
+    expect(screen.getAllByTestId(/^lesson-card-/)).toHaveLength(3);
+    expect(screen.getAllByTestId(/^topic-card-s[1-7]$/)).toHaveLength(7);
+    expect(screen.getByTestId('topic-card-s1')).toBeDisabled();
     for (const mode of ['guided', 'freehand', 'open']) {
-      fireEvent.press(screen.getByTestId('practice-' + mode));
+      fireEvent.press(screen.getByTestId('topic-card-practice-' + mode));
       expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/learner/word-practice', params: { mode } });
     }
     fireEvent.press(header.getByTestId('level-characters'));
-    expect(screen.queryByTestId('word-practice-cards')).toBeNull();
+    expect(screen.queryByTestId('lesson-card-writing-notebook')).toBeNull();
     expect(screen.getByTestId('lesson-header-progress')).toBeTruthy();
     expectOnlyApprovedTopics();
+  });
+  it('continues the first unfinished word topic and keeps later topics locked', async () => {
+    mockPreview.enabled = true;
+    const runs = order.map(initial);
+    for (const run of runs.slice(0, order.indexOf('s2'))) run.completed = true;
+    runs[order.indexOf('s2')].cursor = 1;
+    jest.mocked(openPilot).mockResolvedValue({ owner: 'test', preview: true, runs });
+    render(<LessonScreen />);
+    fireEvent.press(screen.getByTestId('level-words'));
+    const card = within(await screen.findByTestId('lesson-card-word-building'));
+    expect(card.getByTestId('topic-card-s3')).toBeDisabled();
+    fireEvent.press(card.getByRole('button', { name: /Magpatuloy sa mga Paksa/ }));
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/learner/word-level', params: { topic: 's2' } });
   });
   it('shows completion only as an upper-right check on a finished module card', async () => {
     const completedModule = createApprovedModules()[0];

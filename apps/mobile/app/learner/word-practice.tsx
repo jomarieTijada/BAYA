@@ -517,7 +517,9 @@ export default function WordPractice() {
                   <BackButton
                     size="compact"
                     accessibilityLabel={copy('Back', 'Bumalik')}
-                    onPress={() => router.dismissTo('/learner/lessons')}
+                    onPress={() => router.dismissTo({
+                      pathname: '/learner/lessons', params: { section: 'words', moduleId: 'writing-notebook' },
+                    })}
                   />
                   {!stacked && (
                     <>

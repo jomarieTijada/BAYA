@@ -12,6 +12,7 @@ export type StoryPageProps = {
   content: SlideStepContent;
   landscapeCompact?: boolean;
   visual?: ReactNode;
+  visualAspectRatio?: number;
   headerTitle?: string;
 };
 
@@ -23,6 +24,7 @@ export function StoryPage({
   content,
   landscapeCompact = false,
   visual,
+  visualAspectRatio,
   headerTitle,
 }: StoryPageProps) {
   const { isCompactHeight, isPhone, isPhoneLandscape, isTablet } = useResponsiveLayout();
@@ -32,6 +34,7 @@ export function StoryPage({
   return (
     <StorybookTopicLayout
       key={content.title}
+      visualAspectRatio={visualAspectRatio}
       readingLayout
       hasIllustration={Boolean(visual || content.illustration || content.imageSource || content.illustrationTheme)}
       contentFooter={({ width, height }) => <StoryMascotPopover content={content} pageWidth={width} pageHeight={height} />}

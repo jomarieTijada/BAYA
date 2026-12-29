@@ -18,7 +18,7 @@ type LessonHeaderProps = {
   onBack?: () => void;
   onLayout?: (event: LayoutChangeEvent) => void;
   onOpenSettings?: () => void;
-  progressPercentage: number;
+  progressPercentage?: number;
   level?: LessonLevel;
   onLevelChange?: (level: LessonLevel) => void;
   subtitle?: string;
@@ -67,7 +67,7 @@ export function LessonHeader({
       onBack={handleBack}
       onLayout={onLayout}
       onOpenSettings={onOpenSettings ?? (() => openLearnerSettings())}
-      progressPercentage={level === 'characters' ? progressPercentage : undefined}
+      progressPercentage={progressPercentage}
       action={!stacked && selector}
       belowRow={stacked && selector}
       subtitle={small && selector ? undefined : subtitle}

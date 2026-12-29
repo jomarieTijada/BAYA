@@ -1,21 +1,18 @@
 import { canPractice } from '../../../../application/wordRecognition/gates';
 import { useLocalization } from '../../../localization/LocalizationProvider';
-import {localLearnerService} from '../../../../application/services/localLearnerService';
-import {readWallet} from '../../../../application/rewards/wallet';
+import { localLearnerService } from '../../../../application/services/localLearnerService';
+import { readWallet } from '../../../../application/rewards/wallet';
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
-import React, { useCallback, useState } from 'react';
-import {
-  StyleSheet,
-  View,
-} from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { Text } from 'react-native';
+import { AppButton } from '../../ui/AppButton';
+import { openPilot, type Pilot } from '../../../../application/wordLevel/progress';
+import { practiceModes } from '../../../../application/wordRecognition/practiceModes';
+import { wordModules, notebookModule } from '../wordLevel/wordModules';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
-import { LearnerScreenContainer } from '../LearnerScreenContainer';
-import { LearnerAppShell } from '../LearnerAppShell';
+import { LessonMap } from './LessonMap';
 import { LessonHeader, type LessonLevel } from './LessonHeader';
-import { WordPracticeCards } from './WordPracticeCards';
-import { WordLevelMap } from '../wordLevel/WordLevelMap';
-import { LessonJourney } from './LessonJourney';
 import { createApprovedModules, getLessonProgress, type LessonItem } from './lessonData';
 import { activityResumeService } from '../../../../application/services/activityResumeService';
 import { curriculumService } from '../../../../application/services/curriculumService';
@@ -23,19 +20,25 @@ import { characterActivityService } from '../../../../application/services/chara
 import type { SetAttempt } from '../../../../application/characterActivities/assessment';
 import { ModuleAssessments } from '../characterActivities/ModuleAssessments';
 
-/**
- * BAYA Learner Lessons Screen — Baybayin Basics Learning Journey Map.
- * Recreates the progression map from Basics.png with high fidelity,
- * full responsiveness, and accessibility.
- */
 export function LessonScreen() {
   const { moduleId, section } = useLocalSearchParams<{ moduleId?: string; section?: string }>();
   const router = useRouter();
   const { language } = useLocalization();
-  const [level, setLevel] = useState<LessonLevel>(section === 'syllables' || section === 'words' ? section : 'characters');
+  const level: LessonLevel = section === 'syllables' || section === 'words' ? section : 'characters';
+  const setLevel = (next: LessonLevel) => router.setParams({ section: next, moduleId: undefined });
   const [attempts, setAttempts] = useState<SetAttempt[]>([]);
   const [lastTopics, setLastTopics] = useState<Record<string, string | null>>({});
-  const [availableHeight, setAvailableHeight] = useState(0);
+  const [pilot, setPilot] = useState<Pilot | null>();
+  const request = useRef(0);
+  const loadPilot = useCallback(() => {
+    const id = ++request.current;
+    setPilot(undefined);
+    openPilot().then(value => {
+      if (request.current === id) setPilot(value);
+    }).catch(() => {
+      if (request.current === id) setPilot(null);
+    });
+  }, []);
   const [lessons, setLessons] = useState<readonly LessonItem[]>(createApprovedModules);
 
   useFocusEffect(useCallback(() => {
@@ -69,116 +72,73 @@ export function LessonScreen() {
     };
   }, []));
 
-  const progress = getLessonProgress(lessons);
   const available = canPractice(lessons);
-  const showWords = available && level === 'words';
-  const pilot = available && level !== 'characters';
-  const subtitle = pilot
-    ? (language === 'tl' ? 'Pagsulat · Walang puntos' : 'Handwriting · Unscored')
-    : (language === 'tl'
+  const selected = available ? level : 'characters';
+  const isPractice = selected !== 'characters';
+  useFocusEffect(useCallback(() => {
+    if (!isPractice) return;
+    loadPilot();
+    return () => { request.current++; };
+  }, [isPractice, loadPilot]));
+
+  const tl = language === 'tl';
+  const modules = selected === 'characters' ? lessons
+    : pilot ? wordModules(selected, pilot.runs, language) : [];
+  // The notebook remains available independently of the scored reading checks.
+  const displayed = selected === 'words' && pilot !== undefined ? [...modules, notebookModule(modules.length + 1, language)] : modules;
+  const progress = getLessonProgress(modules);
+  const lockedWords = selected === 'words' && modules[0]?.status === 'locked';
+  const subtitle = lockedWords
+    ? (tl ? 'Tapusin ang Pagsasanay sa Pantig para magbukas.' : 'Finish Syllable practice to unlock words.')
+    : tl
       ? `${progress.completedTopicsCount} sa ${progress.totalTopicsCount} paksa ang natapos`
-      : `${progress.completedTopicsCount} of ${progress.totalTopicsCount} topics completed`);
+      : `${progress.completedTopicsCount} of ${progress.totalTopicsCount} topics completed`;
+  const title = selected === 'syllables' ? (tl ? 'Antas ng Pantig' : 'Syllable Level')
+    : selected === 'words' ? (tl ? 'Antas ng Salita' : 'Word Level') : undefined;
 
-  const handleContinueLesson = (lesson: LessonItem) => {
+  function openTopic(id: string) {
+    if (selected === 'characters') {
+      router.push({ pathname: '/learner/activities/[topicId]', params: { topicId: id } });
+      return;
+    }
+    const mode = practiceModes.find(value => id === 'practice-' + value);
+    if (mode) router.push({ pathname: '/learner/word-practice', params: { mode } });
+    else router.push({ pathname: '/learner/word-level', params: { topic: id } });
+  }
+
+  function handleContinueLesson(lesson: LessonItem) {
     if (lesson.status === 'locked') return;
-    const topic = lesson.topics.find(item => item.id === lastTopics[lesson.id] && item.status !== 'locked' && item.contentAvailable)
-      ?? lesson.topics.find((item) => !item.completed && item.status !== 'locked' && item.contentAvailable)
-      ?? lesson.topics.find((item) => item.status !== 'locked' && item.contentAvailable);
-    if (topic) router.push({ pathname: '/learner/activities/[topicId]', params: { topicId: topic.id } });
-  };
+    const unlocked = lesson.topics.filter(item => item.status !== 'locked' && item.contentAvailable);
+    const topic = unlocked.find(item => item.id === lastTopics[lesson.id])
+      ?? unlocked.find(item => item.status === 'in_progress')
+      ?? unlocked.find(item => !item.completed) ?? unlocked[0];
+    if (topic) openTopic(topic.id);
+  }
 
-  const handleBack = () => {
-    router.dismissTo('/learner/home');
-  };
-
-  const handleOpenSettings = () => {
-    openLearnerSettings();
-  };
-
+  const notice = isPractice && !pilot && (pilot === undefined
+    ? <Text>{tl ? 'Sandali…' : 'Loading…'}</Text>
+    : <AppButton label={tl ? 'Hindi mabuksan ang pagsasanay. Subukan ulit.' : 'Practice unavailable. Tap to retry.'}
+        accessibilityLabel={tl ? 'Subukan ulit' : 'Retry'} onPress={loadPilot} />);
   return (
-    <LearnerAppShell
+    <LessonMap
+      journeyKey={selected}
       activeRoute="/learner/lessons"
-      header={(
-        <LessonHeader
-          onBack={handleBack}
-          onOpenSettings={handleOpenSettings}
-          progressPercentage={progress.percentage}
-          level={pilot ? level : 'characters'}
-          title={pilot ? (language === 'tl' ? 'Antas ng Salita' : 'Word Level') : undefined}
-          onLevelChange={available ? setLevel : undefined}
-          subtitle={available ? subtitle : undefined}
-        />
-      )}
       testID="learner-lessons-root"
-    >
-      {/* Friendly Organic Background Shapes */}
-      <View
-        accessibilityElementsHidden
-        aria-hidden
-        importantForAccessibility="no-hide-descendants"
-        pointerEvents="none"
-        style={styles.backgroundCanvas}
-      >
-        <View style={styles.organicBlob1} />
-        <View style={styles.organicBlob2} />
-        <View style={styles.organicBlob3} />
-      </View>
-
-      <LearnerScreenContainer key={pilot ? level : 'characters'} alignTop testID="lesson-scroll" onViewportHeightChange={setAvailableHeight}>
-        {pilot ? (
-          <>
-            <WordLevelMap words={showWords} />
-            {showWords && <WordPracticeCards onChoose={mode => router.push({ pathname: '/learner/word-practice', params: { mode } })} />}
-          </>
-        ) : (
-          <LessonJourney
-            lessons={lessons}
-            renderAssessments={id => <ModuleAssessments topicId={id} modules={lessons} attempts={attempts} />}
-            moduleId={moduleId}
-            availableHeight={availableHeight}
-            onTopicPress={topicId => router.push({ pathname: '/learner/activities/[topicId]', params: { topicId } })}
-            onContinueLesson={handleContinueLesson}
-          />
-        )}
-      </LearnerScreenContainer>
-
-    </LearnerAppShell>
+      header={<LessonHeader
+        onBack={() => router.dismissTo('/learner/home')}
+        onOpenSettings={() => openLearnerSettings()}
+        progressPercentage={modules.length ? progress.percentage : undefined}
+        level={selected}
+        title={title}
+        onLevelChange={available ? setLevel : undefined}
+        subtitle={available && modules.length ? subtitle : isPractice ? '' : undefined}
+      />}
+      notice={notice}
+      lessons={displayed}
+      moduleId={moduleId}
+      renderAssessments={isPractice ? undefined : id => <ModuleAssessments topicId={id} modules={lessons} attempts={attempts} />}
+      onTopicPress={openTopic}
+      onContinueLesson={handleContinueLesson}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  backgroundCanvas: {
-    ...StyleSheet.absoluteFill,
-    overflow: 'hidden',
-  },
-  organicBlob1: {
-    backgroundColor: '#EAF4E7',
-    borderRadius: 9999,
-    height: 480,
-    left: -120,
-    opacity: 0.85,
-    position: 'absolute',
-    top: -100,
-    width: 520,
-  },
-  organicBlob2: {
-    backgroundColor: '#EDF6EB',
-    borderRadius: 9999,
-    height: 560,
-    opacity: 0.9,
-    position: 'absolute',
-    right: -160,
-    top: 60,
-    width: 620,
-  },
-  organicBlob3: {
-    backgroundColor: '#F3F9F1',
-    borderRadius: 9999,
-    bottom: -180,
-    height: 420,
-    left: '25%',
-    opacity: 0.7,
-    position: 'absolute',
-    width: 580,
-  },
-});

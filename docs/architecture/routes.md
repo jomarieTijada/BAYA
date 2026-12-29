@@ -14,6 +14,9 @@ layer, recognition in `ml` and the recognition modules, and reusable UI in
   In development, `debug/adventure-preview` opens the same picker without signing in.
   Edit [story text and illustrations](../../apps/mobile/content/adventureStories.ts)
   or the [story player](../../apps/mobile/presentation/components/learner/adventure/AdventureScreen.tsx).
+  [Writing prompts](../../apps/mobile/presentation/components/learner/adventure/AdventureWriting.tsx)
+  use Word Level's freehand checker in the browser. An exact match to the page's Baybayin
+  answer unlocks the next step. On native builds the learner compares the answer manually.
 - [`learner/workspaces/lobby`](../verification/workspace-discovery/README.md) lists public workspaces and reuses the ID join form.
 - `mentor/`: authentication, registration, verification, recovery and progress.
 - `mentor/workspaces/`: selection, creation, management and dynamic dashboard.

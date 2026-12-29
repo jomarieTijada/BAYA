@@ -1,5 +1,4 @@
 import { exploreCharacter } from '../../../../application/achievements/service';
-import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import { useActivityResume } from '../../../resume/ActivityResumeBoundary';
 import { useLocalizedAlert } from '../../../localization/useLocalizedAlert';
 import React, { useEffect, useRef, useState } from 'react';
@@ -10,8 +9,7 @@ import { topicCheckpoints } from '../../../../content/characterActivities/checkp
 import { approvedCurriculum } from '../../../../content/approvedCurriculum';
 import { getBaybayinCharacterTopic } from '../../../../content/baybayinCharactersData';
 import { localLearnerService } from '../../../../application/services/localLearnerService';
-import { LearnerAppShell } from '../LearnerAppShell';
-import { ActivityHeader } from '../activity/ActivityHeader';
+import { TopicLayout } from '../activity/TopicLayout';
 import { StoryNavigation } from '../story/StoryNavigation';
 import { modifierLesson } from '../../../../content/modifierLessons';
 import { useResponsiveLayout } from '../../../hooks/useResponsiveLayout';
@@ -87,15 +85,10 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
 
   if (!topic && !intro) return null;
   return (
-    <LearnerAppShell
-      activeRoute="/learner/lessons"
-      backgroundColor="#FFFDF7"
-      showBottomNavigation={false}
-      header={<ActivityHeader
-        currentStep={stepCounts.slice(0, index).reduce((total, count) => total + count, 0) + selectedIndex + 1}
-        totalSteps={totalSteps} onBack={backToLessons} onOpenSettings={() => openLearnerSettings()}
-        subtitle={module.topics[index].title} title={module.title}
-      />}
+    <TopicLayout
+      currentStep={stepCounts.slice(0, index).reduce((total, count) => total + count, 0) + selectedIndex + 1}
+      totalSteps={totalSteps} onBack={backToLessons}
+      subtitle={module.topics[index].title} title={module.title}
       floatingFooter={!docked}
       footer={<StoryNavigation
         docked={docked} disabled={isAdvancing}
@@ -110,7 +103,7 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
     >
       {intro && <ModifierIntroduction key={selectedIndex} page={intro.pages[selectedIndex]} />}
       {topic && <CharacterViewer topicId={topic.id} characters={topic.characters} selectedIndex={selectedIndex} onSelectCharacter={selectStep} />}
-    </LearnerAppShell>
+    </TopicLayout>
   );
 }
 

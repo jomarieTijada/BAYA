@@ -10,10 +10,10 @@ export type Size = { width: number; height: number };
 export type Fault = Field['fault'];
 // No storage, attempt, reward or readiness dependencies. The recognizer sees
 // only the learner's fields. Resolve the prompt after observation completes.
-export async function inspect(input: WordInput, target: Target, signal: AbortSignal) {
+export async function inspect(input: WordInput, target: Target | readonly string[], signal: AbortSignal) {
   const result = await recognizeWord(input, signal);
   signal.throwIfAborted();
-  const expected = units(target);
+  const expected = typeof target === 'string' ? units(target) : target;
   const grade = evaluateWord(result, [expected]);
   const review = characterReview(expected, result, grade, input.mode === 'guided');
   const reason = grade.status === 'uncertain' ? 'unclear' : feedback(result, grade, input.mode).reason;
