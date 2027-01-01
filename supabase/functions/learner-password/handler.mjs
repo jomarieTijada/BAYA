@@ -1,3 +1,5 @@
+import policy from '../_shared/accountPolicy.json' with { type: 'json' };
+
 // Passwords live only for this request. Supabase Auth verifies and hashes them.
 const headers = {
   'Access-Control-Allow-Origin': '*',
@@ -20,9 +22,10 @@ export function passwordHandler({url, publicKey, secretKey}) {
     try {
       const {action,code,password,currentPassword,proof,username}=await request.json();
       if(!['setup','login','reset'].includes(action) || typeof password!=='string' || password.length>128 ||
-        (action!=='login' && password.length<8)) return denied();
+        (action!=='login' && (password.length < Math.max(8, policy.password.min) || password.length > policy.password.max))) return denied();
       const validUsername=value=>typeof value==='string' && /^[a-z][a-z0-9_]{2,23}$/i.test(value.trim());
-      if(username!==undefined && (action!=='setup' || !validUsername(username))) return denied();
+      if(username!==undefined && (action!=='setup' || !validUsername(username) ||
+        username.trim().length < policy.username.min || username.trim().length > policy.username.max)) return denied();
       if(action!=='setup' && (typeof code!=='string' || !(/^BAYA-[A-F0-9]{12}$/i.test(code.trim()) || (action==='login' && validUsername(code))))) return denied();
       let actor=null;
       if(action==='setup'){

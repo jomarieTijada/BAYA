@@ -5,6 +5,7 @@ export function cloudFailure(error: unknown): { ok: false; code: FailureCode } {
   // A known access denial must never become a retainable offline result.
   if (e?.message === 'learner_login_required') return { ok: false, code: 'learner_login_required' };
   if (e?.status === 401 || e?.status === 403 || ['42501', 'session_not_found', 'refresh_token_not_found'].includes(e?.code ?? '')) return { ok: false, code: 'unauthorized' };
+  if (e?.message === 'invalid_capacity' || e?.code === 'invalid_capacity') return { ok: false, code: 'invalid_capacity' };
   if (e?.message === 'workspace_full') return { ok: false, code: 'workspace_full' };
   if (e?.code === 'P0001') return { ok: false, code: 'inactive' };
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, code: 'offline' };

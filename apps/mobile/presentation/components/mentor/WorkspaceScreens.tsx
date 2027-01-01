@@ -1,3 +1,4 @@
+import { workspace as workspacePolicy } from '../../../constants/accountPolicy';
 import { fitColumns, useContentWidth, useLayoutMetrics } from '../../hooks/useLayoutMetrics';
 import { VisibilitySelector } from './VisibilitySelector';
 import { enteredRole } from '../../../application/cloud/learnerEntry';
@@ -232,7 +233,7 @@ export function CreateWorkspaceScreen() {
   const op = useOperation();
   const [name, setName] = useState('');
   const [visibility, setVisibility] = useState<WorkspaceVisibility>('private');
-  const [capacity, setCapacity] = useState('30');
+  const [capacity, setCapacity] = useState(String(workspacePolicy.defaultCapacity));
   const [capacityIssue, setCapacityIssue] = useState<string>();
   const [error, setError] = useState<string>();
   return (

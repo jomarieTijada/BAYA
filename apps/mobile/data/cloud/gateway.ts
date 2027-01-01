@@ -1,3 +1,4 @@
+import { workspace as workspacePolicy } from '../../constants/accountPolicy';
 import type { WorkspaceVisibility } from '../database/types';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -86,7 +87,7 @@ export function createCloudGateway(client: SupabaseClient) {
     owned: () => rpc('list_owned_workspaces', {}),
     createWorkspace: (name: string, capacity?: number, visibility?: WorkspaceVisibility) =>
       rpc('create_workspace', { p_name: name,
-        ...(visibility ? { p_capacity: capacity ?? 30, p_visibility: visibility } : capacity !== undefined && { p_capacity: capacity }) }),
+        ...(visibility ? { p_capacity: capacity ?? workspacePolicy.defaultCapacity, p_visibility: visibility } : capacity !== undefined && { p_capacity: capacity }) }),
     details: (id: string) => rpc('get_workspace_details', { p_workspace_id: id }),
     join: (code: string) => rpc('join_workspace', { p_code: code }),
     leave: (membershipId: string, joinedAt: string) =>

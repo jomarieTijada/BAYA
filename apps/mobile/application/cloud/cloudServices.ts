@@ -1,3 +1,4 @@
+import { credentialMessages, password } from '../../constants/accountPolicy';
 import { verifyLearnerIdentity } from './learnerIdentity';
 import { cloudFailure } from './failure';
 import type { LobbyCache } from './workspaceDiscovery';
@@ -60,11 +61,8 @@ export function createCloudServices({ mentor, learnerClient, recoveryClient, act
     progress: createProgressServices({ mentor, learnerClient, snapshot: progressSnapshot ?? (async () => { throw { code: 'PGRST202' }; }), failure: cloudFailure }),
     policy: {
       passwordError: p => {
-        if (p.length < 8) {
-          return 'Use at least 8 characters.';
-        } else {
-          return undefined;
-        }
+        if (p.length < password.min) return credentialMessages.length;
+        if (p.length > password.max) return credentialMessages.tooLong;
       },
       workspaceNameError: n => {
         if (n.length > 100) {

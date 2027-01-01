@@ -1,3 +1,4 @@
+import { password as passwordLimits, validUsername } from '../../constants/accountPolicy';
 import { localLearnerService } from '../services/localLearnerService';
 import { rememberEntry } from './learnerEntry';
 import type { CloudServices, Result } from './contracts';
@@ -11,10 +12,12 @@ type PasswordRequest = {
 export function passwordIssue({ mode, name, code, password, confirm }: PasswordRequest) {
   if (mode === 'create' && !name.trim()) return 'name';
   if (mode !== 'login') {
-    if (password.length < 8) return 'length';
+    if (password.length < passwordLimits.min) return 'length';
+    if (password.length > passwordLimits.max) return 'tooLong';
     if (password !== confirm) return 'mismatch';
   }
-  if (!/^[a-z][a-z0-9_]{2,23}$/i.test(code.trim())) {
+  if (mode === 'login' && (!password || password.length > 128)) return 'credentials';
+  if (!validUsername(code, mode === 'create')) {
     if (mode === 'login') return 'credentials';
     if (mode === 'create') return 'username';
   }

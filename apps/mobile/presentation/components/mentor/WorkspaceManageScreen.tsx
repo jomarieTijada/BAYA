@@ -1,3 +1,4 @@
+import { workspace as workspacePolicy } from '../../../constants/accountPolicy';
 import { fitColumns, useContentWidth, useLayoutMetrics } from '../../hooks/useLayoutMetrics';
 import { VisibilitySelector, visibilityLabel } from './VisibilitySelector';
 import { Text } from '../../localization/components';
@@ -65,7 +66,7 @@ function WorkspaceEditor({ workspace, refresh }: { workspace: WorkspaceSummary; 
   const archiveOp = useOperation();
   const savedVisibility = workspace.visibility ?? 'private';
   const [visibility, setVisibility] = useState<WorkspaceVisibility>(savedVisibility);
-  const [capacity, setCapacity] = useState(String(workspace.learner_capacity ?? 30));
+  const [capacity, setCapacity] = useState(String(workspace.learner_capacity ?? workspacePolicy.defaultCapacity));
   const [capacityIssue, setCapacityIssue] = useState<string>();
   const [name, setName] = useState(workspace.workspace_name);
   const [issue, setIssue] = useState<string>();

@@ -9,6 +9,7 @@ export type FailureCode =
   | 'credentials'
   | 'exists'
   | 'account_not_found'
+  | 'invalid_capacity'
   | 'workspace_full'
   | 'invalid_code'
   | 'expired_code'

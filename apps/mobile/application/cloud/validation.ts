@@ -1,3 +1,4 @@
+import { capacityMessage, validCapacity } from '../../constants/accountPolicy';
 import type { CloudServices } from './contracts';
 export const normalizeEmail = (value: string) => value.trim().toLowerCase();
 export const normalizeCode = (value: string) => value.trim().toUpperCase();
@@ -70,5 +71,5 @@ export const codeError = (value: string, policy: CloudServices['policy']) =>
 };
 
 export function capacityError(value: string): string | undefined {
-  if (!/^\d+$/.test(value.trim()) || Number(value) < 1 || Number(value) > 10000) return 'Enter a learner capacity from 1 to 10,000.';
+  if (!/^\d+$/.test(value.trim()) || !validCapacity(Number(value))) return capacityMessage;
 }

@@ -1,3 +1,4 @@
+import { credentialMessages } from '../../../constants/accountPolicy';
 import { AccountFeedbackDialog } from '../ui/AccountFeedbackDialog';
 import type { FailureCode } from '../../cloud/services';
 import { passwordIssue, submitPassword, type PasswordMode } from '../../../application/cloud/learnerPassword';
@@ -14,10 +15,9 @@ import { TextAction, Notice, s } from '../mentor/FeatureScreen';
 export type { PasswordMode };
 const validationMessages = {
   name: 'Please enter your name.',
-  length: 'Use at least 8 characters.',
+  ...credentialMessages,
   mismatch: 'The passwords must match.',
   credentials: 'Check your username and password.',
-  username: 'Use 3 to 24 letters, numbers, or underscores. Start with a letter.',
 };
 export function LearnerPasswordForm({mode}:{mode:PasswordMode}) {
   const {learnerAuth}=useCloudServices();

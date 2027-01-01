@@ -1,3 +1,4 @@
+import { validCapacity, workspace as workspacePolicy } from '../../constants/accountPolicy';
 import type { CloudGateway } from '../../data/cloud/gateway';
 import type { CloudServices, JoinRequestOutcome, Result } from './contracts';
 import { discoverWorkspaces, requestPublicWorkspace, type LobbyCache } from './workspaceDiscovery';
@@ -52,6 +53,7 @@ export function workspaceService(
       return request;
     }),
     update: (id, name, status, capacity, visibility) => attempt(async () => {
+      if (capacity !== undefined && !validCapacity(capacity)) throw { code: 'invalid_capacity' };
       const workspace = parseWorkspace(await mentor.updateWorkspace(id, name.trim(), status, capacity, visibility));
       if (workspace.workspace_id !== id || (visibility && workspace.visibility !== visibility)) throw { code: 'unavailable' };
       return workspace;
@@ -74,7 +76,10 @@ export function workspaceService(
     setMemberActive: (id, profile, active) => attempt(async () => { await mentor.setActive(id, profile, active); }),
     listOwned: () => attempt(async () => array(await mentor.owned(), parseWorkspace)),
     create: (name, capacity, visibility) => attempt(async () => {
-      const workspace = parseWorkspace(await mentor.createWorkspace(name.trim(), capacity, visibility));
+      if (capacity !== undefined && !validCapacity(capacity)) throw { code: 'invalid_capacity' };
+      // Keep the original one-argument RPC for clients using the database default.
+      const workspace = parseWorkspace(await mentor.createWorkspace(name.trim(),
+        capacity ?? (workspacePolicy.defaultCapacity === 30 ? undefined : workspacePolicy.defaultCapacity), visibility));
       if (visibility && workspace.visibility !== visibility) throw { code: 'unavailable' };
       return workspace;
     }),
