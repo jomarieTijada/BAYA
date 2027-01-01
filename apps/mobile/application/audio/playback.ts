@@ -1,3 +1,4 @@
+import { previewLessons } from '../../constants/lessonPolicy';
 import type { BayaAudioEntry } from '../../content/audio';
 import { recordAudioCompletion } from '../achievements/service';
 import { localLearnerService } from '../services/localLearnerService';
@@ -13,6 +14,7 @@ export function playRecording(owner: symbol, entry: BayaAudioEntry) {
     return null;
   });
   pronunciation.play(owner, entry.id, entry.source, () => {
+    if (previewLessons) return;
     void learner
       .then(profile => profile && recordAudioCompletion(profile.profile_id, entry.id))
       .catch(error => console.warn('[BAYA achievements] Audio evidence could not be saved.', error));

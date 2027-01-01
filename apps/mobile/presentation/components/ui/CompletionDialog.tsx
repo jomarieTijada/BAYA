@@ -1,3 +1,4 @@
+import { CompletionConfetti } from './CompletionConfetti';
 import { useLayoutMetrics } from '../../hooks/useLayoutMetrics';
 import React, { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -29,6 +30,7 @@ export function CompletionDialog({badge,title,description,metrics,note,error,bus
 
   return <BayaDialog visible title={review ? reviewTitle ?? title : title} variant="success" primaryAction={{label:next.label,onPress:next.onPress,loading:busy}}
     onDismiss={back.onPress} completionContent={<View style={{maxHeight:height-32,minHeight:0,paddingVertical:landscape?8:compact?12:24,paddingHorizontal:landscape?14:compact?14:24,gap:short?2:compact?8:16}}>
+      {!review && <CompletionConfetti />}
       <ScrollView style={{flexShrink:1,minHeight:0}} contentContainerStyle={{gap:short?1:landscape?6:compact?10:18}} testID="completion-content">
         <View style={{flexDirection:'column',gap:landscape?2:compact?10:18,alignItems:'stretch'}}>
         <View style={{gap:short?0:landscape?2:compact?8:14}}>
