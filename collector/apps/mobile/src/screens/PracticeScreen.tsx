@@ -4,7 +4,7 @@
  * Main practice screen for the BAYA handwriting data-collection pipeline.
  *
  * Responsibilities:
- *   - Iterates through all configured BAYBAYIN_CLASSES in order
+ *   - Lets the writer collect any requested character in any order
  *   - Owns the DrawingCanvas ref (imperative handle)
  *   - Owns the useStrokeRecorder hook (attempt-level telemetry)
  *   - Owns the useHandwritingDb hook (SQLite + migrations)
@@ -49,18 +49,17 @@ import {
 import { exportDataset } from '../services/datasetExport';
 import { CAPTURE_VERSION, guideSource } from '../services/geometry';
 import {
-  BAYBAYIN_CLASSES,
+  RECOLLECTION_TARGETS,
   ATTEMPTS_PER_CHARACTER,
   getAcceptedAttemptCount,
   getCollectionProgress,
-  getNextIncompleteTarget,
+  recollectionTarget,
   type BaybayinClass,
   type CollectionAttemptIdsByClass,
   type HandwritingAttempt,
   type NewHandwritingAttemptDraft,
 } from '@baya/shared-types';
 import {
-  DATA_GATHERING_HEADER,
   buildCharacterProgressView,
   buildGroupedHistory,
   calculateResponsiveUI,
@@ -139,10 +138,12 @@ export function PracticeScreen() {
   const savingRef = useRef(false);
 
   // Derived state
-  const collectionProgress = getCollectionProgress(sessionAttemptIdsByClass);
+  const [choice, setChoice] = useState<BaybayinClass | null>(null);
+  const [choosing, setChoosing] = useState(true);
+  const collectionProgress = getCollectionProgress(sessionAttemptIdsByClass, RECOLLECTION_TARGETS);
   const currentTarget: BaybayinClass | null = retakeContext
     ? retakeContext.targetClass
-    : getNextIncompleteTarget(sessionAttemptIdsByClass);
+    : recollectionTarget(sessionAttemptIdsByClass, choice);
 
   const currentAcceptedCount = currentTarget == null
     ? 0
@@ -152,11 +153,11 @@ export function PracticeScreen() {
       ? null
       : Math.min(currentAcceptedCount + 1, ATTEMPTS_PER_CHARACTER)
   );
-  const characterProgressView = buildCharacterProgressView(sessionAttemptIdsByClass);
+  const characterProgressView = buildCharacterProgressView(sessionAttemptIdsByClass, RECOLLECTION_TARGETS);
   const historyGroups = React.useMemo(
     () => buildGroupedHistory(
       historyItems.map(item => item.attempt),
-      sessionAttemptIdsByClass,
+      sessionAttemptIdsByClass, RECOLLECTION_TARGETS,
     ),
     [historyItems, sessionAttemptIdsByClass],
   );
@@ -582,6 +583,8 @@ export function PracticeScreen() {
               setHistoryItems([]);
               setRetakeContext(null);
               setExpandedTarget(null);
+              setChoice(null);
+              setChoosing(true);
               setStatusMessage('');
               setExportState('idle');
               canvasRef.current?.clear();
@@ -596,6 +599,16 @@ export function PracticeScreen() {
     );
   }, [db, recorder]);
 
+  const openPicker = () => {
+    if (isSubmitting || isSaving || pendingAttempt || submittingRef.current || savingRef.current) return;
+    const draft = recorder.getSnapshot();
+    if (draft.isActive || draft.strokes.length || canvasRef.current?.hasInk()) {
+      Alert.alert('Drawing in progress', 'Save or clear your drawing before choosing another character.');
+      return;
+    }
+    setChoosing(true);
+  };
+
   if (dbError) {
     return (
       <View style={styles.errorContainer}>
@@ -609,18 +622,48 @@ export function PracticeScreen() {
 
       {/* ── TOP ROW ── */}
       <View style={styles.topRow}>
-        <TouchableOpacity style={styles.iconButton}>
-          <Text style={styles.iconText}>{'\u2190'}</Text>
-        </TouchableOpacity>
-
         <View style={styles.headerTitleContainer}>
-          <Text style={styles.headerTitleMain}>{DATA_GATHERING_HEADER.title}</Text>
+          <Text style={styles.headerTitleMain}>BAYA Recollect</Text>
         </View>
-
-        <TouchableOpacity style={styles.iconButton}>
-          <Text style={styles.iconText}>{'\u2699'}</Text>
+        <TouchableOpacity onPress={openPicker} accessibilityRole="button"
+          style={{backgroundColor:'#155A53',paddingHorizontal:16,paddingVertical:8,borderRadius:12}}>
+          <Text style={{color:'white',fontWeight:'700'}}>Choose character</Text>
         </TouchableOpacity>
       </View>
+      <Modal visible={choosing} transparent animationType="fade" onRequestClose={() => setChoosing(false)}>
+        <View style={{flex:1,backgroundColor:'#142D3AD9',justifyContent:'center',padding:16}}>
+          <View style={{backgroundColor:'#FFFDF7',borderRadius:20,padding:14,maxHeight:'100%',width:'100%',maxWidth:860,alignSelf:'center'}}>
+            <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
+              <Text style={{fontSize:20,fontWeight:'bold',color:'#163D38'}}>Choose a character</Text>
+              <TouchableOpacity onPress={() => setChoosing(false)} hitSlop={8}>
+                <Text style={{fontSize:15,fontWeight:'bold',color:'#155A53',padding:6}}>Close</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView contentContainerStyle={{flexDirection:'row',flexWrap:'wrap',gap:7,justifyContent:'center'}}>
+              {RECOLLECTION_TARGETS.map(target => {
+                const count = getAcceptedAttemptCount(sessionAttemptIdsByClass, target);
+                const full = count >= ATTEMPTS_PER_CHARACTER;
+                const label = target.toUpperCase().replace('_','/');
+                const active = target === currentTarget && !full;
+                return <TouchableOpacity key={target} accessibilityRole="button" accessibilityLabel={label}
+                  disabled={full || !isReady} onPress={() => {
+                    setChoice(target);
+                    setRetakeContext(null);
+                    setExpandedTarget(null);
+                    setStatusMessage('');
+                    recorder.reset();
+                    setChoosing(false);
+                  }}
+                  style={{width:'18.5%',minHeight:51,alignItems:'center',justifyContent:'center',borderRadius:11,
+                    backgroundColor:full ? '#DBE9DD' : active ? '#155A53' : '#F3EBD9'}}>
+                  <Text style={{fontSize:16,fontWeight:'bold',color:active ? 'white' : '#173D37'}}>{label}</Text>
+                  <Text style={{fontSize:12,color:active ? 'white' : '#476258'}}>{full ? 'Done' : count + ' / ' + ATTEMPTS_PER_CHARACTER}</Text>
+                </TouchableOpacity>;
+              })}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       {/* ── MAIN CONTENT ROW ── */}
       <View style={styles.mainContent}>
@@ -647,7 +690,7 @@ export function PracticeScreen() {
                     activeOpacity={0.75}
                   >
                     <View style={styles.historyGroupHeadingRow}>
-                      <Text style={styles.historyGroupLabel}>{group.targetClass.toUpperCase()}</Text>
+                      <Text style={styles.historyGroupLabel}>{group.targetClass.toUpperCase().replace("_","/")}</Text>
                       <View style={styles.historyGroupCountRow}>
                         {isCurrent && <Text style={styles.currentLabel}>Current</Text>}
                         <Text style={styles.historyGroupCount}>
@@ -852,7 +895,7 @@ export function PracticeScreen() {
             <View style={styles.rightDivider} />
             <Text style={styles.progressSectionTitle}>TARGET</Text>
             <Text style={styles.currentTargetText}>
-              {currentTarget?.toUpperCase() ?? '—'}
+              {currentTarget?.toUpperCase().replace('_','/') ?? '—'}
             </Text>
             <Text style={styles.currentAttemptText}>
               {currentAttemptNumber == null

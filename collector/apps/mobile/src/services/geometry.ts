@@ -1,6 +1,6 @@
 import type { BaybayinClass, HandwritingAttempt, RecordedStroke } from '@baya/shared-types';
 
-export const CAPTURE_VERSION = '1.4.1';
+export const CAPTURE_VERSION = '1.5.0';
 export const NORMALIZED_SIZE = 224;
 export const PEN_RATIO = 12 / 350;
 
@@ -17,7 +17,7 @@ export function captureInfo(attempt: HandwritingAttempt) {
   if (![canvasWidth, canvasHeight].every(n => Number.isFinite(n) && n > 0)) {
     throw Error('Invalid recorded canvas for ' + attempt.attemptId);
   }
-  const current = appVersion === '1.4.0' || appVersion === CAPTURE_VERSION;
+  const current = appVersion === '1.4.0' || appVersion === '1.4.1' || appVersion === CAPTURE_VERSION;
   const width = penWidth(canvasWidth, canvasHeight);
   return {
     // The old collector applied these limits. Never relabel older records as Gavino-guided.

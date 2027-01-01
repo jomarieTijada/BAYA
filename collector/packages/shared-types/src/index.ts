@@ -83,6 +83,20 @@ export type BaybayinClass = typeof BAYBAYIN_CLASSES[number];
 /** Number of independently accepted samples required for every target class. */
 export const ATTEMPTS_PER_CHARACTER = 5 as const;
 
+// Keep the full vocabulary for old records and guide lookup.
+export const RECOLLECTION_TARGETS: readonly BaybayinClass[] = [
+  'a', 'b', 'be_bi', 'bo_bu', 'ba',
+  'nga', 'nge_ngi', 'ngo_ngu', 'ng',
+  's', 'sa', 'se_si', 'so_su',
+  'g', 'ga', 'ge_gi', 'go_gu',
+];
+
+export function recollectionTarget(ids: CollectionAttemptIdsByClass, choice: BaybayinClass | null) {
+  if (choice && RECOLLECTION_TARGETS.includes(choice) &&
+      getAcceptedAttemptCount(ids, choice) < ATTEMPTS_PER_CHARACTER) return choice;
+  return getNextIncompleteTarget(ids, RECOLLECTION_TARGETS);
+}
+
 /** Schema version written by newly collected handwriting attempts and exports. */
 export const HANDWRITING_SCHEMA_VERSION = 2 as const;
 

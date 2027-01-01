@@ -3,7 +3,8 @@ import test from 'node:test';
 
 import {
   ATTEMPTS_PER_CHARACTER,
-  BAYBAYIN_CLASSES,
+  RECOLLECTION_TARGETS,
+  recollectionTarget,
   HANDWRITING_SCHEMA_VERSION,
   getAcceptedAttemptCount,
   getCollectionProgress,
@@ -26,6 +27,23 @@ import {
 
 const TARGET_A: BaybayinClass = 'a';
 const TARGET_B: BaybayinClass = 'b';
+
+test('a writer may begin with any of the 17 prompts and switch between partial sets', () => {
+  assert.deepEqual(RECOLLECTION_TARGETS, [
+    'a','b','be_bi','bo_bu','ba','nga','nge_ngi','ngo_ngu','ng',
+    's','sa','se_si','so_su','g','ga','ge_gi','go_gu',
+  ]);
+  for (const target of RECOLLECTION_TARGETS) assert.equal(recollectionTarget({}, target), target);
+  const partial = { ngo_ngu: ids('ng', 2), g: ids('g', 1) };
+  assert.equal(recollectionTarget(partial, 'g'), 'g');
+  assert.equal(recollectionTarget(partial, 'ngo_ngu'), 'ngo_ngu');
+  assert.equal(recollectionTarget(partial, 'la'), 'a');
+  const metadata = buildDatasetMetadata(partial, 3, 3);
+  assert.deepEqual(metadata.targets, RECOLLECTION_TARGETS);
+  assert.equal(metadata.expectedAttemptCount, 85);
+  assert.equal(metadata.completedAttemptCount, 3);
+  assert.equal(metadata.isComplete, false);
+});
 
 function ids(prefix: string, count: number): string[] {
   return Array.from({ length: count }, (_, index) => `${prefix}-${index + 1}`);
@@ -258,19 +276,20 @@ test('mixed legacy and current attempts export without rewriting schema versions
 
 test('dataset metadata reports dynamic protocol totals and full completion', () => {
   const completeMembership = Object.fromEntries(
-    BAYBAYIN_CLASSES.map(target => [target, ids(target, ATTEMPTS_PER_CHARACTER)]),
+    RECOLLECTION_TARGETS.map(target => [target, ids(target, ATTEMPTS_PER_CHARACTER)]),
   ) as CollectionAttemptIdsByClass;
-  const expected = BAYBAYIN_CLASSES.length * ATTEMPTS_PER_CHARACTER;
+  const expected = RECOLLECTION_TARGETS.length * ATTEMPTS_PER_CHARACTER;
   const metadata = buildDatasetMetadata(completeMembership, expected, expected, 1234);
+  assert.equal(recollectionTarget(completeMembership, 'go_gu'), null);
 
   assert.equal(metadata.exportedAt, 1234);
   assert.equal(metadata.schemaVersion, HANDWRITING_SCHEMA_VERSION);
   assert.deepEqual(metadata.attemptSchemaVersions, [HANDWRITING_SCHEMA_VERSION]);
   assert.equal(metadata.attemptsPerCharacter, ATTEMPTS_PER_CHARACTER);
-  assert.equal(metadata.targetCharacterCount, BAYBAYIN_CLASSES.length);
+  assert.equal(metadata.targetCharacterCount, RECOLLECTION_TARGETS.length);
   assert.equal(metadata.expectedAttemptCount, expected);
   assert.equal(metadata.completedAttemptCount, expected);
-  assert.equal(metadata.completedCharacterCount, BAYBAYIN_CLASSES.length);
+  assert.equal(metadata.completedCharacterCount, RECOLLECTION_TARGETS.length);
   assert.equal(metadata.attemptCount, expected);
   assert.equal(metadata.imageCount, expected);
   assert.equal(metadata.isComplete, true);

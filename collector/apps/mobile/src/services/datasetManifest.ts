@@ -1,6 +1,6 @@
 import {
   ATTEMPTS_PER_CHARACTER,
-  BAYBAYIN_CLASSES,
+  RECOLLECTION_TARGETS,
   HANDWRITING_SCHEMA_VERSION,
   getCollectionProgress,
   type CollectionAttemptIdsByClass,
@@ -31,7 +31,7 @@ export function buildDatasetMetadata(
   exportedAt = Date.now(),
   attemptSchemaVersions: readonly number[] = [HANDWRITING_SCHEMA_VERSION],
 ) {
-  const progress = getCollectionProgress(attemptIdsByClass);
+  const progress = getCollectionProgress(attemptIdsByClass, RECOLLECTION_TARGETS);
   const schemaVersionsFound = [...new Set(attemptSchemaVersions)].sort((a, b) => a - b);
 
   return {
@@ -39,7 +39,8 @@ export function buildDatasetMetadata(
     schemaVersion: HANDWRITING_SCHEMA_VERSION,
     attemptSchemaVersions: schemaVersionsFound,
     attemptsPerCharacter: ATTEMPTS_PER_CHARACTER,
-    targetCharacterCount: BAYBAYIN_CLASSES.length,
+    targetCharacterCount: RECOLLECTION_TARGETS.length,
+    targets: RECOLLECTION_TARGETS,
     expectedAttemptCount: progress.expectedAttemptCount,
     attemptCount,
     imageCount,

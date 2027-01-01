@@ -13,6 +13,7 @@
 
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import { RECOLLECTION_TARGETS } from '@baya/shared-types';
 import JSZip from 'jszip';
 import { normalizeAttempt, projectedInk } from './geometry';
 import { inkPng } from './inkPng';
@@ -59,7 +60,8 @@ export async function exportDataset(db: BayaDatabase): Promise<void> {
     throw new Error('No active collection session found.');
   }
 
-  const attempts = await getCollectionSessionAttempts(db as any, sessionState);
+  const attempts = (await getCollectionSessionAttempts(db as any, sessionState))
+    .filter(attempt => RECOLLECTION_TARGETS.includes(attempt.targetClass));
   if (attempts.length === 0) {
     throw new Error('No saved attempts to export in the current session.');
   }
