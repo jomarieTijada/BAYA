@@ -12,10 +12,10 @@ export type RecognitionDecision =
   | { status: 'error' };
 
   // interpret the model output and determine if valid handwriting
-export function assessRecognition(predictions: readonly BayaPrediction[], target?: string): RecognitionDecision {
+export function assessRecognition(predictions: readonly BayaPrediction[], target?: string, preview = false): RecognitionDecision {
   if (!validPredictions(predictions)) return { status: 'error' };
   const top = [...predictions].sort((a, b) => b.probability - a.probability || a.classIndex - b.classIndex)[0];
-  const reason = ocrRejection(top, target) ?? top.rejection;
+  const reason = ocrRejection(top, target, preview) ?? top.rejection;
   if (reason) return { status: 'rejected', reason: reason === 'no_class' ? 'validated-non-baybayin' : reason };
   if (typeof top.shape?.passed !== 'boolean') {
     return { status: 'uncertain', reason: 'missing-structural-assessment' };
@@ -23,7 +23,7 @@ export function assessRecognition(predictions: readonly BayaPrediction[], target
   if (!validityPasses(top.shape.validityProbability) ||
       (top.validityProbability !== undefined && top.validityProbability !== top.shape.validityProbability))
     return { status: 'rejected', reason: 'invalid-handwriting' };
-  return { status: 'recognized', prediction: { ...top }, accepted: isValidWritingResult(target ?? top.label, [top]) };
+  return { status: 'recognized', prediction: { ...top }, accepted: isValidWritingResult(target ?? top.label, [top], preview) };
 }
 
 //check the recognition if it is match to the target
@@ -32,8 +32,9 @@ export function canAwardWritingMastery(input: {
   geometry: { width: number; height: number };
   target: string;
   decision: RecognitionDecision;
+  preview?: boolean;
 }): boolean {
   return validWritingCanvas(input.strokes, input.geometry)
     && input.decision.status === 'recognized' && input.decision.accepted
-    && isValidWritingResult(input.target, [input.decision.prediction]);
+    && isValidWritingResult(input.target, [input.decision.prediction], input.preview);
 }

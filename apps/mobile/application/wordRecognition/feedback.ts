@@ -1,4 +1,4 @@
-import type { evaluateWord } from './alignment';
+import { align, type evaluateWord } from './alignment';
 import type { Observation, Unit } from './evidence';
 import { token } from './language';
 
@@ -53,6 +53,10 @@ function issue(reason: string): Reason {
     case 'overlapping-bodies':
     case 'wide-component':
       return 'spacing';
+    case 'incomplete drawing': return 'missing-ink';
+    case 'additional modifier': return 'extra-marks';
+    case 'missing modifier':
+    case 'incorrect modifier':
     case 'ambiguous-mark':
     case 'invalid-mark':
       return 'modifier';
@@ -119,20 +123,29 @@ export function characterReview(
     for (const segment of segments) if (segment.field !== undefined) paired[segment.field] = segment;
   } else if (separate && segments.length === expected.length) {
     paired.push(...segments);
-  } else if (separate && grade.alignment) {
+  } else if (separate && segments.length) {
+    // A rejected glyph prevents grading the word, but its ink still has a
+    // position. Align only validated labels, never the model's guesses.
+    // Reverse the tie break so an unfinished line fills from the left.
+    const edits = align(
+      [...expected].reverse(),
+      segments.map(unit => unit.validatedToken ?? '?').reverse()
+    ).edits.reverse();
     let index = 0;
-    for (const edit of grade.alignment.edits) {
+    for (const edit of edits) {
       const unit = edit.actual ? segments[index++] : undefined;
       if (edit.expected) paired.push(unit);
     }
   }
-  // An extra character or a disputed split needs feedback on the whole line.
-  const whole = !boxes && (!paired.length || segments.length > expected.length);
-  return expected.map((id, i) => {
+  // Only use a single page preview when stroke ownership is disputed.
+  const whole = !boxes && !paired.length;
+  const unconfirmed = !boxes && grade.status === 'uncertain' && segments.length === expected.length &&
+    expected.every((id, i) => paired[i]?.validatedToken === id && !paired[i]?.reason);
+  const review = expected.map((id, i) => {
     const unit = paired[i];
     const actual = unit?.validatedToken;
-    const matched = !whole && !unit?.reason && actual === id;
-    const reason: Reason = whole
+    const matched = !whole && !unconfirmed && !unit?.reason && actual === id;
+    const reason: Reason = whole || unconfirmed
       ? global
       : !unit
         ? boxes
@@ -158,5 +171,16 @@ export function characterReview(
       strokeIds: unit?.strokeIds ?? [],
     };
   });
+  if (!boxes && !whole && segments.length !== expected.length) {
+    // Keep surplus ink visible and removable without shifting target slots.
+    const assigned = new Set(paired);
+    for (const unit of segments) {
+      if (!assigned.has(unit)) review.push({
+        id: unit.validatedToken ?? '', matched: false, reason: 'extra',
+        prediction: undefined, whole: false, strokeIds: unit.strokeIds,
+      });
+    }
+  }
+  return review;
 }
 export type CharacterReview = ReturnType<typeof characterReview>;

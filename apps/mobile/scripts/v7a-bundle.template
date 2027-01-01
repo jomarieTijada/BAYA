@@ -1,0 +1,15 @@
+import raster from '../model-bundles/v7a-standard/preprocessing.json';
+import policy from '../model-bundles/v7a-standard/similarity_policy.json';
+import calibration from '../model-bundles/v7a-standard/confidence_calibration.json';
+import structural from '../model-bundles/v7a-standard/structural_profiles.json';
+import curvature from '../model-bundles/v7a-standard/curvature_profiles.json';
+import features from '../model-bundles/v7a-standard/structural_feature_config.json';
+import { parameters, type StandardConfig } from './v7a/settings';
+export { default as reference_embeddings } from '../model-bundles/v7a-standard/reference_embeddings.json';
+export { default as labels } from '../model-bundles/v7a-standard/labels.json';
+
+export const standard: StandardConfig = {
+  raster, structural, curvature, floors:features.floors, temperature:calibration.temperature,
+  rule:{...policy.selected,raw_ocr_floor:policy.raw_ocr_floor},
+};
+export const {preprocessing,similarity_policy} = parameters(standard);

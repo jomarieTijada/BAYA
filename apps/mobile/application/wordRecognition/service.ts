@@ -1,8 +1,8 @@
-import { BAYA_MODEL_CONFIG } from '../../ml/bayaModelConfig';
+import { BAYA_MODEL_CONFIG, vectorCapture } from '../../ml/bayaModelConfig';
 import { characterFrame } from '../../ml/characterFrame';
 import { preprocessBayaImageWithTransform, type RgbaImage } from '../../ml/bayaPreprocessing';
 import {
-  recognizePrepared,
+  prepareBayaInputs, recognizePrepared,
   captureWritingRgba,
   CAPTURE_SIZE,
   type WritingCanvasGeometry,
@@ -106,7 +106,10 @@ function record(r: WordResult, s: Unit, p: Prediction) {
     if (p.primary.rejection === 'invalid-handwriting') s.reason = 'shape';
     else s.reason = p.primary.rejection === 'low-confidence' ? 'low-confidence' : 'no-class';
   }
-  else if (!p.shape.passed) s.reason = p.shape.reason;
+  else if (!p.shape.passed) {
+    const outcome = p.shape.v8?.outcome;
+    s.reason = outcome && outcome !== 'accepted' ? outcome : p.shape.reason;
+  }
   else if (!token(p.primary.label).curriculum) s.reason = 'unsupported';
 }
 function captured(field: Field) {
@@ -182,6 +185,7 @@ async function guided(fields: Field[], signal?: AbortSignal, cache?: FieldCache)
       continue;
     }
     try {
+      // Use the field raster only to check ownership. Recognition uses original vectors.
       const image = captured(f);
       const groups = segment(image, previewMethod);
       if (groups.reasons.length || groups.groups.length !== 1) {
@@ -190,10 +194,11 @@ async function guided(fields: Field[], signal?: AbortSignal, cache?: FieldCache)
         s.members = groups.components.map((c) => c.id);
         continue;
       }
-      const p = await recognizeCharacter(image);
+      const p = vectorCapture
+        ? await predict(prepareBayaInputs(f.strokes,f.geometry)) : await recognizeCharacter(image);
       signal?.throwIfAborted();
       record(r, s, p);
-      if (!s.reason) cache?.set(i, { key, prediction: p });
+      if (!s.reason && validUnit(p,p.primary.label)) cache?.set(i, { key, prediction: p });
     } catch (error) {
       failure(r, s, error, signal);
     }
@@ -360,15 +365,29 @@ async function segmentedImage(
         continue;
       }
       try {
-        const crop = strokes.length ? recapture(image, strokes, s, geometry) : cropGroup(image, segmented, i);
-        const p = await recognizeCrop(crop, i, cache, signal);
+        let p:Prediction;
+        if (strokes.length && vectorCapture) {
+          const lines=s.strokeIds.map(id=>strokes[id]),canvas=geometry??{width:image.width,height:image.height};
+          const key=JSON.stringify([BAYA_MODEL_CONFIG.cacheKey,canvas,lines]);
+          const hit=cache?.get(i);
+          if(hit?.key===key)p=hit.prediction;
+          else {
+            cache?.delete(i);
+            p=await predict(prepareBayaInputs(lines,canvas));
+            signal?.throwIfAborted();
+            if(i<8 && validUnit(p,p.primary.label))cache?.set(i,{key,prediction:p});
+          }
+        } else {
+          const crop=strokes.length?recapture(image,strokes,s,geometry):cropGroup(image,segmented,i);
+          p=await recognizeCrop(crop,i,cache,signal);
+        }
         signal?.throwIfAborted();
         record(r, s, p);
         if (method === 'refined' && strokes.length) {
           if (s.isolatedLine) {
             s.kind = 'unexpected-ink';
             s.reason = 'isolated-ink';
-          } else if (p.shape && inconsistentMark(s, token(p.primary.label).modifier, strokes, image)) {
+          } else if (!vectorCapture && p.shape && inconsistentMark(s, token(p.primary.label).modifier, strokes, image)) {
             s.reason = 'invalid-mark';
           }
         }

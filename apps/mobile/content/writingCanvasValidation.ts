@@ -1,9 +1,10 @@
+import { isV7, isV8 } from '../ml/bayaModelConfig';
 import type { StrokeData } from './writingEngine';
 
 export const WRITING_INPUT_LIMITS = Object.freeze({ minPoints: 3, minTravel: 0.07, maxPoints: 4000, pointSpacing: 0.002, minExtent: 13 / 1000 });
 
 export function validWritingCanvas(strokes: unknown, geometry: { width: number; height: number }): strokes is StrokeData {
-  if (!Number.isFinite(geometry.width) || !Number.isFinite(geometry.height) || geometry.width <= 1 || geometry.height <= 1
+  if (!geometry || !Number.isFinite(geometry.width) || !Number.isFinite(geometry.height) || geometry.width <= 1 || geometry.height <= 1
     || !Array.isArray(strokes) || !strokes.length || strokes.length > WRITING_INPUT_LIMITS.maxPoints) return false;
   let count = 0, travel = 0, meaningfulPoints = 0;
   let minX = 1, minY = 1, maxX = 0, maxY = 0;
@@ -34,6 +35,11 @@ export function validWritingCanvas(strokes: unknown, geometry: { width: number; 
       previous = point;
     }
   }
+  if (isV8) return (firstTime===undefined || lastTime!>firstTime) && geometry.width < 10000 && geometry.height < 10000
+    && meaningfulPoints >= WRITING_INPUT_LIMITS.minPoints && travel >= WRITING_INPUT_LIMITS.minTravel
+    && Math.max((maxX-minX)*geometry.width,(maxY-minY)*geometry.height) >= .1*Math.min(geometry.width,geometry.height);
+  if (isV7) return (firstTime===undefined || lastTime!>firstTime) && meaningfulPoints >= WRITING_INPUT_LIMITS.minPoints && travel >= WRITING_INPUT_LIMITS.minTravel
+    && Math.max((maxX-minX)*geometry.width,(maxY-minY)*geometry.height) + 4*Number.EPSILON*Math.max(geometry.width,geometry.height) >= .1*Math.min(geometry.width,geometry.height);
   // A scribbled dot cannot accumulate distance to evade the existing travel limit.
   // Require extent of at least the existing capture pen width (13/1000).
   return meaningfulPoints >= WRITING_INPUT_LIMITS.minPoints && travel >= WRITING_INPUT_LIMITS.minTravel

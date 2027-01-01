@@ -1,4 +1,5 @@
-import { preprocessing as cfg } from './bayaBundle';
+import { rasterWidth } from './shared/masks';
+import { standard, v8, preprocessing as cfg } from './bayaBundle';
 import { BayaModelError } from './BayaModelError';
 
 export type RgbaImage = {
@@ -7,6 +8,7 @@ export type RgbaImage = {
   data: Uint8Array | Uint8ClampedArray;
 };
 const size = cfg.image_size;
+const vector = v8 ?? standard;
 //converts the canvas image drawing to a normalized ink for inference
 export function preprocessBayaImageWithTransform({
   width,
@@ -53,9 +55,11 @@ export function preprocessBayaImageWithTransform({
   const side =
       cfg.crop_side_multiplier *
       Math.max(right - left + 1, bottom - top + 1, cfg.min_side_px),
-    step = 1 / (size / side);
-  const offsetX = (left + right) / 2 - size / (2 * (size / side)),
-    offsetY = (top + bottom) / 2 - size / (2 * (size / side));
+    // Preserve Pillow's order of operations at fractional pixel boundaries.
+    scale = vector ? 1 / (side / size) : size / side,
+    step = 1 / scale;
+  const offsetX = (left + right) / 2 - size / (2 * scale),
+    offsetY = (top + bottom) / 2 - size / (2 * scale);
   const ink = new Uint8Array(size * size);
   count = 0;
   for (let y = 0; y < size; y++)
@@ -84,7 +88,8 @@ export function preprocessBayaImageWithTransform({
       if (ink[i] / 255 > cfg.ink_threshold) count++;
     }
   if (count < cfg.minimum_ink_pixels) throw empty();
-  return { imageData: normalizedInkTensor(ink), ink };
+  const normalized = vector ? rasterWidth(ink, vector.raster.width) : ink;
+  return { imageData: normalizedInkTensor(normalized), ink: normalized };
 }
 
 export function normalizedInkTensor(ink: Uint8Array) {

@@ -1,0 +1,4 @@
+# Checksum-bound export bytes must survive a Windows checkout.
+*.json -text
+*.tflite -text
+*.png -text

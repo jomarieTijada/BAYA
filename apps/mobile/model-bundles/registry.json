@@ -197,6 +197,123 @@
       ],
       "approvedForProduction": false,
       "integrity": "v6-final.sha256.json"
+    },
+    "v7a-standard": {
+      "directory": "model-bundles/v7a-standard",
+      "model": "modelv7.tflite",
+      "modelVersion": "baya-v7a-standard-20261229T075554_722767Z",
+      "architecture": "ResNet18 Siamese classifier, unit embedding and structural validity",
+      "classCount": 60,
+      "profiles": [
+        "standard"
+      ],
+      "logicalInputs": [
+        {
+          "name": "image",
+          "index": 0,
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "head": "class_logits",
+          "name": "class_logits",
+          "shape": [
+            1,
+            60
+          ],
+          "dtype": "float32",
+          "tensorIndex": 87
+        },
+        {
+          "head": "embedding",
+          "name": "embedding",
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "float32",
+          "tensorIndex": 91
+        },
+        {
+          "head": "validity_logit",
+          "name": "validity_logit",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float32",
+          "tensorIndex": 94
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v7a-standard/runtime.sha256.json",
+      "exportDigest": "94074d0a07d3ecc449d4ff53813ebf738d3a010d917e2a5000dbf63564b96fb7"
+    },
+    "v8": {
+      "directory": "model-bundles/v8",
+      "model": "modelV8.tflite",
+      "modelVersion": "baya-v8-fixed02-Full_01-993ffb78",
+      "architecture": "ResNet18, unit embedding, validity logit",
+      "classCount": 60,
+      "profiles": [
+        "F",
+        "F-review-1"
+      ],
+      "logicalInputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            3,
+            160,
+            160
+          ],
+          "dtype": "float32",
+          "index": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            1,
+            60
+          ],
+          "dtype": "float32",
+          "head": "class_logits",
+          "tensorIndex": 87
+        },
+        {
+          "name": "embedding",
+          "shape": [
+            1,
+            64
+          ],
+          "dtype": "float32",
+          "head": "embedding",
+          "tensorIndex": 91
+        },
+        {
+          "name": "validity",
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float32",
+          "head": "validity_logit",
+          "tensorIndex": 94
+        }
+      ],
+      "approvedForProduction": false,
+      "integrity": "v8/runtime.sha256.json",
+      "exportDigest": "8bd5c52f2fd3096f2ddc13e91a87d944d5e6ccfde48d84fbcc32f46df9fe2118"
     }
   }
 }

@@ -1,3 +1,4 @@
+import '../../test-utils/v6Selection';
 import {BAYA_MODEL_CONFIG} from '../bayaModelConfig';
 import { validateShape } from '../referenceBank';
 import { assessRecognition } from '../recognitionReliability';

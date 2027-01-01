@@ -9,7 +9,11 @@ const size = config.image_size,
   pixels = size * size;
 type Limits = typeof policy.selected_policy.spatial_limits;
 export type ShapeAssessment = Limits & {
+  v8?: import('./v8/decision').Evidence & { outcome: import('./v8/decision').Outcome };
   alignment?: { aspect: number; shearX: number; shearY: number; distance: number };
+  spatial?: number;
+  topologyScore?: number;
+  curvature?: number;
   passed: boolean;
   validityProbability?: number;
   profilePassed?: boolean;
@@ -118,7 +122,7 @@ function shiftedIndex(i: number, dx: number, dy: number) {
   return x >= 0 && x < size && y >= 0 && y < size ? y * size + x : -1;
 }
 type Field = ReturnType<typeof field>;
-function align(a: Field, b: Field) {
+function align(a: Field, b: Field, originals?: [Uint8Array, Uint8Array]) {
   const bound = (v: number) =>
     Math.max(
       -policy.spatial.alignment_limit_px,
@@ -133,6 +137,8 @@ function align(a: Field, b: Field) {
     if (best && dx === 0 && dy === 0) break;
     const ref = b.points.map((i) => shiftedIndex(i, dx, dy));
     if (ref.includes(-1)) continue;
+    if (originals && (dx || dy) && originals[1].some((v,i)=>v>0 && shiftedIndex(i,dx,dy)<0)) continue;
+    const overlap=originals ? ref.reduce((n,p)=>n+Number(originals[0][p]>30),0) : 0;
     const extra = a.points.filter((i) => {
       const original = shiftedIndex(i, -dx, -dy);
       if (original >= 0) return !b.near[original];
@@ -145,7 +151,7 @@ function align(a: Field, b: Field) {
       mf = missing.length / ref.length;
     const worst = Math.max(ef, mf),
       sum = ef + mf;
-    if (!best || worst < best.worst || (worst === best.worst && sum < best.sum))
+    if (!best || worst < best.worst || (worst === best.worst && (sum < best.sum || (sum === best.sum && overlap > best.overlap))))
       best = {
         dx,
         dy,
@@ -154,7 +160,7 @@ function align(a: Field, b: Field) {
         ref,
         extra_fraction: ef,
         missing_fraction: mf,
-        worst,
+        worst, overlap,
         sum,
       };
   }
@@ -167,10 +173,10 @@ const kernel = Array.from({ length: 2 * radius + 1 }, (_, i) =>
 );
 const total = kernel.reduce((a, b) => a + b, 0);
 for (let i = 0; i < kernel.length; i++) kernel[i] /= total;
-// SSIM is reduced only on the radius-trimmed interior, where reflected samples never contribute.
-function blur(input: Float64Array) {
-  const tmp = new Float64Array(pixels),
-    out = new Float64Array(pixels);
+// Global SSIM only reduces the radius-trimmed interior.
+function blur(input: Float64Array, size: number) {
+  const tmp = new Float64Array(size * size),
+    out = new Float64Array(size * size);
   for (let y = 0; y < size; y++)
     for (let x = radius; x < size - radius; x++) {
       const p = y * size + x;
@@ -189,13 +195,13 @@ function blur(input: Float64Array) {
     }
   return out;
 }
-function moments(ink: Uint8Array) {
+export function moments(ink: Uint8Array, size = config.image_size) {
   const value = Float64Array.from(ink, (v) => v / 255);
-  return { value, mean: blur(value), second: blur(value.map((v) => v * v)) };
+  return { value, mean: blur(value, size), second: blur(value.map((v) => v * v), size) };
 }
-function ssim(a: ReturnType<typeof moments>, ref: Uint8Array) {
-  const b = moments(ref),
-    cross = blur(a.value.map((v, i) => v * b.value[i]));
+export function ssim(a: ReturnType<typeof moments>, ref: Uint8Array, size = config.image_size, local?: Float64Array) {
+  const b = moments(ref, size),
+    cross = blur(a.value.map((v, i) => v * b.value[i]), size);
   const integral = new Int32Array((size + 1) * (size + 1)),
     stride = size + 1;
   for (let y = 0; y < size; y++) {
@@ -236,12 +242,47 @@ function ssim(a: ReturnType<typeof moments>, ref: Uint8Array) {
       const score =
         ((2 * m * n + c1) * (2 * (cross[i] - m * n) + c2)) /
         ((m * m + n * n + c1) * (v + c2));
+      if (local) local[i] = score;
       sum += Math.min(1, Math.max(-1, score));
       count++;
     }
+  // V8's lower-tail tiles also sample foreground in the border. Its frozen
+  // local map uses OpenCV's default REFLECT_101 outside the image.
+  if (local) {
+    const reflect = (v:number) => v<0 ? -v : v<size ? v : 2*size-2-v;
+    for (let y=0;y<size;y++) for (let x=0;x<size;x++) {
+      if (y>=radius && y<size-radius && x>=radius && x<size-radius) continue;
+      const i=y*size+x;
+      if (a.value[i]<=config.ink_threshold && b.value[i]<=config.ink_threshold) continue;
+      let m=0,n=0,xx=0,yy=0,xy=0;
+      for(let dy=-radius;dy<=radius;dy++) for(let dx=-radius;dx<=radius;dx++) {
+        const j=reflect(y+dy)*size+reflect(x+dx), w=kernel[dy+radius]*kernel[dx+radius];
+        const u=a.value[j],v=b.value[j];
+        m+=w*u; n+=w*v; xx+=w*u*u; yy+=w*v*v; xy+=w*u*v;
+      }
+      local[i]=((2*m*n+c1)*(2*(xy-m*n)+c2))/
+        ((m*m+n*n+c1)*(Math.max(0,xx-m*m)+Math.max(0,yy-n*n)+c2));
+    }
+  }
   if (!count) throw Error('Missing SSIM foreground');
   return sum / count;
 }
+export function registerPair(ink:Uint8Array, ref:Uint8Array, a:ReturnType<typeof learnerFields>) {
+  const m=align(a.field,field(ref),[ink,ref]);
+  const aligned=m.dx||m.dy ? ref.map((_,i)=>ref[shiftedIndex(i,-m.dx,-m.dy)]??0) : ref;
+
+  const extra_span=residualSpan(m.extra),missing_span=residualSpan(m.missing);
+  const spatial=1-(m.sum+Math.min(1,extra_span)+Math.min(1,missing_span))/4;
+  return {dx:m.dx,dy:m.dy,extra_fraction:m.extra_fraction,missing_fraction:m.missing_fraction,
+    extra_span,missing_span,spatial,aligned};
+}
+
+export function alignedMetrics(ink:Uint8Array, ref:Uint8Array, a:ReturnType<typeof learnerFields>) {
+  const {aligned,...metrics}=registerPair(ink,ref,a);
+  const raw=ssim(a.moments,aligned);
+  return {...metrics,ssim_raw:raw,ssim:(1+raw)/2};
+}
+
 // Components whose existing tolerance disks touch are treated as a
 // continuous region for the local comparison. Keep only the original ink.
 function joinSmallGaps(components: number[][], near: Uint8Array) {

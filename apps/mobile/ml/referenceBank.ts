@@ -1,6 +1,9 @@
+import { compareV8 } from './v8/score';
+import type { Point } from './shared/features';
+import {compareStandard} from './v7a/score';
 import { reference } from './modelAssets';
 import {
-  similarity_policy as policy,
+  v8, standard, similarity_policy as policy,
   reference_embeddings as embeddings,
   preprocessing as cfg,
 } from './bayaBundle';
@@ -10,16 +13,29 @@ import { alignedMatch, minimumCandidateFusion } from './handwritingAlignment';
 import { describeTopology, topologyEvidence, topologyProfile, type TopologyEvidence } from './v6Topology';
 import { compareReference, eiStructure, learnerFields, type ShapeAssessment } from './handwritingShape';
 
+export const diagnostics = new WeakMap<ShapeAssessment,ReturnType<typeof compareStandard | typeof compareV8>>();
 const bank: Record<string, { image: string; embedding: number[] }[]> = embeddings;
 //compares the input against reference, validate shape
 export async function validateShape(
   ink: Uint8Array,
   embedding: Float32Array,
   label: string,
-  diagnostic?: { expected?: string; predicted: string; confidence: number }
+  diagnostic?: { expected?: string; predicted: string; confidence: number },
+  framed?: Point[][],
+  review?: import('./v8/decision').ReviewScores,
 ) {
   const entries = bank[label];
   if (!Array.isArray(entries) || !entries.length) throw Error('Missing model reference bank.');
+  if (v8 || standard) {
+    if (entries.length!==4 || entries.some(e=>!e.image.startsWith('reference_templates/'+label+'/') ||
+      e.embedding.length!==64 || !e.embedding.every(Number.isFinite) || Math.abs(Math.hypot(...e.embedding)-1)>.001))
+      throw Error('Invalid handwriting references');
+    const images=await Promise.all(entries.map(e=>reference(e.image)));
+    const result=v8 ? compareV8(ink,embedding,label,images,entries,framed,review)
+      : compareStandard(ink,embedding,label,images,entries);
+    if (__DEV__) diagnostics.set(result.shape,result);
+    return result.shape;
+  }
   const legacy = model.profile === 'v4';
   const skeleton = model.profile === generalizedProfile ? describe(ink) : undefined;
   const local = !!skeleton || model.profile === 'ocr_snn_ssim_local';

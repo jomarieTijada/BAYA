@@ -1,3 +1,4 @@
+import '../../test-utils/v6Selection';
 import { models } from '../../model-bundles/registry.json';
 import { describeTopology, topologyEvidence, topologyFailures, topologyLimits, topologyProfile } from '../v6Topology';
 import { compareReference, learnerFields } from '../handwritingShape';

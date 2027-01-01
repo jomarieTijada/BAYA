@@ -17,13 +17,13 @@ it('exports the verified working selection without a Netlify model override', ()
 it('preserves the supplied model and metadata bytes', () => {
   for (const [file, hash] of Object.entries(BAYA_MODEL_CONFIG.sha256)) {
     const bytes = fs.readFileSync(
-      path.resolve(__dirname, '../../public', path.dirname(BAYA_MODEL_CONFIG.model), file)
+      ['v7a-standard','v8'].includes(BAYA_MODEL_CONFIG.id) ? path.resolve(__dirname,'../../model-bundles',BAYA_MODEL_CONFIG.id,file) : path.resolve(__dirname, '../../public', path.dirname(BAYA_MODEL_CONFIG.model), file)
     );
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(hash);
   }
 });
 it('preserves complete ordered label maps and the selected output contract', () => {
-  const v6 = BAYA_MODEL_CONFIG.id === 'v6-final';
+  const v6 = BAYA_MODEL_CONFIG.outputs.some(o=>o.head==='validity_logit');
   expect(BAYA_CLASS_LABELS).toHaveLength(v6 ? 59 : 63);
   expect(new Set(BAYA_CLASS_LABELS).size).toBe(BAYA_CLASS_LABELS.length);
   expect(BAYA_BASE_LABELS).toHaveLength(v6 ? 17 : 18);

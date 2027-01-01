@@ -1,0 +1,42 @@
+{
+  "implementation": "reference_runtime.py",
+  "implementation_sha256": "9cf3dce5255844c4fba2fdd1632f54deb0eff763a9c2518e1ebc94c190442b0e",
+  "geometry_floors": {
+    "components": 0.6,
+    "holes": 0.6,
+    "endpoints": 1.0,
+    "junctions": 0.8,
+    "mark_dx": 0.12,
+    "mark_dy": 0.12,
+    "mark_area": 0.06,
+    "mark_span": 0.1,
+    "spacing": 0.12,
+    "aspect": 0.2,
+    "branches": 1.0,
+    "short_branches": 1.0,
+    "open_chains": 1.0,
+    "end_x": 0.12,
+    "end_y": 0.12,
+    "fork_x": 0.12,
+    "fork_y": 0.12
+  },
+  "strict_reflect_border": false,
+  "registration": "integer translation, shared for all regions of a pair",
+  "ink_threshold": 30,
+  "tiles": [
+    32,
+    32
+  ],
+  "local_quantile": 0.1,
+  "centerline_quantile": 0.95,
+  "curvature_smoothing": [
+    1.6,
+    4.0
+  ],
+  "arc_step": "scale/80",
+  "modifier_z_limit": 4,
+  "similarity": "1 - Euclidean distance / 2 on unit vectors",
+  "decision": "One reference must clear every pair gate. Only accepted earns credit.",
+  "policy_file": "similarity_policy.json",
+  "bank": "reference_embeddings.json"
+}

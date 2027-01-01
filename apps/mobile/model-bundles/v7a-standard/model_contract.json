@@ -1,0 +1,128 @@
+{
+  "architecture": {
+    "name": "V7A",
+    "encoder": "ResNet18",
+    "pool": "Global average"
+  },
+  "run": "20261229T075554_722767Z",
+  "classes": [
+    "a",
+    "b",
+    "ba",
+    "be_bi",
+    "bo_bu",
+    "d",
+    "da_ra",
+    "de_di",
+    "do_du",
+    "e_i",
+    "g",
+    "ga",
+    "ge_gi",
+    "go_gu",
+    "h",
+    "ha",
+    "he_hi",
+    "ho_hu",
+    "k",
+    "ka",
+    "ke_ki",
+    "ko_ku",
+    "l",
+    "la",
+    "le_li",
+    "lo_lu",
+    "m",
+    "ma",
+    "me_mi",
+    "mo_mu",
+    "n",
+    "na",
+    "ne_ni",
+    "ng",
+    "nga",
+    "nge_ngi",
+    "ngo_ngu",
+    "no_nu",
+    "o_u",
+    "p",
+    "pa",
+    "pe_pi",
+    "po_pu",
+    "s",
+    "sa",
+    "se_si",
+    "so_su",
+    "t",
+    "ta",
+    "te_ti",
+    "to_tu",
+    "w",
+    "wa",
+    "we_wi",
+    "wo_wu",
+    "y",
+    "ya",
+    "ye_yi",
+    "yo_yu",
+    "no_class"
+  ],
+  "layout": "NCHW",
+  "input": {
+    "name": "image",
+    "index": 0,
+    "shape": [
+      1,
+      3,
+      160,
+      160
+    ],
+    "dtype": "float32"
+  },
+  "outputs": [
+    {
+      "name": "class_logits",
+      "index": 87,
+      "shape": [
+        1,
+        60
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "embedding",
+      "index": 91,
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "validity_logit",
+      "index": 94,
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "operators": [
+    "TRANSPOSE",
+    "PAD",
+    "CONV_2D",
+    "MAX_POOL_2D",
+    "ADD",
+    "AVERAGE_POOL_2D",
+    "RESHAPE",
+    "FULLY_CONNECTED",
+    "L2_NORMALIZATION"
+  ],
+  "activations": {
+    "class_logits": "external softmax over 60, raw gate. Report softmax(logits/T) from confidence_calibration.json",
+    "embedding": "L2 normalized in graph",
+    "validity_logit": "external sigmoid"
+  },
+  "external": "Rendering, eligibility, reference matching, all geometry and final acceptance"
+}

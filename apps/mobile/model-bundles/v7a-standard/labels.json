@@ -1,0 +1,368 @@
+{
+  "classes": [
+    "a",
+    "b",
+    "ba",
+    "be_bi",
+    "bo_bu",
+    "d",
+    "da_ra",
+    "de_di",
+    "do_du",
+    "e_i",
+    "g",
+    "ga",
+    "ge_gi",
+    "go_gu",
+    "h",
+    "ha",
+    "he_hi",
+    "ho_hu",
+    "k",
+    "ka",
+    "ke_ki",
+    "ko_ku",
+    "l",
+    "la",
+    "le_li",
+    "lo_lu",
+    "m",
+    "ma",
+    "me_mi",
+    "mo_mu",
+    "n",
+    "na",
+    "ne_ni",
+    "ng",
+    "nga",
+    "nge_ngi",
+    "ngo_ngu",
+    "no_nu",
+    "o_u",
+    "p",
+    "pa",
+    "pe_pi",
+    "po_pu",
+    "s",
+    "sa",
+    "se_si",
+    "so_su",
+    "t",
+    "ta",
+    "te_ti",
+    "to_tu",
+    "w",
+    "wa",
+    "we_wi",
+    "wo_wu",
+    "y",
+    "ya",
+    "ye_yi",
+    "yo_yu",
+    "no_class"
+  ],
+  "display": [
+    "A",
+    "B",
+    "BA",
+    "BE/BI",
+    "BO/BU",
+    "D/R",
+    "DA/RA",
+    "DE/DI/RE/RI",
+    "DO/DU/RO/RU",
+    "E/I",
+    "G",
+    "GA",
+    "GE/GI",
+    "GO/GU",
+    "H",
+    "HA",
+    "HE/HI",
+    "HO/HU",
+    "K",
+    "KA",
+    "KE/KI",
+    "KO/KU",
+    "L",
+    "LA",
+    "LE/LI",
+    "LO/LU",
+    "M",
+    "MA",
+    "ME/MI",
+    "MO/MU",
+    "N",
+    "NA",
+    "NE/NI",
+    "NG",
+    "NGA",
+    "NGE/NGI",
+    "NGO/NGU",
+    "NO/NU",
+    "O/U",
+    "P",
+    "PA",
+    "PE/PI",
+    "PO/PU",
+    "S",
+    "SA",
+    "SE/SI",
+    "SO/SU",
+    "T",
+    "TA",
+    "TE/TI",
+    "TO/TU",
+    "W",
+    "WA",
+    "WE/WI",
+    "WO/WU",
+    "Y",
+    "YA",
+    "YE/YI",
+    "YO/YU",
+    "No Class"
+  ],
+  "base_modifier_mapping": {
+    "a": [
+      "a",
+      "not_applicable"
+    ],
+    "b": [
+      "b",
+      "virama"
+    ],
+    "ba": [
+      "b",
+      "none"
+    ],
+    "be_bi": [
+      "b",
+      "above"
+    ],
+    "bo_bu": [
+      "b",
+      "below"
+    ],
+    "d": [
+      "d",
+      "virama"
+    ],
+    "da_ra": [
+      "d",
+      "none"
+    ],
+    "de_di": [
+      "d",
+      "above"
+    ],
+    "do_du": [
+      "d",
+      "below"
+    ],
+    "e_i": [
+      "e_i",
+      "not_applicable"
+    ],
+    "g": [
+      "g",
+      "virama"
+    ],
+    "ga": [
+      "g",
+      "none"
+    ],
+    "ge_gi": [
+      "g",
+      "above"
+    ],
+    "go_gu": [
+      "g",
+      "below"
+    ],
+    "h": [
+      "h",
+      "virama"
+    ],
+    "ha": [
+      "h",
+      "none"
+    ],
+    "he_hi": [
+      "h",
+      "above"
+    ],
+    "ho_hu": [
+      "h",
+      "below"
+    ],
+    "k": [
+      "k",
+      "virama"
+    ],
+    "ka": [
+      "k",
+      "none"
+    ],
+    "ke_ki": [
+      "k",
+      "above"
+    ],
+    "ko_ku": [
+      "k",
+      "below"
+    ],
+    "l": [
+      "l",
+      "virama"
+    ],
+    "la": [
+      "l",
+      "none"
+    ],
+    "le_li": [
+      "l",
+      "above"
+    ],
+    "lo_lu": [
+      "l",
+      "below"
+    ],
+    "m": [
+      "m",
+      "virama"
+    ],
+    "ma": [
+      "m",
+      "none"
+    ],
+    "me_mi": [
+      "m",
+      "above"
+    ],
+    "mo_mu": [
+      "m",
+      "below"
+    ],
+    "n": [
+      "n",
+      "virama"
+    ],
+    "na": [
+      "n",
+      "none"
+    ],
+    "ne_ni": [
+      "n",
+      "above"
+    ],
+    "ng": [
+      "ng",
+      "virama"
+    ],
+    "nga": [
+      "ng",
+      "none"
+    ],
+    "nge_ngi": [
+      "ng",
+      "above"
+    ],
+    "ngo_ngu": [
+      "ng",
+      "below"
+    ],
+    "no_nu": [
+      "n",
+      "below"
+    ],
+    "o_u": [
+      "o_u",
+      "not_applicable"
+    ],
+    "p": [
+      "p",
+      "virama"
+    ],
+    "pa": [
+      "p",
+      "none"
+    ],
+    "pe_pi": [
+      "p",
+      "above"
+    ],
+    "po_pu": [
+      "p",
+      "below"
+    ],
+    "s": [
+      "s",
+      "virama"
+    ],
+    "sa": [
+      "s",
+      "none"
+    ],
+    "se_si": [
+      "s",
+      "above"
+    ],
+    "so_su": [
+      "s",
+      "below"
+    ],
+    "t": [
+      "t",
+      "virama"
+    ],
+    "ta": [
+      "t",
+      "none"
+    ],
+    "te_ti": [
+      "t",
+      "above"
+    ],
+    "to_tu": [
+      "t",
+      "below"
+    ],
+    "w": [
+      "w",
+      "virama"
+    ],
+    "wa": [
+      "w",
+      "none"
+    ],
+    "we_wi": [
+      "w",
+      "above"
+    ],
+    "wo_wu": [
+      "w",
+      "below"
+    ],
+    "y": [
+      "y",
+      "virama"
+    ],
+    "ya": [
+      "y",
+      "none"
+    ],
+    "ye_yi": [
+      "y",
+      "above"
+    ],
+    "yo_yu": [
+      "y",
+      "below"
+    ],
+    "no_class": [
+      null,
+      "not_applicable"
+    ]
+  }
+}

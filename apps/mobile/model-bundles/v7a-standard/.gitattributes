@@ -1,0 +1,3 @@
+*.json -text
+*.tflite -text
+*.png -text

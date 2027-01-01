@@ -1,6 +1,6 @@
 import { characterLabel } from '../../../../content/traditionalCharacters';
 import type { BayaPrediction } from '../../../../ml/writingRecognition';
-import { BAYA_CLASS_LABELS } from '../../../../ml/bayaClassLabels';
+import { BAYA_CLASS_LABELS, expectedAuxiliary } from '../../../../ml/bayaClassLabels';
 import { validPredictions, ocrRejection } from '../../../../content/writingMastery';
 import { getBaybayinTracingGuide } from '../../../../content/baybayinTracingGuides';
 
@@ -10,7 +10,7 @@ export type TopPrediction = Readonly<BayaPrediction & { glyphSource: number }>;
 export function presentTopPrediction(top: BayaPrediction): TopPrediction {
   if (top.label === 'no_class' || !validPredictions([top])) throw new Error('Invalid top prediction.');
   const label = BAYA_CLASS_LABELS[top.classIndex];
-  return { label, classIndex: top.classIndex, probability: top.probability, glyphSource: getBaybayinTracingGuide(label) };
+  return { label, classIndex: top.classIndex, probability: top.probability, calibratedConfidence:top.calibratedConfidence, glyphSource: getBaybayinTracingGuide(label) };
 }
 
 /** Learner-facing state for the existing BAYA recognition request. */
@@ -70,10 +70,29 @@ export function displayPredictedClass(label: string): string {
 
 export function resolveWritingFeedback(
   recognition: RecognitionState,
-  { targetClass, guided, assessment, feedback }: {
+  { targetClass, guided, assessment, feedback, hints }: {
+    hints?: import('../../../../application/characterActivities/practiceInk').PracticeInk;
     targetClass: string; guided: boolean; assessment: boolean; feedback?: string;
   },
 ): { message: string; prediction?: TopPrediction; target?: string } {
+  const wrong = assessment ? 'Try writing the requested character.' : 'Look at the guide. Start with the main shape.';
+  const shapeHint = assessment || !guided ? 'Check the height, width and curves. Try again.'
+    : 'Follow the curves. Match the height and width of the guide.';
+  const unreadable = 'Finish each line. Keep the whole character inside the box.';
+  const placement = () => {
+    if (!assessment) {
+      switch (expectedAuxiliary(targetClass).modifier) {
+        case 'above': return 'Put the kudlit above the main shape.';
+        case 'below': return 'Put the kudlit below the main shape.';
+        case 'virama': return 'Draw the krus-kudlit at the bottom right.';
+      }
+    }
+    return 'Check the marks and their positions.';
+  };
+  const retry = recognition.status === 'rejected' || recognition.status === 'uncertain' ||
+    recognition.status === 'separate-ink' || (recognition.status === 'success' && !recognition.accepted);
+  if (retry && !assessment && hints?.extras.length)
+    return { message: 'Check the circled marks. Draw only the ones you need.' };
   switch (recognition.status) {
     case 'error': return { message: feedback || 'Hindi masuri ni BAYA ang sulat. Subukan muli.' };
     case 'empty': return { message: 'Magsulat muna sa kahon bago suriin.' };
@@ -81,19 +100,33 @@ export function resolveWritingFeedback(
     case 'separate-ink': return { message: 'Check for a stray stroke. Write one character.' };
     case 'uncertain':
     case 'rejected':
+      if (recognition.status === 'rejected' && recognition.reason === 'validated-non-baybayin')
+        return { message: 'Try drawing one whole character in the box.' };
+      if (recognition.status === 'rejected' && recognition.reason === 'low-confidence')
+        return { message: unreadable };
+      if (hints?.placement) return { message: placement() };
       if (recognition.status === 'rejected' && recognition.reason === 'invalid-handwriting')
-        return { message: 'Check the shape of your handwriting and try again.' };
-      return { message: recognition.status === 'rejected' && recognition.reason === 'wrong-character'
-        ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
+        return { message: shapeHint };
+      return { message: recognition.status === 'rejected' && recognition.reason === 'wrong-character' ? wrong : unreadable };
     case 'analyzing': return { message: 'Sinusuri ang sulat' };
     case 'idle': return { message: feedback || 'Magsulat na!' };
     case 'success': {
-      const reason = ocrRejection(recognition.prediction, targetClass);
+      const reason = ocrRejection(recognition.prediction, targetClass, !assessment);
       if (reason) return { message: reason === 'wrong-character'
-        ? 'Try writing the requested character.' : 'Try writing the character more clearly.' };
+        ? wrong : unreadable };
       const shape = recognition.shapeReason;
       if (recognition.accepted && (!shape || (shape.passed && shape.reason === 'matched'))) {
         return { message: feedback || 'Mahusay!', prediction: recognition.prediction };
+      }
+      if (shape?.v8 && shape.v8.outcome !== 'accepted') {
+        if (shape.v8.markIssue === 'uncertain drawing') return { message: placement() };
+        switch (shape.v8.outcome) {
+          case 'missing modifier': return { message: placement() };
+          case 'additional modifier': return { message: 'Check for an extra mark.' };
+          case 'incorrect modifier': return { message: placement() };
+          case 'incomplete drawing': return { message: 'Check if a part is missing.' };
+          default: return { message: shapeHint };
+        }
       }
       if (guided && !assessment) {
         switch (recognition.shapeReason?.vowelIssue) {

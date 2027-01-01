@@ -1,3 +1,4 @@
+import {requestInference,stopWorker,workerEnabled} from './shared/inferenceClient';
 import { loadModelBytes } from './modelAssets';
 import * as liteRtRuntime from '@litertjs/core';
 import type { CompiledModel, Tensor, TensorDetails } from '@litertjs/core';
@@ -21,7 +22,7 @@ function exclusive<T>(operation: () => Promise<T>): Promise<T> {
 }
 function runtime(): Promise<Runtime> {
   if (!runtimePromise) runtimePromise = (async () => {
-    if (typeof window === 'undefined') throw new BayaModelError('UNSUPPORTED_PLATFORM', 'BAYA recognition requires a browser.');
+    if (typeof window === 'undefined' && typeof self === 'undefined') throw new BayaModelError('UNSUPPORTED_PLATFORM', 'BAYA recognition requires a browser.');
     const rt = liteRtRuntime;
     const started = performance.now();
     await (rt.getGlobalLiteRtPromise?.() ?? rt.loadLiteRt(config.runtimeBaseUrl));
@@ -46,12 +47,17 @@ async function compile(rt: Runtime, backend: 'webgpu' | 'wasm'): Promise<LoadedM
   const model = await rt.loadAndCompile(bytes, { accelerator: backend, gpuOptions: { precision: 'fp32' } });
   try { validateModelMetadata(model); } catch (error) { model.delete(); throw error; }
   creations++;
-  return { runtime: rt, model, backend: model.isFullyAccelerated ? backend : 'wasm', runtimeInitializationMs };
+  // A partially delegated GPU graph still dispatches GPU operations. Keep
+  // its requested backend so execution failures can retry on CPU alone.
+  return { runtime: rt, model, backend, runtimeInitializationMs };
 }
 function load(): Promise<LoadedModel> {
   if (!modelPromise) modelPromise = (async () => {
     const rt = await runtime();
-    if (rt.isWebGPUSupported()) {
+    // LiteRT 2.6 can report partial GPU compilation on Android and then
+    // fail at the first dispatch (Asyncify unavailable). Use CPU FP32 there.
+    const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+    if (typeof window!=='undefined' && !((config.id==='v7a-standard' || config.id==='v8') && android) && rt.isWebGPUSupported()) {
       try { return await compile(rt, 'webgpu'); }
       catch (error) {
         if (error instanceof BayaModelError) throw error;
@@ -68,7 +74,7 @@ function load(): Promise<LoadedModel> {
   return modelPromise;
 }
 export function getBayaModel() { return exclusive(load); }
-export function preloadBayaModel(): Promise<void> { return exclusive(async () => { await load(); }); }
+export function preloadBayaModel(): Promise<void> { return exclusive(async () => { if(workerEnabled())return requestInference(); await load(); }); }
 
 async function execute(loaded: LoadedModel, data: Float32Array): Promise<HybridOutput> {
   const input = new loaded.runtime.Tensor(data, config.logicalInputs[0].shape);
@@ -114,6 +120,7 @@ export function runHybridInference(imageData: Float32Array): Promise<HybridOutpu
   }
   const data = new Float32Array(imageData);
   return exclusive(async () => {
+    if(workerEnabled())return requestInference(data);
     let loaded = await load();
     try {
       try { return await execute(loaded, data); }
@@ -139,6 +146,7 @@ export async function runBayaInference(imageData: Float32Array): Promise<Float32
 
 export function disposeBayaModel(): Promise<void> {
   return exclusive(async () => {
+    stopWorker();
     const pending = modelPromise; modelPromise = null;
     if (pending) { const loaded = await pending; loaded.model.delete(); }
   });

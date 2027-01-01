@@ -1,0 +1,146 @@
+{
+  "architecture": {
+    "name": "BAYA V8",
+    "encoder": "ResNet18",
+    "pool": "Global average",
+    "embedding": 64
+  },
+  "run": "BAYA_V8_Full_01",
+  "classes": [
+    "a",
+    "b",
+    "ba",
+    "be_bi",
+    "bo_bu",
+    "d",
+    "da_ra",
+    "de_di",
+    "do_du",
+    "e_i",
+    "g",
+    "ga",
+    "ge_gi",
+    "go_gu",
+    "h",
+    "ha",
+    "he_hi",
+    "ho_hu",
+    "k",
+    "ka",
+    "ke_ki",
+    "ko_ku",
+    "l",
+    "la",
+    "le_li",
+    "lo_lu",
+    "m",
+    "ma",
+    "me_mi",
+    "mo_mu",
+    "n",
+    "na",
+    "ne_ni",
+    "ng",
+    "nga",
+    "nge_ngi",
+    "ngo_ngu",
+    "no_nu",
+    "o_u",
+    "p",
+    "pa",
+    "pe_pi",
+    "po_pu",
+    "s",
+    "sa",
+    "se_si",
+    "so_su",
+    "t",
+    "ta",
+    "te_ti",
+    "to_tu",
+    "w",
+    "wa",
+    "we_wi",
+    "wo_wu",
+    "y",
+    "ya",
+    "ye_yi",
+    "yo_yu",
+    "no_class"
+  ],
+  "layout": "NCHW",
+  "input": {
+    "name": "image",
+    "shape": [
+      1,
+      3,
+      160,
+      160
+    ],
+    "dtype": "float32"
+  },
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        1,
+        60
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "embedding",
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "validity",
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "activations": {
+    "logits": "external softmax",
+    "embedding": "unit vector",
+    "validity": "raw logit, external sigmoid"
+  },
+  "conversion": {
+    "onnx": "verified graph",
+    "tflite": "converted",
+    "writer": "ResNet-18 FP32 FlatBuffer lowering",
+    "verifier": "LiteRT Interpreter",
+    "operators": [
+      "TRANSPOSE",
+      "PAD",
+      "CONV_2D",
+      "MAX_POOL_2D",
+      "ADD",
+      "AVERAGE_POOL_2D",
+      "RESHAPE",
+      "FULLY_CONNECTED",
+      "L2_NORMALIZATION"
+    ],
+    "input_index": 0,
+    "output_indices": {
+      "logits": 87,
+      "embedding": 91,
+      "validity": 94
+    }
+  },
+  "external": "Rendering, matching, structural verification, target check and decision",
+  "revision": 8,
+  "training_only": [
+    "prompt compatibility"
+  ],
+  "expected_input": "Optional target key checked AFTER independent OCR. No target tensor.",
+  "external_runtime": "reference_runtime.py",
+  "reference_format": "PNG black on white. Decode 255-L without re-centering.",
+  "inference_checkpoint": "best_model.pt",
+  "credit_only": "accepted"
+}

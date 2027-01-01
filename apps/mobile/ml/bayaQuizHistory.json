@@ -134,5 +134,50 @@
       "extra_span": 0.5100551440775791,
       "missing_span": 0.40950618127202915
     }
+  },
+  "v7aPolicy": {
+    "raw_ocr_floor": 0.8,
+    "weights": {
+      "snn": 0.2,
+      "ssim": 0.2,
+      "spatial": 0.2,
+      "topology": 0.2,
+      "curvature": 0.2
+    },
+    "threshold": 0.64,
+    "validity": 0.7
+  },
+  "v8Review1": {
+    "raw": 0.99,
+    "validity": 0.95,
+    "fusion": 0.71
+  },
+  "v8Policy": {
+    "stage": "F",
+    "raw_floor": 0.8,
+    "validity": 0.35,
+    "threshold": 0.72,
+    "zlimit": 9.0,
+    "component": 0.15,
+    "residual": 0.55,
+    "local_floor": 0.15,
+    "weights": {
+      "snn": 0.16,
+      "ssim": 0.14,
+      "spatial": 0.1,
+      "topology": 0.13,
+      "curvature": 0.12,
+      "local": 0.11,
+      "centerline": 0.1,
+      "body": 0.04,
+      "mark": 0.05,
+      "multiscale": 0.02,
+      "chamfer": 0.02,
+      "distance": 0.01
+    },
+    "modifier": true,
+    "structure": true,
+    "local": true,
+    "references": 4
   }
 }

@@ -1,0 +1,143 @@
+{
+  "span": 112.0,
+  "guard_width": 5.5,
+  "size": 160,
+  "train_percentiles_10_50_90": {
+    "pen_px_at_span112": [
+      6.029533200956823,
+      6.954635100383024,
+      8.128101789553687
+    ],
+    "size_fraction": [
+      0.47243502842634294,
+      0.5521497453962053,
+      0.6368652233867059
+    ],
+    "offset_fraction": [
+      0.032108110700334834,
+      0.06578744382976354,
+      0.09558960506149874
+    ],
+    "aspect": [
+      0.9545635788910943,
+      1.1706211853388153,
+      1.4721701316256528
+    ],
+    "point_gap_at_span112": [
+      1.3121401538401334,
+      2.452124150491037,
+      3.5850822748547952
+    ]
+  },
+  "augmentation": {
+    "widths": [
+      5.5,
+      6.954635100383024,
+      8.5
+    ],
+    "sizes": [
+      0.8556284456625772,
+      1.0,
+      1.14
+    ],
+    "translation_px": 7.0,
+    "rotation_deg": 2.652984035572942,
+    "shear": 0.028740660385373536,
+    "aspect": 0.044216400592882364,
+    "tremor_px": 0.2942548980589244,
+    "curvature_px": 0.6190296083003531,
+    "density_step": 3.5850822748547952,
+    "retrace_p": 0.15,
+    "lift_p": 0.2,
+    "supersampling": [
+      2,
+      3,
+      4
+    ],
+    "original_p": 0.15
+  },
+  "vector": "Multiply x,y by physical w,h. Subtract all-point bbox midpoint. Scale longest span to 112. Add (79.5,79.5).",
+  "draw": "OpenCV LINE_8 open polylines thickness 2*radius, disks on taps. 3x, round to 8 decimals then nearest-even integer of (p+.5)*3-.5, radius max(1,round((width*3-1)/2)), area downsample.",
+  "guard": "Use thin witness if component or hole counts change at ink>100 (RETR_CCOMP).",
+  "benchmark": "Thin min(widths[0],0.7*width), thick max(widths[2],1.2*width). Mark changes in component or hole counts ambiguous.",
+  "edit_screen": "Withhold identity-sensitive changes and edits lacking a 0.025 original-class cosine lead over all other training centroids. Synthetic evidence is provisional.",
+  "raster": "White alpha composite, Pillow 255-L. bbox ink>30 >=10 pixels. side=1.34*max(w,h,10). PIL affine center at 80, bilinear. Skeleton EDT ramp clip(.5+width/2-distance,0,1), retain V6 if components, holes, endpoints or junctions change.",
+  "polarity": "uint8 ink=255, background=0",
+  "width": 6.954635100383024,
+  "selection": "median",
+  "criterion": "Minimize component or hole count changes relative to original PNGs on training data only. Prefer the larger width on ties. Validation comparisons are descriptive.",
+  "paired": [
+    {
+      "method": "V6_PNG",
+      "split": "train",
+      "n": 3245,
+      "pen_px": null,
+      "validation_centroid_accuracy": null,
+      "changed_components_or_holes_vs_png": 0,
+      "mean_absolute_pixel_delta": 0.0
+    },
+    {
+      "method": "V6_PNG",
+      "split": "validation",
+      "n": 590,
+      "pen_px": null,
+      "validation_centroid_accuracy": 0.8847457627118644,
+      "changed_components_or_holes_vs_png": 0,
+      "mean_absolute_pixel_delta": 0.0
+    },
+    {
+      "method": "thin",
+      "split": "train",
+      "n": 3245,
+      "pen_px": 5.5,
+      "validation_centroid_accuracy": null,
+      "changed_components_or_holes_vs_png": 204,
+      "mean_absolute_pixel_delta": 5.097361000096303
+    },
+    {
+      "method": "thin",
+      "split": "validation",
+      "n": 590,
+      "pen_px": 5.5,
+      "validation_centroid_accuracy": 0.8779661016949153,
+      "changed_components_or_holes_vs_png": 50,
+      "mean_absolute_pixel_delta": 5.248351032838983
+    },
+    {
+      "method": "median",
+      "split": "train",
+      "n": 3245,
+      "pen_px": 6.954635100383024,
+      "validation_centroid_accuracy": null,
+      "changed_components_or_holes_vs_png": 204,
+      "mean_absolute_pixel_delta": 4.056560212827427
+    },
+    {
+      "method": "median",
+      "split": "validation",
+      "n": 590,
+      "pen_px": 6.954635100383024,
+      "validation_centroid_accuracy": 0.8830508474576271,
+      "changed_components_or_holes_vs_png": 50,
+      "mean_absolute_pixel_delta": 4.046871490995763
+    }
+  ],
+  "raster_probe": [
+    {
+      "split": "train",
+      "n": 256,
+      "retained_original": 76,
+      "rerendered": 180,
+      "median_effective_width_px": 6.19379997253418
+    },
+    {
+      "split": "validation",
+      "n": 256,
+      "retained_original": 53,
+      "rerendered": 203,
+      "median_effective_width_px": 6.19379997253418
+    }
+  ],
+  "input_transform": "Replicate (1 - ink/255) in RGB, subtract [.485,.456,.406] then divide by [.229,.224,.225].",
+  "capture": "Normalized coordinates [0,1]. At least three distinct points (step >=.002), <=4000 total. Travel >=.07 and extent >=10% of short side. Raster requires >=10 ink pixels above 30."
+}

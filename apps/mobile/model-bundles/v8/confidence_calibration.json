@@ -1,0 +1,16 @@
+{
+  "temperature": 0.9107891618501451,
+  "n": 3833,
+  "before": {
+    "nll": 0.012200922899838533,
+    "ece": 0.0018554464726655694,
+    "mean_confidence": 0.996767869285516
+  },
+  "after": {
+    "nll": 0.01205596629671182,
+    "ece": 0.001898127941275198,
+    "mean_confidence": 0.9973362351435391
+  },
+  "method": "softmax(logits / T), validation originals only. NLL optimum in [0.25,10], ECE with ten equal bins.",
+  "use": "Reported confidence only. Identity and the unrounded 0.80 OCR gate always use raw softmax."
+}

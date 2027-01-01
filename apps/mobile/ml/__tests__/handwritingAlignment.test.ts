@@ -1,3 +1,4 @@
+import '../../test-utils/v6Selection';
 import { writingClassId } from '../../content/writingMastery';
 import { alignedMatch } from '../handwritingAlignment';
 import { compareReference, learnerFields } from '../handwritingShape';

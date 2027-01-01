@@ -1,0 +1,93 @@
+{
+  "raw_ocr_floor": 0.8,
+  "reference_count": 4,
+  "method": "standard",
+  "selected": {
+    "weights": {
+      "snn": 0.2,
+      "ssim": 0.2,
+      "spatial": 0.2,
+      "topology": 0.2,
+      "curvature": 0.2
+    },
+    "validity": 0.7,
+    "threshold": 0.64,
+    "utility": 0.9870407915010948
+  },
+  "alternatives": {
+    "snn": {
+      "weights": {
+        "snn": 1.0
+      },
+      "validity": 0.7,
+      "threshold": 0.76,
+      "utility": 0.9870407915010948
+    },
+    "ssim": {
+      "weights": {
+        "ssim": 1.0
+      },
+      "validity": 0.7,
+      "threshold": 0.64,
+      "utility": 0.9494525991403779
+    },
+    "snn_ssim": {
+      "weights": {
+        "snn": 0.6666666666666666,
+        "ssim": 0.3333333333333333
+      },
+      "validity": 0.7,
+      "threshold": 0.82,
+      "utility": 0.9918254804963101
+    },
+    "spatial": {
+      "weights": {
+        "snn": 0.3333333333333333,
+        "ssim": 0.3333333333333333,
+        "spatial": 0.3333333333333333
+      },
+      "validity": 0.7,
+      "threshold": 0.76,
+      "utility": 0.9870407915010948
+    },
+    "without_topology": {
+      "weights": {
+        "snn": 0.4,
+        "ssim": 0.2,
+        "spatial": 0.2,
+        "curvature": 0.2
+      },
+      "validity": 0.7,
+      "threshold": 0.82,
+      "utility": 0.9918254804963101
+    },
+    "without_curvature": {
+      "weights": {
+        "snn": 0.25,
+        "ssim": 0.25,
+        "spatial": 0.25,
+        "topology": 0.25
+      },
+      "validity": 0.7,
+      "threshold": 0.7,
+      "utility": 0.9870407915010948
+    },
+    "standard": {
+      "weights": {
+        "snn": 0.2,
+        "ssim": 0.2,
+        "spatial": 0.2,
+        "topology": 0.2,
+        "curvature": 0.2
+      },
+      "validity": 0.7,
+      "threshold": 0.64,
+      "utility": 0.9870407915010948
+    }
+  },
+  "snn": "clip(1 - Euclidean distance of unit embeddings / 2,0,1)",
+  "gate": "Usable input AND supported top label AND raw probability >= 0.80 AND target if supplied AND sigmoid validity >= gate AND any one reference weighted sum >= threshold.",
+  "calibration": "Validation only. Original admission minus twice recognizable defect admission. Prefer lower defect admission then first in declared grid. Unknown controls reported separately.",
+  "informative": true,
+  "approved_for_production": false
+}

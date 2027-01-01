@@ -1,11 +1,15 @@
+import {standard,v8} from './bayaBundle';
+import { isV8Review } from './bayaModelConfig';
+import {renderVector} from './shared/vector';
+import {softmax} from './bayaOutputs';
 import { BAYA_MODEL_CONFIG, isV6 } from './bayaModelConfig';
 import type { StrokeData, TouchPoint } from '../content/writingEngine';
 import { runHybridInference } from './bayaModel';
 import { canonicalTarget, BAYA_OUTPUT_LABELS } from './bayaClassLabels';
-import { preprocessBayaImageWithTransform } from './bayaPreprocessing';
+import { normalizedInkTensor, preprocessBayaImageWithTransform } from './bayaPreprocessing';
 import { recognitionReport } from './recognitionDiagnostics';
 import { ocrRejection, validityPasses } from '../content/writingMastery';
-import { validateShape } from './referenceBank';
+import { diagnostics, validateShape } from './referenceBank';
 import type { ShapeAssessment } from './handwritingShape';
 import { validateBayaProbabilities } from './bayaProbabilities';
 
@@ -100,6 +104,7 @@ export type BayaPrediction = {
   label: string;
   probability: number;
   classIndex: number;
+  calibratedConfidence?: number;
   shape?: ShapeAssessment;
   validityProbability?: number;
   rejection?: ReturnType<typeof ocrRejection> | 'invalid-handwriting';
@@ -108,6 +113,7 @@ export type WritingCanvasGeometry = { width: number; height: number };
 export type BayaRecognitionObserver = {
   expectedCharacter?: string;
   assessment?: boolean;
+  lessonPreview?: boolean;
   onCaptureStarted?: () => void;
   onCaptureCompleted?: (shapes: { imageShape: readonly number[] }) => void;
   onInferenceStarted?: () => void;
@@ -232,6 +238,10 @@ export function prepareBayaInputs(
   strokes: StrokeData,
   geometry: WritingCanvasGeometry = DEFAULT_GEOMETRY
 ) {
+  if (v8 || standard) {
+    const {ink,framed}=renderVector(strokes,geometry);
+    return {ink,framed,imageData:normalizedInkTensor(ink)};
+  }
   return prepareCapturedInputs(captureWritingRgba(strokes, geometry));
 }
 // render the strokes to image
@@ -250,12 +260,12 @@ export async function recognizeWriting(
 }
 
 export async function recognizePrepared(
-  prepared: ReturnType<typeof preprocessBayaImageWithTransform>,
+  prepared: ReturnType<typeof preprocessBayaImageWithTransform> & { framed?: import('./shared/features').Point[][] },
   topK = 3,
   observer?: BayaRecognitionObserver
 ): Promise<BayaPrediction[]> {
   observer?.onInferenceStarted?.();
-  const { probabilities, embedding, validityProbability } = await runHybridInference(prepared.imageData);
+  const { logits, probabilities, embedding, validityProbability } = await runHybridInference(prepared.imageData);
   validateBayaProbabilities(probabilities);
   observer?.onInferenceCompleted?.();
   const bestIndices = Array.from(probabilities, (_probability, index) => index)
@@ -268,20 +278,29 @@ export async function recognizePrepared(
   const target = observer?.expectedCharacter === undefined ? undefined : canonicalTarget(observer.expectedCharacter);
   const rejection = ocrRejection({
     label: predicted, classIndex: bestIndices[0], probability: probabilities[bestIndices[0]],
-  }, target) ?? (validityPasses(validityProbability) ? undefined : 'invalid-handwriting');
+  }, target, observer?.lessonPreview) ?? (validityPasses(validityProbability) ? undefined : 'invalid-handwriting');
   const shape = rejection ? undefined : await validateShape(
     prepared.ink,
     embedding,
     target ?? predicted,
-    __DEV__ && !observer?.expectedCharacter ? {predicted, confidence: probabilities[bestIndices[0]]} : undefined
+    __DEV__ && !observer?.expectedCharacter ? {predicted, confidence: probabilities[bestIndices[0]]} : undefined,
+    prepared.framed,
+    isV8Review && validityProbability !== undefined
+      ? { raw: probabilities[bestIndices[0]], validity: validityProbability }
+      : undefined,
   );
 
+  const temperature = (v8 ?? standard)?.temperature;
+  const calibrated = temperature ? softmax(logits.map(v => v / temperature)) : undefined;
   const ranked: BayaPrediction[] = bestIndices.map((classIndex, index) => ({
     ...(index === 0 ? { shape: shape && validityProbability !== undefined ? { ...shape, validityProbability } : shape, rejection, validityProbability } : {}),
     classIndex,
     label: BAYA_OUTPUT_LABELS[classIndex],
     probability: probabilities[classIndex],
+    ...(calibrated ? {calibratedConfidence:calibrated[classIndex]} : {}),
   }));
-  if (__DEV__ && target && !observer?.assessment) console.info('[BAYA validation]', JSON.stringify(recognitionReport(ranked, target, observer?.assessment)));
+  if (__DEV__ && (v8 || standard) && shape && ranked[0].shape && diagnostics?.has(shape))
+    diagnostics.set(ranked[0].shape,diagnostics.get(shape)!);
+  if (__DEV__ && target && !observer?.assessment) console.info('[BAYA validation]', JSON.stringify(recognitionReport(ranked, target, observer?.assessment, observer?.lessonPreview)));
   return ranked;
 }

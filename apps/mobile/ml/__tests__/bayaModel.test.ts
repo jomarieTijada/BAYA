@@ -1,6 +1,6 @@
 import { BAYA_MODEL_CONFIG as config } from '../bayaModelConfig';
 
-function setup(gpu = true) {
+function setup(gpu = true, fullyAccelerated = true) {
   jest.resetModules();
   global.fetch = jest.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(16) })) as jest.Mock;
   const tensors: { deleted: boolean }[] = [];
@@ -13,7 +13,7 @@ function setup(gpu = true) {
     toTypedArray() { return this.data; }
   }
   const makeModel = (backend: string) => ({
-    deleted: false, isFullyAccelerated: backend === 'webgpu',
+    deleted: false, isFullyAccelerated: fullyAccelerated && backend === 'webgpu',
     delete: jest.fn(function (this: { deleted: boolean }) { this.deleted = true; }),
     getInputDetails: jest.fn(() => config.logicalInputs.map(v => ({ ...v, shape: Int32Array.from(v.shape) }))),
     getOutputDetails: jest.fn(() => config.outputs.map(v => ({ ...v, shape: Int32Array.from(v.shape) }))),
@@ -34,7 +34,7 @@ it('initializes once, validates all selected outputs and disposes temporary tens
   const result = await service.runV4Inference(input());
   expect(rt.loadLiteRt).toHaveBeenCalledTimes(1); expect(rt.loadAndCompile).toHaveBeenCalledTimes(1);
   expect(result.probabilities).toHaveLength(config.classCount); expect(result.embedding).toHaveLength(64);
-  if (config.id === 'v6-final') {
+  if (config.outputs.some(o=>o.head==='validity_logit')) {
     expect(result.validityLogit).toBe(.5);
     expect(result.validityProbability).toBeCloseTo(1 / (1 + Math.exp(-.5)));
   } else expect(result.validityProbability).toBeUndefined();
@@ -52,8 +52,8 @@ it('falls back after GPU compilation failure', async () => {
   const { service, rt } = setup(); rt.loadAndCompile.mockRejectedValueOnce(new Error('GPU unsupported'));
   const result = await service.getBayaModel(); expect(result.backend).toBe('wasm'); expect(result.fallbackReason).toContain('GPU');
 });
-it('falls back after GPU execution failure and cleans up both models', async () => {
-  const { service, models, tensors } = setup(); await service.preloadBayaModel();
+it.each([true, false])('retries GPU dispatch on CPU (fully accelerated: %s)', async fullyAccelerated => {
+  const { service, models, tensors } = setup(true, fullyAccelerated); await service.preloadBayaModel();
   models[0].run.mockRejectedValueOnce(new Error('device lost'));
   await service.runV4Inference(input());
   expect(models[0].delete).toHaveBeenCalled(); expect((await service.getBayaModel()).backend).toBe('wasm');

@@ -1,3 +1,4 @@
+import '../../test-utils/v6Selection';
 import { compareReference, learnerFields } from '../handwritingShape';
 
 const side = 160;

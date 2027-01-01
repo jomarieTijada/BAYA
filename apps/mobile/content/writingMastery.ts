@@ -1,26 +1,35 @@
-import { BAYA_MODEL_CONFIG, isV6 } from '../ml/bayaModelConfig';
+import { lessonPolicy, previewLessons } from '../constants/lessonPolicy';
+import {validV8} from '../ml/v8/decision';
+import {validStandard} from '../ml/v7a/score';
+import { BAYA_MODEL_CONFIG, isV6, isV8Review } from '../ml/bayaModelConfig';
 import { topologyFailures, topologyProfile } from '../ml/v6Topology';
-import { similarity_policy as policy } from '../ml/bayaBundle';
+import { v8, standard, similarity_policy as policy } from '../ml/bayaBundle';
 import { BAYA_CLASS_LABELS, BAYA_OUTPUT_LABELS, canonicalTarget } from '../ml/bayaClassLabels';
 import type { BayaPrediction } from '../ml/writingRecognition';
 import type { StrokeData } from './writingEngine';
 
-export const MIN_OCR_CONFIDENCE = 0.80;
+export const MIN_OCR_CONFIDENCE = v8?.rule.raw_floor ?? standard?.rule.raw_ocr_floor ?? 0.80;
 
-//Raw model probabilitiese no class
-export function ocrRejection(top: Pick<BayaPrediction, 'label' | 'classIndex' | 'probability'>, target?: string) {
+export function recognitionFloor(preview = false) {
+  return !v8 && preview && previewLessons ? lessonPolicy.previewOcrFloor ?? MIN_OCR_CONFIDENCE : MIN_OCR_CONFIDENCE;
+}
+
+// Check the original top class before comparing its shape.
+export function ocrRejection(top: Pick<BayaPrediction, 'label' | 'classIndex' | 'probability'>, target?: string, preview = false) {
   if (top.label === 'no_class') return 'no_class';
-  if (!(top.probability >= MIN_OCR_CONFIDENCE)) return 'low-confidence';
+  if (!(top.probability >= recognitionFloor(preview))) return 'low-confidence';
   if (target !== undefined && top.classIndex !== writingClassId(target)) return 'wrong-character';
 }
 
 export const validityThreshold = (policy.selected_policy as { validity_threshold?: number }).validity_threshold;
 export function validityPasses(value?: number) {
-  return !isV6 || (typeof value === 'number' && value <= 1 && validityThreshold !== undefined && value >= validityThreshold);
+  return (!v8 && !standard && !isV6) || (typeof value === 'number' && value <= 1 && validityThreshold !== undefined && value >= validityThreshold);
 }
 
 export function validShape(shape: BayaPrediction['shape'], rule: Pick<typeof policy.selected_policy, 'threshold' | 'spatial_limits'> &
-    { validity_threshold?: number } = policy.selected_policy, requireValidity = isV6) {
+    { validity_threshold?: number } = policy.selected_policy, requireValidity = isV6, raw?: number) {
+  if (v8 && rule === policy.selected_policy) return validV8(shape, v8.rule, isV8Review ? raw : undefined);
+  if (standard && rule === policy.selected_policy) return validStandard(shape,standard.rule);
   if (shape?.passed !== true || shape.reason !== 'matched') return false;
   if (!requireValidity) return true;
   const { threshold, spatial_limits: limits } = rule;
@@ -51,14 +60,14 @@ export function validPredictions(predictions: readonly BayaPrediction[]): boolea
       && typeof p.probability === 'number' && Number.isFinite(p.probability) && p.probability >= 0 && p.probability <= 1);
 }
 
-export function isValidWritingResult(target: string, ranked: readonly BayaPrediction[]): boolean {
+export function isValidWritingResult(target: string, ranked: readonly BayaPrediction[], preview = false): boolean {
   if (BAYA_MODEL_CONFIG.profile === topologyProfile) {
     const shape = ranked?.[0]?.shape;
     const check = shape?.topology?.find(e => e.referenceIndex === shape.referenceIndex);
     if (!check?.scores || check.failures?.length !== 0 || topologyFailures(check.scores).length) return false;
   }
   return validPredictions(ranked) && ranked.every((p, i) => i === 0 || ranked[i - 1].probability >= p.probability)
-    && !ranked[0].rejection && !ocrRejection(ranked[0], target) && validShape(ranked[0].shape)
+    && !ranked[0].rejection && !ocrRejection(ranked[0], target, preview) && validShape(ranked[0].shape, policy.selected_policy, isV6, ranked[0].probability)
     && (ranked[0].validityProbability === undefined || ranked[0].validityProbability === ranked[0].shape?.validityProbability);
 }
 
