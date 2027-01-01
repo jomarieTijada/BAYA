@@ -332,7 +332,8 @@ async function start(){
   scope="baya-review-"+state.scope;
   for(const c of state.cards)byId.set(c.id,c);
   $("mode").textContent=curator?"Curator":"Expert";
-  $("context").textContent=curator?"Approved reference · Gavino":"Blind review";
+  const source=state.collection?state.collection+" · "+state.cards.length.toLocaleString("en-US")+" drawings · ":"";
+  $("context").textContent=source+(curator?"Approved reference · Gavino":"Blind review");
   $("hint").textContent=curator?"Select drawings to mark together":"Individual decisions";
   buttons($("bulk").querySelector(".marks"));
   const targets=new Set(state.cards.map(c=>c.target));

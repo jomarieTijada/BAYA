@@ -211,11 +211,11 @@ def choose_render(rows,report_dir):
                 changed_components_or_holes_vs_png=int(changes[sl].sum()),
                 mean_absolute_pixel_delta=float(np.mean([cv2.absdiff(i,j).mean() for i,j in zip(ims[sl],old[sl])]))))
         if width:
-            choices.append(((acc or 0,-float(changes[:n].mean()),width),name,width,ids,centers))
+            choices.append(((-float(changes[:n].mean()),width),name,width,ids,centers))
     _,name,width,ids,centers = max(choices,key=lambda item:item[0])
     _edit_gallery = ids,centers
     cfg.update(width=width,selection=name,
-        criterion="Among normalized widths, maximize validation accuracy of cosine nearest train centroid on 24px area thumbnails. Break ties by training topology agreement with V6 then larger width. V6 is a fixed comparator.",
+        criterion="Minimize component or hole count changes relative to original PNGs on training data only. Prefer the larger width on ties. Validation comparisons are descriptive.",
         paired=paired)
     with (report_dir/"paired_preprocessing.csv").open("w",newline="",encoding="utf-8") as out:
         writer = csv.DictWriter(out,fieldnames=list(paired[0]))

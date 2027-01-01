@@ -11,6 +11,8 @@ class Candidate(nn.Module):
         except Exception as exc:
             raise RuntimeError("ImageNet initialization unavailable. Restore the torchvision cache or explicitly disable PRETRAINED for BOTH runs.") from exc
         self.encoder.fc=nn.Identity()
+        self.class_dropout=nn.Dropout(globals().get('DROPOUT',.2))
+        self.embedding_dropout=nn.Dropout(globals().get('DROPOUT',.2))
         self.classifier=nn.Linear(512,NUM_CLASSES)
         self.embedding=nn.Linear(512,EMBED_DIM)
         self.validity=nn.Linear(512,1)
@@ -27,4 +29,5 @@ class Candidate(nn.Module):
             if str(i) in self.after:
                 x=self.after[str(i)](x)
         h=self.pool(x)
-        return self.classifier(h),F.normalize(self.embedding(h),dim=1),self.validity(h)
+        return (self.classifier(self.class_dropout(h)),
+                F.normalize(self.embedding(self.embedding_dropout(h)),dim=1),self.validity(h))

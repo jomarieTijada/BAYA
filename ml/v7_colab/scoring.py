@@ -1,17 +1,17 @@
 def evaluation_cases(rows,cfg):
     cases=[]
     for r in rows:
-        if r['split']=='train':continue
+        if r['split'] not in ('validation','diagnostic','external','fold_eval'):continue
         cases.append(dict(id=r['id'],split=r['split'],group=r['group'],writer=r['writer'],y=r['y'],
                           kind=r['kind'],subtype=r.get('defect') or 'original',ink=r['ink'],usable=r['usable']))
     # Select by stable ID before inference. Never select anchors by success.
-    for split in ['validation','diagnostic','external']:
+    for split in ['validation','diagnostic','external','fold_eval']:
         for y in range(59):
             pool=sorted([r for r in originals(rows,split) if r['y']==y and r['usable']],key=lambda r:r['id'])
             if not pool:continue
             anchor=pool[0]
             for name,ink,kind in variants(anchor,cfg,rng_for('suite',anchor['id'])):
-                if SMOKE and (split!='validation' or name not in
+                if SMOKE and (split not in ('validation','fold_eval') or name not in
                         ('thin','thick','major_stroke_break','extra_crossing','extra_straight_line','scribbles')):
                     continue
                 cases.append(dict(id=anchor['id'],group=anchor['group'],writer=anchor['writer'],split=split,
@@ -44,7 +44,7 @@ def score_case(case,heads,bank,profiles,legacy=False):
             scores.append(metrics)
     # Reference scoring on wrong predictions is diagnostic. It cannot change the OCR decision.
     return dict(**case,pred=top,confidence=float(p[top]),validity=raw,top3=y in np.argsort(-p)[:3],
-                z=z,scores=scores,features=query['features'] if query else {})
+                logits=logits,z=z,scores=scores,features=query['features'] if query else {})
 
 def predict_cases(cases,model,bank,profiles,lite=None):
     if lite:

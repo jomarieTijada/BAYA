@@ -22,7 +22,7 @@ def convert(model):
     assert [t.name for t in ort.get_outputs()]==names
     dump(MODEL/'model_contract.json',dict(architecture=ARCH,run=RUN_NAME,classes=LABELS,
          layout='NCHW',input=inp,outputs=outputs,operators=ops,
-         activations=dict(class_logits='external softmax over 60',embedding='L2 normalized in graph',
+         activations=dict(class_logits='external softmax over 60, raw gate. Report softmax(logits/T) from confidence_calibration.json',embedding='L2 normalized in graph',
                           validity_logit='external sigmoid'),
          external='Rendering, eligibility, reference matching, all geometry and final acceptance'))
     return ort,lite,{t['name']:t['index'] for t in outputs}
@@ -58,6 +58,10 @@ def parity(model,ort,lite,indices,cases,bank,profiles,rule):
         for key,h in [('onnx',[t[0] for t in ort.run(None,{'image':x.numpy()})]),
                       ('litert',lite_heads(lite,indices,c['ink']))]:
             alt=score_case(c,h,bank,profiles)
+            temp=confidence_fit['temperature']
+            p,q=[float(torch.as_tensor(t[0]/temp).softmax(0).max()) for t in (heads,h)]
+            np.testing.assert_allclose(p,q,rtol=1e-5,atol=2e-4,equal_nan=False)
+            maxima[key]['calibrated_confidence']=max(maxima[key]['calibrated_confidence'],abs(p-q))
             for k,a,b in zip(['logits','embedding','validity_logit','confidence','validity'],
                     [*heads,ref['confidence'],ref['validity']],[*h,alt['confidence'],alt['validity']]):
                 np.testing.assert_allclose(a,b,rtol=1e-5,atol=2e-4,equal_nan=False,err_msg=key+' '+k)

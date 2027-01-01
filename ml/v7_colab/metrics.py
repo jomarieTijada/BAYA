@@ -19,6 +19,7 @@ def scored_frame(results,rule):
     for r in results:
         best=max(r['scores'][:4],key=lambda s:mix_score(s,rule['weights']),default={})
         out.append({**{k:r[k] for k in ('id','group','writer','split','kind','subtype','y','pred','confidence','validity','usable','top3')},
+                    'calibrated_confidence':r.get('calibrated_confidence',r['confidence']),
                     'accepted':assess(r,rule),'match':r['y']==r['pred'],'eligible_ocr':early(r),
                     'predicted':DISPLAY[r['pred']],'label':DISPLAY[r['y']],**best})
     return pd.DataFrame(out)
@@ -122,15 +123,16 @@ def performance_plots(frame):
     figure(REPORT/'class_metrics.png')
     bins=[]
     for (split,kind),part in frame[frame.kind.isin(POS)].groupby(['split','kind']):
-        for i,sub in part.groupby(np.minimum(9,(part.confidence*10).astype(int))):
-            bins.append(dict(split=split,kind=kind,lower=i/10,n=len(sub),confidence=sub.confidence.mean(),accuracy=sub.match.mean()))
+        for col in ['confidence','calibrated_confidence']:
+            for i,sub in part.groupby(np.minimum(9,(part[col]*10).astype(int))):
+                bins.append(dict(split=split,kind=kind,scale=col,lower=i/10,n=len(sub),confidence=sub[col].mean(),accuracy=sub.match.mean()))
     reliability=pd.DataFrame(bins)
     reliability.to_csv(REPORT/'reliability.csv',index=False)
     fig,axes=plt.subplots(2,2,figsize=(12,9),layout='constrained')
-    for (split,kind),sub in reliability.groupby(['split','kind']):
-        axes[0,0].plot(sub.confidence,sub.accuracy,'o-',label=split+' '+kind)
+    for (kind,scale),sub in reliability[reliability.split=='validation'].groupby(['kind','scale']):
+        axes[0,0].plot(sub.confidence,sub.accuracy,'o-',label=kind+' '+scale)
     axes[0,0].plot([0,1],[0,1],ls=':',color='grey')
-    axes[0,0].set(xlabel='Confidence',ylabel='Identity match fraction',title='Reliability · nonempty bins')
+    axes[0,0].set(xlabel='Confidence',ylabel='Identity match fraction',title='Validation reliability · nonempty bins')
     for ax,metric in zip(axes.flat[1:],('snn','ssim','validity')):
         for kind,h in frame[frame.split=='validation'].groupby('kind'):
             data=h[metric].dropna()

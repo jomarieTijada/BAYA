@@ -287,14 +287,14 @@ def scan_capture(z, row, lines, ink):
     return flags
 
 
-def inspect_collector(path, source, replays, rows, masks, matched):
+def inspect_collector(path, source, replays, rows, masks, matched, *, directory=None, splits=None, aliases_only=False):
     counts, missing, guides, statuses, participants, widths = Counter(), Counter(), Counter(), Counter(), set(), []
     excluded = Counter()
     start = len(rows)
     for j,z in enumerate(sessions(path),1):
         participant = ("P" if source == "primary" else "E")+f"{j:02d}"
         session_id = source+f"_{j-1:02d}"
-        split = partition(source,participant)
+        split = splits[j-1] if splits is not None else partition(source,participant)
         attempts = json.loads(member(z,"attempts.json",64*MIB))
         if "metadata.json" in z.namelist():
             expected = json.loads(member(z,"metadata.json")).get("attemptCount")
@@ -302,9 +302,11 @@ def inspect_collector(path, source, replays, rows, masks, matched):
                 raise ValueError("Inconsistent attempt count")
         for index,a in enumerate(attempts):
             t = a["targetClass"]
-            if t in LABELS["label_aliases"]:
+            if (t in LABELS["label_aliases"]) != aliases_only:
                 excluded[t]+=1
                 continue
+            if aliases_only:
+                t = LABELS["label_aliases"][t]
             if t not in KNOWN or not a["imageUri"].startswith("images/"):
                 raise ValueError("Unexpected class or source path")
             raw = member(z,a["imageUri"])
@@ -317,7 +319,7 @@ def inspect_collector(path, source, replays, rows, masks, matched):
             keys = observation_keys(a)
             sample = token(session_id+keys["id"]+str(index))
             local_path = "images/"+sample+".png"
-            image = WORK / local_path
+            image = (directory or WORK) / local_path
             if image.is_symlink() or (image.exists() and image.read_bytes()!=raw):
                 raise ValueError("Queue source changed")
             if not image.exists():
@@ -381,4 +383,11 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--legacy',action='store_true',help='Refresh the archived V6 inventory')
+    if parser.parse_args().legacy:
+        main()
+    else:
+        from ml.review.latest import ensure
+        ensure(verify_images=True)

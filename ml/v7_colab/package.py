@@ -8,9 +8,13 @@ def resource_peak():
 
 def comparison_source():
     protocol={k:v for k,v in settings.items() if k not in ('candidate','architecture')}
+    if cv_summary:
+        protocol['folds']=fingerprint(cv_summary['evidence'])
+        protocol['grouping']=cv_summary['grouping']
     experiments=[dict(name=ARCH['name'],parameters=sum(x.numel() for x in candidate.parameters()),
                       model_bytes=(MODEL/'model.tflite').stat().st_size,seconds=history[-1]['seconds'],
                       peak_memory_bytes=measured_peak,cohorts=cohorts,**model_times)]
+    if cv_summary:experiments[0]['cv']=cv_summary['summary']
     if BASELINE:
         experiments.append(dict(name='V6 spatial',parameters=None,model_bytes=bytes6,seconds=None,
                                 peak_memory_bytes=None,cohorts=cohorts6,**times6))
@@ -27,6 +31,12 @@ def package_run():
          features=[s['features'] for s in shapes],against_first=[compare_shape(s,shapes[0],0,profiles) for s in shapes]))
     dump(MODEL/'RELEASE_STATUS.json',dict(id=ARCH['name']+'-'+RUN_NAME,smoke=SMOKE,
         deployment_allowed=False,approved=False,status='Smoke only' if SMOKE else 'Development research only'))
+    dump(MODEL/'frozen_candidate.json',dict(architecture=ARCH,configuration=settings,
+         best_epoch=history[-1]['best_epoch'],comparison=comparison['recommendation'],
+         candidate_only=True,independent_testing_performed=False,
+         instructions='Select one frozen candidate using development evidence. Record its manifest digest before independent testing. Do not tune against final writers.',
+         assets={p.relative_to(MODEL).as_posix():filehash(p) for p in sorted(MODEL.rglob('*'))
+                 if p.is_file() and p.name not in ('SHA256SUMS.json','frozen_candidate.json','README.md')}))
     text=RUN_TITLE+'\n\n'+"""This is a research candidate. Keep the templates and embeddings private. The model takes a fixed RGB tensor and produces three heads. Read model_contract.json, preprocessing.json, structural_feature_config.json and similarity_policy.json together. Implement external scoring separately and verify the synthetic fixtures before integration.
 
 The recorded source may contain repeated writers across sessions. Prompt matches are provisional. Supervision weights are assumptions. Human adjudication and genuinely new writer evidence are required for release. Synthetic defects may be implausible or identity changing. Ambiguous cases have no binary truth. The diagnostic sessions and previously reused holdout cannot establish independent generalization. Calibration and method selection reuse validation, so validation performance can be optimistic.
@@ -36,6 +46,8 @@ V6 spatial, when included, uses frozen V6 weights, references and spatial gates 
 The model folder contains best and final PyTorch state dictionaries. ONNX and LiteRT use the best epoch. Hashes are relative to this package and omit the hash manifest itself. No release or production change is authorized.
 """
     text+='\n## Reviewed objectives\n\n'+objectives(cohorts)+'\n'
+    text+='\nTraining uses one AdamW decay term. The best validation weights were restored before calibration. The temperature file governs displayed confidence. Raw confidence controls the OCR floor. No independent final test was run.\n'
+    if cv_summary:text+='\nGrouped development evaluation used '+cv_summary['grouping']+'. '+cv_summary['interpretation']+'\n'
     print(objectives(cohorts))
     (MODEL/'README.md').write_text('# '+text,encoding='utf8')
     (REPORT/'limitations.md').write_text('# '+text,encoding='utf8')

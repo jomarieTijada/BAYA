@@ -32,6 +32,7 @@ def _comparison_summary(groups):
         ('reviewed_valid' if ('validation','reviewed_valid') in a else 'provisional','top1',1),
         ('reviewed_valid','acceptance',1),('reviewed_invalid','acceptance',-1),
         ('provisional','acceptance',1),
+        ('variation','acceptance',1),
         ('structural','acceptance',-1),('unrelated','acceptance',-1),
         ('synthetic_unrelated','acceptance',-1)]:
         key = ('validation',family)
@@ -120,13 +121,37 @@ def compare_runs(own,other,report_dir):
                 continue
             groups[name],models[name] = index,experiment
     decision,changes = _comparison_summary(groups)
+    if {'V7A','V7B'}<=models.keys() and p.get('folds'):
+        paired=[]
+        a,b=[{r['kind']:r for r in models[name]['cv']} for name in ('V7A','V7B')]
+        if a.keys()!=b.keys():raise ValueError('Unmatched outer fold cohorts')
+        for k in sorted(a):
+            if k=='ambiguous':continue
+            if (a[k]['folds'],a[k]['n_total'])!=(b[k]['folds'],b[k]['n_total']):
+                raise ValueError('Unmatched outer fold denominators')
+            for metric in (['macro_f1','acceptance'] if k in ('provisional','reviewed_valid','variation') else ['rejection']):
+                key=metric+'_mean'
+                delta=b[k][key]-a[k][key]
+                paired.append(delta)
+                changes.append(f"Outer folds, {k} {metric} changed by {100*delta:+.2f} percentage points.")
+        signs=set(np.sign(paired))-{0}
+        if len(signs)==1:
+            lead='V7B' if 1 in signs else 'V7A'
+            decision=lead+' leads on the available outer-fold development criteria. Confirm the latency and handwriting trade-offs before selection.'
+        elif signs:decision='Outer-fold development results show a trade-off across criteria. No single winner.'
+        else:decision='No measurable outer-fold advantage on the available development criteria.'
+    if {'V7A','V7B'}<=models.keys():
+        delta=models['V7B']['latency_p95_ms']-models['V7A']['latency_p95_ms'] if all(
+            models[n]['latency_p95_ms'] is not None for n in ('V7A','V7B')) else None
+        if delta is not None:
+            changes.append(f'LiteRT host P95 changed by {delta:+.2f} ms. Benchmark both on the same target phone before selection.')
     if p.get('smoke'):
         decision = 'Smoke test only. These measurements cannot support a ranking or a model recommendation.'
     result = dict(**match,experiments=list(models.values()),repeat_v6_costs=extra,
                   recommendation=decision,validation_changes=changes)
     df = pd.DataFrame([dict(name=name,**{k:m[k] for k in costs},**c)
                        for name,m in models.items() for c in m['cohorts']])
-    lines = ['# Architecture comparison','',decision,'','## Validation changes from V7A to V7B','',
+    lines = ['# Architecture comparison','',decision,'','## Development changes from V7A to V7B','',
              *['- '+line for line in changes or ['Unavailable.']],'',
              'Provisional labels are prompts. Synthetic defects only measure controlled alterations. '
              'Diagnostic cohorts never select a candidate. Differences are descriptive.']

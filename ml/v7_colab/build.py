@@ -22,10 +22,10 @@ if not baseline.exists():
 
 def source(name):
     return (src/(name+'.py')).read_text(encoding='utf8').strip()
-shared='config data render edits batch network objective fit run_fit references geometry scoring metrics export compare flatgraph package charts'
+shared='config data render edits batch network objective fit run_fit references geometry scoring metrics export compare flatgraph package charts initialize validation cross_validation'
 digest=hashlib.sha256('\n'.join(map(source,shared.split())).encode()).hexdigest()
 
-def build(b):
+def build(b,write=True):
     v='B' if b else 'A'
     package='BAYA_V7B_Enhanced' if b else 'BAYA_V7A_Standard'
     name='BAYA_V7B_ResNet18_CBAM_SPP_SNN_MSSSIM_Chamfer' if b else 'BAYA_V7A_ResNet18_SNN_SSIM_Structural'
@@ -94,12 +94,17 @@ print(*DISPLAY)""")
     assert split_hash==expected,split_hash
 print(split_hash)""")
     section('Exploratory data analysis','Count source support by class and partition. Full inventory precedes the optional smoke subset. Section 16 draws galleries and training distributions after rendering.')
-    code("print(pd.DataFrame(inventory['per_class_by_split']).to_string())")
+    code(source('validation'),"""if RUN_CV:
+    planned=fold_plan(records,CV_MAX_FOLDS,ALLOW_SESSION_CV)
+    print('Grouped development folds',len(planned),'· verified writers only' if all(
+        r['writer'] for r in records if r['split'] in ('train','validation')) else '· session proxies, writer independence unknown')
+records=[r for r in records if r['split'] in ('train','validation','diagnostic','external')]
+print(pd.DataFrame(inventory['per_class_by_split']).to_string())""")
     section('Stroke thickness analysis','Estimate effective pen width and scale on training captures. Fit augmentation ranges from their distribution. A thin witness protects disconnected marks and holes.')
     code(source('render'))
     section('Handwriting geometry analysis','Restore physical aspect using the canvas dimensions before measuring extent. Preserve taps and every path. Structure estimates are noise sensitive, especially on small marks.')
     code("print('Training canvases, median width and height',np.median([(r['w'],r['h']) for r in records if r['split']=='train'],axis=0))")
-    section('Image preprocessing','Compare V6 PNG against two supersampled vector widths using validation similarity to training class centroids. Record paired pixel and topology differences. Raster-only inputs keep the original when skeleton rerendering alters the graph.')
+    section('Image preprocessing','Fit widths and centroids on training captures only. Choose the width with the fewest changes in component and hole counts on training images, breaking ties toward the larger width. Record validation centroid accuracy for context only.')
     code(source('batch').split('class Pairs')[0],"rows=subset_rows(records)\ncfg=choose_render(rows,REPORT)\nprint(pd.DataFrame(cfg['paired']))")
     section('Stroke normalization','Use a 112 pixel longest span within a 160 square canvas. Convert ink to ImageNet-normalized RGB. Generate synthetic vector and raster fixtures for implementation checks.')
     code("rows=materialize(rows,cfg)\nprint(cfg['width'],cfg['augmentation'],Counter(r['usable'] for r in rows))")
@@ -124,7 +129,7 @@ print(split_hash)""")
         graph=graph[:graph.index('    def join(')]+graph[graph.index('    src=tensor'):]
         graph=graph.replace("        if str(i) in model.after:\n            x=attend(x,model.after[str(i)])\n","")
         graph=graph[:graph.index('    if isinstance(model.pool')]+'    x=flatten(pool(x,5,5))\n'+graph[graph.index('    logits=fc'):]
-    section('Training configuration','Check the fixed LiteRT graph on disposable weights before a long run. AdamW uses cosine decay, clipping at norm five, optional CUDA mixed precision and accumulation to 32 images. Save the first minimum validation objective. Latest includes optimizer, scaler and schedule.')
+    section('Training configuration','Check the fixed LiteRT graph on disposable weights. Apply weight decay once via AdamW. Dropout precedes the classifier and embedding projection during training only. Optional label smoothing affects training cross-entropy only. The validity head and inference graph stay unchanged. Choose cosine decay or a validation-loss plateau schedule. Gradual transfer opens layer 4 through layer 1, then the stem, keeping frozen batch statistics fixed.')
     code(graph,"""def check_operators():
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as folder,torch.inference_mode():
@@ -143,9 +148,9 @@ print(split_hash)""")
         print('Builtin operator check passed',ops)
 check_operators()""")
     code(source('fit'))
-    section('Model training','Run all epochs. Smoke mode rebuilds the network after epoch one and restores training state. Only training rows update weights.')
+    section('Model training','Use the first minimum unsmoothed validation multitask loss on fixed paired views. Patience counts from epoch one and resets on a drop greater than MIN_DELTA. Stopping is blocked through the first 29 epochs by default. The actual lowest loss selects the checkpoint even for smaller improvements. Stopping never uses training scores or held-out groups. Save the last epoch separately and restore the best weights automatically.')
     code(source('run_fit'))
-    section('Training history','The plotted accuracy covers classified paired views. The clean original metrics appear in section 31.')
+    section('Training history','Dashed lines mark the best epoch. Accuracy gap is training minus validation on original pair anchors. Loss gap is validation minus training. Different training noise, smoothing and sampling affect both. Validity specificity measures recognizable defects and excludes unrelated controls. See training_diagnostics.json for measured warning signs, the stopping epoch and reason.')
     code("display(Show(filename=str(REPORT/'training_curves.png'),width=850))")
     section('Best checkpoint retrieval','Load only this run’s best validation weights for all remaining measurements.')
     code("candidate.load_state_dict(torch.load(MODEL/'best_model.pt',map_location='cpu',weights_only=True))\ncandidate.eval()\nprint('Parameters',sum(t.numel() for t in candidate.parameters()))")
@@ -165,8 +170,8 @@ if BASELINE:
         bytes6=z.getinfo(next(k for k in V6_HASHES if k.endswith('.tflite'))).file_size
     rule6=dict(weights={'snn':.5,'ssim':.5},validity=p6['validity_threshold'],threshold=p6['threshold'],limits=p6['spatial_limits'])
     legacy_results=predict_cases(cases,None,bank6,{},lite=(it6,indices6))""")
-    section('Threshold calibration','Reject unsupported or unusable inputs, wrong targets and raw confidence below 0.80. Choose fusion on validation only. As a development preference charge two accepted defects per unit of lost prompt admission. This utility needs independent confirmation.')
-    code("rule,policies=calibrate(results)\nprint(rule)")
+    section('Threshold calibration','Fit one positive temperature by minimizing validation log loss on original inputs. Display softmax(logits / T) and compare calibration before and after. Fitting and measuring on validation can overstate calibration quality. The 0.80 raw gate remains unchanged. Choose reference fusion on validation only, penalizing structural admission twice as heavily as lost prompt admission.')
+    code("confidence_fit=calibrate_confidence(results)\nrule,policies=calibrate(results)\nprint(rule)")
     section('Ablation study','Reuse fixed predictions and change only postprocessing. Compare reference counts under the four-reference policy.'+(' To isolate learned changes, rerun from scratch with ATTENTION_STAGES=() or USE_PYRAMID=False, one at a time. Use (2,) and (3,) for placement studies.' if b else ''))
     code(source('metrics'),"method_report(results,policies,sizes)")
     section('Per-class evaluation','Keep provisional, reviewed, synthetic and diagnostic strata distinct. Report class support and leave unavailable evidence empty. Writer intervals resample whole verified writers when at least five are present.')
@@ -184,13 +189,16 @@ display(pd.DataFrame(cohorts)[['split','kind','n','top1','macro_f1','acceptance'
 model_times=benchmark(lite,indices,cases[0]['ink'])
 if BASELINE:times6=benchmark(it6,indices6,cases[0]['ink'])""")
     section('Model and report export','Set OTHER in section 04 to include a matching earlier package or comparison_input.json. This step verifies the shared protocol, evaluation tensors, references and denominators before creating a ZIP. If a peer differs, correct OTHER or leave it empty and rerun this section before packaging.')
+    code(source('cross_validation'),"cv_summary=run_folds(records,settings)")
     code(source('compare'),"comparison=compare_runs(comparison_source(),OTHER,REPORT)\narchive=package_run()")
     section('Final research findings','Inspect the validation trade-off alongside cohort sizes. Check limitations.md and the private error galleries before interpreting any improvement. For a manual Colab download use the Files pane and the printed ZIP path. The private folder stays separate.\n\nMethods credit includes [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065) and [SSIM](https://ece.uwaterloo.ca/~z70wang/publications/ssim.pdf).'+(' The foreground [multiscale variant](https://www.cns.nyu.edu/pub/eero/wang03b.pdf) uses a reduced scale set.' if b else ''))
     code("print((REPORT/'architecture_comparison.md').read_text(encoding='utf8'))\nprint('Candidate archive',archive,'\\nPrivate diagnostics',PRIVATE)".replace("'\nPrivate","'\\nPrivate"))
     assert sum(c.cell_type=='markdown' for c in doc.cells)==36
     nb.validate(doc)
-    nb.write(doc,out/(name+'.ipynb'))
-    print(name,len(doc.cells))
+    if write:
+        nb.write(doc,out/(name+'.ipynb'))
+        print(name,len(doc.cells))
+    return doc
 
 if __name__=='__main__':
     for b in [False,True]:build(b)

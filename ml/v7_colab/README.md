@@ -2,7 +2,11 @@
 
 The two notebooks under `ml/notebooks` run independently. The Python files here maintain shared cells and verify the generated notebooks locally. They are unnecessary in Colab.
 
-## Rebuild from a local review snapshot
+## New_datasets review updates
+
+For the notebooks in `ml/notebooks/New_datasets`, follow the [current auditor instructions](../review/README.md). The older collection's snapshot has different sample bindings.
+
+## Rebuild from a legacy review snapshot
 
 From the project root, use a Python environment with the existing BAYA review tools and nbformat. Keep the private review workspace in its original location.
 

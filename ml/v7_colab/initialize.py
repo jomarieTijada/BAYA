@@ -6,6 +6,20 @@ EMBED_DIM=64
 EPOCHS=150
 LR=.0002
 WEIGHT_DECAY=.0001
+DROPOUT=.2
+LABEL_SMOOTHING=0.0             # Try .05 in a fresh controlled run.
+EARLY_STOPPING=True
+MIN_EPOCHS=30
+PATIENCE=15
+MIN_DELTA=.0001
+SCHEDULER='cosine'              # Alternative 'plateau' uses validation loss.
+PLATEAU_PATIENCE=5
+TRANSFER='full'                 # 'frozen' or 'gradual' for separate experiments.
+FREEZE_EPOCHS=5
+UNFREEZE_EVERY=5
+RUN_CV=False                    # Additional nested development runs, up to five.
+CV_MAX_FOLDS=5
+ALLOW_SESSION_CV=True           # Proxy only when writer identities are unverified.
 PRETRAINED=True
 OCR_CONFIDENCE_FLOOR=.80
 MICRO=16                        # images, not pairs. Reduce to 8 or 4 on smaller GPUs.
@@ -31,6 +45,11 @@ BASELINE=os.getenv('BAYA_BASELINE',BASELINE)
 OUTPUT=os.getenv('BAYA_OUTPUT',OUTPUT)
 OTHER=os.getenv('BAYA_OTHER',OTHER)
 if SMOKE:EPOCHS=2
+if not (0<=DROPOUT<1 and 0<=LABEL_SMOOTHING<1 and 0<=WEIGHT_DECAY and 0<LR and
+        1<=EPOCHS<=150 and MIN_EPOCHS>=1 and PATIENCE>=1 and MIN_DELTA>=0 and
+        2<=CV_MAX_FOLDS<=5 and PLATEAU_PATIENCE>=0 and FREEZE_EPOCHS>=0 and UNFREEZE_EVERY>=1 and
+        TRANSFER in ('full','frozen','gradual') and SCHEDULER in ('cosine','plateau')):
+    raise ValueError("Check regularization, epoch, scheduler, transfer and fold settings")
 ACCUM=32//MICRO
 DEVICE=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 if USE_DRIVE:

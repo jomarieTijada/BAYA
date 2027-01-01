@@ -35,17 +35,27 @@ def _supervise(target, evidence, mode):
 
 
 def _data_archive(path, audit, cohort):
-    """Only accept the two byte-identical audited files. Never extract ZIP members."""
+    """Verify the collection or its individual session files. Never extract ZIP members."""
     path = Path(path)
     if not path.is_file() or path.stat().st_size > 512*2**20:
         raise ValueError(f'Missing or oversized {cohort} archive')
     raw = path.read_bytes()
-    if _data_hash(raw)!=audit['sha256']:
+    sessions=audit.get('session_sha256')
+    if not sessions and _data_hash(raw)!=audit['sha256']:
         raise ValueError(f'Unexpected {cohort} archive. Use the original ZIP for the frozen review snapshot.')
     with zipfile.ZipFile(io.BytesIO(raw)) as outer:
         nested = sorted(n for n in outer.namelist() if n.lower().endswith('.zip'))
-        if len(nested)!=len(audit['splits']):
-            raise ValueError('Wrong session count')
+        if len(nested)!=len(audit['splits']) or len(set(nested))!=len(nested):
+            raise ValueError(f"Expected {len(audit['splits'])} separate session ZIPs in {path.name}.")
+        if sessions:
+            by_digest={}
+            for name in nested:
+                if outer.getinfo(name).file_size>64*2**20:
+                    raise ValueError('Oversized session archive')
+                by_digest[_data_hash(outer.read(name))]=name
+            if len(by_digest)!=len(nested) or set(by_digest)!=set(sessions):
+                raise ValueError("Missing, duplicated or changed session. Select the original New_datasets.zip.")
+            nested=[by_digest[h] for h in sessions]
         for j,name in enumerate(nested):
             with zipfile.ZipFile(io.BytesIO(outer.read(name))) as z:
                 attempts = json.loads(z.read('attempts.json'))
@@ -97,7 +107,7 @@ def _check_partitions(rows,mode):
 
 
 def load_sources(primary,external,supervision,mode,report_dir,private_dir):
-    """Apply frozen V6 partitions and locally verified exclusions before augmentation."""
+    """Apply the collection's shared session assignments and exclusions before augmentation."""
     if mode not in ('experimental','reviewed') or primary is None:
         raise ValueError('Supply a primary ZIP and choose experimental or reviewed mode')
     if mode=='reviewed' and supervision.get('reviewed_ready') is not True:
@@ -117,6 +127,9 @@ def load_sources(primary,external,supervision,mode,report_dir,private_dir):
             continue
         audit = supervision['sources'][cohort]
         sources[cohort] = dict(sha256=audit['sha256'],screen_counts=audit['screen_counts'])
+        if 'session_sha256' in audit:
+            sources[cohort].update(session_sha256=audit['session_sha256'],
+                                   sha256=_data_hash(Path(path).read_bytes()))
         bindings = []
         for j,i,a,z in _data_archive(path,audit,cohort):
             original[cohort] += 1
@@ -172,7 +185,7 @@ def load_sources(primary,external,supervision,mode,report_dir,private_dir):
                                 w=float(a['canvasWidth']),h=float(a['canvasHeight']),
                                 pen=float(pen) if pen is not None else None,png=png))
         if _data_hash(''.join(sorted(bindings)).encode())!=audit['queue_sha256']:
-            raise ValueError('Original records differ from the adjudication queue')
+            raise ValueError('Original records differ from the collection manifest')
         if (set(audit['evidence'])|set(audit['flags']))-set(bindings):
             raise ValueError('Review evidence includes an unknown original')
     _check_partitions(records,mode)

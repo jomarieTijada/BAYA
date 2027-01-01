@@ -1,10 +1,10 @@
 import torch
 import torch.nn.functional as F
 
-def components(outputs,y,v,w):
+def components(outputs,y,v,w,smoothing=0.):
     logits,z,raw=(t.float() for t in outputs)
     known=y.ne(-100)
-    ocr=F.cross_entropy(logits,y,ignore_index=-100,reduction='sum')/known.sum().clamp_min(1)
+    ocr=F.cross_entropy(logits,y,ignore_index=-100,reduction='sum',label_smoothing=smoothing)/known.sum().clamp_min(1)
     # Weighted mean over the batch, not over only the positive targets.
     binary=(F.binary_cross_entropy_with_logits(raw.flatten(),v,reduction='none')*w).mean()
     # Batch-hard contrastive loss. Only eligible positives anchor a pair.

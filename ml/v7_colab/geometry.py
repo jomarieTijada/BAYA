@@ -274,7 +274,7 @@ def _profile_plot(folder,y,row,features,groups):
     plt.close(fig)
 
 
-def profile_bank(rows, model_dir, report_dir, private_dir):
+def profile_bank(rows, model_dir, report_dir, private_dir,plots=True):
     by_class = {y:[] for y in range(len(LABELS)-1)}
     for row in rows:
         if (row.get('split','train')!='train' or row['y'] not in by_class or
@@ -308,7 +308,7 @@ def profile_bank(rows, model_dir, report_dir, private_dir):
         for target,is_structure in [(structural,True),(curvature,False)]:
             target[LABELS[y]] = dict(**meta,features={k:v for k,v in stats.items()
                                                       if (k in _GEOM_FLOORS)==is_structure})
-        _profile_plot(folder,y,items[np.argmin(centrality)],features,groups)
+        if plots:_profile_plot(folder,y,items[np.argmin(centrality)],features,groups)
     config = dict(
         variant=VARIANT,source='Unaugmented training positives only. Provisional labels may be noisy.',
         mask='160x160 ink>30. 8-connected components and 4-connected holes. Scale = largest bbox side.',

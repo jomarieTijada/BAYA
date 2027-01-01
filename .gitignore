@@ -93,6 +93,8 @@ ml/deployment/onnx/artifacts/
 # Local research notebooks and duplicate source assets
 *.ipynb
 !/ml/notebooks/*.ipynb
+!/ml/notebooks/New_datasets/BAYA_V7A_ResNet18_SNN_SSIM_Structural.ipynb
+!/ml/notebooks/New_datasets/BAYA_V7B_ResNet18_CBAM_SPP_SNN_MSSSIM_Chamfer.ipynb
 .ipynb_checkpoints/
 /baybayin_guides_1024/
 /Baybayin_EfficientNetB0_ExternalFirst_v2_labels.json
@@ -128,3 +130,17 @@ ml/deployment/onnx/artifacts/
 # Local agent scratch data and generated compliance export
 /.codex-tmp/
 /docs/compliance/evidence/web-export/
+
+# Local V7A candidate, private training material and isolated previews
+/ml/research/v7a-standard/
+/apps/mobile/model-bundles/v7a-standard/reference_templates/
+/apps/mobile/model-bundles/v7a-standard/reference_embeddings.json
+/apps/mobile/model-bundles/v7a-standard/*.tflite
+/apps/mobile/.v7a-preview/
+
+# Private fixed_02 research archive and local-only runtime
+/ml/research/v8/
+/apps/mobile/model-bundles/v8/reference_templates/
+/apps/mobile/model-bundles/v8/reference_embeddings.json
+/apps/mobile/model-bundles/v8/*.tflite
+/apps/mobile/.v8-preview/

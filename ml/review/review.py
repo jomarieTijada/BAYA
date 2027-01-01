@@ -16,6 +16,10 @@ from ml.review.screen import screen, display_name
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "tmp/baya-review"
+CURRENT = ROOT / "tmp/baya-review-new"
+SCHEMA = """CREATE TABLE IF NOT EXISTS actions(
+    id INTEGER PRIMARY KEY, mode TEXT NOT NULL, reviewer TEXT NOT NULL,
+    at TEXT NOT NULL, payload TEXT NOT NULL, undo_of INTEGER UNIQUE REFERENCES actions(id))"""
 GUIDES = ROOT / "apps/mobile/assets/illustrations/baybayin/gavino"
 ASSETS = ROOT / "apps/mobile/public/assets/models/baybayin/v6-final"
 LABELS = json.loads((ASSETS / "labels.json").read_bytes())
@@ -137,8 +141,8 @@ def consensus(votes):
     return dict(zip(VOTE_KEYS, groups.most_common(1)[0][0]))
 
 
-def legacy_votes(rows):
-    path = WORK / "votes.jsonl"
+def legacy_votes(rows, directory=None):
+    path = (directory or WORK) / "votes.jsonl"
     votes = defaultdict(list)
     if path.exists():
         for line in path.read_text("utf-8").splitlines():
@@ -239,9 +243,7 @@ class Gallery:
         self.rows = rows
         self.attested = False
         self.db = sqlite3.connect(WORK/"gallery.sqlite3",check_same_thread=False)
-        self.db.execute("""CREATE TABLE IF NOT EXISTS actions(
-            id INTEGER PRIMARY KEY, mode TEXT NOT NULL, reviewer TEXT NOT NULL,
-            at TEXT NOT NULL, payload TEXT NOT NULL, undo_of INTEGER UNIQUE REFERENCES actions(id))""")
+        self.db.execute(SCHEMA)
         self.revision = self.version()
         self.current, self.locked, self.history = {}, set(), []
         self.available = set(rows)
@@ -330,8 +332,10 @@ class Gallery:
         return {k:v[k] for k in ("decision","defect","observed") if k in v}
 
 
-def serve(rows, reviewer, port=5393, mode="curator", launch=False):
+def serve(rows, reviewer, port=5393, mode="curator", launch=False, collection=""):
     session = Gallery(rows,mode,reviewer)
+    # Keep existing bookmarks for the archived collection only.
+    scope = sha((("" if collection=="Legacy" else collection)+mode+session.reviewer).encode())[:20]
     curator = mode=="curator"
     secret = secrets.token_urlsafe(24)
     prefix = "/"+secret+"/"
@@ -399,7 +403,7 @@ def serve(rows, reviewer, port=5393, mode="curator", launch=False):
             if route=="gallery":
                 with lock:
                     return self.send(dict(mode=mode,labels=labels,attested=session.attested,
-                        scope=sha((mode+session.reviewer).encode())[:20],cards=cards,
+                        collection=collection,scope=scope,cards=cards,
                         defects=DEFECTS[1:-1],**changes(session.current.keys() & session.available)))
             kind,_,key = route.partition("/")
             if kind=="guide" and curator and key in labels:
@@ -446,17 +450,33 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("--port",type=int,default=5393)
     ap.add_argument("--no-open",action="store_true")
+    ap.add_argument("--legacy",action="store_true",help="Open the previous 5,310-drawing workspace")
     group=ap.add_mutually_exclusive_group()
     group.add_argument("--curator",nargs="?",const="curator")
     group.add_argument("--reviewer")
     group.add_argument("--export",action="store_true")
     args=ap.parse_args()
+    collection="Legacy"
+    if not args.legacy:
+        from ml.review.latest import ensure, NAME, validate_queue
+        ensure()
+        WORK=CURRENT
+        collection=NAME
     items=json.loads((WORK/"queue.json").read_bytes())
+    if not args.legacy:
+        validate_queue(items)
     records={r["sample_id"]:r for r in items}
     if len(items)!=len(records):
         raise ValueError("Duplicate sample")
     if args.export:
         publish(records,collect(records))
+        if not args.legacy:
+            from ml.v7_colab.snapshot import make_snapshot
+            snapshot=make_snapshot(latest=True)
+            draft=WORK/"supervision.tmp"
+            draft.write_text(json.dumps(snapshot,sort_keys=True,allow_nan=False),encoding="utf8")
+            draft.replace(WORK/"supervision.json")
+            print("New_datasets notebook snapshot",WORK/"supervision.json")
     else:
         serve(records,args.reviewer or args.curator or "curator",args.port,
-              "expert" if args.reviewer else "curator",not args.no_open)
+              "expert" if args.reviewer else "curator",not args.no_open,collection)

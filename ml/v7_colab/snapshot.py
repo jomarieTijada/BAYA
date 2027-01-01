@@ -9,61 +9,73 @@ import json
 from pathlib import Path
 import sqlite3
 
-from ml.review.review import (WORK, ROOT, active_events, check_writers, consensus,
+from ml.review.review import (WORK, CURRENT, ROOT, active_events, check_writers, consensus,
                               legacy_votes, sample_digest, sha, verify_binding)
 from ml.review.screen import screen
 from ml.v7.review import preflight, validate, verify_export
 
 
-def make_snapshot(reserved=None):
+def make_snapshot(reserved=None, *, latest=False):
+    directory=CURRENT if latest else WORK
     read = lambda p: json.loads(p.read_bytes())
-    rows = read(WORK/'queue.json')
+    rows = read(directory/'queue.json')
+    if latest:
+        from ml.review.latest import MANIFEST, validate_queue
+        validate_queue(rows)
     queue = {r['sample_id']:r for r in rows}
     if len(queue)!=len(rows):
         raise ValueError('Duplicate queue key')
-    writers = read(WORK/'writers.json') if (WORK/'writers.json').exists() else {}
+    writers = read(directory/'writers.json') if (directory/'writers.json').exists() else {}
     check_writers(rows, writers)
-    export = read(WORK/'adjudicated.json')
-    votes = legacy_votes(queue)
+    export = read(directory/'adjudicated.json')
+    votes = legacy_votes(queue,directory)
     quick = defaultdict(list)
-    path = WORK/'gallery.sqlite3'
+    path = directory/'gallery.sqlite3'
     if path.exists():
         with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as db:
             db.execute('BEGIN')  # One consistent read across both gallery roles.
             for mode in ('expert','curator'):
-                latest = {}
+                recent = {}
                 for _, items in active_events(db,mode):
                     for v in items:
                         verify_binding(queue.get(v['sample_id']), v)
-                        latest[v['sample_id'],v['reviewer'].casefold()] = v
-                for (sid,_),v in latest.items():
+                        recent[v['sample_id'],v['reviewer'].casefold()] = v
+                for (sid,_),v in recent.items():
                     if mode=='expert' and 'observed' in v:
                         votes[sid].append(v)
                     else:
                         quick[sid].append((mode,v['decision']))
-    validate(export,WORK)
+    validate(export,directory)
     # An empty export can also be stale if new evidence now supports consensus.
     verify_export(export,rows,votes,writers)
     if reserved:
-        preflight(WORK/'adjudicated.json')
+        preflight(directory/'adjudicated.json')
         roster = read(Path(reserved))
         if not (isinstance(roster,list) and roster and all(isinstance(w,str) and w.strip()==w and w for w in roster)
                 and len(set(map(str.casefold,roster)))==len(roster)
                 and set(map(str.casefold,roster)).isdisjoint(map(str.casefold,writers.values()))):
             raise ValueError('Reserve disjoint, unique verified writer codes before reviewed training')
-    config = read(ROOT/'ml/models/v6-final/reports/run_config.json')
-    ledger = read(ROOT/'docs/verification/handwriting-optimization/dataset-sources.json')
-    proofs = dict(primary=config['source_zip_sha256'],external=ledger['BAYA_DATASETS_new_real.zip']['sha256'])
+    if latest:
+        proofs = dict(primary=MANIFEST['sha256'])
+    else:
+        config = read(ROOT/'ml/models/v6-final/reports/run_config.json')
+        ledger = read(ROOT/'docs/verification/handwriting-optimization/dataset-sources.json')
+        proofs = dict(primary=config['source_zip_sha256'],external=ledger['BAYA_DATASETS_new_real.zip']['sha256'])
     result = dict(reviewed_ready=bool(reserved), sources={})
     for cohort in proofs:
         part = [r for r in rows if r['cohort']==cohort]
         audit = dict(sha256=proofs[cohort], splits=[], writers={}, flags={}, evidence={}, quarantined_sessions=[])
+        if latest:
+            audit['session_sha256']=MANIFEST['session_sha256']
         digests = []
         for j,session in enumerate(sorted({r['session_id'] for r in part})):
             if session!=f'{cohort}_{j:02d}':
                 raise ValueError('Resolve missing session')
             subset = [r for r in part if r['session_id']==session]
-            frozen = config['participant_assignments'][f'P{j+1:02d}'] if cohort=='primary' else 'diagnostic'
+            if latest:
+                frozen=MANIFEST['splits'][j]
+            else:
+                frozen = config['participant_assignments'][f'P{j+1:02d}'] if cohort=='primary' else 'diagnostic'
             split = 'diagnostic' if frozen=='test' else frozen
             if any(r['split']!=split for r in subset):
                 raise ValueError('Queue split differs from frozen assignment')
