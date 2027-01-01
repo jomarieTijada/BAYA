@@ -56,6 +56,9 @@ async function run(batch) {
   const results=[];
   for (const {input,expected} of batch) {
     const r = await window.api.recognizeWord(input);
+    if(r.status==='technical-error'){
+      throw Error(JSON.stringify({mode:input.mode,reasons:r.reasons,segments:r.segments.map(s=>s.reason)}));
+    }
     const grade = window.api.evaluateWord(r,[expected]).status;
     if (grade !== 'correct' && r.status !== 'recognized' && (r.tokens.length || r.candidates.length))
       throw Error('Unexpected output on incomplete word');
@@ -81,6 +84,23 @@ export async function words(evaluate, active) {
       if (i%15===0) modes.push('late','tight','wide','mixed','missing','extra','offscreen');
       cases.push(...modes.map(mode=>compose(sources,mode)));
     }
+    if (active.id==='v7a-standard' && split==='frozen') {
+      const lessons=await evaluate('api.lessonWords.map(w=>w.tokens)');
+      const more = [...lessons,lessons.flat().slice(0,10)];
+      for (const [i,tokens] of more.entries()) {
+        const sources=tokens.map(id=>originals.get(id));
+        assert(sources.every(Boolean));
+        for(const mode of ['guided','freehand']){
+          const prefix=i===lessons.length?'long':'lesson';
+          cases.push({...compose(sources,mode),variant:prefix+'-'+mode});
+        }
+      }
+      const wrong=compose(['be_bi','ta'].map(id=>originals.get(id)),'guided');
+      cases.push({...wrong,variant:'wrongModifier',expected:['bo_bu','ta']});
+      const gap=compose(['ba','a','ta'].map(id=>originals.get(id)),'guided');
+      gap.input.fields[1].strokes=[[{x:.1,y:.1},{x:.9,y:.9}]];
+      cases.push({...gap,variant:'unresolvedGap',expected:['ba','ta']});
+    }
     digest.update(JSON.stringify(cases));
     const totals = report.sets[split]={};
     for(let i=0;i<cases.length;i+=6){
@@ -94,12 +114,12 @@ export async function words(evaluate, active) {
     }
     for (const [v,t] of Object.entries(totals)) {
       assert.equal(t.technical,0);
-      if (['missing','extra','offscreen'].includes(v)) assert.equal(t.correct,0);
+      if (['missing','extra','offscreen','wrongModifier','unresolvedGap'].includes(v)) assert.equal(t.correct,0);
       t.cer=t.edits/t.characters;
       t.wer=1-t.exact/t.n;
     }
-    console.log(active.capture,split,totals.freehand);
+    console.log(active.capture??active.id,split,totals.freehand);
   }
   report.inputSha256=digest.digest('hex');
-  writeFileSync('docs/verification/handwriting-optimization/words-'+active.capture+'.json',JSON.stringify(report,null,2)+'\n');
+  writeFileSync('docs/verification/handwriting-optimization/words-'+(active.capture??active.id)+'.json',JSON.stringify(report,null,2)+'\n');
 }

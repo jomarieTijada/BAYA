@@ -1,0 +1,12 @@
+# Local learner information and derived handwriting
+raw/
+rasters/
+*.csv
+*.jsonl
+*.png
+*.json
+__pycache__/
+diagnosis.md
+audit.md
+recheck/
+*.log

@@ -19,8 +19,9 @@ const fixtures = path.resolve('scripts/testing/handwriting/fixtures');
 const cases = JSON.parse(
   fs.readFileSync(path.join(fixtures, 'notebook-results.json'))
 );
+const privateBundle = active.id==='v7a-standard' ? path.resolve('apps/mobile/model-bundles/v7a-standard') : null;
 const classes = JSON.parse(
-  fs.readFileSync(path.join(publicRoot, directory, 'labels.json'))
+  fs.readFileSync(path.join(privateBundle ?? path.join(publicRoot,directory), 'labels.json'))
 ).classes;
 const bundle = await build({
   plugins: snapshot ? [{name:'verified-selection',setup(builder) {
@@ -54,7 +55,7 @@ export {recognizeImages,recognizeWord} from './apps/mobile/application/wordRecog
   loader: { '.png': 'empty' },
   platform: 'browser',
   target: 'es2022',
-  define: { __DEV__: process.env.BAYA_VERIFY_DIAGNOSTICS ? 'true' : 'false' },
+  define: { 'process.env.EXPO_PUBLIC_BAYA_INFERENCE_WORKER':'"0"', __DEV__: process.env.BAYA_VERIFY_DIAGNOSTICS ? 'true' : 'false' },
 });
 const dist = path.resolve(process.env.BAYA_WEB_OUTPUT_DIR || 'apps/mobile/dist');
 let preparing = false, disconnected = false;
@@ -73,11 +74,12 @@ const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'text/javascript');
     return res.end(bundle.outputFiles[0].contents);
   }
-  const file = url.startsWith('/fixture/')
+  const privatePath=privateBundle && url.startsWith('/'+directory+'/') && url.slice(directory.length+2);
+  const file = privatePath && Object.hasOwn(active.sha256,privatePath) ? path.join(privateBundle,privatePath) : url.startsWith('/fixture/')
     ? path.join(fixtures, path.basename(url))
     : path.resolve(preparing || url === '/sw.js' ? dist : publicRoot, url==='/'?'index.html':'.'+url);
   if (
-    !file.startsWith(fixtures + path.sep) &&
+    !(privateBundle && file.startsWith(privateBundle+path.sep)) && !file.startsWith(fixtures + path.sep) &&
     !file.startsWith(dist + path.sep) && !file.startsWith(publicRoot + path.sep)
   )
     return res.writeHead(403).end();
@@ -205,6 +207,9 @@ try {
   } else if (process.env.BAYA_COMMON_REPLAY) {
     const { replay } = await import('./handwriting/v6-replay.mjs');
     await replay({evaluate, active});
+  } else if (privateBundle) {
+    await evaluate('probeReference()');
+    console.log('V7A model and reference integrity controls passed');
   } else if (active.id === 'v6-final') {
     const { verifyV6 } = await import('./handwriting/verify-v6.mjs');
     await verifyV6({evaluate,directory});
