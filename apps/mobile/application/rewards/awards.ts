@@ -34,11 +34,12 @@ export async function rewardCheckpoint(db:DatabaseConnection,a:SetAttempt){
 export async function rewardTopic(db:DatabaseConnection, learner:string, topicId:string) {
   const writing = getWritingTopic(topicId);
   let percentage:number|undefined;
-  let rating = 1;
+  // A completion marker alone cannot establish a scored writing traversal.
+  let rating = writing ? 0 : 1;
   if (writing) {
     const rows = await rewardRepository.writingHistory(db, learner, topicId);
     let target=0, successes=0, misses=0, points=0;
-    const maximum=writing.exercises.length*REQUIRED_SUCCESSFUL_TRIALS*10;
+    const maximum=writing.exercises.length*REQUIRED_SUCCESSFUL_TRIALS*writingPoints(0);
     for(const row of rows) {
       const id = canonicalTarget(row.character_id);
       if(target>0 && id===writing.exercises[0].characterId &&

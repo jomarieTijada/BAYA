@@ -1,3 +1,6 @@
+import { ModuleComplete } from '../activity/ModuleComplete';
+import { approvedCurriculum } from '../../../../content/approvedCurriculum';
+import { playCue } from '../../../../application/audio/effects';
 import { matchingBoards } from '../../../../content/characterActivities/matching';
 import { MatchingChallenge } from './MatchingChallenge';
 import React, { useCallback, useState } from 'react';
@@ -21,6 +24,9 @@ import { useLocalization } from '../../../localization/LocalizationProvider';
 export function CharacterActivityHub({ checkpoint }: { checkpoint: TopicCheckpoint }) {
   const router = useRouter(), copy = useCharacterCopy(), { language } = useLocalization();
   const [attempt, setAttempt] = useState<SetAttempt | null>(null);
+  const [finished, setFinished] = useState<{ nextId?: string }>();
+  const module = approvedCurriculum.find(m => m.id === checkpoint.moduleId)!;
+  const openTopic = (topicId: string) => router.replace({ pathname: '/learner/activities/[topicId]', params: { topicId } });
 
   const [busy, setBusy] = useState(true), [error, setError] = useState(false);
   const title = checkpoint.title[language === 'tl' ? 'tl' : 'en'];
@@ -30,7 +36,8 @@ export function CharacterActivityHub({ checkpoint }: { checkpoint: TopicCheckpoi
     setBusy(true); setError(false);
     try {
       const next = nextInstructionAfter(checkpoint.topicId, await curriculumService.getCurriculumModules());
-      if (next) router.replace({ pathname: '/learner/activities/[topicId]', params: { topicId: next.id } });
+      if (module.topics.at(-1)?.id === checkpoint.topicId) setFinished({ nextId: next?.id });
+      else if (next) { playCue('next'); openTopic(next.id); }
       else back();
     } catch { setError(true); }
     finally { setBusy(false); }
@@ -45,6 +52,8 @@ export function CharacterActivityHub({ checkpoint }: { checkpoint: TopicCheckpoi
     finally { setBusy(false); }
   }, [checkpoint.id]);
   useFocusEffect(useCallback(() => { void open(); }, [open]));
+  if (finished) return <ModuleComplete title={module.title} count={module.topics.length} onTopics={back}
+    onNext={finished.nextId ? () => openTopic(finished.nextId!) : undefined} />;
   if (!attempt && !error) return <PendingScreen label={copy.loading} />;
   const total = checkpoint.questions.length;
   const cursor = Math.min(attempt?.cursor ?? 0, total - 1);

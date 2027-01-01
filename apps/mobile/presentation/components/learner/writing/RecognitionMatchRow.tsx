@@ -13,7 +13,7 @@ export function RecognitionMatchRow({ prediction, density = 'regular', showGlyph
   density?: 'regular' | 'compact' | 'tight';
 }) {
   const displayedLabel = displayPredictedClass(prediction.label);
-  const percentage = getConfidencePresentation(prediction.probability).percentage;
+  const percentage = getConfidencePresentation(prediction.calibratedConfidence ?? prediction.probability).percentage;
   const compact = density !== 'regular';
   const tight = density === 'tight';
   return <View testID="baya-match-1">

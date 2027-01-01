@@ -75,3 +75,33 @@ it('selective retry retains only matched units, including late strokes', async (
   expect(keepMatched([[stroke, end, mark]], false, { ...result, review })).toEqual([[stroke, mark]]);
   expect(keepMatched([[stroke, mark], [end]], true, { ...result, review })).toEqual([[stroke, mark], []]);
 });
+
+it('keeps validated neighbours and detached marks when an incomplete word has an unclear character', async () => {
+  const body = { kind: 'character-body', members: [], predictionIndex: null };
+  observe.mockResolvedValueOnce({ ...uncertain, sourceCount: 4, reasons: [], segments: [
+    { ...body, strokeIds: [0], validatedToken: 'ka' },
+    { ...body, strokeIds: [1], validatedToken: null, reason: 'shape' },
+    { ...body, strokeIds: [2, 3], validatedToken: 'be_bi' },
+  ] });
+  const result = await inspect(input, 'KAIBIGAN', new AbortController().signal);
+  expect(result.review.map(unit => unit.strokeIds)).toEqual([[0], [1], [2, 3], [], []]);
+  expect(result.review.map(unit => unit.reason)).toEqual(['correct', 'shape', 'correct', 'missing', 'missing']);
+  expect(result.review.every(unit => !unit.whole)).toBe(true);
+  expect(result.reason).not.toBe('correct');
+});
+
+it('shows surplus ink separately and excludes it from the retained strokes', async () => {
+  const ids = ['ka', 'e_i', 'ma', 'be_bi', 'ga', 'n'];
+  const strokes = ids.map((_, i) => field.strokes[0].map(point => ({ ...point, x: (i + point.x) / ids.length })));
+  observe.mockResolvedValueOnce({
+    ...uncertain, sourceCount: strokes.length, reasons: [],
+    segments: ids.map((id, i) => ({
+      kind: 'character-body', members: [], predictionIndex: null, strokeIds: [i],
+      validatedToken: i === 2 ? null : id,
+    })),
+  });
+  const result = await inspect({ mode: 'freehand', field: { ...field, strokes } }, 'KAIBIGAN', new AbortController().signal);
+  expect(result.review.map(unit => unit.strokeIds)).toEqual([[0], [1], [3], [4], [5], [2]]);
+  expect(result.review[5].reason).toBe('extra');
+  expect(keepMatched([strokes], false, result)[0]).toEqual(strokes.filter((_, i) => i !== 2));
+});

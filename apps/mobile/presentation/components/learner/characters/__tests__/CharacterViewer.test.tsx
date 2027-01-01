@@ -23,6 +23,13 @@ function render(element: React.ReactElement) {
   return result;
 }
 
+const portrait = { width: 390, height: 844, scale: 3, fontScale: 1 };
+let mockDimensions = portrait;
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true, default: () => mockDimensions,
+}));
+afterEach(() => { mockDimensions = portrait; });
+
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
 jest.mock('../../../branding/BayaMascot', () => ({ BayaMascot: () => null }));
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn().mockResolvedValue(undefined) }));
@@ -142,6 +149,21 @@ describe('CharacterViewer', () => {
     fireEvent.press(screen.getByTestId('character-chip-ya'));
     expect(screen.getByTestId('character-glyph').props.source).toBe(consonants.characters[13].imageAsset);
     expect(screen.getByTestId('character-chip-ya').props.accessibilityState.selected).toBe(true);
+  });
+
+  it.each([524, 600, 655, 680])('keeps the glyph beside the selector after landscape insets leave %i px', width => {
+    mockDimensions = { ...portrait, width: width + 125, height: 360 };
+    render(<ViewerHarness topic={getBaybayinCharacterTopic('topic-2-1')!} />);
+    fireEvent(screen.getByTestId('storybook-page'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width, height: 306 } },
+    });
+    fireEvent.press(screen.getByTestId('character-chip-e_i'));
+    expect(StyleSheet.flatten(screen.getByTestId('storybook-page').props.style).flexDirection).toBe('row');
+    expect(within(screen.getByTestId('story-visual-column')).getByTestId('character-glyph')).toBeTruthy();
+    const right = within(screen.getByTestId('story-content-column'));
+    expect(right.getByTestId('character-selector')).toBeTruthy();
+    expect(right.getByTestId('character-example-latin')).toBeTruthy();
+    expect(right.getByTestId('baya-pronunciation-button')).toBeTruthy();
   });
 
   it.each([[390, 'column'], [726, 'row'], [780, 'row'], [1440, 'row']] as const)(

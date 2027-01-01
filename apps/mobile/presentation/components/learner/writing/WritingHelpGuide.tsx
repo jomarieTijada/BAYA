@@ -10,7 +10,8 @@ import { AppIcon, type AppIconName } from '../../ui/AppIcon';
 import type { WritingActionPhase } from './WritingNavigation';
 import { placeWritingGuide, type GuideRect } from './writingGuideLayout';
 
-export type WritingGuideTargets = Record<'reference' | 'canvas' | 'action' | 'stars', React.RefObject<View | null>>;
+type GuideTarget = 'reference' | 'canvas' | 'action' | 'stars' | 'hint' | 'tools' | 'results' | 'tabs' | 'feedback';
+export type WritingGuideTargets = Partial<Record<GuideTarget, React.RefObject<View | null>>>;
 export type HelpGuideStep = { target: keyof WritingGuideTargets; emphasis: string; message: string; icon: AppIconName };
 const lessonSteps: HelpGuideStep[] = [
   { target: 'reference', emphasis: 'Tingnan', message: ' ang simbolong isusulat mo!', icon: 'lessons' },

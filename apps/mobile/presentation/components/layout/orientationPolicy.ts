@@ -12,8 +12,8 @@ export function enterLandscapeFullscreen(browser: Window) {
   void doc.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
 }
 
-/** Restore the route's orientation policy when returning from the background. */
-export function installLandscapeLock(browser: Window, allowRotation = false) {
+/** Restore the app's landscape lock when returning from the background. */
+export function installLandscapeLock(browser: Window) {
   if (!isMobileBrowser(browser.navigator)) return () => {};
   const displayMode = browser.matchMedia?.('(display-mode: standalone)');
   let previousMode = '';
@@ -26,7 +26,7 @@ export function installLandscapeLock(browser: Window, allowRotation = false) {
     }
     if (mode && mode !== previousMode) {
       const orientation = browser.screen.orientation as ScreenOrientation & { lock?: (value: string) => Promise<void> };
-      try { void orientation?.lock?.(allowRotation ? 'any' : 'landscape').catch(() => {}); } catch { /* Unsupported environments keep the rotate prompt. */ }
+      try { void orientation?.lock?.('landscape').catch(() => {}); } catch { /* Unsupported environments keep the rotate prompt. */ }
     }
     previousMode = mode;
   };

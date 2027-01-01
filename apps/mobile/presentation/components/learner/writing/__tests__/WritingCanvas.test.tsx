@@ -1,4 +1,5 @@
 import React from 'react';
+import { Path } from 'react-native-svg';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { WritingCanvas } from '../WritingCanvas';
 import { WRITING_INPUT_LIMITS } from '../../../../../content/writingCanvasValidation';
@@ -7,6 +8,20 @@ const event = (x: number, y: number) => ({ nativeEvent: { locationX: x, location
 describe('live canvas capture guards', () => {
   const onChange = jest.fn();
   beforeEach(() => onChange.mockClear());
+  it.each([true, false])('uses the topic pen even with quiz input handling (compact=%s)', compact => {
+    const props = { compact, strokes: [[{ x: .2, y: .3 }, { x: .7, y: .6 }]], onChange };
+    const view = render(<WritingCanvas {...props} />);
+    const topic = view.UNSAFE_getByType(Path).props;
+    expect(topic.strokeWidth).toBe(compact ? 17 : 13);
+    view.rerender(<WritingCanvas {...props} aspectAwareInput />);
+    for (const width of [200, 400]) {
+      fireEvent(screen.getByTestId('writing-canvas'), 'layout', { nativeEvent: { layout: { width, height: 180 } } });
+      const quiz = view.UNSAFE_getByType(Path).props;
+      expect(quiz.strokeWidth).toBe(topic.strokeWidth);
+      expect(quiz.vectorEffect).toBe(topic.vectorEffect);
+      expect(quiz.d).toBe(topic.d);
+    }
+  });
   function canvas(strokes: any = [], disabled = false) {
     const view = render(<WritingCanvas compact={false} disabled={disabled} hintImage={1} onChange={onChange} strokes={strokes} />);
     fireEvent(screen.getByTestId('writing-canvas'), 'layout', { nativeEvent: { layout: { width: 200, height: 100 } } });

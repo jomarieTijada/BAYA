@@ -1,3 +1,4 @@
+import { isV8 } from '../../../../../ml/bayaModelConfig';
 import { matchedShape } from '../../../../../test-utils/v4Shape';
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -62,7 +63,7 @@ it('shows the exact underlined target and sends real canvas data to the inferenc
 it('uncertain recognition gives a retry without a scored response', async () => {
   fixture(3); (recognizeQuizWriting as jest.Mock).mockResolvedValue([{label:'ga',classIndex:writingClassId('ga'),probability:.6}]);
   fireEvent.press(screen.getByLabelText('Draw test strokes')); fireEvent.press(screen.getByLabelText('Check'));
-  await waitFor(() => expect(service.failure).toHaveBeenCalledWith(expect.anything(), 'low-confidence'));
+  await waitFor(() => expect(service.failure).toHaveBeenCalledWith(expect.anything(), 'low-confidence', undefined, isV8 ? expect.objectContaining({ subtype: 'low-confidence' }) : undefined));
   expect(service.submit).not.toHaveBeenCalled();
 });
 it.each([
@@ -79,6 +80,29 @@ it.each([
   expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
   expect(service.submit).not.toHaveBeenCalled();
 });
+if (isV8) {
+  it.each(['no_class','fusion'])('logs the quiz retry subtype %s without scoring or revealing it', async kind => {
+    fixture(3);
+    const shape = { ...matchedShape, passed:false,
+      v8:{ ...matchedShape.v8!, outcome:'uncertain drawing', pairs:matchedShape.v8!.pairs.map(p=>({...p,ssim:0,snn:0})) } };
+    (recognizeQuizWriting as jest.Mock).mockResolvedValue([kind === 'no_class'
+      ? {label:'no_class',classIndex:59,probability:.97}
+      : {label:'ga',classIndex:writingClassId('ga'),probability:.999,shape}]);
+    fireEvent.press(screen.getByLabelText('Draw test strokes'));
+    fireEvent.press(screen.getByLabelText('Check'));
+    const reason = kind === 'no_class' ? 'validated-non-baybayin' : 'structure-retry';
+    await waitFor(() => expect(service.failure).toHaveBeenCalledWith(expect.anything(),reason,undefined,
+      expect.objectContaining({subtype: kind === 'no_class' ? reason : 'fusion',points:3,extent:expect.closeTo(150, 6)})));
+    if (kind === 'fusion') {
+      expect(service.failure).toHaveBeenCalledWith(expect.anything(),reason,undefined,
+        expect.objectContaining({ target:'ga', predicted:'ga', raw:.999, validity:expect.any(Number),
+          similarity:expect.any(Number), geometry:expect.any(Number), bend:expect.any(Number) }));
+    }
+    expect(service.submit).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
+    expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
+  });
+}
 it('inference failure retains the drawing and permits a retry without grading', async () => {
   fixture(3); (recognizeQuizWriting as jest.Mock).mockRejectedValue(new Error('runtime unavailable'));
   fireEvent.press(screen.getByLabelText('Draw test strokes')); fireEvent.press(screen.getByLabelText('Check'));

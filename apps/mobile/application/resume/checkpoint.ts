@@ -36,17 +36,22 @@ export function parseCheckpoint(raw: string, profileId: string): Checkpoint | nu
       if (d.kind === 'characters' && !modifierLesson(c.topicId)?.pages[d.index] && !getBaybayinCharacterTopic(c.topicId)?.characters[d.index]) return null;
       if (d.kind === 'writing') {
         if (getWritingTopic(c.topicId)?.exercises[d.index]?.characterId !== canonicalTarget(d.characterId) || typeof d.submitted !== 'boolean'
-          || ![d.width, d.height].every(n => Number.isFinite(n) && n >= 1 && n <= 10000) || !Array.isArray(d.strokes) || d.strokes.length > WRITING_INPUT_LIMITS.maxPoints) return null;
-        let count = 0;
-        for (const stroke of d.strokes) {
-          if (!Array.isArray(stroke) || !stroke.length) return null;
-          count += stroke.length;
-          if (count > WRITING_INPUT_LIMITS.maxPoints) return null;
-          if (stroke.some(p => !p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1 || (p.t !== undefined && (!Number.isFinite(p.t) || p.t < 0)))) return null;
-        }
+          || ![d.width, d.height].every(n => Number.isFinite(n) && n >= 1 && n <= 10000) || !validStoredStrokes(d.strokes)) return null;
       }
     }
     // Strip arbitrary stored fields (including routes/tokens) at the boundary.
     return { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID, profileId, topicId: c.topicId, startedAt: c.startedAt, savedAt: c.savedAt, draft: d.kind === 'story' ? { kind: 'story', page: d.page } : d.kind === 'characters' ? { kind: 'characters', index: d.index } : { kind: 'writing', index: d.index, characterId: canonicalTarget(d.characterId), width: d.width, height: d.height, submitted: d.submitted, strokes: d.strokes.map(stroke => stroke.map(p => ({ x: p.x, y: p.y, ...(p.t === undefined ? {} : { t: p.t }) }))) } };
   } catch { return null; }
+}
+
+export function validStoredStrokes(value: unknown): value is StrokeData {
+  if (!Array.isArray(value) || value.length > WRITING_INPUT_LIMITS.maxPoints) return false;
+  let count = 0;
+  for (const stroke of value) {
+    if (!Array.isArray(stroke) || !stroke.length) return false;
+    count += stroke.length;
+    if (count > WRITING_INPUT_LIMITS.maxPoints) return false;
+    if (stroke.some(p => !p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1 || (p.t !== undefined && (!Number.isFinite(p.t) || p.t < 0)))) return false;
+  }
+  return true;
 }

@@ -1,4 +1,4 @@
-import { isV6 } from '../../../ml/bayaModelConfig';
+import { isV6,isV7,isV8 } from '../../../ml/bayaModelConfig';
 import { matchedShape } from '../../../test-utils/v4Shape';
 import {tierProgress} from '../../../content/achievements/tiers';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -112,6 +112,18 @@ describe('achievement SQLite persistence', () => {
  let db: DatabaseConnection, owner: string;
  beforeEach(async () => { db = createInMemoryDatabase(); await runMigrations(db); await seedCurriculum(db); owner = (await localLearnerService.saveProfile('QA Achievements', '', db)).profile_id; });
  afterEach(async () => db.closeAsync?.());
+ if (isV7 || isV8) it('keeps a rejected candidate attempt in history without unlocking a star', async () => {
+  const before = (await pendingNotices(null, db))!;
+  const submission = { characterId:'a', strokeData:[[{x:.1,y:.1},{x:.3,y:.3},{x:.5,y:.4}]], imageData:null,
+    recognizedClassId:'ba', confidence:.99, attemptedAt:new Date().toISOString() };
+  await localLearnerService.recordWritingAttempt('topic-3-1', {...submission,result:'invalid'}, db);
+  const after = await pendingNotices(before.cursor,db);
+  expect(after?.ids ?? []).not.toContain('first_stroke');
+  expect(after?.coins ?? 0).toBe(0);
+  await localLearnerService.recordWritingAttempt('topic-3-1',
+    {...submission,recognizedClassId:'a',shape:matchedShape,result:'valid'},db);
+  expect((await pendingNotices(before.cursor,db))?.ids).toContain('first_stroke');
+ });
  it('keeps unseen unlocks until displayed and baselines coins after a profile switch', async () => {
   const initial = (await pendingNotices(null, db))!;
   expect(initial.coins).toBe(0);
@@ -162,7 +174,7 @@ describe('complete catalog reachability and thresholds', () => {
     const responses: SetAttempt['responses'] = checkpoint.questions.map((q, index) => {
       if (q.type === 'handwriting') {
         const label = glyphClass(q.expectedGlyph);
-        return { questionId: q.id, answer: { kind: 'writing', rubric: isV6 ? 'v6-validity-v1' : 'ocr-floor-v1', prediction: { label, classIndex: BAYA_CLASS_LABELS.indexOf(label), shape:matchedShape, probability: .99 } }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };
+        return { questionId: q.id, answer: { kind: 'writing', rubric: isV8 ? 'v8-fixed02-F' : isV7 ? 'v7a-standard-v1' : isV6 ? 'v6-validity-v1' : 'ocr-floor-v1', prediction: { label, classIndex: BAYA_CLASS_LABELS.indexOf(label), shape:matchedShape, probability: .99 } }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };
       }
       const board = matchingBoards(checkpoint.id).find(b => b.pairs.some(p => p.id === q.id))!;
       return { questionId: q.id, answer: { kind: 'mascot-match-v3', targetQuestionId: q.id, boardId: board.id, boardStart: board.start, audioPlayed: true }, correct: true, answeredAt: '2026-01-02T00:01:00Z' };

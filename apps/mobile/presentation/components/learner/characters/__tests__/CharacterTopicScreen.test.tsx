@@ -1,3 +1,4 @@
+import * as lessonSettings from '../../../../../constants/lessonPolicy';
 import React from 'react';
 import { fireEvent, render as renderComponent, screen, waitFor, within } from '@testing-library/react-native';
 
@@ -18,8 +19,8 @@ function render(element: React.ReactElement) {
 
 const mockSetParams = jest.fn();
 const mockDismissTo = jest.fn();
-const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ setParams: mockSetParams, dismissTo: mockDismissTo, push: mockPush }) }));
+const mockReplace = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ setParams: mockSetParams, dismissTo: mockDismissTo, replace: mockReplace }) }));
 jest.mock('../../../../../application/services/localLearnerService', () => ({ localLearnerService: { getActiveLearner: jest.fn().mockResolvedValue(null), completeTopic: jest.fn().mockResolvedValue(undefined) } }));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
 jest.mock('../../../ui/AppIcon', () => ({ AppIcon: () => null }));
@@ -28,10 +29,23 @@ jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn().mockResolved
 
 describe('Module 2 letter navigation', () => {
   beforeEach(() => {
-    mockPush.mockClear();
+    mockReplace.mockClear();
     mockSetParams.mockClear();
     mockDismissTo.mockClear();
     jest.mocked(localLearnerService.completeTopic).mockClear();
+  });
+
+  it('leaves a preview without completing the lesson or entering its quiz', () => {
+    const preview = jest.replaceProperty(lessonSettings, 'previewLessons', true);
+    try {
+      render(<Topic2_1Screen />);
+      fireEvent.press(screen.getByLabelText('Next character'));
+      fireEvent.press(screen.getByLabelText('Next character'));
+      fireEvent.press(screen.getByLabelText('Next'));
+      expect(mockDismissTo).toHaveBeenCalledWith('/learner/lessons');
+      expect(localLearnerService.completeTopic).not.toHaveBeenCalled();
+      expect(mockReplace).not.toHaveBeenCalled();
+    } finally { preview.restore(); }
   });
 
   it('moves through letters with the footer before completing the vowel topic', async () => {
@@ -53,7 +67,7 @@ describe('Module 2 letter navigation', () => {
     expect(screen.getByLabelText("Next")).toBeTruthy();
     fireEvent.press(screen.getByLabelText("Next"));
     await waitFor(() => expect(localLearnerService.completeTopic).toHaveBeenCalledWith('topic-2-1'));
-    expect(mockPush).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-topic-2-1' } });
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-topic-2-1', fromLesson: '1' } });
     expect(mockSetParams).not.toHaveBeenCalled();
   });
 
@@ -66,8 +80,8 @@ describe('Module 2 letter navigation', () => {
     expect(screen.getByTestId('character-glyph').props.source).toBe(topic.characters[13].imageAsset);
     if (position === 'virama') expect(screen.queryByTestId('kudlit-recordings')).toBeNull();
     fireEvent.press(screen.getByLabelText('Next'));
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-' + topicId },
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-' + topicId, fromLesson: '1' },
     }));
     expect(localLearnerService.completeTopic).toHaveBeenCalledWith(topicId);
   });
@@ -82,7 +96,17 @@ describe('Module 2 letter navigation', () => {
     expect(within(screen.getByTestId('story-content-column')).getByText("Characters")).toBeTruthy();
     fireEvent.press(screen.getByLabelText("Next"));
     await waitFor(() => expect(localLearnerService.completeTopic).toHaveBeenCalledWith('topic-2-2'));
-    expect(mockPush).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-topic-2-2' } });
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-topic-2-2', fromLesson: '1' } });
+  });
+
+  it('goes back to the last character of the preceding topic without completing anything', () => {
+    const view = render(<Topic2_2Screen />);
+    fireEvent.press(screen.getByLabelText('Go back to the previous topic'));
+    expect(mockSetParams).toHaveBeenCalledWith({ topicId: 'topic-2-1', lessonPage: 'last' });
+    view.unmount();
+    render(<CharacterTopicScreen topicId="topic-2-1" startAtEnd />);
+    expect(screen.getByTestId('character-glyph').props.source).toBe(getBaybayinCharacterTopic('topic-2-1')!.characters.at(-1)!.imageAsset);
+    expect(localLearnerService.completeTopic).not.toHaveBeenCalled();
   });
 });
 
@@ -118,5 +142,5 @@ it.each([
   fireEvent.press(screen.getByLabelText('Next topic'));
   await waitFor(() => expect(mockSetParams).toHaveBeenCalledWith({ topicId: next }));
   expect(localLearnerService.completeTopic).toHaveBeenCalledWith(topicId);
-  expect(mockPush).not.toHaveBeenCalled();
+  expect(mockReplace).not.toHaveBeenCalled();
 });

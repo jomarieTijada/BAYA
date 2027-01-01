@@ -1,3 +1,4 @@
+import { configureWritingAudit } from '../application/characterActivities/writingAudit';
 import { OfflinePackageProvider } from '../presentation/components/learner/OfflinePackageProvider';
 import { OfflineLearningStatus } from '../presentation/components/learner/OfflineLearningStatus';
 import { LocalizationProvider } from '../presentation/localization/LocalizationProvider';
@@ -24,9 +25,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Colors } from '../constants/theme';
 import { useResponsiveLayout } from '../presentation/hooks/useResponsiveLayout';
 import { initializeLocalLearning } from '../application/services/localLearning';
-import { modifierLesson } from '../content/modifierLessons';
-import { characterForms } from '../content/characterForms';
-import { getWritingTopic } from '../content/writingLessonData';
 import { installLandscapeLock } from '../presentation/components/layout/orientationPolicy';
 import { LandscapeGuard } from '../presentation/components/layout/LandscapeGuard';
 import { BayaNotifications } from '../presentation/components/ui/BayaNotifications';
@@ -37,13 +35,20 @@ let hasTriggeredMlBenchmark = false;
 
 export default function RootLayout() {
   const pathname = usePathname();
-  const topicId = pathname.replace('/learner/activities/', '');
-  const modifierTopic = !!modifierLesson(topicId) || characterForms.some(form => form.topicId === topicId);
-  const allowPortrait = [
-    '/learner/workspaces', '/learner/workspaces/lobby', '/learner/workspaces/join',
-    '/mentor/workspaces', '/mentor/workspaces/create', '/mentor/workspaces/manage',
-    '/learner/profile', '/mentor/profile', '/learner/character-activities', '/learner/achievements', '/learner/word-level',
-  ].includes(pathname) || !!getWritingTopic(topicId) || modifierTopic;
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    try {
+      const records = configureWritingAudit();
+      if (!records) return;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([records], { type: 'application/json' }));
+      link.download = 'baya-local-checks-' + Date.now() + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+      // Optional local testing cannot prevent normal startup.
+    }
+  }, []);
   const { isPhoneLandscape } = useResponsiveLayout();
   useEffect(() => () => pronunciation.stop(), [pathname]);
 
@@ -54,10 +59,9 @@ export default function RootLayout() {
     });
   }, []);
 
-  // A fullscreen PWA may rotate while comparing modifier forms.
   useEffect(() => {
-    if (Platform.OS === 'web' && typeof window !== 'undefined') return installLandscapeLock(window, modifierTopic);
-  }, [modifierTopic]);
+    if (Platform.OS === 'web' && typeof window !== 'undefined') return installLandscapeLock(window);
+  }, []);
 
   useEffect(() => {
     if (!__DEV__ || Platform.OS !== 'web' || typeof window === 'undefined'
@@ -96,7 +100,7 @@ export default function RootLayout() {
       />
       <LocalizationProvider><CloudProvider><BayaNotifications><OfflineLearningStatus /><OfflinePackageProvider
         allowUpdate={['/', '/learner/home', '/mentor/workspaces', '/learner/settings', '/mentor/settings'].includes(pathname)}
-      ><LandscapeGuard allowPortrait={allowPortrait}><Stack
+      ><LandscapeGuard><Stack
         screenOptions={{
           animation: 'fade',
           contentStyle: { backgroundColor: Colors.background, flex: 1 },

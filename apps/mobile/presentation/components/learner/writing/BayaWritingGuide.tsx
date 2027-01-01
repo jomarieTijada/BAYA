@@ -11,20 +11,20 @@ import { resolveWritingFeedback, type RecognitionState, type TopPrediction } fro
 import { RecognitionMatchRow } from './RecognitionMatchRow';
 import { useLoadingEllipsis } from './useLoadingEllipsis';
 
-export function BayaWritingGuide({ recognition, feedback, targetClass, mascotSize, dense = false, fillHeight = false, showMascot = true, guided = false, assessment = false }: { recognition: RecognitionState; feedback?: string; targetClass: string; mascotSize: number; dense?: boolean; fillHeight?: boolean; showMascot?: boolean; guided?: boolean; assessment?: boolean }) {
+export function BayaWritingGuide({ hints, recognition, feedback, targetClass, mascotSize, dense = false, fillHeight = false, showMascot = true, showConfidence = true, guided = false, assessment = false }: { hints?: import('../../../../application/characterActivities/practiceInk').PracticeInk; recognition: RecognitionState; feedback?: string; targetClass: string; mascotSize: number; dense?: boolean; fillHeight?: boolean; showMascot?: boolean; showConfidence?: boolean; guided?: boolean; assessment?: boolean }) {
   const loadingDots = useLoadingEllipsis(recognition.status === 'analyzing');
   const { text } = useLocalization();
-  const { message, prediction, target } = resolveWritingFeedback(recognition, { targetClass, guided, assessment, feedback });
+  const { message, prediction, target } = resolveWritingFeedback(recognition, { targetClass, guided, assessment, feedback, hints });
   let displayMessage = text(message);
   if (target) displayMessage = displayMessage.replace('{character}', target);
   if (recognition.status === 'analyzing') displayMessage += loadingDots;
   const checked = recognition.status === 'success' || (recognition.status === 'rejected' && recognition.reason === 'wrong-character');
-  return <WritingFeedback {...{displayMessage, prediction, checked, mascotSize, dense, fillHeight, showMascot, assessment}} />;
+  return <WritingFeedback {...{displayMessage, prediction, checked, mascotSize, dense, fillHeight, showMascot, showConfidence, assessment}} />;
 }
 
 // The word recognizer validates each crop separately. Share the presentation
 // while leaving the recognition and grading rules with each activity.
-export function WritingFeedback({ displayMessage, prediction, checked, mascotSize, dense = false, fillHeight = false, showMascot = true, assessment = false }: {
+export function WritingFeedback({ displayMessage, prediction, checked, mascotSize, dense = false, fillHeight = false, showMascot = true, showConfidence = true, assessment = false }: {
   displayMessage: string;
   prediction?: TopPrediction;
   checked: boolean;
@@ -32,7 +32,7 @@ export function WritingFeedback({ displayMessage, prediction, checked, mascotSiz
   mascotSize: number;
   dense?: boolean;
   fillHeight?: boolean;
-  showMascot?: boolean;
+  showMascot?: boolean; showConfidence?: boolean;
 }) {
   const [guideHeight, setGuideHeight] = useState(0);
   const [bubbleHeight, setBubbleHeight] = useState(0);
@@ -53,7 +53,7 @@ export function WritingFeedback({ displayMessage, prediction, checked, mascotSiz
     <View accessibilityLiveRegion="polite" onLayout={event => { const width = event.nativeEvent.layout.width; setBubbleHeight(event.nativeEvent.layout.height); if (Math.abs(width - bubbleWidth) > 1) setBubbleWidth(width); }} style={[styles.bubble, dense && styles.denseBubble, checked && styles.resultBubble, checked && density !== 'regular' && styles.compactResultBubble, checked && density === 'tight' && styles.tightResultBubble]} testID="baya-result-bubble">
       {prediction ? (
         <View style={[styles.resultContent, density !== 'regular' && styles.compactResultContent]}>
-          {!assessment && <RecognitionMatchRow showGlyph={false} showConfidence density={density} prediction={prediction} />}
+          {!assessment && <RecognitionMatchRow showGlyph={false} showConfidence={showConfidence} density={density} prediction={prediction} />}
           <Text verbatim style={[styles.status, density !== 'regular' && styles.compactStatus, styles.correctStatus]} testID="baya-correctness-message">
             {displayMessage}
           </Text>

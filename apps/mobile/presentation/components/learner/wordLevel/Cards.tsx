@@ -53,6 +53,7 @@ export function Model({ target, compact = false }: { target: Target; compact?: b
 
 export function Pick({
   tile,
+  compact = false,
   label,
   selected,
   disabled,
@@ -61,6 +62,7 @@ export function Pick({
   id,
 }: {
   tile: Tile;
+  compact?: boolean;
   label: string;
   selected: boolean;
   disabled: boolean;
@@ -101,9 +103,9 @@ export function Pick({
         disabled={disabled}
         accessibilityState={{ selected, disabled }}
         onPress={press}
-        style={({ pressed }) => [s.option, selected && s.selected, disabled && s.used, pressed && s.pressed]}
+        style={({ pressed }) => [s.option, compact && s.smallOption, selected && s.selected, disabled && s.used, pressed && s.pressed]}
       >
-        <Face tile={tile} size={44} />
+        <Face tile={tile} size={compact ? 34 : 44} />
       </Pressable>
     </View>
   );
@@ -147,6 +149,7 @@ export const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  smallOption: { padding: 5, minHeight: 48, minWidth: 56 },
   selected: { borderColor: Colors.accent, backgroundColor: Colors.roleSecondaryHover },
   pressed: { backgroundColor: Colors.progressTrack },
   used: { opacity: 0.4 },

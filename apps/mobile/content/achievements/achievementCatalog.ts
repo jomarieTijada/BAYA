@@ -1,3 +1,4 @@
+import { achievementPolicy } from './policy';
 import type { AchievementDefinition } from './achievementTypes';
 
 export const achievementCatalog: readonly AchievementDefinition[] = [
@@ -9,19 +10,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Hakbang"
     },
     "description": {
-      "en": "Completed your first Baybayin lesson.",
-      "tl": "Tapusin ang unang aralin sa Baybayin."
+      "en": "Complete different Baybayin lesson topics.",
+      "tl": "Tapusin ang magkakaibang paksa sa Baybayin."
     },
     "requirement": {
-      "en": "Complete the first distinct instructional topic using the existing topic-completion policy.",
-      "tl": "Tapusin ang unang aralin sa Baybayin."
+      "en": `Topics · ${achievementPolicy.targets.first_step}`,
+      "tl": `Mga paksa · ${achievementPolicy.targets.first_step}`
     },
     "category": "learning-journey",
     "iconKey": "footsteps-outline",
     "condition": {
       "type": "topics",
       "ids": [],
-      "minimum": 1
+      "minimum": achievementPolicy.targets.first_step
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -294,19 +295,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tatlong Patinig"
     },
     "description": {
-      "en": "Explored all three Baybayin vowel groups.",
-      "tl": "Piliin at tuklasin ang 3 magkakaibang patinig."
+      "en": "Explore the vowel groups A, E/I and O/U.",
+      "tl": "Tuklasin ang mga pangkat ng patinig na A, E/I at O/U."
     },
     "requirement": {
-      "en": "Deliberately explore all three standalone vowel-character groups: A, E/I, and O/U.",
-      "tl": "Piliin at tuklasin ang 3 magkakaibang patinig."
+      "en": `Distinct vowel groups · ${achievementPolicy.targets.three_vowels}`,
+      "tl": `Magkakaibang pangkat ng patinig · ${achievementPolicy.targets.three_vowels}`
     },
     "category": "baybayin-discovery",
     "iconKey": "apps-outline",
     "condition": {
       "type": "exploration",
       "group": "vowel",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.three_vowels
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -322,19 +323,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Balahibo"
     },
     "description": {
-      "en": "Discovered your first base consonant.",
-      "tl": "Piliin at tuklasin ang 1 magkakaibang batayang katinig."
+      "en": "Select and explore base consonants.",
+      "tl": "Piliin at tuklasin ang mga batayang katinig."
     },
     "requirement": {
-      "en": "Deliberately explore one distinct base-consonant reference.",
-      "tl": "Piliin at tuklasin ang 1 magkakaibang batayang katinig."
+      "en": `Distinct base consonants · ${achievementPolicy.targets.first_feather}`,
+      "tl": `Magkakaibang batayang katinig · ${achievementPolicy.targets.first_feather}`
     },
     "category": "baybayin-discovery",
     "iconKey": "leaf-outline",
     "condition": {
       "type": "exploration",
       "group": "base-consonant",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.first_feather
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -350,19 +351,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Pitong Simbolo"
     },
     "description": {
-      "en": "Explored seven basic consonants.",
-      "tl": "Piliin at tuklasin ang 7 magkakaibang batayang katinig."
+      "en": "Select and explore base consonants.",
+      "tl": "Piliin at tuklasin ang mga batayang katinig."
     },
     "requirement": {
-      "en": "Explore seven distinct base-consonant groups.",
-      "tl": "Piliin at tuklasin ang 7 magkakaibang batayang katinig."
+      "en": `Distinct base consonants · ${achievementPolicy.targets.seven_symbols}`,
+      "tl": `Magkakaibang batayang katinig · ${achievementPolicy.targets.seven_symbols}`
     },
     "category": "baybayin-discovery",
     "iconKey": "grid-outline",
     "condition": {
       "type": "exploration",
       "group": "base-consonant",
-      "minimum": 7
+      "minimum": achievementPolicy.targets.seven_symbols
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -378,19 +379,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Labing-apat na Balahibo"
     },
     "description": {
-      "en": "Discovered all 14 basic consonant groups.",
-      "tl": "Piliin at tuklasin ang 14 magkakaibang batayang katinig."
+      "en": "Select and explore base consonants.",
+      "tl": "Piliin at tuklasin ang mga batayang katinig."
     },
     "requirement": {
-      "en": "Explore all 14 traditional base-consonant groups.",
-      "tl": "Piliin at tuklasin ang 14 magkakaibang batayang katinig."
+      "en": `Distinct base consonants · ${achievementPolicy.targets.fourteen_feathers}`,
+      "tl": `Magkakaibang batayang katinig · ${achievementPolicy.targets.fourteen_feathers}`
     },
     "category": "baybayin-discovery",
     "iconKey": "airplane-outline",
     "condition": {
       "type": "exploration",
       "group": "base-consonant",
-      "minimum": 14
+      "minimum": achievementPolicy.targets.fourteen_feathers
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -406,19 +407,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Kolektor ng Simbolo"
     },
     "description": {
-      "en": "Collected all 17 foundational character groups.",
-      "tl": "Piliin at tuklasin ang 17 magkakaibang batayang simbolo."
+      "en": "Explore vowels and base consonants.",
+      "tl": "Tuklasin ang mga patinig at batayang katinig."
     },
     "requirement": {
-      "en": "Explore all 17 foundational character groups: three vowel groups and 14 base-consonant groups.",
-      "tl": "Piliin at tuklasin ang 17 magkakaibang batayang simbolo."
+      "en": `Distinct character groups · ${achievementPolicy.targets.symbol_collector}`,
+      "tl": `Magkakaibang pangkat ng simbolo · ${achievementPolicy.targets.symbol_collector}`
     },
     "category": "baybayin-discovery",
     "iconKey": "albums-outline",
     "condition": {
       "type": "exploration",
       "group": "foundation",
-      "minimum": 17
+      "minimum": achievementPolicy.targets.symbol_collector
     },
     "starValue": 4,
     "proposedStars": 4,
@@ -434,19 +435,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tuklas sa Itaas"
     },
     "description": {
-      "en": "Explored five upper-kudlit forms.",
-      "tl": "Piliin at tuklasin ang 5 magkakaibang simbolong may kudlit sa itaas."
+      "en": "Explore characters with an upper kudlit.",
+      "tl": "Tuklasin ang mga simbolong may kudlit sa itaas."
     },
     "requirement": {
-      "en": "Explore five distinct upper-kudlit written forms.",
-      "tl": "Piliin at tuklasin ang 5 magkakaibang simbolong may kudlit sa itaas."
+      "en": `Distinct upper-kudlit forms · ${achievementPolicy.targets.upper_mark_explorer}`,
+      "tl": `Magkakaibang anyong may kudlit sa itaas · ${achievementPolicy.targets.upper_mark_explorer}`
     },
     "category": "baybayin-discovery",
     "iconKey": "arrow-up-circle-outline",
     "condition": {
       "type": "exploration",
       "group": "upper-kudlit",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.upper_mark_explorer
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -462,19 +463,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tuklas sa Ibaba"
     },
     "description": {
-      "en": "Explored five lower-kudlit forms.",
-      "tl": "Piliin at tuklasin ang 5 magkakaibang simbolong may kudlit sa ibaba."
+      "en": "Explore characters with a lower kudlit.",
+      "tl": "Tuklasin ang mga simbolong may kudlit sa ibaba."
     },
     "requirement": {
-      "en": "Explore five distinct lower-kudlit written forms.",
-      "tl": "Piliin at tuklasin ang 5 magkakaibang simbolong may kudlit sa ibaba."
+      "en": `Distinct lower-kudlit forms · ${achievementPolicy.targets.lower_mark_explorer}`,
+      "tl": `Magkakaibang anyong may kudlit sa ibaba · ${achievementPolicy.targets.lower_mark_explorer}`
     },
     "category": "baybayin-discovery",
     "iconKey": "arrow-down-circle-outline",
     "condition": {
       "type": "exploration",
       "group": "lower-kudlit",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.lower_mark_explorer
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -575,19 +576,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Tunog"
     },
     "description": {
-      "en": "Listened to your first Baybayin pronunciation.",
-      "tl": "Patugtugin hanggang matapos ang 1 magkakaibang aprubadong bigkas."
+      "en": "Listen to each pronunciation to the end.",
+      "tl": "Pakinggan ang bawat bigkas hanggang matapos."
     },
     "requirement": {
-      "en": "Play one approved pronunciation recording to completion.",
-      "tl": "Patugtugin hanggang matapos ang 1 magkakaibang aprubadong bigkas."
+      "en": `Distinct recordings · ${achievementPolicy.targets.first_sound}`,
+      "tl": `Magkakaibang rekording · ${achievementPolicy.targets.first_sound}`
     },
     "category": "listening-matching",
     "iconKey": "volume-high-outline",
     "condition": {
       "type": "metric",
       "metric": "recordings",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.first_sound
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -603,19 +604,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Kolektor ng Tunog"
     },
     "description": {
-      "en": "Listened to five different recordings.",
-      "tl": "Patugtugin hanggang matapos ang 5 magkakaibang aprubadong bigkas."
+      "en": "Listen to each pronunciation to the end.",
+      "tl": "Pakinggan ang bawat bigkas hanggang matapos."
     },
     "requirement": {
-      "en": "Play five distinct approved pronunciation recordings to completion.",
-      "tl": "Patugtugin hanggang matapos ang 5 magkakaibang aprubadong bigkas."
+      "en": `Distinct recordings · ${achievementPolicy.targets.sound_collector}`,
+      "tl": `Magkakaibang rekording · ${achievementPolicy.targets.sound_collector}`
     },
     "category": "listening-matching",
     "iconKey": "musical-notes-outline",
     "condition": {
       "type": "metric",
       "metric": "recordings",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.sound_collector
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -631,19 +632,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Bihasa sa Pakikinig"
     },
     "description": {
-      "en": "Listened to 15 different pronunciations.",
-      "tl": "Patugtugin hanggang matapos ang 15 magkakaibang aprubadong bigkas."
+      "en": "Listen to each pronunciation to the end.",
+      "tl": "Pakinggan ang bawat bigkas hanggang matapos."
     },
     "requirement": {
-      "en": "Play 15 distinct approved pronunciation recordings to completion.",
-      "tl": "Patugtugin hanggang matapos ang 15 magkakaibang aprubadong bigkas."
+      "en": `Distinct recordings · ${achievementPolicy.targets.listening_legend}`,
+      "tl": `Magkakaibang rekording · ${achievementPolicy.targets.listening_legend}`
     },
     "category": "listening-matching",
     "iconKey": "headset-outline",
     "condition": {
       "type": "metric",
       "metric": "recordings",
-      "minimum": 15
+      "minimum": achievementPolicy.targets.listening_legend
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -659,19 +660,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Tamang Pares"
     },
     "description": {
-      "en": "Made your first correct match.",
-      "tl": "Magsumite ng unang tamang pares."
+      "en": "Match different pairs correctly.",
+      "tl": "Itugma nang tama ang magkakaibang pares."
     },
     "requirement": {
-      "en": "Submit the first correctly matched, scoreable pair.",
-      "tl": "Magsumite ng unang tamang pares."
+      "en": `Distinct correct matches · ${achievementPolicy.targets.pair_pioneer}`,
+      "tl": `Magkakaibang tamang pares · ${achievementPolicy.targets.pair_pioneer}`
     },
     "category": "listening-matching",
     "iconKey": "extension-puzzle-outline",
     "condition": {
       "type": "metric",
       "metric": "pairs",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.pair_pioneer
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -687,19 +688,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tatlong Koneksiyon"
     },
     "description": {
-      "en": "Correctly matched three pairs in one challenge.",
-      "tl": "Itugma nang tama ang tatlong pares sa isang pagsusumite."
+      "en": "Match pairs correctly on one finished board.",
+      "tl": "Itugma nang tama ang mga pares sa iisang natapos na hamon."
     },
     "requirement": {
-      "en": "Correctly match at least three scoreable pairs within a single submitted matching board.",
-      "tl": "Itugma nang tama ang tatlong pares sa isang pagsusumite."
+      "en": `Correct pairs on one board · ${achievementPolicy.targets.triple_connection}`,
+      "tl": `Tamang pares sa isang hamon · ${achievementPolicy.targets.triple_connection}`
     },
     "category": "listening-matching",
     "iconKey": "git-network-outline",
     "condition": {
       "type": "metric",
       "metric": "boardCorrect",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.triple_connection
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -715,19 +716,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Detektib ng Tunog"
     },
     "description": {
-      "en": "Correctly identified five recorded sounds.",
-      "tl": "Sagutin nang tama ang 5 magkakaibang tanong na may tunog."
+      "en": "Match recorded sounds to the correct characters.",
+      "tl": "Itugma ang mga tunog sa tamang simbolo."
     },
     "requirement": {
-      "en": "Correctly complete five distinct audio-to-character source questions.",
-      "tl": "Sagutin nang tama ang 5 magkakaibang tanong na may tunog."
+      "en": `Distinct correct sound questions · ${achievementPolicy.targets.sound_sleuth}`,
+      "tl": `Magkakaibang tamang sagot sa tunog · ${achievementPolicy.targets.sound_sleuth}`
     },
     "category": "listening-matching",
     "iconKey": "ear-outline",
     "condition": {
       "type": "metric",
       "metric": "audioQuestions",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.sound_sleuth
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -743,19 +744,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Iskolar ng Tunog"
     },
     "description": {
-      "en": "Correctly identified 15 recorded sounds.",
-      "tl": "Sagutin nang tama ang 15 magkakaibang tanong na may tunog."
+      "en": "Match recorded sounds to the correct characters.",
+      "tl": "Itugma ang mga tunog sa tamang simbolo."
     },
     "requirement": {
-      "en": "Correctly complete 15 distinct audio-to-character source questions.",
-      "tl": "Sagutin nang tama ang 15 magkakaibang tanong na may tunog."
+      "en": `Distinct correct sound questions · ${achievementPolicy.targets.sound_scholar}`,
+      "tl": `Magkakaibang tamang sagot sa tunog · ${achievementPolicy.targets.sound_scholar}`
     },
     "category": "listening-matching",
     "iconKey": "school-outline",
     "condition": {
       "type": "metric",
       "metric": "audioQuestions",
-      "minimum": 15
+      "minimum": achievementPolicy.targets.sound_scholar
     },
     "starValue": 4,
     "proposedStars": 4,
@@ -771,19 +772,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tagabasa ng Baybayin"
     },
     "description": {
-      "en": "Matched 10 Baybayin characters to Latin readings.",
-      "tl": "Itugma nang tama ang 10 magkaibang tanong mula Baybayin sa Latin."
+      "en": "Match Baybayin characters to their Latin readings.",
+      "tl": "Itugma ang mga simbolo ng Baybayin sa pagbasa sa Latin."
     },
     "requirement": {
-      "en": "Correctly complete 10 distinct Baybayin-to-Latin source questions.",
-      "tl": "Itugma nang tama ang 10 magkaibang tanong mula Baybayin sa Latin."
+      "en": `Distinct correct readings · ${achievementPolicy.targets.baybayin_decoder}`,
+      "tl": `Magkakaibang tamang pagbasa · ${achievementPolicy.targets.baybayin_decoder}`
     },
     "category": "listening-matching",
     "iconKey": "language-outline",
     "condition": {
       "type": "metric",
       "metric": "decodeQuestions",
-      "minimum": 10
+      "minimum": achievementPolicy.targets.baybayin_decoder
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -799,19 +800,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tagabuo ng Simbolo"
     },
     "description": {
-      "en": "Matched 10 Latin syllables to Baybayin characters.",
-      "tl": "Itugma nang tama ang 10 magkaibang tanong mula Latin sa Baybayin."
+      "en": "Match Latin readings to their Baybayin characters.",
+      "tl": "Itugma ang mga pagbasa sa Latin sa simbolo ng Baybayin."
     },
     "requirement": {
-      "en": "Correctly complete 10 distinct Latin-to-Baybayin source questions.",
-      "tl": "Itugma nang tama ang 10 magkaibang tanong mula Latin sa Baybayin."
+      "en": `Distinct correct matches · ${achievementPolicy.targets.symbol_builder}`,
+      "tl": `Magkakaibang tamang pares · ${achievementPolicy.targets.symbol_builder}`
     },
     "category": "listening-matching",
     "iconKey": "construct-outline",
     "condition": {
       "type": "metric",
       "metric": "buildQuestions",
-      "minimum": 10
+      "minimum": achievementPolicy.targets.symbol_builder
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -827,12 +828,12 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Perpektong Pagtutugma"
     },
     "description": {
-      "en": "Completed a matching challenge with every pair correct.",
-      "tl": "Itugma nang tama ang lahat ng pares sa isang hamon na may hindi bababa sa tatlong pares."
+      "en": "Match every pair correctly on a finished board.",
+      "tl": "Itugma nang tama ang lahat ng pares sa isang hamon."
     },
     "requirement": {
-      "en": "Submit a matching board containing at least three scoreable pairs, with every scoreable pair correct.",
-      "tl": "Itugma nang tama ang lahat ng pares sa isang hamon na may hindi bababa sa tatlong pares."
+      "en": `Minimum pairs on the board · ${achievementPolicy.perfectBoardMinimum}`,
+      "tl": `Pinakamababang bilang ng pares · ${achievementPolicy.perfectBoardMinimum}`
     },
     "category": "listening-matching",
     "iconKey": "checkbox-outline",
@@ -855,19 +856,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Guhit"
     },
     "description": {
-      "en": "Made your first Baybayin handwriting attempt.",
-      "tl": "Magsumite ng guhit at hintaying matapos ang pagkilala nito."
+      "en": "Submit handwriting that counts as a writing attempt.",
+      "tl": "Magsumite ng sulat na mabibilang na pagsubok."
     },
     "requirement": {
-      "en": "Submit the first valid, nonempty handwriting attempt and receive a completed local recognition result.",
-      "tl": "Magsumite ng guhit at hintaying matapos ang pagkilala nito."
+      "en": `Counted writing attempts · ${achievementPolicy.targets.first_stroke}`,
+      "tl": `Bilang ng pagsubok sa pagsulat · ${achievementPolicy.targets.first_stroke}`
     },
     "category": "handwriting",
     "iconKey": "brush-outline",
     "condition": {
       "type": "metric",
       "metric": "writingAttempts",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.first_stroke
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -883,19 +884,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Pagkilala"
     },
     "description": {
-      "en": "Successfully wrote your first recognized character.",
-      "tl": "Isulat nang tama ang inaasahang simbolo."
+      "en": "Write the requested character correctly.",
+      "tl": "Isulat nang tama ang hinihinging simbolo."
     },
     "requirement": {
-      "en": "Successfully write one expected character according to the existing target-versus-prediction evaluation.",
-      "tl": "Isulat nang tama ang inaasahang simbolo."
+      "en": `Accepted submissions · ${achievementPolicy.targets.first_recognition}`,
+      "tl": `Tinanggap na sagot · ${achievementPolicy.targets.first_recognition}`
     },
     "category": "handwriting",
     "iconKey": "checkmark-circle-outline",
     "condition": {
       "type": "metric",
       "metric": "writingSuccess",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.first_recognition
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -911,19 +912,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Batang Manunulat"
     },
     "description": {
-      "en": "Correctly completed three writing questions.",
-      "tl": "Sagutin nang tama ang 3 magkakaibang tanong sa pagsulat."
+      "en": "Answer different handwriting questions correctly.",
+      "tl": "Sagutin nang tama ang magkakaibang tanong sa pagsulat."
     },
     "requirement": {
-      "en": "Correctly complete three distinct handwriting assessment questions.",
-      "tl": "Sagutin nang tama ang 3 magkakaibang tanong sa pagsulat."
+      "en": `Distinct correct writing questions · ${achievementPolicy.targets.little_writer}`,
+      "tl": `Magkakaibang tamang sagot sa pagsulat · ${achievementPolicy.targets.little_writer}`
     },
     "category": "handwriting",
     "iconKey": "pencil-outline",
     "condition": {
       "type": "metric",
       "metric": "writingQuestions",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.little_writer
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -939,19 +940,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Umuunlad na Manunulat"
     },
     "description": {
-      "en": "Correctly completed five writing questions.",
-      "tl": "Sagutin nang tama ang 5 magkakaibang tanong sa pagsulat."
+      "en": "Answer different handwriting questions correctly.",
+      "tl": "Sagutin nang tama ang magkakaibang tanong sa pagsulat."
     },
     "requirement": {
-      "en": "Correctly complete five distinct handwriting assessment questions.",
-      "tl": "Sagutin nang tama ang 5 magkakaibang tanong sa pagsulat."
+      "en": `Distinct correct writing questions · ${achievementPolicy.targets.growing_writer}`,
+      "tl": `Magkakaibang tamang sagot sa pagsulat · ${achievementPolicy.targets.growing_writer}`
     },
     "category": "handwriting",
     "iconKey": "create-outline",
     "condition": {
       "type": "metric",
       "metric": "writingQuestions",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.growing_writer
     },
     "starValue": 2,
     "proposedStars": 2,
@@ -967,19 +968,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tiwalang Manunulat"
     },
     "description": {
-      "en": "Correctly completed 10 writing questions.",
-      "tl": "Sagutin nang tama ang 10 magkakaibang tanong sa pagsulat."
+      "en": "Answer different handwriting questions correctly.",
+      "tl": "Sagutin nang tama ang magkakaibang tanong sa pagsulat."
     },
     "requirement": {
-      "en": "Correctly complete 10 distinct handwriting assessment questions.",
-      "tl": "Sagutin nang tama ang 10 magkakaibang tanong sa pagsulat."
+      "en": `Distinct correct writing questions · ${achievementPolicy.targets.confident_writer}`,
+      "tl": `Magkakaibang tamang sagot sa pagsulat · ${achievementPolicy.targets.confident_writer}`
     },
     "category": "handwriting",
     "iconKey": "shield-checkmark-outline",
     "condition": {
       "type": "metric",
       "metric": "writingQuestions",
-      "minimum": 10
+      "minimum": achievementPolicy.targets.confident_writer
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -995,19 +996,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Dalubhasa sa Pagguhit"
     },
     "description": {
-      "en": "Correctly completed 20 writing questions.",
-      "tl": "Sagutin nang tama ang 20 magkakaibang tanong sa pagsulat."
+      "en": "Answer different handwriting questions correctly.",
+      "tl": "Sagutin nang tama ang magkakaibang tanong sa pagsulat."
     },
     "requirement": {
-      "en": "Correctly complete 20 distinct handwriting assessment questions.",
-      "tl": "Sagutin nang tama ang 20 magkakaibang tanong sa pagsulat."
+      "en": `Distinct correct writing questions · ${achievementPolicy.targets.master_of_strokes}`,
+      "tl": `Magkakaibang tamang sagot sa pagsulat · ${achievementPolicy.targets.master_of_strokes}`
     },
     "category": "handwriting",
     "iconKey": "color-wand-outline",
     "condition": {
       "type": "metric",
       "metric": "writingQuestions",
-      "minimum": 20
+      "minimum": achievementPolicy.targets.master_of_strokes
     },
     "starValue": 4,
     "proposedStars": 4,
@@ -1023,19 +1024,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Bayani ng Pagsulat"
     },
     "description": {
-      "en": "Correctly completed every approved writing question.",
-      "tl": "Sagutin nang tama ang 25 magkakaibang tanong sa pagsulat."
+      "en": "Answer different handwriting questions correctly.",
+      "tl": "Sagutin nang tama ang magkakaibang tanong sa pagsulat."
     },
     "requirement": {
-      "en": "Correctly complete all 25 distinct approved Character Writing source questions across eligible attempts.",
-      "tl": "Sagutin nang tama ang 25 magkakaibang tanong sa pagsulat."
+      "en": `Distinct correct writing questions · ${achievementPolicy.targets.baybayin_writing_hero}`,
+      "tl": `Magkakaibang tamang sagot sa pagsulat · ${achievementPolicy.targets.baybayin_writing_hero}`
     },
     "category": "handwriting",
     "iconKey": "trophy-outline",
     "condition": {
       "type": "metric",
       "metric": "writingQuestions",
-      "minimum": 25
+      "minimum": achievementPolicy.targets.baybayin_writing_hero
     },
     "starValue": 5,
     "proposedStars": 5,
@@ -1051,19 +1052,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Alagad ng Batayang Simbolo"
     },
     "description": {
-      "en": "Successfully wrote five different base consonants.",
-      "tl": "Isulat nang tama ang limang magkakaibang batayang katinig."
+      "en": "Write different base consonants correctly in quizzes.",
+      "tl": "Isulat nang tama ang iba’t ibang batayang katinig sa pagsusulit."
     },
     "requirement": {
-      "en": "Correctly write five distinct base-consonant assessment targets.",
-      "tl": "Isulat nang tama ang limang magkakaibang batayang katinig."
+      "en": `Distinct base consonants · ${achievementPolicy.targets.base_character_artist}`,
+      "tl": `Magkakaibang batayang katinig · ${achievementPolicy.targets.base_character_artist}`
     },
     "category": "handwriting",
     "iconKey": "color-palette-outline",
     "condition": {
       "type": "metric",
       "metric": "baseTargets",
-      "minimum": 5
+      "minimum": achievementPolicy.targets.base_character_artist
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -1079,19 +1080,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Alagad ng Kudlit sa Itaas"
     },
     "description": {
-      "en": "Successfully wrote three different upper-kudlit forms.",
-      "tl": "Isulat nang tama ang tatlong magkakaibang simbolong may kudlit sa itaas."
+      "en": "Write different upper-kudlit forms correctly in quizzes.",
+      "tl": "Isulat nang tama ang mga anyong may kudlit sa itaas sa pagsusulit."
     },
     "requirement": {
-      "en": "Correctly write three distinct upper-kudlit assessment targets.",
-      "tl": "Isulat nang tama ang tatlong magkakaibang simbolong may kudlit sa itaas."
+      "en": `Distinct upper-kudlit forms · ${achievementPolicy.targets.upper_kudlit_artist}`,
+      "tl": `Magkakaibang anyong may kudlit sa itaas · ${achievementPolicy.targets.upper_kudlit_artist}`
     },
     "category": "handwriting",
     "iconKey": "caret-up-circle-outline",
     "condition": {
       "type": "metric",
       "metric": "upperTargets",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.upper_kudlit_artist
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -1107,19 +1108,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Alagad ng Kudlit sa Ibaba"
     },
     "description": {
-      "en": "Successfully wrote three different lower-kudlit forms.",
-      "tl": "Isulat nang tama ang tatlong magkakaibang simbolong may kudlit sa ibaba."
+      "en": "Write different lower-kudlit forms correctly in quizzes.",
+      "tl": "Isulat nang tama ang mga anyong may kudlit sa ibaba sa pagsusulit."
     },
     "requirement": {
-      "en": "Correctly write three distinct lower-kudlit assessment targets.",
-      "tl": "Isulat nang tama ang tatlong magkakaibang simbolong may kudlit sa ibaba."
+      "en": `Distinct lower-kudlit forms · ${achievementPolicy.targets.lower_kudlit_artist}`,
+      "tl": `Magkakaibang anyong may kudlit sa ibaba · ${achievementPolicy.targets.lower_kudlit_artist}`
     },
     "category": "handwriting",
     "iconKey": "caret-down-circle-outline",
     "condition": {
       "type": "metric",
       "metric": "lowerTargets",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.lower_kudlit_artist
     },
     "starValue": 3,
     "proposedStars": 3,
@@ -1135,19 +1136,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Unang Pagsasanay"
     },
     "description": {
-      "en": "Completed your first learning checkpoint.",
-      "tl": "Tapusin ang 1 magkakaibang pagsasanay."
+      "en": "Finish different checkpoint quizzes.",
+      "tl": "Tapusin ang magkakaibang pagsusulit."
     },
     "requirement": {
-      "en": "Complete the first distinct topic-based assessment checkpoint under the existing completion policy.",
-      "tl": "Tapusin ang 1 magkakaibang pagsasanay."
+      "en": `Distinct checkpoints · ${achievementPolicy.targets.checkpoint_clearer}`,
+      "tl": `Magkakaibang pagsusulit · ${achievementPolicy.targets.checkpoint_clearer}`
     },
     "category": "milestones-adventures",
     "iconKey": "flag-outline",
     "condition": {
       "type": "metric",
       "metric": "checkpoints",
-      "minimum": 1
+      "minimum": achievementPolicy.targets.checkpoint_clearer
     },
     "starValue": 1,
     "proposedStars": 1,
@@ -1163,19 +1164,19 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Manlalakbay sa Pagsasanay"
     },
     "description": {
-      "en": "Completed three different checkpoints.",
-      "tl": "Tapusin ang 3 magkakaibang pagsasanay."
+      "en": "Finish different checkpoint quizzes.",
+      "tl": "Tapusin ang magkakaibang pagsusulit."
     },
     "requirement": {
-      "en": "Complete three distinct topic-based assessment checkpoints.",
-      "tl": "Tapusin ang 3 magkakaibang pagsasanay."
+      "en": `Distinct checkpoints · ${achievementPolicy.targets.checkpoint_explorer}`,
+      "tl": `Magkakaibang pagsusulit · ${achievementPolicy.targets.checkpoint_explorer}`
     },
     "category": "milestones-adventures",
     "iconKey": "map-outline",
     "condition": {
       "type": "metric",
       "metric": "checkpoints",
-      "minimum": 3
+      "minimum": achievementPolicy.targets.checkpoint_explorer
     },
     "starValue": 3,
     "proposedStars": 3,

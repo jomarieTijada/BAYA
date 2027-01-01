@@ -1,3 +1,4 @@
+import * as lessonSettings from '../../../../../constants/lessonPolicy';
 import { matchedShape as mockMatchedShape } from '../../../../../test-utils/v4Shape';
 import * as activityResume from '../../../../resume/ActivityResumeBoundary';
 import * as reliability from '../../../../../ml/recognitionReliability';
@@ -28,6 +29,10 @@ const mockReplace = jest.fn();
 let mockStrokeData: any;
 let mockViewport = { width: 1440, height: 900 };
 
+jest.mock('react-native-safe-area-context', () => ({
+  ...jest.requireActual('react-native-safe-area-context'),
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
 jest.mock('expo-router', () => ({
   useRouter: () => ({ dismissTo: mockDismissTo, replace: mockReplace }),
 }));
@@ -180,19 +185,30 @@ describe('Module 3 single-action BAYA recognition', () => {
     await screen.findByLabelText('Tagalog');
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText('Check your writing'));
-    await screen.findByText('Try writing the character more clearly.');
+    await screen.findByText(status === 'rejected' ? 'Try drawing one whole character in the box.' : 'Finish each line. Keep the whole character inside the box.');
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByTestId('baya-predicted-glyph')).toBeNull();
     expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
     expect(mockRecordAttempt).not.toHaveBeenCalled();
     expect(screen.getByLabelText('No stars earned yet. Two stars are needed.')).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Tagalog'));
-    expect(screen.getByText('Subukang isulat nang mas malinaw ang karakter.')).toBeTruthy();
+    expect(screen.getByText(status === 'rejected' ? 'Gumuhit ng isang buong karakter sa loob ng kahon.' : 'Tapusin ang bawat guhit. Isulat ang buong titik sa loob ng kahon.')).toBeTruthy();
     expect(screen.getByTestId('test-stroke-count').props.children).toBe(1);
     expect(mockRecognizeWriting).toHaveBeenCalledTimes(1);
     fireEvent.press(screen.getByLabelText('Ulitin ang pagsulat'));
     expect(screen.getByTestId('test-stroke-count').props.children).toBe(0);
     expect(mockRecordAttempt).not.toHaveBeenCalled();
+  });
+
+  it('shows recognition during a preview without saving the writing attempt', async () => {
+    const preview = jest.replaceProperty(lessonSettings, 'previewLessons', true);
+    try {
+      render(<WritingPracticeScreen topicId="topic-3-1" />);
+      fireEvent.press(screen.getByLabelText('Draw a test stroke'));
+      fireEvent.press(screen.getByLabelText('Check your writing'));
+      await waitFor(() => expect(screen.getByTestId('baya-predicted-class').props.children).toBe('A'));
+      expect(mockRecordAttempt).not.toHaveBeenCalled();
+    } finally { preview.restore(); }
   });
 
   it('runs one inference and shows only the top prediction with correctness separate from confidence', async () => {
@@ -285,7 +301,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText('Check your writing'));
-    await screen.findByText('Try writing the character more clearly.');
+    await screen.findByText('Finish each line. Keep the whole character inside the box.');
     expect(screen.queryByText('Great!')).toBeNull();
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
@@ -299,7 +315,7 @@ describe('Module 3 single-action BAYA recognition', () => {
     render(<WritingPracticeScreen topicId="topic-3-1" />);
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
-    await screen.findByText("Try writing the requested character.");
+    await screen.findByText("Look at the guide. Start with the main shape.");
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByText('Ibang simbolo ang nakita ni BAYA. Subukan nating muli.')).toBeNull();
     expect(screen.queryByText("Let's look at the writing again.")).toBeNull();
@@ -310,7 +326,7 @@ describe('Module 3 single-action BAYA recognition', () => {
   it.each([.19, .95, .999])('hides every wrong prediction at confidence %s', probability => {
     render(<BayaWritingGuide mascotSize={108} recognition={{status:'success',accepted:false,
       prediction:presentTopPrediction({classIndex:36,label:'ngo_ngu',probability})}} targetClass="e_i" />);
-    expect(screen.getByText(probability < .8 ? "Try writing the character more clearly." : "Try writing the requested character.")).toBeTruthy();
+    expect(screen.getByText(probability < .8 ? "Finish each line. Keep the whole character inside the box." : "Look at the guide. Start with the main shape.")).toBeTruthy();
     expect(screen.queryByText('Recognized Character')).toBeNull();
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
@@ -380,12 +396,13 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(screen.getByTestId('test-target').props.children).toBe('e_i');
     fireEvent.press(screen.getByLabelText('Draw a test stroke'));
     fireEvent.press(screen.getByLabelText("Check your writing"));
-    await screen.findByText("Try writing the requested character.");
+    await screen.findByText("Look at the guide. Start with the main shape.");
     expect(screen.getByText("Back")).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Previous character'));
     expect(screen.queryByTestId('baya-predicted-class')).toBeNull();
     expect(screen.getByTestId('test-target').props.children).toBe('a');
-    expect(screen.getByTestId('test-stroke-count').props.children).toBe(0);
+    expect(screen.getAllByTestId('test-stroke-count')).toHaveLength(1);
+    expect(screen.getByTestId('test-stroke-count').props.children).toBe(1);
     expect(screen.getByLabelText("Both stars earned. You can continue.")).toBeTruthy();
     expect(screen.getByLabelText('Previous character')).toBeDisabled();
     fireEvent.press(screen.getByLabelText('Next character'));
@@ -414,6 +431,27 @@ describe('Module 3 single-action BAYA recognition', () => {
     expect(screen.getByTestId('test-target').props.children).toBe('e_i');
     expect(screen.getByTestId('test-stroke-count').props.children).toBe(0);
     expect(screen.getByLabelText("Check your writing")).toBeTruthy();
+  });
+
+  it('confirms extra practice and retains both stars across a new check', async () => {
+    render(<WritingPracticeScreen topicId="topic-3-1" />);
+    await masterCurrent();
+    expect(screen.getByTestId('writing-completion')).toBeTruthy();
+    expect(screen.getByTestId('baya-writing-mascot')).toBeTruthy();
+    expect(screen.queryByTestId('baya-confidence-percentage')).toBeNull();
+    expect(screen.getByText('97.6%')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Practice again'));
+    fireEvent.press(screen.getByText('Cancel'));
+    expect(screen.getByTestId('test-stroke-count').props.children).toBe(1);
+    fireEvent.press(screen.getByLabelText('Practice again'));
+    fireEvent.press(screen.getByText('Retry now'));
+    expect(screen.queryByTestId('writing-completion')).toBeNull();
+    expect(screen.getByTestId('test-stroke-count').props.children).toBe(0);
+    expect(screen.getByLabelText(english(masteryLabel(2)))).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Draw a test stroke'));
+    fireEvent.press(screen.getByLabelText('Check your writing'));
+    await waitFor(() => expect(screen.getByTestId('writing-completion')).toBeTruthy());
+    expect(mockRecordAttempt).toHaveBeenCalledTimes(3);
   });
 
   it('does not let a stale retry empty the locked completed canvas', async () => {
@@ -489,7 +527,7 @@ describe('Module 3 single-action BAYA recognition', () => {
         mockRecognizeWriting.mockResolvedValueOnce([{ label: 'ma', classIndex: 27, probability: 0.99 }]);
         fireEvent.press(screen.getByLabelText('Draw a test stroke'));
         fireEvent.press(screen.getByLabelText("Check your writing"));
-        await screen.findByText("Try writing the requested character.");
+        await screen.findByText("Look at the guide. Start with the main shape.");
         expect(screen.getByLabelText("One of two stars earned.")).toBeTruthy();
       }
     }
@@ -781,6 +819,13 @@ describe('Module 3 single-action BAYA recognition', () => {
   });
 
 
+  it('opens the end of the previous topic from the first writing character', () => {
+    render(<WritingPracticeScreen topicId="topic-3-2" />);
+    fireEvent.press(screen.getByLabelText('Go back to the previous topic'));
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/learner/activities/[topicId]', params: { topicId: 'topic-3-1', lessonPage: 'last' } });
+    expect(mockRecordAttempt).not.toHaveBeenCalled();
+  });
+
   it('exits at a topic boundary without writing an earlier selection', async () => {
     const view = render(<WritingPracticeScreen topicId="topic-3-2" />);
     await act(async () => screen.UNSAFE_getByType(ActivityHeader).props.onBack());
@@ -806,9 +851,9 @@ describe('Module 3 single-action BAYA recognition', () => {
     }
     expect(service.completeTopic).toHaveBeenCalledTimes(1);
     expect(service.completeTopic).toHaveBeenCalledWith(topic.id);
-    fireEvent.press(screen.getByLabelText('Clear test canvas'));
+    expect(screen.queryByLabelText('Clear test canvas')).toBeNull();
     await act(async () => finishCompletion());
-    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-' + topic.id } });
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/learner/character-activities', params: { checkpointId: 'checkpoint-v1-' + topic.id, fromLesson: '1' } });
     await act(async () => screen.UNSAFE_getByType(WritingNavigation).props.onNext());
     expect(service.completeTopic).toHaveBeenCalledTimes(1);
   }, 45000);

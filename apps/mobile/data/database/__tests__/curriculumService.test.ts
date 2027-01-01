@@ -1,3 +1,7 @@
+import * as previewPolicy from '../../../constants/lessonPolicy';
+import { checkpointEligibility } from '../../../application/characterActivities/curriculum';
+import { localLearnerService } from '../../../application/services/localLearnerService';
+import { readWallet } from '../../../application/rewards/wallet';
 import { DatabaseSync } from 'node:sqlite';
 import { setDatabaseConnection, closeDatabaseConnection, configurePragmas } from '../connection';
 import { runMigrations } from '../../../application/services/localDatabase';
@@ -99,6 +103,25 @@ describe('Strict curriculum service and SQLite boundaries', () => {
     await seedCurriculum(db);
   });
   afterEach(async () => { await closeDatabaseConnection(); });
+
+  it('previews all topics without granting completion, quiz eligibility or wallet credit', async () => {
+    const learner = await localLearnerService.saveProfile('Preview', '', db);
+    const before = await readWallet(learner.profile_id, db);
+    const original = previewPolicy.previewLessons;
+    jest.replaceProperty(previewPolicy, 'previewLessons', true);
+    try {
+      const modules = await curriculumService.getCurriculumModules(db);
+      expect(modules.flatMap(m => m.topics).every(t => t.status === 'available' && !t.completed)).toBe(true);
+      expect(checkpointEligibility('checkpoint-v1-topic-2-1', modules).eligible).toBe(false);
+      await expect(localLearnerService.completeTopic('topic-3-1', db)).rejects.toThrow('locked');
+      expect((await localLearnerService.getCompletedTopicIds(db)).size).toBe(0);
+      expect(await readWallet(learner.profile_id, db)).toEqual(before);
+    } finally {
+      jest.restoreAllMocks();
+    }
+    expect(previewPolicy.previewLessons).toBe(original);
+    await expectApprovedCurriculum(db);
+  });
 
   it('loads all four configured modules and exact titles from SQLite', async () => {
     await expectApprovedCurriculum(db);

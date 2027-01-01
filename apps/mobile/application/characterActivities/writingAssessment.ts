@@ -1,3 +1,4 @@
+import { previewLessons } from '../../constants/lessonPolicy';
 import { validateCharacterMarks } from './modifierValidation';
 import { hasRecognizableExtent } from './writingInput';
 import { separatePracticeBody } from './sideInk';
@@ -32,14 +33,14 @@ export async function assessPracticeWriting(
   if (separatePracticeBody(strokes, geometry)) {
     return { ranked: [], decision: { status: 'separate-ink' as const }, attempt: null };
   }
-  const predictions = await recognizeWriting(strokes, geometry, 3, { ...observer, expectedCharacter: target });
+  const predictions = await recognizeWriting(strokes, geometry, 3, { ...observer, expectedCharacter: target, lessonPreview: previewLessons });
   if (!validPredictions(predictions)) throw new Error('BAYA recognition returned malformed predictions.');
   const ranked = validateCharacterMarks(rankPredictions(predictions), strokes, geometry);
-  const decision = assessRecognition(ranked, target);
+  const decision = assessRecognition(ranked, target, previewLessons);
   const miss = decision.status === 'rejected' && decision.reason !== 'validated-non-baybayin';
   if (decision.status !== 'recognized' && !miss) return { ranked, decision, attempt: null };
   const top = ranked[0];
-  const valid = canAwardWritingMastery({ strokes, geometry, target, decision });
+  const valid = canAwardWritingMastery({ strokes, geometry, target, decision, preview: previewLessons });
   const attempt: ModelWritingAttempt = {
     characterId: target, strokeData: strokes, imageData: null,
     recognizedClassId: BAYA_CLASS_LABELS[top.classIndex], confidence: top.probability, shape: top.shape,

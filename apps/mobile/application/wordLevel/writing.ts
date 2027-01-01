@@ -3,15 +3,15 @@ import type { Target } from '../../content/wordLevel';
 import { evaluateWord } from '../wordRecognition/alignment';
 import { characterReview, feedback } from '../wordRecognition/feedback';
 import { lineField } from '../wordRecognition/notebook';
-import { recognizeWord, type Field, type WordInput } from '../wordRecognition/service';
+import { recognizeWord, type Field, type FieldCache, type WordInput } from '../wordRecognition/service';
 import { units } from './items';
 
 export type Size = { width: number; height: number };
 export type Fault = Field['fault'];
 // No storage, attempt, reward or readiness dependencies. The recognizer sees
 // only the learner's fields. Resolve the prompt after observation completes.
-export async function inspect(input: WordInput, target: Target | readonly string[], signal: AbortSignal) {
-  const result = await recognizeWord(input, signal);
+export async function inspect(input: WordInput, target: Target | readonly string[], signal: AbortSignal, cache?: FieldCache) {
+  const result = await (cache ? recognizeWord(input, signal, cache) : recognizeWord(input, signal));
   signal.throwIfAborted();
   const expected = typeof target === 'string' ? units(target) : target;
   const grade = evaluateWord(result, [expected]);

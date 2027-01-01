@@ -68,7 +68,10 @@ export function StorybookTopicLayout({
       columnGap,
   );
   const readingWidth = chars(constrained ? 58 : 74) + horizontalPadding + columnGap;
-  const isStacked = availableWidth < (readingLayout ? readingWidth : minimumSpreadWidth);
+  // Navigation arrows and safe insets can make a landscape page narrower
+  // than two desktop panels. Keep the columns side by side as they shrink.
+  const isStacked = viewport.width <= viewport.height
+    && availableWidth < (readingLayout ? readingWidth : minimumSpreadWidth);
   const onLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
     if (pageSize.width !== layout.width || pageSize.height !== layout.height) {
       setPageSize({ width: layout.width, height: layout.height });

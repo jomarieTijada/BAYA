@@ -1,3 +1,5 @@
+import type { FieldCache } from '../../../../application/wordRecognition/service';
+import { playCue } from '../../../../application/audio/effects';
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StrokeData } from '../../../../content/writingEngine';
@@ -18,7 +20,7 @@ import { WordPaper } from '../writing/WordPaper';
 import { Tool } from '../writing/WordControls';
 import { Model, s } from './Cards';
 
-export function Notebook({ target, boxes, finish }: { target: Target; boxes: boolean; finish: () => void }) {
+export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxes: boolean; onBusyChange: (busy: boolean) => void }) {
   const { language } = useLocalization();
   const copy = (en: string, tl: string) => (language === 'tl' ? tl : en);
   const ids = units(target);
@@ -32,6 +34,7 @@ export function Notebook({ target, boxes, finish }: { target: Target; boxes: boo
   const [notice, setNotice] = useState('');
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
+  const cache = useRef<FieldCache>(new Map());
   const sizes = useRef<Size[]>([]);
   const faults = useRef<Fault[]>([]);
   const request = useRef<AbortController | null>(null);
@@ -39,6 +42,7 @@ export function Notebook({ target, boxes, finish }: { target: Target; boxes: boo
   const offset = useRef(0);
   const visible = useRef(0);
   const disabled = busy || drawing;
+  useEffect(() => { onBusyChange(disabled); }, [disabled, onBusyChange]);
   const hasInk = ink.some((strokes) => strokes?.length);
   useEffect(() => () => request.current?.abort(), []);
   function reset() {
@@ -63,7 +67,8 @@ export function Notebook({ target, boxes, finish }: { target: Target; boxes: boo
     setBusy(true);
     try {
       const input = capture(boxes, ink, sizes.current, faults.current, ids.length);
-      const result = await inspect(input, target, controller.signal);
+      const result = await inspect(input, target, controller.signal, cache.current);
+      if (!controller.signal.aborted && result.reason !== 'technical') playCue(result.reason === 'correct' ? 'canvas' : 'incorrect');
       if (!controller.signal.aborted) setReview(result);
     } catch {
       if (!controller.signal.aborted) setNotice(message('technical', language));
@@ -212,7 +217,6 @@ export function Notebook({ target, boxes, finish }: { target: Target; boxes: boo
       <Text style={s.body}>
         {copy('Writing practice only. No points.', 'Pagsasanay lang sa pagsulat. Walang puntos.')}
       </Text>
-      <Tool label={copy('Continue', 'Magpatuloy')} disabled={disabled} onPress={finish} />
     </View>
   );
 }

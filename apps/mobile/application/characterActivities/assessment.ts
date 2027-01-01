@@ -2,16 +2,18 @@ import { matchingPair, matchingBoards, modifierAlternatives } from '../../conten
 import { glyphClass, questionRecording, type CharacterQuestion } from '../../content/characterActivities';
 import { getAssessmentSet } from '../../content/characterActivities/checkpoints';
 import { assessRecognition } from '../../ml/recognitionReliability';
+import {validV8} from '../../ml/v8/decision';
+import {validStandard} from '../../ml/v7a/score';
 import history from '../../ml/bayaQuizHistory.json';
 import { MIN_OCR_CONFIDENCE, validShape } from '../../content/writingMastery';
 import type { BayaPrediction } from '../../ml/writingRecognition';
 
-export type Answer = { kind: 'mascot-match-v3'; alternativeGlyph?: string; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction; rubric?: 'ocr-floor-v1' | 'v6-validity-v1' } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
+export type Answer = { kind: 'mascot-match-v3'; alternativeGlyph?: string; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'matching-v2'; targetQuestionId: string; boardId: string; boardStart: number; audioPlayed?: boolean } | { kind: 'choice'; optionId: string; audioPlayed?: boolean } | { kind: 'writing'; prediction: BayaPrediction; rubric?: 'v8-review-1' | 'v8-fixed02-F' | 'v7a-standard-v1' | 'ocr-floor-v1' | 'v6-validity-v1' } | { kind: 'unavailable'; reason: 'recording-pending-validation' };
 export type Response = { questionId: string; answer: Answer; correct: boolean | null; answeredAt: string };
 export type SetAttempt = {
   version: 1; id: string; profileId: string; activityId: string; setId: string;
   startedAt: string; updatedAt: string; cursor: number; responses: Response[];
-  failures: { questionId: string; reason: string; at: string }[]; syncState: 'local-only';
+  failures: { questionId: string; reason: string; at: string; subtype?: string; check?: import('./writingAudit').WritingCheck }[]; syncState: 'local-only';
 };
 function getAssessmentSetForQuestion(boardId: string) {
   if (!boardId.startsWith('matching-v2:')) throw Error('Invalid board');
@@ -58,14 +60,20 @@ export const attemptedCount = (a: SetAttempt) => a.responses.filter(r => r.corre
 export const complete = (a: SetAttempt) => attemptedCount(a) === getAssessmentSet(a.setId).set.questions.length;
 function savedWritingScore({ prediction: p, rubric }: Extract<Answer, {kind:'writing'}>, target: string) {
   const v6 = rubric === 'v6-validity-v1';
-  const labels = v6 ? history.v6 : history.legacy;
-  if ((rubric !== undefined && !v6 && rubric !== 'ocr-floor-v1') ||
+  const v7 = rubric === 'v7a-standard-v1';
+  const review = rubric === 'v8-review-1';
+  const v8 = review || rubric === 'v8-fixed02-F';
+  const labels = v6 || v7 || v8 ? history.v6 : history.legacy;
+  if ((rubric !== undefined && !v8 && !v7 && !v6 && rubric !== 'ocr-floor-v1') ||
       !Number.isInteger(p.classIndex) || labels[p.classIndex] !== p.label || !p.label ||
       !Number.isFinite(p.probability) || p.probability < 0 || p.probability > 1)
     throw Error('Invalid saved writing prediction');
   if (p.rejection || p.label !== target) return false;
   if (!rubric && !p.shape) return p.probability >= MIN_OCR_CONFIDENCE;
   if (rubric && p.probability < MIN_OCR_CONFIDENCE) return false;
+  if (v8) return p.probability >= history.v8Policy.raw_floor && validV8(p.shape, history.v8Policy, review ? p.probability : undefined) &&
+    (p.validityProbability===undefined || p.validityProbability===p.shape?.validityProbability);
+  if (v7) return (p.validityProbability===undefined || p.validityProbability===p.shape?.validityProbability) && validStandard(p.shape,history.v7aPolicy);
   if (v6 && p.validityProbability !== undefined && p.validityProbability !== p.shape?.validityProbability) return false;
   return validShape(p.shape, history.v6Policy, v6);
 }

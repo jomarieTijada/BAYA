@@ -1,3 +1,4 @@
+import { previewLessons } from '../../constants/lessonPolicy';
 /** All learner content is bounded by the approved manifest, including fallbacks. */
 import { activityContentService, activityContentFromDatabase } from './activityContentService';
 import { modifierLesson } from '../../content/modifierLessons';
@@ -47,6 +48,15 @@ export const curriculumService = {
     await Promise.all(modules.flatMap(module => module.topics.map(async topic => {
       topic.contentAvailable = !!modifierLesson(topic.id) || getBaybayinCharacterTopic(topic.id) !== null || getWritingTopic(topic.id) !== null || !!(await content.getByTopicId(topic.id));
     })));
+    // Only change the view. Completion, checkpoint eligibility and backup use real evidence.
+    if (previewLessons) {
+      for (const module of modules) {
+        if (module.status === 'locked') module.status = 'current';
+        for (const topic of module.topics) {
+          if (topic.status === 'locked' && topic.contentAvailable) topic.status = 'available';
+        }
+      }
+    }
     return modules;
   },
 

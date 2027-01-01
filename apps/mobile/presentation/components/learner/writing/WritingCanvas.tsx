@@ -3,6 +3,7 @@ import { AccessibilityView } from '../../../localization/components';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View, type GestureResponderEvent, type ViewStyle } from 'react-native';
 import { WRITING_INPUT_LIMITS } from '../../../../content/writingCanvasValidation';
+import { PracticeCues } from './PracticeCues';
 import Svg, { Path } from 'react-native-svg';
 import { Colors, Radius } from '../../../../constants/theme';
 import { appendTouchPoint, strokePath, type StrokeData } from '../../../../content/writingEngine';
@@ -11,20 +12,21 @@ const inside = (point: { x: number; y: number }) => Number.isFinite(point.x) && 
 
 export type WritingCanvasSize = { width: number; height: number };
 
-const InkPath = React.memo(function InkPath({stroke,weight,uniform}: {stroke:StrokeData[number];weight:number;uniform:boolean}) {
+const InkPath = React.memo(function InkPath({stroke,weight}: {stroke:StrokeData[number];weight:number}) {
   return <Path d={strokePath(stroke) + (stroke.length===1?' l0.01,0':'')} fill="none"
     stroke={Colors.textPrimary} strokeLinecap="round" strokeLinejoin="round"
-    vectorEffect={uniform ? "non-scaling-stroke" : undefined} strokeWidth={weight}/>;
+    strokeWidth={weight}/>;
 });
 
-export function WritingCanvas({ children, label, strokes, onChange, onInputFault, onStrokeActive, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, uniformPen = false, disabled = false, targetRef }: { children?:React.ReactNode; label?:string; strokes: StrokeData; onChange: (strokes: StrokeData) => void; onInputFault?: (fault: 'overflow'|'interrupted') => void; onStrokeActive?: (active:boolean) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; uniformPen?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
+export function WritingCanvas({ practice, children, label, strokes, onChange, onInputFault, onStrokeActive, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, aspectAwareInput = false, disabled = false, targetRef }: { practice?: React.ComponentProps<typeof PracticeCues>['hints']; children?:React.ReactNode; label?:string; strokes: StrokeData; onChange: (strokes: StrokeData) => void; onInputFault?: (fault: 'overflow'|'interrupted') => void; onStrokeActive?: (active:boolean) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; aspectAwareInput?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
   const [size, setSize] = useState({ width: 1, height: 1 });
+  const [drawing, setDrawing] = useState(false);
   const working = useRef<StrokeData>(strokes);
   const activeStroke = useRef(false);
   const interrupt = useRef<(() => void) | null>(null);
   const surface = useRef<View | null>(null);
-  const handlers = useRef({ onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, uniformPen });
-  useEffect(() => { handlers.current = { onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, uniformPen }; }, [onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, uniformPen]);
+  const handlers = useRef({ onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, aspectAwareInput });
+  useEffect(() => { handlers.current = { onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, aspectAwareInput }; }, [onChange, onInputFault, onStrokeActive, onStrokeEnd, disabled, aspectAwareInput]);
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const element = surface.current as unknown as HTMLElement;
@@ -40,19 +42,19 @@ export function WritingCanvas({ children, label, strokes, onChange, onInputFault
       if (handlers.current.onInputFault && working.current.reduce((n,s)=>n+s.length,0)>=WRITING_INPUT_LIMITS.maxPoints) {
         handlers.current.onInputFault('overflow'); activeStroke.current=false; return;
       }
-      working.current = appendTouchPoint(working.current, point, handlers.current.uniformPen ? bounds.width / bounds.height : 1);
+      working.current = appendTouchPoint(working.current, point, handlers.current.aspectAwareInput ? bounds.width / bounds.height : 1);
     };
     // Finish the current stroke
     const finish = () => {
       if (pointer === null) return;
-      flush(); activeStroke.current = false; handlers.current.onStrokeActive?.(false);
+      flush(); setDrawing(false); activeStroke.current = false; handlers.current.onStrokeActive?.(false);
       const ended = pointer; pointer = null;
       if (element.hasPointerCapture(ended)) element.releasePointerCapture(ended);
       handlers.current.onStrokeEnd?.(working.current);
     };
     const down = (event: PointerEvent) => {
       if (pointer !== null) {
-        if (!handlers.current.uniformPen) { handlers.current.onInputFault?.('interrupted'); finish(); }
+        if (!handlers.current.aspectAwareInput) { handlers.current.onInputFault?.('interrupted'); finish(); }
         return;
       }
       if (handlers.current.disabled || !event.isPrimary || event.button !== 0) return;
@@ -60,7 +62,7 @@ export function WritingCanvas({ children, label, strokes, onChange, onInputFault
       event.preventDefault(); bounds = element.getBoundingClientRect();
       const point = { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height, t: Date.now() };
       if (!inside(point)) return;
-      pointer = event.pointerId; activeStroke.current = true; handlers.current.onStrokeActive?.(true);
+      pointer = event.pointerId; setDrawing(true); activeStroke.current = true; handlers.current.onStrokeActive?.(true);
       element.setPointerCapture(pointer);
       working.current = [...working.current, [point]];
       publish();
@@ -105,8 +107,8 @@ export function WritingCanvas({ children, label, strokes, onChange, onInputFault
   useEffect(() => { if (!activeStroke.current || !strokes.length) working.current = strokes; if (!strokes.length) activeStroke.current = false; }, [strokes]);
   /*Normalizes coordinates*/
   const touchPointFromEvent = useCallback((event: GestureResponderEvent) => ({ x: event.nativeEvent.locationX / size.width, y: event.nativeEvent.locationY / size.height, t: Date.now() }), [size]);
-  const begin = (event: GestureResponderEvent) => { const point = touchPointFromEvent(event); activeStroke.current = false; if (disabled || event.nativeEvent.touches?.length > 1 || !inside(point) || working.current.reduce((n, stroke) => n + stroke.length, 0) >= WRITING_INPUT_LIMITS.maxPoints) return; activeStroke.current = true; working.current = [...working.current, [point]]; onChange(working.current); };
-  const move = (event: GestureResponderEvent) => { const point = touchPointFromEvent(event); if (disabled || !activeStroke.current) return; if (event.nativeEvent.touches?.length > 1) { activeStroke.current = false; return; } if (!inside(point)) { activeStroke.current = false; return; } const next = appendTouchPoint(working.current, point, uniformPen ? size.width / size.height : 1); if (next === working.current) return; working.current = next; onChange(next); };
+  const begin = (event: GestureResponderEvent) => { const point = touchPointFromEvent(event); activeStroke.current = false; if (disabled || event.nativeEvent.touches?.length > 1 || !inside(point) || working.current.reduce((n, stroke) => n + stroke.length, 0) >= WRITING_INPUT_LIMITS.maxPoints) return; setDrawing(true); activeStroke.current = true; working.current = [...working.current, [point]]; onChange(working.current); };
+  const move = (event: GestureResponderEvent) => { const point = touchPointFromEvent(event); if (disabled || !activeStroke.current) return; if (event.nativeEvent.touches?.length > 1) { activeStroke.current = false; return; } if (!inside(point)) { activeStroke.current = false; return; } const next = appendTouchPoint(working.current, point, aspectAwareInput ? size.width / size.height : 1); if (next === working.current) return; working.current = next; onChange(next); };
   return <AccessibilityView
     ref={node => { surface.current = node; if (targetRef) targetRef.current = node; }}
     collapsable={false}
@@ -124,8 +126,8 @@ export function WritingCanvas({ children, label, strokes, onChange, onInputFault
     onMoveShouldSetResponder={() => false}
     onResponderGrant={begin}
     onResponderMove={move}
-    onResponderRelease={() => { activeStroke.current = false; onStrokeEnd?.(working.current); }}
-    onResponderTerminate={() => { activeStroke.current = false; onStrokeEnd?.(working.current); }}
+    onResponderRelease={() => { setDrawing(false); activeStroke.current = false; onStrokeEnd?.(working.current); }}
+    onResponderTerminate={() => { setDrawing(false); activeStroke.current = false; onStrokeEnd?.(working.current); }}
     onResponderTerminationRequest={() => false}
     onStartShouldSetResponder={() => Platform.OS !== 'web' && !disabled}
     style={[styles.canvas, !fillHeight && ((() => {
@@ -138,12 +140,12 @@ export function WritingCanvas({ children, label, strokes, onChange, onInputFault
     testID="writing-canvas"
   >
     {children}
+    {!drawing && !!practice?.extras.length && <PracticeCues hints={practice} />}
     {hintImage !== undefined && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <GavinoGlyph accessibilityLabel="Malabong gabay para sundan ang simbolo" source={hintImage} style={styles.traceImage} testID="writing-trace-guide" />
     </View>}
     <Svg height="100%" pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} viewBox="0 0 1000 1000" width="100%">
-      {strokes.map((stroke, index) => <InkPath key={index} stroke={stroke} uniform={uniformPen}
-        weight={uniformPen ? Math.max(2, Math.min(size.width,size.height)*.017) : compact ? 17 : 13} />)}
+      {strokes.map((stroke, index) => <InkPath key={index} stroke={stroke} weight={compact ? 17 : 13} />)}
     </Svg>
   </AccessibilityView>;
 }

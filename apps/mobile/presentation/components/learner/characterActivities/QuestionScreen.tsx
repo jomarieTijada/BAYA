@@ -1,3 +1,4 @@
+import { playCue } from '../../../../application/audio/effects';
 import { clamp, useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
 import { BayaModelError } from '../../../../ml/BayaModelError';
 import { HintButton } from '../rewards/HintButton';
@@ -9,6 +10,7 @@ import { characterActivityService as service } from '../../../../application/ser
 import { validWritingCanvas } from '../../../../content/writingCanvasValidation';
 import type { StrokeData } from '../../../../content/writingEngine';
 import { recognizeQuizWriting } from '../../../../application/characterActivities/quizWriting';
+import { auditCheck } from '../../../../application/characterActivities/writingAudit';
 import { assessQuizWriting } from '../../../../application/characterActivities/writingAssessment';
 import { canonicalTarget } from '../../../../ml/bayaClassLabels';
 import { writingClassId } from '../../../../content/writingMastery';
@@ -65,8 +67,13 @@ export function QuestionScreen({ activity, question: q, attempt, onChange, total
         answer = { kind: 'choice', optionId: selected, audioPlayed: played };
       } else if (!answer && q.type === 'handwriting') {
         const insufficientStatus = strokes.length ? 'too-small' : 'empty';
-        if (!validWritingCanvas(strokes, geometry)) { setRecognition({status: insufficientStatus}); return; }
         const target = glyphClass(q.expectedGlyph);
+        const guided = hintedQuestion === hintKey;
+        if (!validWritingCanvas(strokes, geometry)) {
+          auditCheck('quiz', target, guided, strokes, geometry, insufficientStatus, [], q.id);
+          setRecognition({status: insufficientStatus});
+          return;
+        }
         const version = canvasVersion.current;
         const analyzing = setTimeout(() => {
           if (mounted.current && version === canvasVersion.current) setRecognition({status: 'analyzing'});
@@ -74,14 +81,18 @@ export function QuestionScreen({ activity, question: q, attempt, onChange, total
         const predictions = await recognizeQuizWriting(strokes, geometry, target).finally(() => clearTimeout(analyzing));
         if (!mounted.current || version !== canvasVersion.current) return;
         if (typeof predictions === 'string') {
+          auditCheck('quiz', target, guided, strokes, geometry, predictions, [], q.id);
           setRecognition({ status: predictions });
           return;
         }
         const assessment = assessQuizWriting(predictions, target);
+        const check = auditCheck('quiz', target, guided, strokes, geometry,
+          assessment.failure ?? 'accepted', predictions, q.id);
         if (!assessment.answer) {
-          await service.failure(attempt, assessment.failure);
+          await service.failure(attempt, assessment.failure, undefined, check);
           const { decision } = assessment;
           if (mounted.current) {
+            playCue('incorrect');
             if (decision.status === 'recognized') {
               setRecognition({ status: 'success', prediction: presentTopPrediction(decision.prediction),
                 accepted: false, shapeReason: decision.prediction.shape });
@@ -95,6 +106,7 @@ export function QuestionScreen({ activity, question: q, attempt, onChange, total
       pendingAnswer.current = answer;
       const saved = await service.submit(attempt, q.id, answer);
       if (mounted.current) {
+        playCue(saved.responses[attempt.cursor]?.correct ? (q.type === 'handwriting' ? 'canvas' : 'correct') : 'incorrect');
         if (q.type === 'multiple-choice') { onChange(await service.advance(saved)); }
         else onChange(saved);
       }
@@ -117,7 +129,7 @@ export function QuestionScreen({ activity, question: q, attempt, onChange, total
         ...response.answer.prediction, label: canonicalTarget(response.answer.prediction.label),
         classIndex: writingClassId(response.answer.prediction.label),
       })} : recognition}
-      canvas={{strokes, uniformPen:true, onChange: next => { if (!lock.current && !response) { pendingAnswer.current=null;setStrokes(next);setError('');setRecognition({status:'idle'}); } }, onSizeChange:resizeCanvas, disabled:busy || !!response}}
+      canvas={{strokes, aspectAwareInput:true, onChange: next => { if (!lock.current && !response) { pendingAnswer.current=null;setStrokes(next);setError('');setRecognition({status:'idle'}); } }, onSizeChange:resizeCanvas, disabled:busy || !!response}}
       onClear={clear} onUndo={() => { if (!lock.current && !response) {setStrokes(prev=>prev.slice(0,-1));pendingAnswer.current=null;setError('');setRecognition({status:'idle'});} }}
       onCheck={() => void submit()} onNext={() => void advance()} />
   </View>;

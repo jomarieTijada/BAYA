@@ -4,14 +4,15 @@ import { Colors, FontFamily } from '../../../../constants/theme';
 import { Pressable, Text } from '../../../localization/components';
 import { AppIcon } from '../../ui/AppIcon';
 
-export function CharacterNavigation({ index, total, locked, canAdvance, onPrevious, onNext }: {
+export function CharacterNavigation({ index, total, locked, canAdvance, hasPreviousTopic, onPrevious, onNext }: {
   index: number; total: number; locked: boolean; canAdvance: boolean;
+  hasPreviousTopic: boolean;
   onPrevious: () => void; onNext: () => void;
 }) {
   function arrow(previous: boolean) {
-    const disabled = locked || (previous ? index === 0 : !canAdvance);
+    const disabled = locked || (previous ? index === 0 && !hasPreviousTopic : !canAdvance);
     return <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled}
-      accessibilityLabel={previous ? 'Previous character' : 'Susunod na simbolo'}
+      accessibilityLabel={previous ? (index === 0 && hasPreviousTopic ? 'Bumalik sa nakaraang paksa' : 'Previous character') : 'Susunod na simbolo'}
       onPress={previous ? onPrevious : onNext}
       style={({ pressed }) => [styles.arrow, disabled && styles.disabled, pressed && styles.pressed]}>
       <AppIcon name={previous ? 'chevronLeft' : 'chevronRight'} size={22} color="primaryText" />

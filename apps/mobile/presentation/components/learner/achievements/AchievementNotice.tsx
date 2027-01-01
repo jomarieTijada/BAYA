@@ -1,3 +1,4 @@
+import { playCue } from '../../../../application/audio/effects';
 import {metalName} from '../../../../content/achievements/tiers';
 import {useEffect, useRef} from 'react';
 import {usePathname} from 'expo-router';
@@ -31,6 +32,7 @@ export function AchievementNotice() {
           : upgrades.length>1 ? (tl ? `${upgrades.length} bagong antas ng nakamit` : `${upgrades.length} achievement tiers unlocked`)
           : upgrade && upgradedTitle ? metalName(upgrade.event_type.endsWith('silver')?'silver':'bronze',tl)+' · '+upgradedTitle
           : (tl ? 'Mga baryang nakuha' : 'Coins earned');
+        if (ids.length || upgrades.length) playCue('achievement');
         toast(message, 'success', coins);
         if (ids.length) await notice.acknowledge();
       }).catch(error=>console.warn('[BAYA] Reward popup unavailable',error));

@@ -76,9 +76,12 @@ export const learnerRepository = {
        GROUP BY activity_id HAVING MIN(attempted_at) >= ? AND MIN(attempted_at) < ?;`, [learnerId, start, end]);
   },
   acceptedWriting(db: DatabaseConnection, profileId: string, topicId: string, startedAt: string) {
-    return db.getAllAsync<{ character_id: string; recognized_result: string; confidence_value: number }>(
-      `SELECT w.character_id, a.recognized_result, a.confidence_value FROM writing_attempts w JOIN activity_attempts a ON a.attempt_id = w.attempt_id
-       WHERE a.learner_profile_id = ? AND a.activity_id = ? AND a.result_status = 'valid' AND a.attempted_at >= ?;`, [profileId, topicId, startedAt]);
+    return db.getAllAsync<{ character_id: string; recognized_result: string; confidence_value: number; stroke_json: string | null }>(
+      `SELECT w.character_id, a.recognized_result, a.confidence_value,
+         CASE WHEN ROW_NUMBER() OVER (PARTITION BY w.character_id, a.recognized_result ORDER BY a.attempted_at DESC, a.rowid DESC) = 1
+           THEN w.stroke_json END AS stroke_json
+       FROM writing_attempts w JOIN activity_attempts a ON a.attempt_id = w.attempt_id
+       WHERE a.learner_profile_id = ? AND a.activity_id = ? AND a.result_status = 'valid' AND a.attempted_at >= ? ORDER BY a.attempted_at, a.rowid;`, [profileId, topicId, startedAt]);
   },
   async complete(tx: DatabaseConnection, learnerId: string, topicId: string, now: string) {
     await tx.runAsync(

@@ -17,7 +17,8 @@ export const achievementRepository = {
   },
 
   writingStats(db: DatabaseConnection, profileId: string) {
-    return db.getFirstAsync<{ total: number; valid: number }>(`SELECT COUNT(*) total, COALESCE(SUM(a.result_status = 'valid'),0) valid FROM activity_attempts a JOIN writing_attempts w ON a.attempt_id = w.attempt_id WHERE a.learner_profile_id = ? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6') AND a.result_status IN ('valid','invalid');`, [profileId]);
+    return db.getFirstAsync<{ total: number; valid: number }>(`SELECT COUNT(*) total, COALESCE(SUM(a.result_status = 'valid'),0) valid FROM activity_attempts a JOIN writing_attempts w ON a.attempt_id = w.attempt_id WHERE a.learner_profile_id = ? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6','baya_v7a','baya_v8') AND a.result_status IN ('valid','invalid')
+      AND (w.scoring_method NOT IN ('baya_v7a','baya_v8') OR a.result_status = 'valid');`, [profileId]);
   },
 
   unlocked(db: DatabaseConnection, profileId: string) {

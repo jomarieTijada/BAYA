@@ -1,6 +1,8 @@
 import { mkdtempSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { auditCheck } from '../../../application/characterActivities/writingAudit';
+import { isV8 } from '../../../ml/bayaModelConfig';
 import { matchedShape } from '../../../test-utils/v4Shape';
 import { glyphClass, characterActivities } from '../../../content/characterActivities';
 import { writingClassId } from '../../../content/writingMastery';
@@ -174,6 +176,27 @@ describe('Character assessment SQLite persistence', () => {
     expect(first.balance).toBe(20+6*15);
     await localLearnerService.completeTopic('topic-1-1',db);
     expect(await readWallet(a.profileId,db)).toEqual(first);
+  });
+  if (isV8) it('round-trips structural evidence alongside a legacy failure without awarding credit', async () => {
+    for (const {topics} of approvedCurriculum)
+      for (const {id} of topics) await localLearnerService.completeTopic(id,db);
+    const a = await service.begin('checkpoint-v1-topic-3-2',false,db);
+    const q = getAssessmentSet(a.setId).set.questions[0];
+    if (q.type !== 'handwriting') throw Error('Expected handwriting');
+    const target = glyphClass(q.expectedGlyph);
+    await service.failure(a,'structure-retry',db);
+    const shape = {...matchedShape,passed:false,v8:{...matchedShape.v8!,geometry:11,outcome:'uncertain drawing' as const}};
+    const check = auditCheck('quiz',target,false,[[{x:.2,y:.2},{x:.3,y:.3},{x:.6,y:.2}]],
+      {width:320,height:200},'structure-retry',[{label:target,classIndex:writingClassId(target),probability:.96,shape}],q.id);
+    await service.failure(a,'structure-retry',db,check);
+    const resumed = await service.begin(a.setId,false,db);
+    expect(resumed.responses).toHaveLength(0);
+    expect(resumed.failures).toHaveLength(2);
+    expect(resumed.failures[0].check).toBeUndefined();
+    expect(resumed.failures[1]).toMatchObject({subtype:'geometry-profile',check:{
+      raw:.96, validity:expect.any(Number), predicted:target, target, geometry:11, similarity:expect.any(Number),
+      references:expect.arrayContaining([expect.objectContaining({topology:expect.any(Number)})]),
+    }});
   });
   it.each(['1','0'])('uses a five-coin writing hint offline with backup spending flag %s',async flag=>{
     for(const {topics} of approvedCurriculum) {

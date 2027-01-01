@@ -1,3 +1,4 @@
+import { achievementPolicy } from '../../content/achievements/policy';
 import { matchingBoards } from '../../content/characterActivities/matching';
 import { withIntroCredit } from '../characterActivities/introCredit';
 import { approvedCurriculum } from '../../content/approvedCurriculum';
@@ -41,7 +42,7 @@ export function evaluateAchievements(e: AchievementEvidence): AchievementState[]
     recordings: unique(events('audio')), pairs: unique(matched.map(r => r.questionId)),
     boardCorrect: Math.max(0, ...boards.map(b => b.filter(r => r.correct === true).length)),
     audioQuestions: questions(1), decodeQuestions: questions(2), buildQuestions: questions(3),
-    perfectBoard: Number(boards.some(b => b.filter(r => r.correct !== null).length >= 3 && b.every(r => r.correct === true))),
+    perfectBoard: Number(boards.some(b => b.filter(r => r.correct !== null).length >= achievementPolicy.perfectBoardMinimum && b.every(r => r.correct === true))),
     writingAttempts: e.writingAttempts + e.attempts.flatMap(a => a.responses).filter(r => r.answer.kind === 'writing').length,
     writingSuccess: e.writingSuccess + written.length, writingQuestions: unique(written.map(r => r.questionId)),
     baseTargets: targets('base-consonant'), upperTargets: targets('upper-kudlit'), lowerTargets: targets('lower-kudlit'),

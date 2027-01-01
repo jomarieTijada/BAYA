@@ -1,9 +1,10 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Pressable, Modal, Platform, Text, View, StyleSheet } from 'react-native';
+import { Pressable, Platform, Text, View, StyleSheet } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useResponsiveLayout } from '../../presentation/hooks/useResponsiveLayout';
 import { TracingHintButton, WritingToolbar } from '../../presentation/components/learner/writing/WritingToolbar';
 import { WritingNavigation } from '../../presentation/components/learner/writing/WritingNavigation';
+import { playCue } from '../../application/audio/effects';
 import { BackButton } from '../../presentation/components/ui/BackButton';
 import { WordTarget } from '../../presentation/components/learner/writing/WordTarget';
 import { WordPaper } from '../../presentation/components/learner/writing/WordPaper';
@@ -19,6 +20,7 @@ import { useLocalization } from '../../presentation/localization/LocalizationPro
 import type { StrokeData } from '../../content/writingEngine';
 import { preloadBayaModel } from '../../ml/bayaModel';
 import { lessonWords, token } from '../../application/wordRecognition/language';
+import { WordPopup } from '../../presentation/components/learner/writing/WordPopup';
 import { WordReview } from '../../presentation/components/learner/writing/WordReview';
 import { type WordCheck } from '../../presentation/wordRecognition/WordDiagnostics';
 import {
@@ -265,6 +267,7 @@ export default function WordPractice() {
       setPartial(checkedWord.partial);
       if (!assessment) {
         if (result.status === 'recognized') {
+          playCue('canvas');
           const possibilities = result.candidates.length
             ? result.candidates.join(' · ')
             : result.truncated
@@ -281,6 +284,7 @@ export default function WordPractice() {
         const { grade, response, passed } = checkedWord;
         setOutcome(grade);
         if (grade.status !== 'technical-error') {
+          playCue(grade.status === 'correct' ? 'canvas' : 'incorrect');
           if (grade.status !== 'correct') setHint(false);
           setPanel('results');
         }
@@ -437,67 +441,44 @@ export default function WordPractice() {
   function menu() {
     if (!panel) return null;
     const showReview = panel === 'results' && check && review.length > 0;
-    const panelWidth = Math.min(
-      width - 20,
-      panel === 'guide' ? Math.max(510, guide.units.length * 138) : showReview ? 740 : 430
-    );
+    const maxWidth = panel === 'guide' ? Math.max(510, guide.units.length * 138) : showReview ? 740 : 430;
     return (
-      <Modal transparent animationType="fade" onRequestClose={closeMenu}>
-        <View style={[local.shade, safe]}>
-          <Pressable style={StyleSheet.absoluteFill} accessible={false} onPress={closeMenu} />
-          <View
-            style={[
-              styles.panel,
-              {
-                width: panelWidth,
-                maxHeight: height - 20,
-                gap: 8,
-              },
-              (short || width < 360) && { padding: 10 },
-            ]}
-          >
-            <Tool
-              label={copy('Close', 'Isara')}
-              icon="close"
-              hideText
-              style={{ position: 'absolute', right: 10, top: 8, zIndex: 1 }}
-              onPress={closeMenu}
+      <WordPopup copy={copy} maxWidth={maxWidth} onClose={closeMenu}>
+        {(panelWidth) => (
+          panel === 'guide' ? (
+            <WordGuide
+              dense={height < 490}
+              title={target}
+              guide={guide}
+              copy={copy}
+              active={boxes ? active : undefined}
+              matched={matched}
+              issues={issues}
             />
-            {panel === 'guide' ? (
-              <WordGuide
-                dense={height < 490}
-                title={target}
-                guide={guide}
-                copy={copy}
-                active={boxes ? active : undefined}
-                matched={matched}
-                issues={issues}
-              />
-            ) : showReview && check ? (
-              <WordReview
-                {...{ target, guide, copy, language, review, success, height }}
-                width={panelWidth}
-                input={check.input}
-                onAction={success ? advance : retry}
-              />
-            ) : (
-              <WordResults
-                {...{
-                  copy,
-                  language,
-                  notice,
-                  reading,
-                  title,
-                  detail,
-                  check: __DEV__ ? check : null,
-                  success,
-                }}
-                size={short ? 0 : 110}
-              />
-            )}
-          </View>
-        </View>
-      </Modal>
+          ) : showReview && check ? (
+            <WordReview
+              {...{ target, guide, copy, language, review, success, height }}
+              width={panelWidth}
+              input={check.input}
+              onAction={success ? advance : retry}
+            />
+          ) : (
+            <WordResults
+              {...{
+                copy,
+                language,
+                notice,
+                reading,
+                title,
+                detail,
+                check: __DEV__ ? check : null,
+                success,
+              }}
+              size={short ? 0 : 110}
+            />
+          )
+        )}
+      </WordPopup>
     );
   }
   return (
@@ -640,11 +621,5 @@ const local = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
     gap: 6,
-  },
-  shade: {
-    flex: 1,
-    backgroundColor: 'rgba(41,30,18,.38)',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 });

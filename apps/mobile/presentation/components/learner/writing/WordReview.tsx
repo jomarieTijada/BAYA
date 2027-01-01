@@ -1,5 +1,5 @@
 import { useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { getBaybayinTracingGuide } from '../../../../content/baybayinTracingGuides';
@@ -13,10 +13,11 @@ import { AppIcon } from '../../ui/AppIcon';
 import { GavinoGlyph } from '../../ui/GavinoGlyph';
 import { WritingFeedback } from './BayaWritingGuide';
 import { presentTopPrediction } from './recognitionPresentation';
+import { WordTutorial, reviewSteps } from './WordTutorial';
 import { styles, type Copy } from './WordControls';
 
 function Handwriting({ field, ids, missing }: { field: Field; ids?: number[]; missing: string }) {
-  const strokes = ids ? ids.map((i) => field.strokes[i]) : field.strokes;
+  const strokes = ids ? ids.map((i) => field.strokes[i]).filter(line => line?.length) : field.strokes;
   if (!strokes.length) return <Text style={styles.caption}>{missing}</Text>;
   // Use the original canvas aspect ratio, including detached dots and crosses.
   const aspect = field.geometry.width / field.geometry.height;
@@ -63,6 +64,10 @@ type Props = {
   height: number;
   success: boolean;
   onAction: () => void;
+  tutorial?: boolean;
+  actionLabel?: string;
+  summary?: React.ReactNode;
+  successMessage?: string;
 };
 
 export function WordReview({
@@ -76,6 +81,10 @@ export function WordReview({
   height,
   success,
   onAction,
+  tutorial = false,
+  actionLabel,
+  summary,
+  successMessage,
 }: Props) {
   const [selected, setSelected] = useState(() =>
     Math.max(
@@ -83,6 +92,10 @@ export function WordReview({
       review.findIndex((r) => !r.matched)
     )
   );
+  const tabs = useRef<View>(null);
+  const canvas = useRef<View>(null);
+  const feedbackTarget = useRef<View>(null);
+  const action = useRef<View>(null);
   const item = review[selected];
   const field = input.mode === 'guided' ? input.fields[selected] : input.field;
   const { chars, control, scale } = useLayoutMetrics();
@@ -90,18 +103,24 @@ export function WordReview({
   const dense = height < control * 11 * scale;
   const side = Math.max(80, Math.min(170, (height - 178) * 0.7, width * (stacked ? 0.34 : 0.22)));
   const glyphSize = Math.min(side, width * (stacked ? 0.38 : 0.25) - 12);
-  const label = success ? copy('Next word', 'Susunod na salita') : copy('Retry', 'Ulitin');
+  const label = actionLabel ?? (success ? copy('Next word', 'Susunod na salita') : copy('Retry', 'Ulitin'));
+  const actionButton = <View ref={action} collapsable={false}>
+    <AppButton compact label={label} accessibilityLabel={label} onPress={onAction} style={s.action} />
+  </View>;
   const feedback = item.matched
     ? success
-      ? copy('Great work!', 'Magaling!')
+      ? successMessage ?? copy('Great work!', 'Magaling!')
       : copy('You got it!', 'Tama!')
     : message(item.reason, language);
   return (
     <ScrollView testID="word-review" contentContainerStyle={{ gap: dense ? 10 : 16 }}>
       <View style={s.header}>
         <Text style={[styles.heading, { fontSize: dense ? 22 : 28, color: '#843D08' }]}>{success ? target : copy('Try again', 'Subukang muli')}</Text>
+        {tutorial && <WordTutorial title={copy('How to review your word', 'Gabay sa pagsusuri')}
+          targets={{ tabs, canvas, feedback: feedbackTarget, action }}
+          steps={reviewSteps(copy, item.whole, success, review.some(unit => unit.matched))} />}
         {!item.whole && (
-          <View style={s.tabs}>
+          <View ref={tabs} collapsable={false} style={s.tabs}>
             {review.map((unit, i) => {
               const name = success ? guide.units[i].sound.toUpperCase() : String(i + 1);
               const active = selected === i;
@@ -145,6 +164,7 @@ export function WordReview({
           </View>
         )}
       </View>
+      {summary}
       <View
         style={{
           flexDirection: stacked ? 'column' : 'row',
@@ -159,7 +179,7 @@ export function WordReview({
             gap: 12,
           }}
         >
-          <View style={styles.row}>
+          <View ref={canvas} collapsable={false} style={styles.row}>
             {success && (
               <View style={[s.sample, { backgroundColor: '#FFF3D5' }]} testID="review-guide">
                 <Text style={[styles.caption, { color: '#8C490C' }]}>
@@ -187,11 +207,9 @@ export function WordReview({
               </View>
             </View>
           </View>
-          {!stacked && (
-            <AppButton compact label={label} accessibilityLabel={label} onPress={onAction} style={s.action} />
-          )}
+          {!stacked && actionButton}
         </View>
-        <View
+        <View ref={feedbackTarget} collapsable={false}
           style={{
             flex: stacked ? undefined : 1,
             width: stacked ? '100%' : undefined,
@@ -205,9 +223,7 @@ export function WordReview({
             prediction={success && item.prediction ? presentTopPrediction(item.prediction) : undefined}
           />
         </View>
-        {stacked && (
-          <AppButton compact label={label} accessibilityLabel={label} onPress={onAction} style={s.action} />
-        )}
+        {stacked && actionButton}
       </View>
     </ScrollView>
   );

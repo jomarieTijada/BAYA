@@ -23,12 +23,16 @@ function browserFixture(standalone = false) {
   return { browser, lock, displayMode, install: () => installLandscapeLock(browser as unknown as Window) };
 }
 
-it('allows a fullscreen modifier lesson to rotate and restores landscape on exit', () => {
+it('keeps every lock request in landscape when the app enters and leaves fullscreen', () => {
   const { browser, lock, install } = browserFixture(true);
-  installLandscapeLock(browser as unknown as Window, true)();
-  expect(lock).toHaveBeenLastCalledWith('any');
-  install();
-  expect(lock).toHaveBeenLastCalledWith('landscape');
+  const cleanup = install();
+  const change = browser.document.addEventListener.mock.calls[0][1];
+  browser.document.fullscreenElement = {};
+  change();
+  browser.document.fullscreenElement = null;
+  change();
+  expect(lock.mock.calls).toEqual([['landscape'], ['landscape'], ['landscape']]);
+  cleanup();
 });
 
 it('leaves ordinary browser tabs alone and attempts once when fullscreen becomes eligible', () => {

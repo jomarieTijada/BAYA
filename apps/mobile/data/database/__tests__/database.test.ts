@@ -1,3 +1,4 @@
+import { backfillRewards } from '../../../application/rewards/awards';
 import { createSyncTasks } from '../../../application/cloud/sync';
 import { readProgressSnapshot } from '../../../application/progress/localProgressSnapshot';
 import { createProgressServices } from '../../../application/progress/progressService';
@@ -524,6 +525,18 @@ describe('BAYA SQLite Database Foundation', () => {
     expect(await readWallet(id,db)).toMatchObject({balance:23,stars:0});
     expect((await runMigrations(db)).appliedCount).toBe(0);
     expect(await readWallet(id,db)).toMatchObject({balance:23,stars:0});
+  });
+
+  test('does not award writing coins for a completion marker without a full traversal', async () => {
+    await runMigrations(db); await seedCurriculum(db);
+    const learner = await localLearnerService.saveProfile('Preview', '', db);
+    for (const module of approvedCurriculum.slice(0, -1)) {
+      for (const topic of module.topics) await localLearnerService.completeTopic(topic.id, db);
+    }
+    const before = await readWallet(learner.profile_id, db);
+    await localLearnerService.completeTopic('topic-3-1', db);
+    await backfillRewards(db, learner.profile_id);
+    expect(await readWallet(learner.profile_id, db)).toEqual(before);
   });
 
   test('improves a fully mastered writing topic from second-try successes to first-try successes', async () => {

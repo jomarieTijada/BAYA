@@ -1,3 +1,4 @@
+import '../../../test-utils/v6Selection';
 import { quizFrame, recognizeQuizWriting } from '../quizWriting';
 import { captureWritingRgba, recognizePrepared, CAPTURE_SIZE } from '../../../ml/writingRecognition';
 

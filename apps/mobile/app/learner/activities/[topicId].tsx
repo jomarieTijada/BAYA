@@ -10,16 +10,10 @@ import { WritingPracticeScreen } from '../../../presentation/components/learner/
 
 function ActivityContent() {
   const { topicId, lessonPage } = useLocalSearchParams<{ topicId: string; lessonPage?: string }>();
-  if (modifierLesson(topicId) || getBaybayinCharacterTopic(topicId)) return <CharacterTopicScreen topicId={topicId} />;
+  if (modifierLesson(topicId) || getBaybayinCharacterTopic(topicId)) return <CharacterTopicScreen topicId={topicId} startAtEnd={lessonPage === 'last'} />;
   const writing = getWritingTopic(topicId);
-  if (writing) return <WritingPracticeScreen topicId={writing.id} />;
-  return <StorybookTopicScreen topicId={topicId ?? ''} initialPage={(() => {
-    if (lessonPage === 'content') {
-      return 'content';
-    } else {
-      return 'introduction';
-    }
-  })()} />;
+  if (writing) return <WritingPracticeScreen topicId={writing.id} startAtEnd={lessonPage === 'last'} />;
+  return <StorybookTopicScreen topicId={topicId ?? ''} initialPage={lessonPage === 'content' ? 'content' : 'introduction'} />;
 }
 
 export default function TopicActivityRoute() {

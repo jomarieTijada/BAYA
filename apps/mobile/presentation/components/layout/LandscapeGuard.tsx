@@ -15,12 +15,11 @@ const getDevice = () => Platform.OS !== 'web' || (typeof window !== 'undefined' 
 const getServerDevice = () => Platform.OS !== 'web';
 
 /** Overlay, never replace, the lesson so rotation retains the learner's work. */
-export function LandscapeGuard({ children, allowPortrait = false }: PropsWithChildren<{ allowPortrait?: boolean }>) {
+export function LandscapeGuard({ children }: PropsWithChildren) {
   const { height, width } = useWindowDimensions();
   const mobile = useSyncExternalStore(subscribeToDevice, getDevice, getServerDevice);
   const content = useRef<View>(null);
-  const blocked = !allowPortrait && mobile && height > width;
-  // A portrait-capable route only suppresses the warning. It must never unlock the app.
+  const blocked = mobile && height >= width;
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const element = content.current as unknown as HTMLElement | null;

@@ -1,5 +1,9 @@
 /** Complete-message templates; captured names and identifiers are never translated. */
 export const messages = [
+  {"source": "Use at least {min} characters.", "en": "Use at least {min} characters.", "tl": "Gumamit ng hindi bababa sa {min} karakter."},
+  {"source": "Use {max} characters or fewer.", "en": "Use {max} characters or fewer.", "tl": "Gumamit ng {max} karakter o mas kaunti."},
+  {"source": "Use {min} to {max} letters, numbers, or underscores. Start with a letter.", "en": "Use {min} to {max} letters, numbers, or underscores. Start with a letter.", "tl": "Gumamit ng {min} hanggang {max} na letra, numero, o underscore. Magsimula sa letra."},
+  {"source": "Enter a learner capacity from {min} to {max}.", "en": "Enter a learner capacity from {min} to {max}.", "tl": "Maglagay ng bilang mula {min} hanggang {max}."},
   { "source": "Confidence: {v0}", "en": "Confidence: {v0}", "tl": "Kumpiyansa (confidence): {v0}" },
   {
     "source": "Hakbang {v0} ng {v1}",

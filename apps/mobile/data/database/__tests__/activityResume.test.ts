@@ -1,4 +1,4 @@
-import { isV6 } from '../../../ml/bayaModelConfig';
+import { isV6,isV7,isV8 } from '../../../ml/bayaModelConfig';
 import { matchedShape } from '../../../test-utils/v4Shape';
 import { createInMemoryDatabase } from '../../../test-utils/sqlite';
 import type { DatabaseConnection } from '../types';
@@ -55,13 +55,13 @@ describe('profile-owned activity resume (real SQLite)', () => {
     const attempt = { characterId: 'a', strokeData: [[{ x: .1, y: .2 }, { x: .5, y: .7 }]], imageData: null,
       recognizedClassId: 'a', attemptedAt: '2026-10-01T00:00:00.000Z', shape: matchedShape, confidence: .9, result: 'valid' as const };
     for (let n = 0; n < 2; n++) await localLearnerService.recordWritingAttempt(c.topicId, attempt, db, owner);
-    expect(await resume.writingProgress(c, db)).toEqual({ counts: {}, alreadyCompleted: false });
+    expect(await resume.writingProgress(c, db)).toEqual({ counts: {}, results: {}, alreadyCompleted: false });
     await db.runAsync("INSERT INTO activity_attempts(attempt_id,learner_profile_id,activity_id,result_status,attempted_at) VALUES ('review',?,?,'completed',?)", [owner, c.topicId, c.startedAt]);
     const before = await db.getAllAsync('SELECT * FROM activity_attempts');
-    expect(await resume.writingProgress(c, db)).toEqual({ counts: { a: 2 }, alreadyCompleted: true });
+    expect(await resume.writingProgress(c, db)).toEqual({ counts: { a: 2 }, results: { a: { confidence: .9, strokes: attempt.strokeData } }, alreadyCompleted: true });
     expect(await db.getAllAsync('SELECT * FROM activity_attempts')).toEqual(before);
   });
-  if (isV6) it('resumes legacy RA under DA/RA once and leaves historical attempts intact', async () => {
+  if (isV6 || isV7 || isV8) it('resumes legacy RA under DA/RA once and leaves historical attempts intact', async () => {
     const c = checkpoint('topic-3-2');
     const sample = { characterId: 'da_ra', strokeData: [[{ x: .1, y: .2 }, { x: .5, y: .7 }]], imageData: null,
       recognizedClassId: 'da_ra', attemptedAt: '2026-11-01T00:00:01.000Z', shape: matchedShape, confidence: .9, result: 'valid' as const };

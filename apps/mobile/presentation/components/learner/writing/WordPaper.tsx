@@ -141,7 +141,7 @@ export function WordPaper({
             compact
             dense
             fillHeight
-            uniformPen
+            aspectAwareInput
             disabled={busy}
             label={copy('Baybayin writing area', 'Lugar ng pagsusulat ng Baybayin')}
             strokes={ink[0] ?? empty}

@@ -1,3 +1,4 @@
+import { playCue } from '../../../../application/audio/effects';
 import { useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
 import { characterLabel } from '../../../../content/traditionalCharacters';
 import {RewardCelebration,EarnedCoins} from '../rewards/RewardCelebration';
@@ -88,6 +89,12 @@ function AssessmentCompletion({activity,selected,onBack,set,busy,error,onNext,on
   const rows=wallet?.rows.filter(r=>r.policy_version===2 && selected.some(a=>a.id===r.attempt_id))??[];
   const earned=rows.reduce((n,r)=>n+Math.max(0,r.amount),0);
   const rating=totals.pending ? 0 : checkpoint && selected.length===1 ? checkpointRating(selected[0]) : performanceRating(totals.correct,totals.scored);
+  useEffect(() => {
+    playCue('finish');
+    if (!rating) return;
+    const timer = setTimeout(() => playCue('star'), 370);
+    return () => clearTimeout(timer);
+  }, [attemptKey, rating]);
   const variants = encouragement[tl ? 'tl' : 'en'][totals.pending && rating === 3 ? 2 : rating];
   const variant = Array.from(attemptKey).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 0) % variants.length;
   const label=language === 'tl' ? 'Iskor' : 'Score';

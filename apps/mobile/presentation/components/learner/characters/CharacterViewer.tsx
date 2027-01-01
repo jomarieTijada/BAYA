@@ -41,7 +41,7 @@ function CharacterExampleGuide({ character, compact, large, short, isStacked }: 
       mascotSpeaking={speaking}
       mascotLoading={loading}
       mascotDisabled={!available}
-      mascotSize={Math.min(isStacked ? 200 : 280, width * (isStacked ? 0.44 : 0.23), height * 0.6)}
+      mascotSize={Math.min(isStacked ? 200 : 280, width * (isStacked ? 0.44 : short ? 0.17 : 0.23), height * 0.6)}
       maxSpreadMascotWidth={(() => {
         if (large) {
           return 360;
@@ -88,7 +88,7 @@ function ExampleWord({ character, large, short }: { character: BaybayinCharacter
   const size = availableWidth ? Math.min(limit, Math.floor(availableWidth / glyphs.length)) : limit;
   const start = word.toLowerCase().indexOf(highlightedSyllable.toLowerCase());
   const end = start + highlightedSyllable.length;
-  const latinSize = 'form' in character && availableWidth
+  const latinSize = (short || 'form' in character) && availableWidth
     ? Math.max(14, Math.min(short ? 24 : large ? 38 : 32, Math.floor(availableWidth / (word.length * .78))))
     : undefined;
   return (
@@ -133,7 +133,7 @@ function ExampleWord({ character, large, short }: { character: BaybayinCharacter
 
 export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCharacter }: Props) {
   const { text } = useLocalization();
-  const { width, isCompactHeight, isDesktop, isPhone, isTablet, isLandscape } = useResponsiveLayout();
+  const { isCompactHeight, isDesktop, isPhone, isTablet } = useResponsiveLayout();
   const compact = isCompactHeight || isPhone || isTablet;
   const large = isDesktop && !isCompactHeight;
   const selector = useRef<ScrollView>(null);
@@ -173,7 +173,6 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
     <View style={styles.root} testID="character-viewer">
       <StorybookTopicLayout
         compactSpread={compact}
-        minimumContentWidth={modified ? (isLandscape ? 208 : width / 2) : undefined}
         visualAspectRatio={4 / 3}
         visual={(
           <View style={[styles.glyphCard, compact && styles.glyphCardCompact]}>

@@ -1,3 +1,4 @@
+import { previewLessons } from '../../constants/lessonPolicy';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AppState, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -13,14 +14,14 @@ import { PendingScreen } from '../components/ui/PendingIndicator';
 import { AppButton } from '../components/ui/AppButton';
 import { Text } from '../localization/components';
 
-type ResumeContext = { initial: Checkpoint; counts: Record<string, number>; alreadyCompleted?: boolean; update: (draft: ActivityDraft, immediate?: boolean) => void; flush: () => Promise<void>; isActive: () => boolean };
+type ResumeContext = { initial: Checkpoint; counts: Record<string, number>; results?: import('../../application/characterActivities/writingSession').WritingResults; alreadyCompleted?: boolean; update: (draft: ActivityDraft, immediate?: boolean) => void; flush: () => Promise<void>; isActive: () => boolean };
 const Context = createContext<ResumeContext | null>(null);
 export const useActivityResume = () => useContext(Context);
 
 /** Scope one mounted activity instance to the selected local learner. */
 export function ActivityResumeBoundary({ topicId, children, initialPage }: React.PropsWithChildren<{ topicId: string; initialPage?: string }>) {
   const router = useRouter();
-  const [state, setState] = useState<{ initial: Checkpoint; counts: Record<string, number>; alreadyCompleted?: boolean } | null>(null);
+  const [state, setState] = useState<{ initial: Checkpoint; counts: Record<string, number>; results?: import('../../application/characterActivities/writingSession').WritingResults; alreadyCompleted?: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
   const latest = useRef<Checkpoint | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,6 +58,16 @@ export function ActivityResumeBoundary({ topicId, children, initialPage }: React
         const topic = await curriculumService.getTopicById(topicId);
         if (!topic || topic.status === 'locked') { if (current) router.replace('/learner/lessons'); return; }
       }
+      if (previewLessons) {
+        const draft = initialDraft(topicId);
+        if (!draft || !current) return;
+        if (draft.kind === 'story' && initialPage === 'content') draft.page = 'content';
+        const now = new Date().toISOString();
+        // Leave latest empty so focus changes and background flushes cannot persist a preview.
+        setState({ initial: { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID,
+          profileId: profile.profile_id, topicId, startedAt: now, savedAt: now, draft }, counts: {} });
+        return;
+      }
       await activityResumeService.rememberOpened(profile.profile_id, topicId);
       if (!current) return;
       if (latest.current?.profileId === profile.profile_id && latest.current.topicId === topicId) { setState(previous => previous ? { ...previous } : previous); return; }
@@ -66,10 +77,10 @@ export function ActivityResumeBoundary({ topicId, children, initialPage }: React
       if (!draft || !current) return;
       const now = new Date().toISOString();
       const initial: Checkpoint = saved ?? { version: 1, contentVersion: APPROVED_CONTENT_VERSION_ID, profileId: profile.profile_id, topicId, startedAt: now, savedAt: now, draft };
-      const { counts, alreadyCompleted } = await activityResumeService.writingProgress(initial);
+      const { counts, results, alreadyCompleted } = await activityResumeService.writingProgress(initial);
       if (!current) return;
       latest.current = initial;
-      setState({ initial, counts, alreadyCompleted });
+      setState({ initial, counts, results, alreadyCompleted });
       void flush();
     })().catch(() => { if (current) setFailed(true); });
     return () => { current = false; focused.current = false; focusEpoch.current += 1; void flush(); };
@@ -86,6 +97,7 @@ export function ActivityResumeBoundary({ topicId, children, initialPage }: React
   return <Context.Provider value={{ ...state, update, flush, isActive: () => focused.current && focusEpoch.current === epoch }}>
     <View key={`${state.initial.profileId}:${state.initial.startedAt}`} style={{ flex: 1 }}>
       {failed && <View><Text accessibilityLiveRegion="polite">Your work could not be saved. Keep this page open and try again.</Text><AppButton accessibilityLabel="Try again" label="Try again" onPress={() => { void flush(); }} /></View>}
+      {previewLessons && <Text style={{ textAlign: 'center', backgroundColor: '#FFF0C1', color: '#533900' }}>Lesson preview - progress and rewards are off</Text>}
       {children}
     </View>
   </Context.Provider>;

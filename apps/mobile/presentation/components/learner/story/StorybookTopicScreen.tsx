@@ -1,3 +1,6 @@
+import { previewLessons } from '../../../../constants/lessonPolicy';
+import { ModuleComplete } from '../activity/ModuleComplete';
+import { playCue } from '../../../../application/audio/effects';
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import { useActivityResume } from '../../../resume/ActivityResumeBoundary';
 import { useLocalizedAlert } from '../../../localization/useLocalizedAlert';
@@ -24,7 +27,7 @@ import { LessonVideoIntroduction } from './LessonVideoIntroduction';
 /** Renders every approved topic section inside one shared storybook shell. */
 export function StorybookTopicScreen({ topicId, initialPage = 'introduction' }: { topicId: string; initialPage?: 'introduction' | 'content' }) {
   const resume = useActivityResume();
-  if (resume?.initial.draft.kind === 'story') initialPage = resume.initial.draft.page;
+  if (initialPage !== 'content' && resume?.initial.draft.kind === 'story') initialPage = resume.initial.draft.page;
   return <StorybookTopicSession key={`${topicId}:${initialPage}`} topicId={topicId} initialPage={initialPage} />;
 }
 
@@ -36,6 +39,7 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
   const compact = isPhone || isTablet || isCompactHeight;
   const [loaded, setLoaded] = useState<TopicActivityData | null>(null);
   const [isAdvancing, setIsAdvancing] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [videoTopic, setVideoTopic] = useState<string | null>((() => {
     if (initialPage === 'content') {
       return topicId;
@@ -74,6 +78,7 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
   };
   const completeAndNext = async () => {
     if (advancing.current || !module) return;
+    if (previewLessons) return backToTopics();
     advancing.current = true;
     setIsAdvancing(true);
     let target;
@@ -88,8 +93,10 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
       else await localLearnerService.completeTopic(topicId);
       if (resume && !resume.isActive()) return;
       if (__DEV__) console.info('[BAYA Progress] navigate topicId=%s target=%s', topicId, target);
-      if (index < module.topics.length - 1) openTopic(module.topics[index + 1].id);
-      else backToTopics();
+      if (index < module.topics.length - 1) {
+        playCue('next');
+        openTopic(module.topics[index + 1].id);
+      } else setFinished(true);
     } catch (error) {
       if (__DEV__) console.warn('[BAYA Progress] request topicId=%s status=failed', topicId, { error, stack: (() => {
         if (error instanceof Error) {
@@ -105,6 +112,11 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
     }
   };
 
+  if (finished && module) {
+    const next = approvedCurriculum[approvedCurriculum.indexOf(module) + 1]?.topics[0];
+    return <ModuleComplete title={module.title} count={module.topics.length} onTopics={backToTopics}
+      onNext={next && (() => router.replace({ pathname: '/learner/activities/[topicId]', params: { topicId: next.id } }))} />;
+  }
   const step = data?.steps[0] ?? null;
   let content;
   if (step && ['story', 'slide', 'concept'].includes(step.type) && step.content && 'content' in step.content) {
@@ -140,49 +152,17 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
       showBottomNavigation={false}
       activeRoute="/learner/lessons"
       backgroundColor="#FFFDF7"
-      floatingFooter
       footer={(
         <StoryNavigation
+          docked
+          position={{ current: index + 1, total: module.topics.length }}
           disabled={isAdvancing}
-          onPrevious={(() => {
-            if (!showIntroduction && hasIntroduction) {
-              return () => setVideoTopic(null);
-            } else {
-              if (index > 0) {
-                return () => openTopic(module.topics[index - 1].id);
-              } else {
-                return undefined;
-              }
-            }
-          })()}
-          previousAccessibilityLabel={(() => {
-            if (!showIntroduction && hasIntroduction) {
-              return 'Bumalik sa panimula';
-            } else {
-              return undefined;
-            }
-          })()}
-          onNext={(() => {
-            if (showIntroduction) {
-              return () => setVideoTopic(topicId);
-            } else {
-              return completeAndNext;
-            }
-          })()}
-          nextLabel={(() => {
-            if (showIntroduction) {
-              return 'Panoorin ang Video';
-            } else {
-              return undefined;
-            }
-          })()}
-          nextAccessibilityLabel={(() => {
-            if (showIntroduction) {
-              return 'Panoorin ang Video';
-            } else {
-              return undefined;
-            }
-          })()}
+          onPrevious={!showIntroduction && hasIntroduction ? () => setVideoTopic(null)
+            : index > 0 ? () => openTopic(module.topics[index - 1].id) : backToTopics}
+          previousAccessibilityLabel={!showIntroduction && hasIntroduction ? 'Bumalik sa panimula'
+            : index === 0 ? 'Bumalik sa mga paksa' : undefined}
+          onNext={showIntroduction ? () => setVideoTopic(topicId) : completeAndNext}
+          nextLabel={showIntroduction ? 'Panoorin ang Video' : undefined}
           isLast={index === module.topics.length - 1}
         />
       )}

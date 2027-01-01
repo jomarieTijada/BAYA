@@ -255,6 +255,8 @@ describe('Approved storybooks with a separate introductory slide', () => {
     expect(screen.getByTestId('topic-intro-video-player')).toBeTruthy();
     expect(localLearnerService.completeTopic).toHaveBeenCalledTimes(saves);
     view.rerender(<StorybookTopicScreen topicId={ids.at(-1)!} initialPage="content" />);
+    fireEvent.press(screen.getByLabelText("Finish"));
+    expect(await screen.findByText('Module complete!')).toBeTruthy();
     fireEvent.press(screen.getByLabelText("Back to topics"));
     await waitFor(() => expect(mockDismissTo).toHaveBeenCalledWith('/learner/lessons'));
     expect(localLearnerService.completeTopic).toHaveBeenLastCalledWith(ids.at(-1));
@@ -623,7 +625,10 @@ describe('Approved storybooks with a separate introductory slide', () => {
     });
     const pageStyle = StyleSheet.flatten(screen.getByTestId('storybook-page').props.style);
     if (stacked) expect(pageStyle.paddingHorizontal).toBeGreaterThanOrEqual(16);
-    expect(StyleSheet.flatten(screen.getByTestId('story-navigation').props.style).position).toBe('absolute');
+    const footer = screen.getByTestId('story-navigation');
+    expect(StyleSheet.flatten(footer.props.style).position).not.toBe('absolute');
+    expect(within(footer).getByText('Back')).toBeTruthy();
+    expect(within(footer).getByText('Next')).toBeTruthy();
     const headerStyle = StyleSheet.flatten(screen.getByTestId('activity-header').props.style);
     const compactHeader = mockLayout.isPhone || mockLayout.isCompactHeight;
     // Header content may wrap. Fixed heights would clip translated or enlarged text.

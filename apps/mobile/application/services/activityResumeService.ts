@@ -6,7 +6,8 @@ import { approvedCurriculum } from '../../content/approvedCurriculum';
 import { getReadyDatabase } from './localDatabase';
 import type { DatabaseConnection } from '../../data/database/types';
 import { localLearnerService } from './localLearnerService';
-import { parseCheckpoint, type Checkpoint } from '../resume/checkpoint';
+import type { WritingResults } from '../characterActivities/writingSession';
+import { validStoredStrokes, parseCheckpoint, type Checkpoint } from '../resume/checkpoint';
 
 let pending: Promise<unknown> = Promise.resolve();
 /** Invocation order is maintained across saves, clears and activity instances. */
@@ -65,26 +66,38 @@ export const activityResumeService = {
     });
   },
   async writingProgress(c: Checkpoint, override?: DatabaseConnection) {
-    if (c.draft.kind !== 'writing') return { counts: {}, alreadyCompleted: false };
+    if (c.draft.kind !== 'writing') return { counts: {}, results: {}, alreadyCompleted: false };
     const db = override ?? await getReadyDatabase();
     const alreadyCompleted = (await localLearnerService.getCompletedTopicIds(db)).has(c.topicId);
     // Completed topics no longer have a draft start time. Their saved valid
     // attempts still belong to this learner and topic during review.
     const since = alreadyCompleted ? { ...c, startedAt: new Date(0).toISOString() } : c;
-    return { counts: await activityResumeService.acceptedCounts(since, db), alreadyCompleted };
+    return { ...await activityResumeService.acceptedResults(since, db), alreadyCompleted };
   },
   /** Mastery comes from saved validated attempts, never editable checkpoint counters. */
   async acceptedCounts(c: Checkpoint, override?: DatabaseConnection): Promise<Record<string, number>> {
+    return (await activityResumeService.acceptedResults(c, override)).counts;
+  },
+  async acceptedResults(c: Checkpoint, override?: DatabaseConnection) {
     const db = override ?? await getReadyDatabase();
-    if ((await localLearnerService.getActiveLearner(db))?.profile_id !== c.profileId) return {};
+    const results: WritingResults = {};
+    if ((await localLearnerService.getActiveLearner(db))?.profile_id !== c.profileId) return { counts: {}, results };
     const rows = await learnerRepository.acceptedWriting(db, c.profileId, c.topicId, c.startedAt);
     const counts: Record<string, number> = {};
     for (const row of rows) {
       if (!row.recognized_result || !row.character_id) continue;
       const id = canonicalTarget(row.character_id);
-      if (canonicalTarget(row.recognized_result) === id)
-        counts[id] = Math.min(REQUIRED_SUCCESSFUL_TRIALS, (counts[id] ?? 0) + 1);
+      if (canonicalTarget(row.recognized_result) !== id) continue;
+      let ink: unknown;
+      try { ink = JSON.parse(row.stroke_json ?? '[]'); }
+      catch { ink = []; } // A damaged drawing must not erase earned stars.
+      const score = row.confidence_value;
+      results[id] = {
+        confidence: Number.isFinite(score) && score >= 0 && score <= 1 ? score : undefined,
+        strokes: validStoredStrokes(ink) ? ink : [],
+      };
+      counts[id] = Math.min(REQUIRED_SUCCESSFUL_TRIALS, (counts[id] ?? 0) + 1);
     }
-    return counts;
+    return { counts, results };
   },
 };

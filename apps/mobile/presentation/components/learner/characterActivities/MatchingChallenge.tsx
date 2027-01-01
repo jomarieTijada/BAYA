@@ -1,3 +1,4 @@
+import { playCue } from '../../../../application/audio/effects';
 import { clamp, useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
 import { HintButton } from '../rewards/HintButton';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -127,6 +128,7 @@ export function MatchingChallenge({board,attempt,onChange}:{board:MatchingBoard;
      ...(alternative && {alternativeGlyph:alternative.unicodeSymbol}),
      boardId:board.id,boardStart:board.start,audioPlayed:heard,
    }));
+   playCue(id === current.id ? 'correct' : 'incorrect');
    if(id===current.id){setWon(true);setSelected(undefined);}else{setWrong(id);setMisses(n=>n+1);setSelected(id);}
   }catch{setError(tl?'Hindi na-save. Subukan muli.':'Could not save. Try again.');}
   finally{lock.current=false;setBusy(false);}

@@ -29,7 +29,7 @@ export const rewardRepository = {
   writingHistory(db: DatabaseConnection, learner: string, topicId: string) {
     return db.getAllAsync<{character_id:string;result_status:string}>(`SELECT w.character_id,a.result_status
       FROM activity_attempts a JOIN writing_attempts w USING(attempt_id)
-      WHERE a.learner_profile_id=? AND a.activity_id=? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6')
+      WHERE a.learner_profile_id=? AND a.activity_id=? AND w.scoring_method IN ('baya_model_v1','baya_v4','baya_v5','baya_v6','baya_v7a','baya_v8')
       AND a.result_status IN ('valid','invalid') ORDER BY a.attempted_at,a.attempt_id`,[learner,topicId]);
   },
 

@@ -1,5 +1,8 @@
+import { previewLessons } from '../../../../constants/lessonPolicy';
+import { playCue } from '../../../../application/audio/effects';
 import { openLearnerSettings } from '../settings/LearnerSettingsOverlay';
 import { topicCheckpoints } from '../../../../content/characterActivities/checkpoints';
+import { WritingCompletion } from './WritingCompletion';
 import { WritingPracticeLayout } from './WritingPracticeLayout';
 import { useActivityResume } from '../../../resume/ActivityResumeBoundary';
 import { useLocalizedAlert } from '../../../localization/useLocalizedAlert';
@@ -13,6 +16,7 @@ import { useWritingExit } from './useWritingExit';
 import { BayaDialog } from '../../ui/BayaDialog';
 import { CharacterNavigation } from './CharacterNavigation';
 import { BAYA_WRITING_MASTERY_POLICY } from '../../../../content/writingMastery';
+import { auditCheck } from '../../../../application/characterActivities/writingAudit';
 import { practiceInputIssue, assessPracticeWriting } from '../../../../application/characterActivities/writingAssessment';
 import { WritingMasteryIndicator } from './WritingMasteryIndicator';
 import { BayaModelError } from '../../../../ml/BayaModelError';
@@ -42,7 +46,7 @@ function initialSelection(topicId: WritingTopic['id']) {
   return { topicId, index: Math.max(0, requestedIndex) };
 }
 
-export function WritingPracticeScreen({ topicId }: { topicId: WritingTopic['id'] }) {
+export function WritingPracticeScreen({ topicId, startAtEnd = false }: { topicId: WritingTopic['id']; startAtEnd?: boolean }) {
   useEffect(() => {
     if (Platform.OS === 'web') {
       void preloadBayaModel().catch(error => {
@@ -52,15 +56,19 @@ export function WritingPracticeScreen({ topicId }: { topicId: WritingTopic['id']
   }, []);
 
   const topic = getWritingTopic(topicId);
-  return topic ? <WritingPracticeSession key={topicId} topic={topic} /> : null;
+  return topic ? <WritingPracticeSession key={topicId} topic={topic} startAtEnd={startAtEnd} /> : null;
 }
 
-function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
+function WritingPracticeSession({ topic, startAtEnd }: { topic: WritingTopic; startAtEnd: boolean }) {
   const topicId = topic.id;
   const resume = useActivityResume();
   const [session] = useState(() => writingSession(topic, resume?.counts ?? {},
-    resume?.initial.draft.kind === 'writing' ? resume.initial.draft : undefined));
-  const [selectedIndex, setIndex] = useState(() => resume ? session.initial : initialSelection(topicId).index);
+    resume?.initial.draft.kind === 'writing' ? resume.initial.draft : undefined, resume?.results));
+  const [selectedIndex, setIndex] = useState(() => {
+    const last = topic.exercises.length - 1;
+    if (startAtEnd && session.canAdvance(last)) return last;
+    return resume ? session.initial : initialSelection(topicId).index;
+  });
   const restored = session.restore(selectedIndex);
   const validCount = session.count(selectedIndex);
   const localizedAlert = useLocalizedAlert();
@@ -72,6 +80,7 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
   const guideTargets = { reference: referenceTarget, canvas: canvasTarget, stars: starsTarget, action: actionTarget };
   const [strokes, setStrokes] = useState<StrokeData>(() => restored?.strokes ?? []);
   const [canvasSize, setCanvasSize] = useState<WritingCanvasSize>({ width: restored?.width ?? 1, height: restored?.height ?? 1 });
+  const [review, setReview] = useState<{ strokes: typeof strokes; hints?: import('../../../../application/characterActivities/practiceInk').PracticeInk }>();
   const currentStrokes = useRef(strokes);
   const currentSize = useRef(canvasSize);
   const [requiresRedraw, setRequiresRedraw] = useState(restored?.submitted ?? false);
@@ -111,25 +120,42 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
   const resetWriting = useCallback(() => { drawingVersion.current += 1; needsRedraw.current = false; setRequiresRedraw(false); currentStrokes.current = []; setStrokes(currentStrokes.current); setRecognition({ status: 'idle' }); setCaptureDownload(null); }, [setRequiresRedraw, setStrokes, setRecognition, setCaptureDownload]);
 
   const canProceed = session.canAdvance(selectedIndex);
-  const onRetry = () => { if (targetKey === activeTarget.current && !checking.current && !advancing.current && !session.mastered(selectedIndex)) resetWriting(); };
+  const showCompletion = session.locked(selectedIndex);
+  const practiceAgain = () => {
+    if (targetKey !== activeTarget.current || checking.current || advancing.current || leaving.current) return;
+    session.practice(selectedIndex);
+    resetWriting();
+  };
+  const onRetry = () => { if (targetKey === activeTarget.current && !checking.current && !advancing.current && !session.locked(selectedIndex)) resetWriting(); };
   const onClear = () => {
-    if (checking.current || advancing.current || needsRedraw.current || session.mastered(selectedIndex)) return;
+    if (checking.current || advancing.current || needsRedraw.current || session.locked(selectedIndex)) return;
     resetWriting();
   };
 
-  const backToLessons = () => {
+  const previousTopic = useRef(false);
+  const leaveWriting = () => {
     leaving.current = true;
     session.invalidate();
     drawingVersion.current++;
     void resume?.flush();
+    if (previousTopic.current && topicIndex > 0) {
+      router.replace({ pathname: '/learner/activities/[topicId]', params: { topicId: writingTopics[topicIndex - 1].id, lessonPage: 'last' } });
+      return;
+    }
     router.dismissTo('/learner/lessons');
   };
   const exit = useWritingExit(() => checking.current || advancing.current ||
-    (!needsRedraw.current && currentStrokes.current.length > 0), backToLessons);
+    (!needsRedraw.current && currentStrokes.current.length > 0), leaveWriting);
+  const cancelExit = () => { previousTopic.current = false; exit.cancel(); };
   const move = (direction: -1 | 1) => {
+    if (!mounted.current || leaving.current || advancing.current || saving.current || targetKey !== activeTarget.current) return;
+    if (direction === -1 && selectedIndex === 0 && topicIndex > 0) {
+      previousTopic.current = true;
+      exit.request();
+      return;
+    }
     const index = selectedIndex + direction;
-    if (!mounted.current || leaving.current || advancing.current || saving.current || targetKey !== activeTarget.current ||
-        !topic.exercises[index] || (direction === 1 && !session.canAdvance(selectedIndex))) return;
+    if (!topic.exercises[index] || (direction === 1 && !session.canAdvance(selectedIndex))) return;
     saveDraft(currentStrokes.current, currentSize.current, needsRedraw.current, true);
     session.invalidate();
     activeTarget.current = '';
@@ -145,12 +171,20 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
     }
     setIndex(index);
   };
-  const onChangeStrokes = (nextStrokes: StrokeData) => { if (targetKey !== activeTarget.current || leaving.current || checking.current || needsRedraw.current || session.mastered(selectedIndex)) return; drawingVersion.current += 1; currentStrokes.current = nextStrokes; setStrokes(nextStrokes); setRecognition({ status: 'idle' }); setCaptureDownload(null); };
-  const onUndo = () => { if (checking.current || advancing.current || needsRedraw.current || session.mastered(selectedIndex)) return; drawingVersion.current += 1; currentStrokes.current = currentStrokes.current.slice(0, -1); setStrokes(currentStrokes.current); setRecognition({ status: 'idle' }); setCaptureDownload(null); };
+  const onChangeStrokes = (nextStrokes: StrokeData) => { if (targetKey !== activeTarget.current || leaving.current || checking.current || needsRedraw.current || session.locked(selectedIndex)) return; drawingVersion.current += 1; currentStrokes.current = nextStrokes; setStrokes(nextStrokes); setRecognition({ status: 'idle' }); setCaptureDownload(null); };
+  const onUndo = () => { if (checking.current || advancing.current || needsRedraw.current || session.locked(selectedIndex)) return; drawingVersion.current += 1; currentStrokes.current = currentStrokes.current.slice(0, -1); setStrokes(currentStrokes.current); setRecognition({ status: 'idle' }); setCaptureDownload(null); };
   const onCheck = async () => {
-    if (leaving.current || !mounted.current || strokes !== currentStrokes.current || canvasSize !== currentSize.current || targetKey !== activeTarget.current || !exercise || checking.current || busy || needsRedraw.current || session.mastered(selectedIndex) || evaluatedVersion.current === drawingVersion.current) return;
+    if (leaving.current || !mounted.current || strokes !== currentStrokes.current || canvasSize !== currentSize.current || targetKey !== activeTarget.current || !exercise || checking.current || busy || needsRedraw.current || session.locked(selectedIndex) || evaluatedVersion.current === drawingVersion.current) return;
     const issue = practiceInputIssue(strokes, canvasSize);
-    if (issue) { setRecognition({ status: issue }); return; }
+    if (issue) {
+      const check = auditCheck('practice', exercise.characterId, true, strokes, canvasSize, issue);
+      setRecognition({ status: issue });
+      if (__DEV__ && Platform.OS === 'web' && isBayaCaptureEnabled()) {
+        try { setCaptureDownload(downloadBayaCapture(exercise.characterId, strokes, canvasSize, [], 0, issue)); }
+        catch (error) { console.warn('[BAYA CAPTURE] Could not export input issue', error); }
+      }
+      return;
+    }
     checking.current = true;
     const version = drawingVersion.current;
     const submittedTarget = targetKey;
@@ -177,6 +211,7 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
     setBusy(true);
     setRecognition({ status: 'analyzing' });
     try {
+      const analysisStarted=performance.now();
       const captureEnabled = Platform.OS === 'web' && isBayaCaptureEnabled();
       const { ranked, decision, attempt } = await assessPracticeWriting(submittedStrokes, submittedSize, exercise.characterId, {
         onCaptureStarted: () => {
@@ -194,8 +229,12 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
         onInferenceCompleted: () => { phases.inferenceCompleted = true; },
       });
       if (!isCurrent()) return;
+      const check = auditCheck('practice', exercise.characterId, true, submittedStrokes, submittedSize,
+        decision.status === 'recognized' ? (decision.accepted ? 'accepted' : 'structure-retry')
+          : 'reason' in decision ? decision.reason : decision.status, ranked);
+      setReview({ strokes: submittedStrokes, hints: check?.hints });
       if (captureEnabled && ranked.length) {
-        try { setCaptureDownload(downloadBayaCapture(exercise.characterId, submittedStrokes, submittedSize, ranked)); }
+        try { setCaptureDownload(downloadBayaCapture(exercise.characterId, submittedStrokes, submittedSize, ranked, performance.now()-analysisStarted)); }
         catch (captureError) { if (__DEV__) console.warn('[BAYA CAPTURE] Could not download diagnostic JSON', captureError); }
       }
       if (!attempt) {
@@ -207,8 +246,10 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
       setPersisting(true);
       const valid = attempt.result === 'valid';
       try {
-        if (resume) await localLearnerService.recordWritingAttempt(topicId, attempt, undefined, resume.initial.profileId);
-        else await localLearnerService.recordWritingAttempt(topicId, attempt);
+        if (!previewLessons) {
+          if (resume) await localLearnerService.recordWritingAttempt(topicId, attempt, undefined, resume.initial.profileId);
+          else await localLearnerService.recordWritingAttempt(topicId, attempt);
+        }
       }
       catch (error) {
         if (isCurrent()) localizedAlert('Hindi naitala ang pagsasanay', 'Subukan muli.');
@@ -216,8 +257,10 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
       }
       // A resize can invalidate presentation while a committed attempt still counts.
       if (!pending() || !mounted.current) return;
-      session.record(selectedIndex, valid);
+      session.record(selectedIndex, valid, { confidence: attempt.confidence, strokes: submittedStrokes });
       if (!isCurrent()) return;
+      playCue(!valid ? 'incorrect' : session.mastered(selectedIndex) ? 'canvas' : 'correct');
+      if (valid && session.count(selectedIndex) > validCount) playCue('star');
       setRecognition(decision.status === 'recognized'
         ? { status: 'success', prediction: presentTopPrediction(top), accepted: valid, shapeReason: top.shape }
         : decision);
@@ -243,6 +286,7 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
     if (leaving.current || !mounted.current || completed.current || targetKey !== activeTarget.current || checking.current || busy || advancing.current) return;
     if (!session.canAdvance(selectedIndex)) return;
     if (!lastExercise) { move(1); return; }
+    if (previewLessons) return leaveWriting();
     advancing.current = true;
     setBusy(true);
     const completionTarget = targetKey;
@@ -262,9 +306,10 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
       if (leaving.current || !mounted.current || (resume && !resume.isActive()) || completionTarget !== activeTarget.current) return;
       if (__DEV__) console.info('[BAYA Progress] navigate topicId=%s target=%s', topicId, target);
       const checkpoint = topicCheckpoints.find(c => c.topicId === topicId);
-      if (checkpoint) router.replace({ pathname: '/learner/character-activities', params: { checkpointId: checkpoint.id } });
+      playCue(checkpoint ? 'finish' : 'next');
+      if (checkpoint) router.replace({ pathname: '/learner/character-activities', params: { checkpointId: checkpoint.id, fromLesson: '1' } });
       else if (!lastTopic) router.replace({ pathname: '/learner/activities/[topicId]', params: { topicId: writingTopics[topicIndex + 1].id } });
-      else backToLessons();
+      else leaveWriting();
     } catch (error) {
       if (__DEV__) console.warn('[BAYA Progress] request topicId=%s status=failed', topicId, { error });
       localizedAlert('Could not save progress', 'Please try again.');
@@ -274,7 +319,7 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
   const previousCount = writingTopics.slice(0, topicIndex).reduce((sum, item) => sum + item.exercises.length, 0);
   const unsuccessful = recognition.status === 'error' || recognition.status === 'uncertain' || recognition.status === 'rejected' || recognition.status === 'too-small' || recognition.status === 'separate-ink' || (recognition.status === 'success' && !recognition.accepted);
   let actionPhase: 'repeat' | 'complete' | 'checking' | 'retry' | 'ready';
-  if (canProceed) {
+  if (showCompletion) {
     actionPhase = 'complete';
   } else {
     if (busy) {
@@ -291,7 +336,7 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
     activeRoute="/learner/lessons"
     backgroundColor="#FFFDF7"
     header={<ActivityHeader currentStep={previousCount + selectedIndex + 1} totalSteps={totalExercises} onBack={exit.request}
-      action={<CharacterNavigation index={selectedIndex} total={topic.exercises.length} locked={persisting || advancing.current}
+      action={<CharacterNavigation index={selectedIndex} total={topic.exercises.length} locked={persisting || advancing.current} hasPreviousTopic={topicIndex > 0}
         canAdvance={canProceed && !busy} onPrevious={() => move(-1)} onNext={() => void onNext()} />} onOpenSettings={openLearnerSettings} subtitle={topic.title} title={module.title} />}
     showBottomNavigation={false}
 
@@ -299,18 +344,19 @@ function WritingPracticeSession({ topic }: { topic: WritingTopic }) {
   >
     {exit.confirm && <BayaDialog visible title="Leave writing practice?"
       description="Your saved progress stays here. A check in progress may stop."
-      primaryAction={{ label: 'Leave', onPress: exit.accept }} secondaryAction={{ label: 'Cancel', onPress: exit.cancel }} onDismiss={exit.cancel} />}
-    <WritingPracticeLayout showTracingGuide exercise={exercise} targetKey={targetKey}
-      feedback={canProceed && recognition.status === 'idle' ? 'Nakuha na ang dalawang bituin. Maaari nang magpatuloy.' : undefined}
+      primaryAction={{ label: 'Leave', onPress: exit.accept }} secondaryAction={{ label: 'Cancel', onPress: cancelExit }} onDismiss={cancelExit} />}
+    <WritingPracticeLayout hints={unsuccessful && review?.strokes === strokes ? review.hints : undefined} showTracingGuide exercise={exercise} targetKey={targetKey}
+      completion={showCompletion && <WritingCompletion key={`completion:${targetKey}`} confidence={session.result(selectedIndex)?.confidence} onRetry={practiceAgain} />}
+      feedback={showCompletion && recognition.status === 'idle' ? 'Nakuha na ang dalawang bituin. Maaari nang magpatuloy.' : undefined}
       instruction={{ count: validCount, unsuccessful }}
-      toolbar={{ canEdit: strokes.length > 0 && !busy && !requiresRedraw && !canProceed, onClear, onUndo }}
-      canvas={{ strokes, disabled: busy || requiresRedraw || canProceed, onChange: onChangeStrokes,
+      toolbar={{ canEdit: strokes.length > 0 && !busy && !requiresRedraw && !showCompletion, onClear, onUndo }}
+      canvas={{ strokes: showCompletion ? session.result(selectedIndex)?.strokes ?? strokes : strokes, disabled: busy || requiresRedraw || showCompletion, onChange: onChangeStrokes,
         onStrokeEnd: draft => { if (targetKey === activeTarget.current) saveDraft(draft, currentSize.current, needsRedraw.current, true); },
         onSizeChange: size => { if (targetKey === activeTarget.current && (size.width !== canvasSize.width || size.height !== canvasSize.height)) { drawingVersion.current += 1; currentSize.current = size; setCanvasSize(size); if (checking.current) setRecognition({ status: 'idle' }); } } }}
       recognition={recognition} phase={actionPhase} guideTargets={guideTargets}
-      action={({ compact }) => <WritingNavigation hasCharacterControls phase={actionPhase} busy={busy} canAdvance={canProceed && !busy} canCheck={strokes.some(stroke => stroke.length > 0) && !busy && !requiresRedraw && !canProceed} canEdit={!busy} compact={compact} isLast={lastTopic && lastExercise && !topicCheckpoints.some(c => c.topicId === topicId)} targetRef={actionTarget} onCheck={() => { void onCheck(); }} onNext={() => { void onNext(); }} onRetry={onRetry} />}
+      action={({ compact }) => <WritingNavigation hasCharacterControls phase={actionPhase} busy={busy} canAdvance={canProceed && !busy} canCheck={strokes.some(stroke => stroke.length > 0) && !busy && !requiresRedraw && !showCompletion} canEdit={!busy} compact={compact} isLast={lastTopic && lastExercise && !topicCheckpoints.some(c => c.topicId === topicId)} targetRef={actionTarget} onCheck={() => { void onCheck(); }} onNext={() => { void onNext(); }} onRetry={onRetry} />}
       progress={({ dense }) => <WritingMasteryIndicator targetRef={starsTarget} key={targetKey} count={validCount} required={BAYA_WRITING_MASTERY_POLICY.requiredValidAttempts} compact={dense} />}
-      diagnostic={captureDownload && <a download={captureDownload.filename} href={captureDownload.url}>Download diagnostic JSON</a>}
+      diagnostic={captureDownload && <><a download={captureDownload.filename} href={captureDownload.url}>Download diagnostic JSON</a>{captureDownload.png && <a download="normalized.png" href={captureDownload.png}>Download PNG</a>}</>}
     />
   </LearnerAppShell>;
 }

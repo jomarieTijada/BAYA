@@ -1,3 +1,4 @@
+import { vectorCapture } from '../../ml/bayaModelConfig';
 import { validateCharacterMarks } from './modifierValidation';
 import { hasRecognizableExtent } from './writingInput';
 import { detachedCross, sideInk } from './sideInk';
@@ -7,7 +8,7 @@ import { assessRecognition } from '../../ml/recognitionReliability';
 import type { StrokeData } from '../../content/writingEngine';
 import { preprocessBayaImageWithTransform } from '../../ml/bayaPreprocessing';
 import {
-  CAPTURE_SIZE, rasterPenWidth, captureWritingRgba, recognizePrepared,
+  recognizeWriting, CAPTURE_SIZE, rasterPenWidth, captureWritingRgba, recognizePrepared,
   type BayaPrediction, type WritingCanvasGeometry,
 } from '../../ml/writingRecognition';
 import { characterFrame } from '../../ml/characterFrame';
@@ -23,6 +24,7 @@ export async function recognizeQuizWriting(
   experiment?: 'detached-cross-v1',
 ): Promise<BayaPrediction[] | 'too-small' | 'separate-ink'> {
   if (!validWritingCanvas(strokes, geometry)) return 'too-small';
+  if (vectorCapture) return recognizeWriting(strokes,geometry,3,{expectedCharacter,assessment:true});
   const frame = quizFrame(strokes, geometry);
   if (!frame) return 'too-small';
   const image = {

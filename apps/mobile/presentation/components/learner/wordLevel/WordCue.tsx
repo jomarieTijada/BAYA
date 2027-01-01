@@ -75,7 +75,7 @@ export function WordCue({ target }: { target: Target }) {
       return null;
   }
   return (
-    <Svg width={82} height={64} viewBox="0 0 100 78" accessible={false}>
+    <Svg width={82} height={64} viewBox="0 0 100 78" aria-hidden>
       {art}
     </Svg>
   );

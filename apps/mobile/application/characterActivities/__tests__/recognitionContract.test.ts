@@ -1,3 +1,4 @@
+import '../../../test-utils/v6Selection';
 import { writingClassId } from '../../../content/writingMastery';
 import { BAYA_CLASS_LABELS, expectedAuxiliary } from '../../../ml/bayaClassLabels';
 import { captureWritingRgba, recognizePrepared, recognizeWriting } from '../../../ml/writingRecognition';

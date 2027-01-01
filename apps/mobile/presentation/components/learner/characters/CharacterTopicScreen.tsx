@@ -1,3 +1,5 @@
+import { previewLessons } from '../../../../constants/lessonPolicy';
+import { playCue } from '../../../../application/audio/effects';
 import { exploreCharacter } from '../../../../application/achievements/service';
 import { useActivityResume } from '../../../resume/ActivityResumeBoundary';
 import { useLocalizedAlert } from '../../../localization/useLocalizedAlert';
@@ -12,15 +14,12 @@ import { localLearnerService } from '../../../../application/services/localLearn
 import { TopicLayout } from '../activity/TopicLayout';
 import { StoryNavigation } from '../story/StoryNavigation';
 import { modifierLesson } from '../../../../content/modifierLessons';
-import { useResponsiveLayout } from '../../../hooks/useResponsiveLayout';
 import { ModifierIntroduction } from './ModifierIntroduction';
 import { CharacterViewer } from './CharacterViewer';
 
-export function CharacterTopicScreen({ topicId }: { topicId: string }) {
+export function CharacterTopicScreen({ topicId, startAtEnd = false }: { topicId: string; startAtEnd?: boolean }) {
   const module = approvedCurriculum.find(m => m.topics.some(t => t.id === topicId))!;
   const intro = modifierLesson(topicId);
-  const { width, isPhonePortrait } = useResponsiveLayout();
-  const docked = module.id === 'module-kudlit' && (width < 500 || isPhonePortrait);
   const stepCounts = module.topics.map(t => modifierLesson(t.id)?.pages.length ?? getBaybayinCharacterTopic(t.id)?.characters.length ?? 0);
   const totalSteps = stepCounts.reduce((n, count) => n + count, 0);
   const resume = useActivityResume();
@@ -28,32 +27,30 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
   const router = useRouter();
   const [isAdvancing, setIsAdvancing] = useState(false);
   const advancing = useRef(false);
-  const [selection, setSelection] = useState({ topicId, index: resume?.initial.draft.kind === 'characters' ? resume.initial.draft.index : 0 });
   const topic = getBaybayinCharacterTopic(topicId);
   const index = module.topics.findIndex(item => item.id === topicId);
-  const selectedIndex = selection.topicId === topicId ? selection.index : 0;
+  const [selectedIndex, setSelectedIndex] = useState(() => startAtEnd ? stepCounts[index] - 1
+    : resume?.initial.draft.kind === 'characters' ? resume.initial.draft.index : 0);
+  const currentStep = stepCounts.slice(0, index).reduce((total, count) => total + count, 0) + selectedIndex + 1;
   const updateResume = resume?.update;
   useEffect(() => { updateResume?.({ kind: 'characters', index: selectedIndex }, true); }, [selectedIndex, updateResume]);
   const isLastStep = selectedIndex === stepCounts[index] - 1;
   const checkpoint = topicCheckpoints.find(c => c.topicId === topicId);
   const isLastTopic = index === module.topics.length - 1;
   const backToLessons = () => router.dismissTo('/learner/lessons');
-  const openTopic = (id: string) => {
-    setSelection({ topicId: id, index: 0 });
-    router.setParams({ topicId: id });
-  };
-
   const selectStep = (stepIndex: number) => {
-    setSelection({ topicId, index: stepIndex });
+    if (advancing.current) return;
+    setSelectedIndex(stepIndex);
     const id = topic?.characters[stepIndex]?.id;
-    if (id) void localLearnerService.getActiveLearner()
+    if (id && !previewLessons) void localLearnerService.getActiveLearner()
       .then(p => p && exploreCharacter(topicId, id, p.profile_id))
       .catch(error => console.warn('[BAYA achievements] Exploration could not be saved.', error));
   };
 
   const previous = () => {
     if (selectedIndex > 0) selectStep(selectedIndex - 1);
-    else if (index > 0) openTopic(module.topics[index - 1].id);
+    else if (index > 0) router.setParams({ topicId: module.topics[index - 1].id, lessonPage: 'last' });
+    else backToLessons();
   };
 
   const completeAndNext = async () => {
@@ -62,6 +59,7 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
       selectStep(selectedIndex + 1);
       return;
     }
+    if (previewLessons) return backToLessons();
     advancing.current = true;
     setIsAdvancing(true);
     const target = checkpoint?.id ?? module.topics[index + 1]?.id ?? '/learner/lessons';
@@ -71,8 +69,9 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
       else await localLearnerService.completeTopic(topicId);
       if (resume && !resume.isActive()) return;
       if (__DEV__) console.info('[BAYA Progress] navigate topicId=%s target=%s', topicId, target);
-      if (checkpoint) router.push({ pathname: '/learner/character-activities', params: { checkpointId: checkpoint.id } });
-      else if (!isLastTopic) openTopic(module.topics[index + 1].id);
+      playCue(checkpoint ? 'finish' : 'next');
+      if (checkpoint) router.replace({ pathname: '/learner/character-activities', params: { checkpointId: checkpoint.id, fromLesson: '1' } });
+      else if (!isLastTopic) router.setParams({ topicId: module.topics[index + 1].id, lessonPage: undefined });
       else backToLessons();
     } catch (error) {
       if (__DEV__) console.warn('[BAYA Progress] request topicId=%s status=failed', topicId, { error });
@@ -86,15 +85,14 @@ export function CharacterTopicScreen({ topicId }: { topicId: string }) {
   if (!topic && !intro) return null;
   return (
     <TopicLayout
-      currentStep={stepCounts.slice(0, index).reduce((total, count) => total + count, 0) + selectedIndex + 1}
+      currentStep={currentStep}
       totalSteps={totalSteps} onBack={backToLessons}
       subtitle={module.topics[index].title} title={module.title}
-      floatingFooter={!docked}
       footer={<StoryNavigation
-        docked={docked} disabled={isAdvancing}
-        onPrevious={selectedIndex > 0 || index > 0 ? previous : undefined}
+        docked position={{ current: currentStep, total: totalSteps }} disabled={isAdvancing}
+        onPrevious={previous}
         onNext={completeAndNext} isLast={!checkpoint && isLastTopic && isLastStep}
-        previousAccessibilityLabel={selectedIndex === 0 ? 'Bumalik sa nakaraang paksa'
+        previousAccessibilityLabel={currentStep === 1 ? 'Bumalik sa mga paksa' : selectedIndex === 0 ? 'Bumalik sa nakaraang paksa'
           : intro ? 'Nakaraang hakbang' : 'Bumalik sa nakaraang simbolo'}
         nextAccessibilityLabel={!isLastStep ? (intro ? 'Next' : 'Susunod na simbolo')
           : checkpoint ? 'Next' : isLastTopic ? 'Bumalik sa mga paksa' : 'Susunod na paksa'}
