@@ -1,5 +1,5 @@
 export type OfflineAsset = { id: string; url: string; category: string; sizeBytes: number; revision: string };
-export type OfflineManifest = { version: string; totalBytes: number; assets: OfflineAsset[]; previous?: string };
+export type OfflineManifest = { model?: string; version: string; totalBytes: number; assets: OfflineAsset[]; previous?: string };
 export type OfflineState = {
   phase: string; version?: string; ready: boolean; verifiedBytes: number; receivedBytes: number;
   totalBytes: number; verifiedFiles: number; totalFiles: number; files: Record<string, string>;
@@ -35,6 +35,9 @@ export function workerMessage<T>(worker: ServiceWorker, type: string): Promise<T
 
 /** Exercise the same runtime URLs and modules used by ordinary learning. */
 export async function validateRuntime(manifest: OfflineManifest) {
+  const { BAYA_MODEL_CONFIG } = await import('../../ml/bayaModelConfig');
+  if ((manifest.model || BAYA_MODEL_CONFIG.id === 'v8') && manifest.model !== BAYA_MODEL_CONFIG.cacheKey)
+    throw Error('Offline package and recognition model differ. Refresh the app.');
   const { initializeLocalLearning } = await import('../services/localLearning');
   await initializeLocalLearning();
   const { runHybridInference } = await import('../../ml/bayaModel');

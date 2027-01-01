@@ -31,11 +31,14 @@ beforeEach(() => {
   write('icon-192.png', 'icon');
   write('icon-512.png', 'icon');
   const directory = path.dirname(model);
-  cpSync(path.resolve(__dirname,'../../public',directory),path.join(outputRoot,directory),{recursive:true});
+  cpSync(['v7a-standard','v8'].includes(activeModel.id)?path.resolve(__dirname,'../../model-bundles',activeModel.id):path.resolve(__dirname,'../../public',directory),path.join(outputRoot,directory),{recursive:true});
   write('assets/models/baybayin/inactive/unused.tflite','inactive');
   write('models/baya/unselected.onnx', 'unselected bytes');
   write('models/baya/old-version/old.tflite', 'stale version');
   for (const file of activeModel.runtimeFiles) write(activeModel.runtimeBaseUrl.slice(1) + file, 'runtime bytes');
+  if (['v7a-standard', 'v8'].includes(activeModel.id)) {
+    write(activeModel.runtimeBaseUrl.slice(1) + 'inference-' + activeModel.cacheKey + '.js', 'inference worker');
+  }
   write('_expo/static/js/web/entry-test.js', 'bundle v1');
   write('_expo/static/js/web/worker-test.js', 'worker');
   write('assets/reference.png', 'reference');
@@ -60,6 +63,9 @@ it('exports and precaches only the active model, LiteRT WASM, and app shell', ()
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_internal.js');
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_internal.wasm');
   expect(worker).toContain(activeModel.runtimeBaseUrl + 'litert_wasm_compat_internal.wasm');
+  if (['v7a-standard', 'v8'].includes(activeModel.id)) {
+    expect(worker).toContain(activeModel.runtimeBaseUrl + 'inference-' + activeModel.cacheKey + '.js');
+  }
   expect(worker).not.toContain('litert_wasm_threaded_internal');
   expect(worker).not.toContain('litert_wasm_jspi_internal');
   expect(worker).toContain('/_expo/static/js/web/entry-test.js');

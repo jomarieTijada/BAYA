@@ -1,1 +1,5 @@
-/*    /index.html   200
+/assets/*  /404.html    404
+/_expo/*   /404.html    404
+/models/*  /404.html    404
+/litert/*  /404.html    404
+/*         /index.html  200

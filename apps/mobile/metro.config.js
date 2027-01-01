@@ -4,9 +4,15 @@ const { createReadStream } = require('node:fs');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
+// Only public validation settings live here. Keep the rest of Supabase outside Metro.
+config.watchFolders.push(path.resolve(__dirname, '../../supabase/functions/_shared'));
 // Metro handles /assets before Expo's public directory. Serve the active
 // recognition bundle at the same URLs (and with the same bytes) as the PWA.
 const model = require('./ml/bayaActiveModel.json');
+const privateModel = ['v7a-standard','v8'].includes(model.id);
+if (privateModel) {
+  require('node:child_process').execFileSync(process.execPath, [path.join(__dirname,'scripts/select-model.mjs'),'--check']);
+}
 const modelRoot = path.posix.dirname(model.labelsUrl);
 const recognitionAssets = new Set([
   ...Object.keys(model.sha256).map(file => modelRoot + '/' + file),
@@ -17,13 +23,20 @@ const types = { '.png': 'image/png', '.wasm': 'application/wasm', '.js': 'text/j
 config.server.enhanceMiddleware = (middleware, server) => {
   const metro = enhance ? enhance(middleware, server) : middleware;
   return (req, res, next) => {
+    // The JavaScript bundle also contains private reference data.
+    if (privateModel && !['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) {
+      res.writeHead(403).end();
+      return;
+    }
     const url = req.url.split('?')[0];
     if (!recognitionAssets.has(url) || !['GET', 'HEAD'].includes(req.method)) {
       return metro(req, res, next);
     }
     res.setHeader('Content-Type', types[path.extname(url)] || 'application/octet-stream');
     // Larger reads avoid hundreds of round trips through Metro's busy event loop.
-    const stream = createReadStream(path.join(__dirname, 'public', url), { highWaterMark: 2 * 1024 * 1024 });
+    const local = privateModel && url.startsWith(modelRoot+'/');
+    const source = local ? path.join(__dirname,'model-bundles',model.id,url.slice(modelRoot.length+1)) : path.join(__dirname,'public',url);
+    const stream = createReadStream(source, { highWaterMark: 2 * 1024 * 1024 });
     res.on('close', () => stream.destroy());
     stream.on('error', next).pipe(res);
   };
@@ -38,9 +51,9 @@ config.resolver.resolveRequest = (context, name, platform) => {
   }
   return (defaultResolver ?? context.resolveRequest)(context, name, platform);
 };
-// Expo inlines the web preview switch. Never reuse transformed modules across
-// preview and ordinary builds, even when exporting them to different folders.
-config.cacheVersion = `${config.cacheVersion}-word-preview-${process.env.EXPO_PUBLIC_BAYA_WORD_PREVIEW === '1' ? 'on' : 'off'}`;
+// Expo inlines these switches, so transformed modules must match both flags.
+config.cacheVersion = `${config.cacheVersion}-${model.cacheKey}-word-preview-${process.env.EXPO_PUBLIC_BAYA_WORD_PREVIEW === '1' ? 'on' : 'off'}`;
+config.cacheVersion += `-inference-worker-${process.env.EXPO_PUBLIC_BAYA_INFERENCE_WORKER === '1' ? 'on' : 'off'}`;
 config.transformer.assetPlugins = [
   ...(config.transformer.assetPlugins ?? []),
   require.resolve('./scripts/export-font-path.cjs'),

@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat, writeFile, unlink, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { activeModel, workerUrl } from './release-selection.mjs';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const outputRoot = path.resolve(appRoot, process.env.BAYA_WEB_OUTPUT_DIR ?? 'dist');
-const activeModel = JSON.parse(await readFile(path.join(appRoot, 'ml/bayaActiveModel.json'), 'utf8'));
+const outputRoot = path.resolve(appRoot, process.env.BAYA_WEB_OUTPUT_DIR || 'dist');
 const modelPath = activeModel.modelUrl;
 const modelDirectoryUrl = path.posix.dirname(modelPath) + '/';
 // Verify the entire archive during selection. Provisional vocabularies are research-only.
@@ -13,6 +13,8 @@ const metadataPaths = Object.keys(activeModel.sha256)
   .filter(file => file !== 'word_lexicon_provisional.json')
   .map(file => modelDirectoryUrl + file);
 const runtimePaths = activeModel.runtimeFiles.map(name => activeModel.runtimeBaseUrl + name);
+
+if (workerUrl) runtimePaths.push(workerUrl);
 
 function localPath(url) {
   const parsed = new URL(url, 'https://baya.invalid');
