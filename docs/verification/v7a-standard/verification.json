@@ -1,0 +1,62 @@
+{
+  "release_approved": false,
+  "external_deployment": false,
+  "status": "PARTIAL",
+  "selection": "v7a-standard",
+  "profile": "standard",
+  "run": "20261229T075554_722767Z",
+  "local": {
+    "cache_key": "v7a-standard-800dd6ff89d5dbaf",
+    "version": "baya-pwa-295dc333cfcc0e61",
+    "assets": 481,
+    "bytes": 111428961,
+    "model_sha256": "8182516de1e6ff5d8f3b27ccf2abd009d25e6dbbeee2e71cadeb2f7a6d8ddffe"
+  },
+  "rollback": {
+    "cache_key": "v6-final-306fae950ecb018e",
+    "version": "baya-pwa-6983f355c8e67b79",
+    "assets": 477,
+    "bytes": 111127492,
+    "model_sha256": "db8240a2c94abf6568f9128ad017123b9aad73ef9e908dfc5b933c41b2ee595e"
+  },
+  "jest": {
+    "suites": 126,
+    "passed": 1530,
+    "failed": 0
+  },
+  "node_checks_passed": 10,
+  "architecture": {
+    "files": 446,
+    "violations": 0
+  },
+  "typecheck": [
+    "v7a-standard",
+    "v6-final-topology"
+  ],
+  "lint": "PASS",
+  "desktop_chrome": {
+    "full_offline_restart": "PASS",
+    "guided_word": "PASS",
+    "retry": "PASS",
+    "feedback_ms_wrong_then_correct": [
+      199.17,
+      337.63
+    ]
+  },
+  "physical_android_chrome": {
+    "device": "SM-S911B",
+    "viewport": [
+      844,
+      390
+    ],
+    "retry": "PASS",
+    "feedback_ms_wrong_then_correct": [
+      153.75,
+      232.41
+    ],
+    "replay_final_js_heap_bytes": 27998663,
+    "physical_offline_restart": "NOT TESTED"
+  },
+  "reviewed_false_acceptance": "NOT TESTED",
+  "reviewed_false_rejection": "NOT TESTED"
+}

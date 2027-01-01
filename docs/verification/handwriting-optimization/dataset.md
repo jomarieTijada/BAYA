@@ -38,10 +38,12 @@ Adding references also raises the median nearest *other* class similarity extern
 
 ## Local expert review
 
+These steps reproduce the archived V6 audit. For the current 4,425-drawing collection, follow the [New_datasets review instructions](../../../ml/review/README.md). Add `--legacy` to the `ml.review.review` commands below to use the original queue and history.
+
 Run from the repository root with Python 3.12, NumPy, Pillow, OpenCV, scikit-image, scikit-learn and threadpoolctl. The two named collector archives must be in the current user's Downloads. Existing private replay files in `tmp/recognition-audit-20261227` let the script stratify by SHA-checked original replay outcomes. Missing replay files leave those items unscored.
 
 ```powershell
-python -m ml.review.inventory
+python -m ml.review.inventory --legacy
 python -m ml.review.legacy
 python -m unittest discover -s ml/review -p 'test_*.py'
 node ml/review/smoke.cjs

@@ -1,0 +1,6 @@
+modifier,positive,negative,v7a-standard_ocr,v7a-standard_accepted,v7a-standard_rejected,v7a-standard_false_accepts,v7a-standard_false_rejects,v7a-standard_ocr_rate,v7a-standard_acceptance,v7a-standard_rejection,v7a-standard_far,v7a-standard_frr,v8_ocr,v8_accepted,v8_rejected,v8_false_accepts,v8_false_rejects,v8_ocr_rate,v8_acceptance,v8_rejection,v8_far,v8_frr
+above,139,70,138,135,55,15,4,0.992806,0.971223,0.785714,0.214286,0.028777,138,134,66,4,5,0.992806,0.964029,0.942857,0.057143,0.035971
+below,140,70,140,139,46,24,1,1.0,0.992857,0.657143,0.342857,0.007143,140,133,65,5,7,1.0,0.95,0.928571,0.071429,0.05
+none,140,70,140,140,44,26,0,1.0,1.0,0.628571,0.371429,0.0,140,133,68,2,7,1.0,0.95,0.971429,0.028571,0.05
+not_applicable,30,15,30,30,10,5,0,1.0,1.0,0.666667,0.333333,0.0,30,29,15,0,1,1.0,0.966667,1.0,0.0,0.033333
+virama,140,70,140,140,48,22,0,1.0,1.0,0.685714,0.314286,0.0,140,135,68,2,5,1.0,0.964286,0.971429,0.028571,0.035714

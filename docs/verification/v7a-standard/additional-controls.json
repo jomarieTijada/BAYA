@@ -1,0 +1,54 @@
+{
+  "portraitSmall": {
+    "n": 59,
+    "accepted": 59
+  },
+  "landscapeLarge": {
+    "n": 59,
+    "accepted": 59
+  },
+  "reversed": {
+    "n": 59,
+    "accepted": 59
+  },
+  "density3": {
+    "n": 59,
+    "accepted": 59
+  },
+  "missing_virama": {
+    "n": 14,
+    "accepted": 0
+  },
+  "extra_virama": {
+    "n": 14,
+    "accepted": 0
+  },
+  "dash_for_cross": {
+    "n": 14,
+    "accepted": 0
+  },
+  "missing_below": {
+    "n": 14,
+    "accepted": 0
+  },
+  "extra_below": {
+    "n": 14,
+    "accepted": 0
+  },
+  "opposite_kudlit": {
+    "n": 28,
+    "accepted": 0
+  },
+  "stationary_tap": {
+    "n": 28,
+    "accepted": 28
+  },
+  "missing_above": {
+    "n": 14,
+    "accepted": 0
+  },
+  "extra_above": {
+    "n": 14,
+    "accepted": 0
+  }
+}

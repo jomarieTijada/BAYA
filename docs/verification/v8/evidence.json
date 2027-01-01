@@ -1,0 +1,844 @@
+{
+  "status": "Research. No trained V8 performance claim.",
+  "notebook_sha256": "a97dde7e01261784f7c16067985ac6361e32924d05a6832bf366ea75e100b7ea",
+  "v7a_sha256": "159affb5ea6d1902e29c07783e0fe96f530bc2d05b16a432a30017e362bda787",
+  "companion_sha256": "61108dee217d0c6b0b4a2b314eff6189abe407c9c67e81a66923b1d806c17ea4",
+  "audit": {
+    "sources": {
+      "primary": "105c6cf3c0c5f567a30dd2ca1a7d936d396106838927f3cb76318c1c35f9c5b4",
+      "incorrect": "a4ac9a83ed0ac0b8cc5e02513c077e4af51fddbbf942cd3d432a86924174c3af"
+    },
+    "raw": {
+      "primary": 4725,
+      "incorrect": 1890
+    },
+    "retained": {
+      "primary": 4425,
+      "incorrect": 1770
+    },
+    "reviews": {
+      "unreviewed": 5664,
+      "curator_accept": 408,
+      "curator_reject": 123
+    },
+    "near_pairs": 2,
+    "flags": {
+      "lateral_mark": 1422,
+      "check_modifier": 997,
+      "review_conflict": 3,
+      "near": 4,
+      "capture_ineligible": 171,
+      "clipped": 181,
+      "vector_raster": 35,
+      "complexity": 7,
+      "stroke_geometry": 1
+    },
+    "usable": {
+      "primary": 4425,
+      "incorrect": 1599
+    },
+    "verified_sessions": 0,
+    "partitions": {
+      "primary_00": "train",
+      "primary_01": "train",
+      "primary_02": "train",
+      "primary_03": "test",
+      "primary_04": "train",
+      "primary_05": "validation",
+      "primary_06": "test",
+      "primary_07": "train",
+      "primary_08": "train",
+      "primary_09": "train",
+      "primary_10": "train",
+      "primary_11": "validation",
+      "primary_12": "train",
+      "primary_13": "train",
+      "primary_14": "train",
+      "incorrect_00": "train",
+      "incorrect_01": "train",
+      "incorrect_02": "train",
+      "incorrect_03": "train",
+      "incorrect_04": "test",
+      "incorrect_05": "validation"
+    },
+    "assignment": "session proxies with known links"
+  },
+  "training_session_replay": {
+    "eligible": 1034,
+    "cascade": {
+      "ocr": 755,
+      "conf": 646,
+      "valid": 406,
+      "accepted": 373,
+      "conf99": 316,
+      "weak": 139,
+      "snn_lift": 34
+    },
+    "rule": {
+      "weights": {
+        "snn": 0.2,
+        "ssim": 0.2,
+        "spatial": 0.2,
+        "topology": 0.2,
+        "curvature": 0.2
+      },
+      "validity": 0.7,
+      "threshold": 0.64,
+      "utility": 0.9870407915010948
+    }
+  },
+  "fixed_v7a_validation": {
+    "original": {
+      "real": {
+        "n": 875,
+        "correct_n": 590,
+        "incorrect_n": 285,
+        "accepted": 682,
+        "acceptance": 0.9966101694915255,
+        "rejection": 0.6701754385964912,
+        "far": 0.3298245614035088,
+        "frr": 0.003389830508474523,
+        "ocr_n": 590,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "intervals": {
+        "acceptance": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            0.9932203389830508,
+            1.0
+          ]
+        },
+        "far": {
+          "groups": 1,
+          "n": 285,
+          "ci95": null
+        },
+        "ocr": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "independent": {
+        "n": 0,
+        "correct_n": 0,
+        "incorrect_n": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "rejection": null,
+        "far": null,
+        "frr": null,
+        "ocr_n": 0,
+        "top1": null,
+        "top3": null
+      },
+      "outcomes": {
+        "accepted": 682,
+        "structural defect": 62,
+        "incomplete drawing": 10,
+        "low confidence": 54,
+        "wrong target": 23,
+        "uncertain drawing": 2,
+        "unknown character": 52
+      },
+      "class_failures_or_unknown": [
+        "a",
+        "b",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "d",
+        "da_ra",
+        "de_di",
+        "do_du",
+        "e_i",
+        "ga",
+        "ge_gi",
+        "go_gu",
+        "ha",
+        "he_hi",
+        "k",
+        "ka",
+        "l",
+        "la",
+        "m",
+        "ma",
+        "mo_mu",
+        "n",
+        "na",
+        "ng",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "no_nu",
+        "o_u",
+        "p",
+        "pa",
+        "pe_pi",
+        "po_pu",
+        "s",
+        "sa",
+        "se_si",
+        "t",
+        "ta",
+        "te_ti",
+        "to_tu",
+        "w",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "y",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    },
+    "refit_references": {
+      "real": {
+        "n": 875,
+        "correct_n": 590,
+        "incorrect_n": 285,
+        "accepted": 682,
+        "acceptance": 0.9966101694915255,
+        "rejection": 0.6701754385964912,
+        "far": 0.3298245614035088,
+        "frr": 0.003389830508474523,
+        "ocr_n": 590,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "intervals": {
+        "acceptance": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            0.9932203389830508,
+            1.0
+          ]
+        },
+        "far": {
+          "groups": 1,
+          "n": 285,
+          "ci95": null
+        },
+        "ocr": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "independent": {
+        "n": 0,
+        "correct_n": 0,
+        "incorrect_n": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "rejection": null,
+        "far": null,
+        "frr": null,
+        "ocr_n": 0,
+        "top1": null,
+        "top3": null
+      },
+      "outcomes": {
+        "accepted": 682,
+        "structural defect": 62,
+        "incomplete drawing": 10,
+        "low confidence": 54,
+        "wrong target": 23,
+        "uncertain drawing": 2,
+        "unknown character": 52
+      },
+      "class_failures_or_unknown": [
+        "a",
+        "b",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "d",
+        "da_ra",
+        "de_di",
+        "do_du",
+        "e_i",
+        "ga",
+        "ge_gi",
+        "go_gu",
+        "ha",
+        "he_hi",
+        "k",
+        "ka",
+        "l",
+        "la",
+        "m",
+        "ma",
+        "mo_mu",
+        "n",
+        "na",
+        "ng",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "no_nu",
+        "o_u",
+        "p",
+        "pa",
+        "pe_pi",
+        "po_pu",
+        "s",
+        "sa",
+        "se_si",
+        "t",
+        "ta",
+        "te_ti",
+        "to_tu",
+        "w",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "y",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    },
+    "mark_gate": {
+      "real": {
+        "n": 875,
+        "correct_n": 590,
+        "incorrect_n": 285,
+        "accepted": 639,
+        "acceptance": 0.9966101694915255,
+        "rejection": 0.8210526315789474,
+        "far": 0.17894736842105263,
+        "frr": 0.003389830508474523,
+        "ocr_n": 590,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "intervals": {
+        "acceptance": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            0.9932203389830508,
+            1.0
+          ]
+        },
+        "far": {
+          "groups": 1,
+          "n": 285,
+          "ci95": null
+        },
+        "ocr": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "independent": {
+        "n": 0,
+        "correct_n": 0,
+        "incorrect_n": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "rejection": null,
+        "far": null,
+        "frr": null,
+        "ocr_n": 0,
+        "top1": null,
+        "top3": null
+      },
+      "outcomes": {
+        "accepted": 639,
+        "structural defect": 62,
+        "incomplete drawing": 10,
+        "low confidence": 54,
+        "incorrect modifier": 16,
+        "wrong target": 23,
+        "additional modifier": 27,
+        "unknown character": 52,
+        "uncertain drawing": 2
+      },
+      "class_failures_or_unknown": [
+        "a",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "da_ra",
+        "do_du",
+        "e_i",
+        "ga",
+        "ha",
+        "ka",
+        "l",
+        "la",
+        "ma",
+        "na",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "o_u",
+        "pa",
+        "pe_pi",
+        "s",
+        "sa",
+        "ta",
+        "te_ti",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    },
+    "shape_gate": {
+      "real": {
+        "n": 875,
+        "correct_n": 590,
+        "incorrect_n": 285,
+        "accepted": 612,
+        "acceptance": 0.9593220338983051,
+        "rejection": 0.8385964912280701,
+        "far": 0.16140350877192983,
+        "frr": 0.04067796610169494,
+        "ocr_n": 590,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "intervals": {
+        "acceptance": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            0.9355932203389831,
+            0.9830508474576272
+          ]
+        },
+        "far": {
+          "groups": 1,
+          "n": 285,
+          "ci95": null
+        },
+        "ocr": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "independent": {
+        "n": 0,
+        "correct_n": 0,
+        "incorrect_n": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "rejection": null,
+        "far": null,
+        "frr": null,
+        "ocr_n": 0,
+        "top1": null,
+        "top3": null
+      },
+      "outcomes": {
+        "accepted": 612,
+        "uncertain drawing": 29,
+        "structural defect": 62,
+        "incomplete drawing": 10,
+        "low confidence": 54,
+        "incorrect modifier": 16,
+        "wrong target": 23,
+        "additional modifier": 27,
+        "unknown character": 52
+      },
+      "class_failures_or_unknown": [
+        "a",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "da_ra",
+        "do_du",
+        "e_i",
+        "ga",
+        "go_gu",
+        "ha",
+        "ka",
+        "ke_ki",
+        "ko_ku",
+        "l",
+        "la",
+        "lo_lu",
+        "m",
+        "ma",
+        "mo_mu",
+        "na",
+        "ne_ni",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "no_nu",
+        "o_u",
+        "pa",
+        "pe_pi",
+        "s",
+        "sa",
+        "ta",
+        "te_ti",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    },
+    "local_gate": {
+      "real": {
+        "n": 875,
+        "correct_n": 590,
+        "incorrect_n": 285,
+        "accepted": 610,
+        "acceptance": 0.9593220338983051,
+        "rejection": 0.8456140350877193,
+        "far": 0.1543859649122807,
+        "frr": 0.04067796610169494,
+        "ocr_n": 590,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "intervals": {
+        "acceptance": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            0.9355932203389831,
+            0.9830508474576272
+          ]
+        },
+        "far": {
+          "groups": 1,
+          "n": 285,
+          "ci95": null
+        },
+        "ocr": {
+          "groups": 2,
+          "n": 590,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "independent": {
+        "n": 0,
+        "correct_n": 0,
+        "incorrect_n": 0,
+        "accepted": 0,
+        "acceptance": null,
+        "rejection": null,
+        "far": null,
+        "frr": null,
+        "ocr_n": 0,
+        "top1": null,
+        "top3": null
+      },
+      "outcomes": {
+        "accepted": 610,
+        "uncertain drawing": 31,
+        "structural defect": 62,
+        "incomplete drawing": 10,
+        "low confidence": 54,
+        "incorrect modifier": 16,
+        "wrong target": 23,
+        "additional modifier": 27,
+        "unknown character": 52
+      },
+      "class_failures_or_unknown": [
+        "a",
+        "ba",
+        "be_bi",
+        "bo_bu",
+        "da_ra",
+        "do_du",
+        "e_i",
+        "ga",
+        "go_gu",
+        "ha",
+        "ka",
+        "ke_ki",
+        "ko_ku",
+        "l",
+        "la",
+        "lo_lu",
+        "m",
+        "ma",
+        "mo_mu",
+        "na",
+        "ne_ni",
+        "nga",
+        "nge_ngi",
+        "ngo_ngu",
+        "no_nu",
+        "o_u",
+        "pa",
+        "pe_pi",
+        "s",
+        "sa",
+        "ta",
+        "te_ti",
+        "wa",
+        "we_wi",
+        "wo_wu",
+        "ya",
+        "ye_yi",
+        "yo_yu"
+      ]
+    }
+  },
+  "similarity": {
+    "ssim": {
+      "n": 771,
+      "auroc": 0.886393857102725,
+      "pr_auc": 0.9519370465155891,
+      "average_precision": 0.9520093771574119,
+      "precision": 0.8909952606635071,
+      "recall": 0.9559322033898305,
+      "f1": 0.9223221586263287
+    },
+    "local": {
+      "n": 771,
+      "auroc": 0.758067234759809,
+      "pr_auc": 0.9184285635651264,
+      "average_precision": 0.9185214620435752,
+      "precision": 1.0,
+      "recall": 0.006779661016949152,
+      "f1": 0.013468013468013467
+    },
+    "body": {
+      "n": 771,
+      "auroc": 0.8698567281580672,
+      "pr_auc": 0.9436191249598026,
+      "average_precision": 0.9437118722888634,
+      "precision": 0.8830963665086888,
+      "recall": 0.9474576271186441,
+      "f1": 0.9141455437448897
+    },
+    "mark": {
+      "n": 771,
+      "auroc": 0.9176982863564005,
+      "pr_auc": 0.9710383959346988,
+      "average_precision": 0.9710700090758522,
+      "precision": 0.9054726368159204,
+      "recall": 0.9254237288135593,
+      "f1": 0.9153394803017603
+    },
+    "multiscale": {
+      "n": 771,
+      "auroc": 0.8926397602771796,
+      "pr_auc": 0.9542587323119911,
+      "average_precision": 0.9543277413979512,
+      "precision": 0.8500727802037845,
+      "recall": 0.9898305084745763,
+      "f1": 0.9146436961628818
+    },
+    "distance": {
+      "n": 771,
+      "auroc": 0.9284202640696695,
+      "pr_auc": 0.9723263320617792,
+      "average_precision": 0.9723602997040323,
+      "precision": 0.7898259705488622,
+      "recall": 1.0,
+      "f1": 0.8825729244577412
+    },
+    "chamfer": {
+      "n": 771,
+      "auroc": 0.9178668414645567,
+      "pr_auc": 0.9660980357539306,
+      "average_precision": 0.9661445761596879,
+      "precision": 0.8925233644859814,
+      "recall": 0.9711864406779661,
+      "f1": 0.9301948051948052
+    },
+    "centerline": {
+      "n": 771,
+      "auroc": 0.9298342541436464,
+      "pr_auc": 0.971430675600748,
+      "average_precision": 0.9709580020094114,
+      "precision": 0.9576107899807321,
+      "recall": 0.8423728813559322,
+      "f1": 0.8963029756537421
+    },
+    "snn": {
+      "n": 771,
+      "auroc": 0.9804382432812061,
+      "pr_auc": 0.9932568838591129,
+      "average_precision": 0.9932635594658045,
+      "precision": 0.811554332874828,
+      "recall": 1.0,
+      "f1": 0.8959757023538345
+    },
+    "topology": {
+      "n": 771,
+      "auroc": 0.8529543964790711,
+      "pr_auc": 0.9268122401855369,
+      "average_precision": 0.9269830672906668,
+      "precision": 0.8616071428571429,
+      "recall": 0.9813559322033898,
+      "f1": 0.9175911251980983
+    },
+    "curvature": {
+      "n": 771,
+      "auroc": 0.8301994568779849,
+      "pr_auc": 0.9284372285775944,
+      "average_precision": 0.9285495018401453,
+      "precision": 0.7964721845318861,
+      "recall": 0.9949152542372881,
+      "f1": 0.8847023360964582
+    },
+    "host_median_ms_per_pair": {
+      "ssim": 2.333075004571583,
+      "tile_ssim": 2.487125006155111,
+      "body_and_mark": 1.0641999979270622,
+      "second_scale": 0.8845749980537221,
+      "both_centerline": 0.7663500073249452,
+      "distance": 0.6522249968838878
+    },
+    "mobile_measured": false
+  },
+  "smoke_only": {
+    "archive_sha256": "ebb4f1a888a264f3bbfdffe576ec03dd8db7b2c38aa9ac61b2a66d482cd7e14b",
+    "release": {
+      "run": "smoke02",
+      "smoke": true,
+      "approved": false,
+      "deployed": false,
+      "folds_completed": 0,
+      "test_evaluated": false,
+      "verified_writer_sessions": 0,
+      "audit": {
+        "unreviewed": 5664,
+        "curator_accept": 408,
+        "curator_reject": 123
+      },
+      "performance": null,
+      "mobile_tested": false,
+      "recommendation": "DIAGNOSTIC ONLY"
+    },
+    "environment": {
+      "versions": {
+        "torch": "2.13.0",
+        "torchvision": "0.28.0",
+        "numpy": "2.5.1",
+        "scipy": "1.18.0",
+        "Pillow": "13.0.0",
+        "scikit-image": "0.26.0",
+        "scikit-learn": "1.9.0",
+        "pandas": "3.0.5",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.31.1",
+        "ai-edge-litert": "2.5.0",
+        "tflite": "2.18.0",
+        "flatbuffers": "25.12.19",
+        "python": "3.12.10",
+        "opencv": "4.14.0"
+      },
+      "device": "cpu",
+      "amp": false,
+      "cuda": null,
+      "accelerator": "AMD64"
+    },
+    "conversion": {
+      "passed": true,
+      "real_cases": 118,
+      "cohorts": {
+        "primary": 59,
+        "incorrect": 59
+      },
+      "outcomes": {
+        "unknown character": 118
+      },
+      "injected_head_diagnostics": {
+        "accepted": 57,
+        "uncertain drawing": 2
+      },
+      "known_class_verifier_median_ms": 39.98800000408664,
+      "operating_point": {
+        "n": 118,
+        "correct_n": 59,
+        "incorrect_n": 59,
+        "accepted": 0,
+        "acceptance": 0.0,
+        "rejection": 1.0,
+        "far": 0.0,
+        "frr": 1.0,
+        "ocr_n": 59,
+        "top1": 0.0,
+        "top3": 0.01694915254237288
+      },
+      "logic": {
+        "logic_only": {
+          "accepted": 59,
+          "incomplete drawing": 118,
+          "unknown character": 59,
+          "low confidence": 59,
+          "wrong target": 59,
+          "structural defect": 59,
+          "uncertain drawing": 177,
+          "incorrect modifier": 84,
+          "missing modifier": 42,
+          "additional modifier": 98
+        },
+        "rendered_mark_fixtures": {
+          "above": 1,
+          "below": 1,
+          "virama": 1,
+          "none": 0,
+          "duplicate": 2
+        },
+        "classes": 59,
+        "consonant_families": 14
+      },
+      "head_order": [
+        "class_logits",
+        "embedding",
+        "validity_logit"
+      ],
+      "maximum_absolute_error": {
+        "onnx": [
+          1.6689300537109375e-06,
+          2.980232238769531e-07,
+          1.1920928955078125e-06
+        ],
+        "tflite": [
+          2.1457672119140625e-06,
+          4.76837158203125e-07,
+          1.430511474609375e-06
+        ]
+      },
+      "parity": "top1, eligibility, structural metrics and final outcome",
+      "templates": 236,
+      "host": "Windows-11-10.0.26300-SP0",
+      "mobile_measured": false,
+      "threads": 2,
+      "model_bytes": 44951388,
+      "external_median_ms": 0.06910000229254365,
+      "latency_median_ms": 20.778500009328127,
+      "latency_p95_ms": 22.86948498658603
+    },
+    "separate_two_batch_folds": 3
+  }
+}

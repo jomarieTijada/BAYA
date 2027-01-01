@@ -1,6 +1,8 @@
 # BAYA handwriting recognition
 
-The web app and Netlify export share the checked-in [V6 Final](../../../docs/word-recognition/BAYA_V6.md) selection with the [topology profile](../../../docs/word-recognition/BAYA_V6_TOPOLOGY.md). Its three heads produce 60 class logits, a unit embedding of length 64 and a handwriting validity logit. Only the 59 known classes are teachable. Both handwriting and segmented words use the final validation decision.
+This branch selects [V8 F-review-1](../../../docs/implementation/BAYA_V8_INTEGRATION.md#fresh-checkout). Restore the private inputs before the first build. From the repository root, `npm run build` verifies the selection and exports to `apps/mobile/dist`. Run `npm run preview:v8 --workspace=apps/mobile` for a separate local preview. Use [V7A Standard](../../../docs/implementation/BAYA_V7A_ROLLBACK.md) for rollback.
+
+Netlify builds use the same selection as local exports. [V6 Final](../../../docs/word-recognition/BAYA_V6.md) with the [topology profile](../../../docs/word-recognition/BAYA_V6_TOPOLOGY.md) remains available by explicit selection. Its three heads produce 60 class logits, a unit embedding of length 64 and a handwriting validity logit. Only the 59 known classes are teachable. Both handwriting and segmented words use the final validation decision.
 
 From the repository root, verify the manifest and model files with `node apps/mobile/scripts/select-model.mjs --check`. To restore the thesis selection after testing a fallback, run `node apps/mobile/scripts/select-model.mjs v6-final ocr_validity_snn_ssim_spatial_topology`. Selecting V6 without a profile picks the original exported spatial policy. Restart the app or rebuild the web export after a selection change.
 

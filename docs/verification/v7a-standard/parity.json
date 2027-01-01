@@ -1,0 +1,39 @@
+{
+  "suite": {
+    "matched": true,
+    "digest": "02acca9c0cd95d4bf869c6cc43392cc8e37a34abc88e96915d16aa526dd31cb8",
+    "probes": 112
+  },
+  "checks": {
+    "exact_pixels_mask_tensor_class_decision": 112,
+    "vectors": 59,
+    "thin_witness": 5,
+    "feature_vectors": 111,
+    "reference_pairs": 444
+  },
+  "max_absolute_error": {
+    "bbox": 0,
+    "physical": 0,
+    "normalized": 0,
+    "logits": 2.86102294921875e-05,
+    "embedding": 2.5331974029541016e-07,
+    "raw": 8.344650268554688e-07,
+    "calibrated": 1.5497207641601562e-06,
+    "validity": 6.034628090845207e-07,
+    "features": 5.306866057708248e-14,
+    "snn": 2.9652855271233847e-07,
+    "fusion": 5.9305707011958475e-08,
+    "dx": 0,
+    "dy": 0,
+    "ssim_raw": 2.7200464103316335e-15,
+    "ssim": 1.3322676295501878e-15,
+    "spatial": 1.1102230246251565e-16,
+    "curvature": 6.261657858885883e-14,
+    "topology": 1.6653345369377348e-16,
+    "extra_span": 1.1102230246251565e-16,
+    "extra_fraction": 0,
+    "missing_span": 1.1102230246251565e-16,
+    "missing_fraction": 0
+  },
+  "repeat_verified": true
+}

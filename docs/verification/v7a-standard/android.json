@@ -1,0 +1,11 @@
+{
+  "n": 59,
+  "accepted": 59,
+  "rejected": 0,
+  "latency": {
+    "n": 59,
+    "median_ms": 1055.1,
+    "p95_ms": 1247.35
+  },
+  "top1_correct": 59
+}

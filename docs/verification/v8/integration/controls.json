@@ -1,0 +1,27 @@
+{
+  "inputs": 177,
+  "accepted": 59,
+  "blank": 3,
+  "failures": [
+    {
+      "asset": "/assets/models/baybayin/v8/modelV8.tflite",
+      "status": 404,
+      "reason": "MODEL_LOAD_FAILED"
+    },
+    {
+      "asset": "/assets/models/baybayin/v8/modelV8.tflite",
+      "status": 200,
+      "reason": "MODEL_LOAD_FAILED"
+    },
+    {
+      "asset": "/assets/models/baybayin/v8/reference_templates/ba/03.png",
+      "status": 404,
+      "reason": "Failed to fetch"
+    },
+    {
+      "asset": "/assets/models/baybayin/v8/reference_templates/ba/03.png",
+      "status": 200,
+      "reason": "Failed to fetch"
+    }
+  ]
+}

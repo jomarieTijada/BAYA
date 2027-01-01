@@ -1,0 +1,1145 @@
+{
+  "diagnostic": {
+    "original": {
+      "n": 590,
+      "accepted": 586,
+      "rejected": 4,
+      "top1_correct": 588,
+      "top1_accuracy": 0.9966101694915255,
+      "macro_precision": 0.9969183359013868,
+      "macro_recall": 0.9966101694915254,
+      "macro_f1": 0.9966016736757146,
+      "modifier_correct": 558,
+      "modifier_total": 560,
+      "latency": {
+        "n": 590,
+        "median_ms": 107.6,
+        "p95_ms": 157.04
+      },
+      "outcomes": {
+        "matched": 586,
+        "shape": 2,
+        "wrong-character": 2
+      }
+    },
+    "per_class": {
+      "a": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "b": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ba": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "be_bi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "bo_bu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "d": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "da_ra": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "de_di": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 9
+      },
+      "do_du": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "e_i": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "g": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ga": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ge_gi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "go_gu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "h": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ha": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "he_hi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ho_hu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "k": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ka": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ke_ki": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ko_ku": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "l": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "la": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "le_li": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 9
+      },
+      "lo_lu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "m": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ma": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 10
+      },
+      "me_mi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "mo_mu": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 10
+      },
+      "n": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "na": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ne_ni": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ng": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "nga": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "nge_ngi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ngo_ngu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "no_nu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "o_u": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "p": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "pa": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "pe_pi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "po_pu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "s": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "sa": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "se_si": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "so_su": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "t": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ta": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "te_ti": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "to_tu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "w": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "wa": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "we_wi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "wo_wu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "y": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ya": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ye_yi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "yo_yu": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      }
+    }
+  },
+  "validation": {
+    "original": {
+      "n": 59,
+      "accepted": 59,
+      "rejected": 0,
+      "top1_correct": 59,
+      "top1_accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "modifier_correct": 56,
+      "modifier_total": 56,
+      "latency": {
+        "n": 59,
+        "median_ms": 108.8,
+        "p95_ms": 131.21
+      },
+      "outcomes": {
+        "matched": 59
+      }
+    },
+    "per_class": {
+      "a": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "b": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ba": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "be_bi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "bo_bu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "d": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "da_ra": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "de_di": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "do_du": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "e_i": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "g": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ga": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ge_gi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "go_gu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "h": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ha": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "he_hi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ho_hu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "k": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ka": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ke_ki": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ko_ku": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "l": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "la": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "le_li": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "lo_lu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "m": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ma": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "me_mi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "mo_mu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "n": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "na": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ne_ni": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ng": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "nga": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "nge_ngi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ngo_ngu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "no_nu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "o_u": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "p": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "pa": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "pe_pi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "po_pu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "s": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "sa": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "se_si": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "so_su": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "t": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ta": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "te_ti": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "to_tu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "w": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "wa": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "we_wi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "wo_wu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "y": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ya": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "ye_yi": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      },
+      "yo_yu": {
+        "n": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "top1_correct": 1
+      }
+    }
+  },
+  "external": {
+    "original": {
+      "n": 589,
+      "accepted": 166,
+      "rejected": 423,
+      "top1_correct": 391,
+      "top1_accuracy": 0.6638370118845501,
+      "macro_precision": 0.71103081906986,
+      "macro_recall": 0.664406779661017,
+      "macro_f1": 0.6375193054841526,
+      "modifier_correct": 444,
+      "modifier_total": 560,
+      "latency": {
+        "n": 589,
+        "median_ms": 91.4,
+        "p95_ms": 152.44
+      },
+      "outcomes": {
+        "invalid-handwriting": 9,
+        "matched": 166,
+        "shape": 82,
+        "low-confidence": 167,
+        "wrong-character": 61,
+        "missing-ink": 40,
+        "extra-ink": 12,
+        "no_class": 52
+      }
+    },
+    "per_class": {
+      "a": {
+        "n": 9,
+        "accepted": 7,
+        "rejected": 2,
+        "top1_correct": 9
+      },
+      "b": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 3
+      },
+      "ba": {
+        "n": 10,
+        "accepted": 4,
+        "rejected": 6,
+        "top1_correct": 8
+      },
+      "be_bi": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "bo_bu": {
+        "n": 10,
+        "accepted": 7,
+        "rejected": 3,
+        "top1_correct": 10
+      },
+      "d": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 6
+      },
+      "da_ra": {
+        "n": 10,
+        "accepted": 2,
+        "rejected": 8,
+        "top1_correct": 9
+      },
+      "de_di": {
+        "n": 10,
+        "accepted": 8,
+        "rejected": 2,
+        "top1_correct": 10
+      },
+      "do_du": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "e_i": {
+        "n": 10,
+        "accepted": 8,
+        "rejected": 2,
+        "top1_correct": 10
+      },
+      "g": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 1
+      },
+      "ga": {
+        "n": 10,
+        "accepted": 1,
+        "rejected": 9,
+        "top1_correct": 10
+      },
+      "ge_gi": {
+        "n": 10,
+        "accepted": 6,
+        "rejected": 4,
+        "top1_correct": 10
+      },
+      "go_gu": {
+        "n": 10,
+        "accepted": 6,
+        "rejected": 4,
+        "top1_correct": 10
+      },
+      "h": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 9
+      },
+      "ha": {
+        "n": 10,
+        "accepted": 7,
+        "rejected": 3,
+        "top1_correct": 10
+      },
+      "he_hi": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 10
+      },
+      "ho_hu": {
+        "n": 10,
+        "accepted": 4,
+        "rejected": 6,
+        "top1_correct": 8
+      },
+      "k": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "ka": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "ke_ki": {
+        "n": 10,
+        "accepted": 7,
+        "rejected": 3,
+        "top1_correct": 10
+      },
+      "ko_ku": {
+        "n": 10,
+        "accepted": 8,
+        "rejected": 2,
+        "top1_correct": 10
+      },
+      "l": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 5
+      },
+      "la": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "le_li": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "lo_lu": {
+        "n": 10,
+        "accepted": 6,
+        "rejected": 4,
+        "top1_correct": 10
+      },
+      "m": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "ma": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 10
+      },
+      "me_mi": {
+        "n": 10,
+        "accepted": 3,
+        "rejected": 7,
+        "top1_correct": 10
+      },
+      "mo_mu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 8
+      },
+      "n": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 1
+      },
+      "na": {
+        "n": 10,
+        "accepted": 10,
+        "rejected": 0,
+        "top1_correct": 10
+      },
+      "ne_ni": {
+        "n": 10,
+        "accepted": 7,
+        "rejected": 3,
+        "top1_correct": 10
+      },
+      "ng": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "nga": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "nge_ngi": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 5
+      },
+      "ngo_ngu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "no_nu": {
+        "n": 10,
+        "accepted": 9,
+        "rejected": 1,
+        "top1_correct": 10
+      },
+      "o_u": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "p": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "pa": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 4
+      },
+      "pe_pi": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 7
+      },
+      "po_pu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 1
+      },
+      "s": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 3
+      },
+      "sa": {
+        "n": 10,
+        "accepted": 3,
+        "rejected": 7,
+        "top1_correct": 5
+      },
+      "se_si": {
+        "n": 10,
+        "accepted": 3,
+        "rejected": 7,
+        "top1_correct": 7
+      },
+      "so_su": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 6
+      },
+      "t": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 9
+      },
+      "ta": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 9
+      },
+      "te_ti": {
+        "n": 10,
+        "accepted": 5,
+        "rejected": 5,
+        "top1_correct": 10
+      },
+      "to_tu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "w": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 3
+      },
+      "wa": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 10
+      },
+      "we_wi": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "wo_wu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 1
+      },
+      "y": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 0
+      },
+      "ya": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 8
+      },
+      "ye_yi": {
+        "n": 10,
+        "accepted": 1,
+        "rejected": 9,
+        "top1_correct": 7
+      },
+      "yo_yu": {
+        "n": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "top1_correct": 9
+      }
+    }
+  }
+}

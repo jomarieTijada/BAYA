@@ -1,0 +1,265 @@
+{
+  "test": {
+    "positive": 589,
+    "negative": 295,
+    "v7a-standard_ocr": 588,
+    "v7a-standard_accepted": 584,
+    "v7a-standard_rejected": 203,
+    "v7a-standard_false_accepts": 92,
+    "v7a-standard_false_rejects": 5,
+    "v7a-standard_ocr_rate": 0.998302,
+    "v7a-standard_acceptance": 0.991511,
+    "v7a-standard_rejection": 0.688136,
+    "v7a-standard_far": 0.311864,
+    "v7a-standard_frr": 0.008489,
+    "v8_ocr": 588,
+    "v8_accepted": 564,
+    "v8_rejected": 282,
+    "v8_false_accepts": 13,
+    "v8_false_rejects": 25,
+    "v8_ocr_rate": 0.998302,
+    "v8_acceptance": 0.957555,
+    "v8_rejection": 0.955932,
+    "v8_far": 0.044068,
+    "v8_frr": 0.042445
+  },
+  "validation": {
+    "positive": 59,
+    "negative": 59,
+    "v7a-standard_ocr": 59,
+    "v7a-standard_accepted": 59,
+    "v7a-standard_rejected": 21,
+    "v7a-standard_false_accepts": 38,
+    "v7a-standard_false_rejects": 0,
+    "v7a-standard_ocr_rate": 1.0,
+    "v7a-standard_acceptance": 1.0,
+    "v7a-standard_rejection": 0.355932,
+    "v7a-standard_far": 0.644068,
+    "v7a-standard_frr": 0.0,
+    "v8_ocr": 59,
+    "v8_accepted": 59,
+    "v8_rejected": 55,
+    "v8_false_accepts": 4,
+    "v8_false_rejects": 0,
+    "v8_ocr_rate": 1.0,
+    "v8_acceptance": 1.0,
+    "v8_rejection": 0.932203,
+    "v8_far": 0.067797,
+    "v8_frr": 0.0
+  },
+  "eligibleTest": {
+    "positive": 589,
+    "negative": 280,
+    "v7a-standard_ocr": 588,
+    "v7a-standard_accepted": 584,
+    "v7a-standard_rejected": 188,
+    "v7a-standard_false_accepts": 92,
+    "v7a-standard_false_rejects": 5,
+    "v7a-standard_ocr_rate": 0.998302,
+    "v7a-standard_acceptance": 0.991511,
+    "v7a-standard_rejection": 0.671429,
+    "v7a-standard_far": 0.328571,
+    "v7a-standard_frr": 0.008489,
+    "v8_ocr": 588,
+    "v8_accepted": 564,
+    "v8_rejected": 267,
+    "v8_false_accepts": 13,
+    "v8_false_rejects": 25,
+    "v8_ocr_rate": 0.998302,
+    "v8_acceptance": 0.957555,
+    "v8_rejection": 0.953571,
+    "v8_far": 0.046429,
+    "v8_frr": 0.042445
+  },
+  "curatorSubset": {
+    "positive": 49,
+    "negative": 24,
+    "v7a-standard_ocr": 49,
+    "v7a-standard_accepted": 48,
+    "v7a-standard_rejected": 19,
+    "v7a-standard_false_accepts": 5,
+    "v7a-standard_false_rejects": 1,
+    "v7a-standard_ocr_rate": 1.0,
+    "v7a-standard_acceptance": 0.979592,
+    "v7a-standard_rejection": 0.791667,
+    "v7a-standard_far": 0.208333,
+    "v7a-standard_frr": 0.020408,
+    "v8_ocr": 49,
+    "v8_accepted": 46,
+    "v8_rejected": 24,
+    "v8_false_accepts": 0,
+    "v8_false_rejects": 3,
+    "v8_ocr_rate": 1.0,
+    "v8_acceptance": 0.938776,
+    "v8_rejection": 1.0,
+    "v8_far": 0.0,
+    "v8_frr": 0.061224
+  },
+  "testOutcomes": {
+    "v7a-standard": {
+      "primary": {
+        "accepted": 584,
+        "structural defect": 4,
+        "wrong target": 1
+      },
+      "incorrect": {
+        "low confidence": 49,
+        "unknown character": 9,
+        "structural defect": 43,
+        "accepted": 92,
+        "wrong target": 82,
+        "uncertain drawing": 5,
+        "incomplete drawing": 15
+      }
+    },
+    "v8": {
+      "primary": {
+        "accepted": 564,
+        "uncertain drawing": 14,
+        "incorrect modifier": 1,
+        "structural defect": 8,
+        "additional modifier": 1,
+        "wrong target": 1
+      },
+      "incorrect": {
+        "unknown character": 92,
+        "low confidence": 81,
+        "incorrect modifier": 19,
+        "structural defect": 24,
+        "wrong target": 33,
+        "incomplete drawing": 15,
+        "accepted": 13,
+        "additional modifier": 5,
+        "uncertain drawing": 13
+      }
+    }
+  },
+  "highConfidenceRejected": {
+    "v7a-standard": 30,
+    "v8": 18
+  },
+  "v7a-standard": {
+    "loadMs": 954.6999999880791,
+    "backend": "wasm",
+    "inputs": [
+      {
+        "name": "image",
+        "index": 0,
+        "dtype": "float32",
+        "shape": [
+          1,
+          3,
+          160,
+          160
+        ],
+        "supportedBufferTypes": {}
+      }
+    ],
+    "outputs": [
+      {
+        "name": "class_logits",
+        "index": 0,
+        "dtype": "float32",
+        "shape": [
+          1,
+          60
+        ],
+        "supportedBufferTypes": {}
+      },
+      {
+        "name": "embedding",
+        "index": 1,
+        "dtype": "float32",
+        "shape": [
+          1,
+          64
+        ],
+        "supportedBufferTypes": {}
+      },
+      {
+        "name": "validity_logit",
+        "index": 2,
+        "dtype": "float32",
+        "shape": [
+          1,
+          1
+        ],
+        "supportedBufferTypes": {}
+      }
+    ],
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "cacheKey": "v7a-standard-800dd6ff89d5dbaf",
+    "ms": {
+      "n": 869,
+      "median": 77.59999999403954,
+      "p95": 94.40000000596046
+    },
+    "inference": {
+      "n": 869,
+      "median": 50.5,
+      "p95": 56.19999998807907
+    }
+  },
+  "v8": {
+    "loadMs": 1373.5,
+    "backend": "wasm",
+    "inputs": [
+      {
+        "name": "image",
+        "index": 0,
+        "dtype": "float32",
+        "shape": [
+          1,
+          3,
+          160,
+          160
+        ],
+        "supportedBufferTypes": {}
+      }
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "index": 0,
+        "dtype": "float32",
+        "shape": [
+          1,
+          60
+        ],
+        "supportedBufferTypes": {}
+      },
+      {
+        "name": "embedding",
+        "index": 1,
+        "dtype": "float32",
+        "shape": [
+          1,
+          64
+        ],
+        "supportedBufferTypes": {}
+      },
+      {
+        "name": "validity",
+        "index": 2,
+        "dtype": "float32",
+        "shape": [
+          1,
+          1
+        ],
+        "supportedBufferTypes": {}
+      }
+    ],
+    "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "cacheKey": "v8-4b7de87d618bfb50",
+    "ms": {
+      "n": 869,
+      "median": 103.39999997615814,
+      "p95": 168.5
+    },
+    "inference": {
+      "n": 869,
+      "median": 59.400000005960464,
+      "p95": 90.5
+    }
+  }
+}

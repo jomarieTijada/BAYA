@@ -86,14 +86,22 @@ See [the content architecture guide](apps/mobile/content/README.md) for adding a
 
 ## Local research files
 
-Training notebooks (`*.ipynb`) are kept locally and excluded from GitHub. Historical reports may name these notebooks as provenance; reproducing notebook-based model exports requires the original local research files. Runtime models, model contracts, and test fixtures remain versioned.
+Training notebooks live under `ml/notebooks/`. Private research archives stay local. A web export includes the selected model's runtime weights, embeddings and reference images. See the [V8 import and verification guide](docs/implementation/BAYA_V8_INTEGRATION.md) before selecting a candidate.
 
 ## Recognition and deployment
 
-Local development and Netlify export use the same checked-in selection in
-`apps/mobile/ml/bayaActiveModel.json`. The current selection is V6 Final with
-`ocr_validity_snn_ssim_spatial_topology`. The export checks the selection and
-its asset hashes before bundling. See the [recognition guide](apps/mobile/ml/README.md)
+This branch selects **V8 `F-review-1`**. A fresh checkout needs the authorized
+fixed_02 archive before building. Follow the [V8 setup instructions](docs/implementation/BAYA_V8_INTEGRATION.md#fresh-checkout)
+to restore the weights, embeddings, templates and verification files. These
+files are excluded from Git. A Git-based build needs them provisioned too.
+
+Run `npm run build` from the repository root to export and verify the web app
+locally. To publish manually, drag the `apps/mobile/dist` folder into Netlify
+with `index.html` at the top level. The build never logs in or uploads files.
+
+The verified selector generates `apps/mobile/ml/bayaActiveModel.json` and
+`bayaBundle.ts` together. The export checks the current selection and its asset
+hashes before bundling. See the [recognition guide](apps/mobile/ml/README.md)
 for verification and the limits of the evaluation. Selecting this model for the
 thesis build does not establish independent validation or production approval.
 
