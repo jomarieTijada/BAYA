@@ -17,7 +17,7 @@ export function ModuleComplete({ title, count, onTopics, onNext }: {
   const { isPhone, isTablet, isCompactHeight, isPhoneLandscape } = useResponsiveLayout();
   useEffect(() => { playCue('module'); }, []);
   const footer = onNext ? (
-    <StoryNavigation docked isLast={false} position={{ current: count, total: count }}
+    <StoryNavigation docked isLast={false}
       previousLabel="Topics" previousAccessibilityLabel="Bumalik sa mga paksa" onPrevious={onTopics}
       nextLabel={tl ? 'Magpatuloy' : 'Continue'} onNext={() => { playCue('next'); onNext(); }} />
   ) : (

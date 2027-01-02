@@ -17,7 +17,7 @@ export function GavinoGlyph({ source, style, ...props }: Props) {
       const { width, height } = layout;
       setFrame(old => old.width === width && old.height === height ? old : { width, height });
     }}>
-      <Image {...props} source={source} resizeMode="contain"
+      <Image {...props} source={source} resizeMode="contain" resizeMethod="scale" fadeDuration={0}
         style={{ position: 'absolute', left: x, top: y, width, height }} />
     </View>
   );

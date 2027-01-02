@@ -12,13 +12,15 @@ const inside = (point: { x: number; y: number }) => Number.isFinite(point.x) && 
 
 export type WritingCanvasSize = { width: number; height: number };
 
-const InkPath = React.memo(function InkPath({stroke,weight}: {stroke:StrokeData[number];weight:number}) {
+const InkPath = React.memo(function InkPath({ stroke, weight, uniform }: {
+  stroke: StrokeData[number]; weight: number; uniform?: boolean;
+}) {
   return <Path d={strokePath(stroke) + (stroke.length===1?' l0.01,0':'')} fill="none"
     stroke={Colors.textPrimary} strokeLinecap="round" strokeLinejoin="round"
-    strokeWidth={weight}/>;
+    vectorEffect={uniform ? 'non-scaling-stroke' : undefined} strokeWidth={weight}/>;
 });
 
-export function WritingCanvas({ practice, children, label, strokes, onChange, onInputFault, onStrokeActive, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, aspectAwareInput = false, disabled = false, targetRef }: { practice?: React.ComponentProps<typeof PracticeCues>['hints']; children?:React.ReactNode; label?:string; strokes: StrokeData; onChange: (strokes: StrokeData) => void; onInputFault?: (fault: 'overflow'|'interrupted') => void; onStrokeActive?: (active:boolean) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; aspectAwareInput?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
+export function WritingCanvas({ practice, children, label, strokes, onChange, onInputFault, onStrokeActive, onStrokeEnd, onSizeChange, hintImage, compact, dense = false, fillHeight = false, uniformInk = false, aspectAwareInput = false, disabled = false, targetRef }: { practice?: React.ComponentProps<typeof PracticeCues>['hints']; children?:React.ReactNode; label?:string; strokes: StrokeData; onChange: (strokes: StrokeData) => void; onInputFault?: (fault: 'overflow'|'interrupted') => void; onStrokeActive?: (active:boolean) => void; onStrokeEnd?: (strokes: StrokeData) => void; onSizeChange?: (size: WritingCanvasSize) => void; hintImage?: number; compact: boolean; dense?: boolean; fillHeight?: boolean; uniformInk?: boolean; aspectAwareInput?: boolean; disabled?: boolean; targetRef?: React.RefObject<View | null> }) {
   const [size, setSize] = useState({ width: 1, height: 1 });
   const [drawing, setDrawing] = useState(false);
   const working = useRef<StrokeData>(strokes);
@@ -87,6 +89,12 @@ export function WritingCanvas({ practice, children, label, strokes, onChange, on
       finish();
     };
     interrupt.current = cancel;
+    // Pointer handlers own the ink. Stop fast strokes from initiating a browser
+    // fling that consumes the next tap on the toolbar.
+    const preventGesture = (event: TouchEvent) => {
+      if (!handlers.current.disabled && event.cancelable) event.preventDefault();
+    };
+    element.addEventListener('touchstart', preventGesture, { passive: false });
     window.addEventListener('blur', cancel);
     element.addEventListener('pointerdown', down);
     element.addEventListener('pointermove', movePointer);
@@ -95,6 +103,7 @@ export function WritingCanvas({ practice, children, label, strokes, onChange, on
     element.addEventListener('lostpointercapture', up);
     return () => {
       interrupt.current = null;
+      element.removeEventListener('touchstart', preventGesture);
       window.removeEventListener('blur', cancel);
       if (frame !== null) cancelAnimationFrame(frame);
       element.removeEventListener('pointerdown', down);
@@ -136,7 +145,7 @@ export function WritingCanvas({ practice, children, label, strokes, onChange, on
       } else {
         return styles.canvasAspect;
       }
-    })()), fillHeight && styles.fillHeight, dense && styles.denseCanvas, Platform.OS === 'web' && ({ touchAction: 'none' } as unknown as ViewStyle)]}
+    })()), dense && styles.denseCanvas, fillHeight && styles.fillHeight, Platform.OS === 'web' && ({ touchAction: 'none' } as unknown as ViewStyle)]}
     testID="writing-canvas"
   >
     {children}
@@ -145,7 +154,10 @@ export function WritingCanvas({ practice, children, label, strokes, onChange, on
       <GavinoGlyph accessibilityLabel="Malabong gabay para sundan ang simbolo" source={hintImage} style={styles.traceImage} testID="writing-trace-guide" />
     </View>}
     <Svg height="100%" pointerEvents="none" preserveAspectRatio="none" style={StyleSheet.absoluteFill} viewBox="0 0 1000 1000" width="100%">
-      {strokes.map((stroke, index) => <InkPath key={index} stroke={stroke} weight={compact ? 17 : 13} />)}
+      {strokes.map((stroke, index) => (
+        <InkPath key={index} stroke={stroke} uniform={uniformInk}
+          weight={uniformInk ? Math.max(2, Math.min(5, size.height * 0.02)) : compact ? 17 : 13} />
+      ))}
     </Svg>
   </AccessibilityView>;
 }
@@ -154,7 +166,7 @@ const styles = StyleSheet.create({
   canvas: { backgroundColor: '#FFFCF6', borderColor: Colors.border, borderRadius: Radius.lg, borderStyle: 'dashed', borderWidth: 2, minHeight: 220, overflow: 'hidden', position: 'relative', width: '100%' },
   canvasAspect: { aspectRatio: 1.55, minHeight: 250 },
   canvasCompact: { aspectRatio: 1.45, minHeight: 220 },
-  fillHeight: { flex: 1 },
+  fillHeight: { flex: 1, minHeight: 0 },
   denseCanvas: { minHeight: 145 },
   traceImage: { height: '100%', width: '100%', opacity: 0.16 },
 });

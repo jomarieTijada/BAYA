@@ -6,6 +6,10 @@
 
 `characterForms.ts` pairs the three modified topics with their writing topics. `baybayinCharactersData.ts` resolves each family from the selected model's base and modifier metadata. The two three-page introductions live in `modifierLessons.ts`. Legacy completions of Upper Kudlit and Krus-Kudlit credit their formerly embedded introductions without writing attempts or issuing rewards. The 42 exploration examples in `modifierExamples.ts` are separate from the word bank and await teacher review where newly authored. The 17 foundation examples remain the source of the word preview. The 100 source questions keep their original IDs, order and checkpoint membership. Additional prompts come directly from character labels and approved artwork, with 14 virama matches and 42 independent writing prompts. They are separate from the source document.
 
+The optional Picture pairs activity opens from the vowel and basic consonant lessons. `characterActivities/picturePairs.ts` adds practice sentences and uses Araw for the sun picture. The original Aso example stays in the writing dictionary. Picture rounds reuse character recordings and do not submit answers or advance lesson progress.
+
+`exampleArtwork.ts` maps word and picture-pair identifiers to bundled illustrations for offline use. See [illustration sources and licenses](../assets/illustrations/examples/CREDITS.md).
+
 `modules/catalog.ts` derives view models from that manifest. The database seed and curriculum service use the same IDs. Historical rows are retained. `application/services/localLearnerService.ts` applies completion and unlocks the next topic. When adding a topic, also check its screen in `app/learner/activities/[topicId].tsx`, assessment placement, reward rules and Supabase progress migrations.
 
 `topics/` preserves pre-existing teaching previews. Their original comments do not prove validator approval. The learner route uses `application/services/activityContentService.ts`. The built-in `approvedStorybook.ts` source contains the five supplied story pages, takes precedence over stored previews, and works offline.

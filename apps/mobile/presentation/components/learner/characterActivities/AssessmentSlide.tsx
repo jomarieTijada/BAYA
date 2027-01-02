@@ -13,7 +13,7 @@ import { LearnerPageHeader } from '../LearnerPageHeader';
 export function AssessmentHeader({ title, context, onBack, position, total, progressLabel }: { title: string; context: string; onBack: () => void; position?: number; total?: number; progressLabel?: string }) {
   const progress = total ? { current: Math.min(position ?? 1, total), total } : undefined;
   return <LearnerPageHeader title={title} subtitle={context} onBack={onBack} progress={progress}
-    showStepCount progressAccessibilityLabel={progressLabel} testID="assessment-header" />;
+    progressAccessibilityLabel={progressLabel} testID="assessment-header" />;
 }
 
 /** A bounded question stage. Only the central region may overflow at zoom/short heights. */

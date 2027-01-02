@@ -8,6 +8,7 @@ import {
   type WordId,
 } from '../../content/wordLevel';
 import { token } from '../wordRecognition/language';
+import { resolvePronunciation } from '../../content/audio';
 
 export type Tile = { glyphs?: string[]; text?: Copy; cue?: WordId };
 export type Item = {
@@ -28,6 +29,12 @@ export function parts(target: Target): { sound: string; glyphs: string[] }[] {
   return [{ sound: target, glyphs: [...syllables[target as Sound]] }];
 }
 export const units = (target: Target) => parts(target).flatMap((p) => p.glyphs);
+// Never read a partial word or substitute a shared vowel or a bare consonant.
+export function promptRecordings(text: string) {
+  const sounds = text in vocabulary ? parts(text as WordId).map(part => part.sound) : [text];
+  const clips = sounds.map(sound => resolvePronunciation(sound).entry);
+  return clips.every(clip => clip !== undefined) ? clips : [];
+}
 export const split = (target: Target) =>
   parts(target)
     .map((p) => p.sound)
@@ -75,8 +82,8 @@ export function find(word: WordId, last: boolean, choices: string[]): Item {
   return choose(
     word,
     last
-      ? ['Say it. Which part comes last?', 'Bigkasin. Ano ang huling pantig?']
-      : ['Say it. Which part comes first?', 'Bigkasin. Ano ang unang pantig?'],
+      ? ['Say the word. What is the LAST syllable?', 'Bigkasin ang salita. Ano ang HULING pantig?']
+      : ['Say the word. What is the FIRST syllable?', 'Bigkasin ang salita. Ano ang UNANG pantig?'],
     { text: label(word) },
     choices.map((s) => ({ text: label(s) })),
     choices.indexOf(correct)
@@ -284,8 +291,8 @@ export const lesson: Record<Topic, Item[]> = {
   ],
   p5: [
     model('LAN', [
-      'One beat, two signs. Read LAN, hide the model and try writing.',
-      'Isang pantig, dalawang simbolo. Basahin ang LAN, itago ang gabay at isulat.',
+      'Read each syllable, then write it. For example, write LAN as LA followed by NA with an X below it.',
+      'Basahin ang bawat pantig, saka isulat. Halimbawa, para sa LAN, isulat ang LA, saka ang NA na may X sa ibaba.',
     ]),
     guided(read('BA', ['MA', 'BA'])),
     write('LAN', true),
@@ -341,8 +348,8 @@ export const lesson: Record<Topic, Item[]> = {
   ],
   s5: [
     model('KAIBIGAN', [
-      'Four beats, five signs. I stands alone. BI already carries its vowel. N finishes GAN.',
-      'Apat na pantig, limang simbolo. Mag-isa ang I. May patinig na ang BI. N ang dulo ng GAN.',
+      'Fill in the missing syllable. Add BI to KA · I · __ · GAN to make KAIBIGAN (friend). Four syllables use five signs.',
+      'Punan ang kulang na pantig. Idagdag ang BI sa KA · I · __ · GAN para mabuo ang KAIBIGAN. Apat na pantig, limang simbolo.',
     ]),
     guided(missing('KAIBIGAN', 1, ['I', 'BI'])),
     guided(build('KAIBIGAN', true)),

@@ -155,7 +155,7 @@ it('keeps instructions hidden until BAYA is tapped, and lets the learner dismiss
   expect(screen.getByTestId('quiz-instruction')).toBeTruthy();
   expect(screen.getByTestId('story-speech-bubble')).toBeTruthy();
   expect(screen.getByTestId('speech-tail-bottom', { includeHiddenElements: true })).toBeTruthy();
-  expect(screen.getByText('Look at the Baybayin character and choose its romanized equivalent.')).toBeTruthy();
+  expect(screen.getByText('Match the Baybayin character to its reading in the Latin alphabet.')).toBeTruthy();
   fireEvent.press(screen.getByLabelText('Isara ang mensahe ni BAYA'));
   expect(screen.queryByTestId('quiz-instruction')).toBeNull();
 });

@@ -18,13 +18,22 @@ import { message } from '../../../../application/wordRecognition/feedback';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { WordPaper } from '../writing/WordPaper';
 import { Tool } from '../writing/WordControls';
-import { Model, s } from './Cards';
+import { AppButton } from '../../ui/AppButton';
+import { Colors } from '../../../../constants/theme';
+import { useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
+import { Face, Model, s } from './Cards';
 
-export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxes: boolean; onBusyChange: (busy: boolean) => void }) {
+export function Notebook({ target, boxes, instruction, onBusyChange }: { target: Target; instruction: string; boxes: boolean; onBusyChange: (busy: boolean) => void }) {
   const { language } = useLocalization();
   const copy = (en: string, tl: string) => (language === 'tl' ? tl : en);
   const ids = units(target);
-  const [width, setWidth] = useState(boxes ? Math.max(242, ids.length * 148) : 860);
+  const { width: screenWidth, height, gap, body, compact } = useLayoutMetrics();
+  const stacked = screenWidth < 540 && screenWidth < height;
+  const [viewport, setViewport] = useState({ width: 0, height: 0 });
+  // Ink coordinates are normalized. Preserve the paper aspect ratio once writing starts.
+  const [paperAspect, setPaperAspect] = useState(0);
+  const width = paperAspect ? Math.round(paperAspect * viewport.height) : viewport.width;
+  const overflow = width > viewport.width + 1;
   const [ink, setInk] = useState<StrokeData[]>([]);
   const [active, setActive] = useState(0);
   const [drawing, setDrawing] = useState(false);
@@ -40,7 +49,7 @@ export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxe
   const request = useRef<AbortController | null>(null);
   const scroller = useRef<ScrollView>(null);
   const offset = useRef(0);
-  const visible = useRef(0);
+  const scrollToEnd = useRef(false);
   const disabled = busy || drawing;
   useEffect(() => { onBusyChange(disabled); }, [disabled, onBusyChange]);
   const hasInk = ink.some((strokes) => strokes?.length);
@@ -53,6 +62,8 @@ export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxe
   function change(i: number, strokes: StrokeData) {
     reset();
     if (!strokes.length) faults.current[i] = undefined;
+    if (!boxes && strokes.length && !paperAspect && viewport.height) setPaperAspect(width / viewport.height);
+    if (faults.current[i]) setNotice(message(faults.current[i], language));
     setInk((prev) => {
       const next = prev.slice();
       next[i] = strokes;
@@ -79,74 +90,106 @@ export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxe
   }
   const move = (direction: number) =>
     scroller.current?.scrollTo({
-      x: Math.max(0, Math.min(width - visible.current, offset.current + direction * visible.current * 0.7)),
+      x: Math.max(0, Math.min(width - viewport.width, offset.current + direction * viewport.width * 0.7)),
       animated: false,
     });
+  function morePaper() {
+    const next = Math.min(4800, width + Math.round(viewport.width * 0.7));
+    change(0, extend(ink[0] ?? [], width, next));
+    scrollToEnd.current = true;
+    setPaperAspect(next / viewport.height);
+  }
+  function erase() {
+    faults.current = [];
+    setInk([]);
+    setActive(0);
+    setPan(false);
+    setPaperAspect(0);
+    reset();
+  }
+  const compare = busy ? copy('Reading…', 'Binabasa…') : copy('Compare', 'Ihambing');
+  const retry = review && review.review.some(r => r.matched) && review.review.some(r => !r.matched);
+  const sideTools = boxes && ids.length === 2 && screenWidth >= 640 && height < 440;
+  const smallTools = !sideTools && (viewport.width < 540 || overflow);
   return (
-    <View style={[s.stack, styles.tools]}>
-      <View style={s.row}>
-        <Tool
-          label={copy('Undo', 'Ibalik')}
-          disabled={disabled || !ink[active]?.length}
-          onPress={() => change(active, ink[active].slice(0, -1))}
-        />
-        <Tool
-          label={copy('Clear all', 'Burahin lahat')}
-          disabled={disabled || !hasInk}
-          onPress={() => setConfirm(true)}
-        />
-        {boxes && (
-          <Tool
-            label={copy('Guide', 'Gabay')}
-            disabled={disabled}
-            selected={hint}
-            onPress={() => setHint(!hint)}
-          />
-        )}
-        <Tool
-          label={copy('Draw', 'Sumulat')}
-          selected={!pan}
-          disabled={disabled}
-          onPress={() => setPan(false)}
-        />
-        <Tool label={copy('Pan', 'Iusog')} selected={pan} disabled={disabled} onPress={() => setPan(true)} />
-      </View>
-      {confirm && (
-        <View style={s.row}>
-          <Tool label={copy('Keep ink', 'Huwag burahin')} onPress={() => setConfirm(false)} />
-          <Tool
-            label={copy('Erase entire page', 'Burahin ang buong pahina')}
-            disabled={disabled}
+    <View style={[styles.page, { padding: gap, gap }, stacked && styles.stacked]}>
+      <View style={[styles.panel, { padding: gap, gap }, stacked && styles.top]}>
+        <ScrollView style={styles.scroll} contentContainerStyle={[styles.info, { gap: compact ? 3 : gap }]}>
+          <Text style={[s.heading, styles.target]}>{target}</Text>
+          <Text accessibilityLiveRegion="polite" style={[s.body, { fontSize: body, lineHeight: body + 4 }]}>
+            {notice || (review ? review.reason === 'correct'
+              ? copy('That matches!', 'Tugma ang sulat!')
+              : message(review.reason, language) : instruction)}
+          </Text>
+          {!review && !notice && <Text style={styles.note}>
+            {copy('Writing practice only. No points.', 'Pagsasanay lang sa pagsulat. Walang puntos.')}
+          </Text>}
+          {review && (compact
+            ? <Face tile={{ glyphs: ids }} size={Math.min(40, Math.floor((screenWidth * (stacked ? .8 : .26) - 12) / ids.length))} />
+            : <Model target={target} compact />)}
+        </ScrollView>
+        {retry ? (
+          <Tool label={copy('Keep matches and retry', 'Ulitin ang hindi tugma')} disabled={disabled}
             onPress={() => {
+              setInk(keepMatched(ink, boxes, review));
               faults.current = [];
-              setInk([]);
               reset();
-            }}
-          />
+            }} />
+        ) : (
+          <AppButton compact pill label={compare} accessibilityLabel={compare} icon="check"
+            disabled={disabled || !hasInk || confirm} onPress={analyze} />
+        )}
+      </View>
+      <View style={[styles.panel, styles.workspace, { padding: gap, gap }, sideTools && styles.sideWorkspace]}>
+        <View style={[styles.tools, sideTools && styles.sideTools]} testID="notebook-tools">
+          {confirm ? <>
+            <Tool label={copy('Keep ink', 'Huwag burahin')} style={styles.confirm} onPress={() => setConfirm(false)} />
+            <Tool label={copy('Erase entire page', 'Burahin ang buong pahina')} style={styles.confirm} onPress={erase} />
+          </> : <>
+            <Tool icon="undo" hideText={smallTools} label={copy('Undo', 'Ibalik')}
+              disabled={disabled || !ink[active]?.length} onPress={() => change(active, ink[active].slice(0, -1))} />
+            <Tool icon="trash" hideText={smallTools} label={copy('Clear all', 'Burahin lahat')}
+              disabled={disabled || !hasInk} onPress={() => setConfirm(true)} />
+            {boxes ? (
+              <Tool label={copy('Guide', 'Gabay')} icon={hint ? 'eye' : 'eyeOff'} selected={hint}
+                disabled={disabled} onPress={() => setHint(!hint)} />
+            ) : (
+              <Tool label={copy('More paper', 'Haba pa')} icon="add" hideText={overflow}
+                disabled={disabled || !width || width >= 4800} onPress={morePaper} />
+            )}
+            {overflow && <>
+              <Tool label={copy('← Left', '← Kaliwa')} icon="chevronLeft" hideText disabled={disabled} onPress={() => move(-1)} />
+              <Tool label={pan ? copy('Draw', 'Sumulat') : copy('Pan', 'Iusog')} icon={pan ? 'pencil' : 'swipeHand'}
+                hideText={viewport.width < 380} disabled={disabled} selected={pan} onPress={() => setPan(!pan)} />
+              <Tool label={copy('Right →', 'Kanan →')} icon="chevronRight" hideText disabled={disabled} onPress={() => move(1)} />
+            </>}
+          </>}
         </View>
-      )}
-      <View style={styles.window}>
         <ScrollView
           ref={scroller}
           horizontal
-          scrollEnabled={pan && !disabled}
+          scrollEnabled={overflow && pan && !disabled}
+          showsHorizontalScrollIndicator={false}
           style={styles.scroll}
           contentContainerStyle={styles.content}
-          onLayout={(e) => {
-            visible.current = e.nativeEvent.layout.width;
+          onLayout={({ nativeEvent: { layout } }) => {
+            if (layout.width && layout.height) setViewport({ width: layout.width, height: layout.height });
           }}
-          onScroll={(e) => {
-            offset.current = e.nativeEvent.contentOffset.x;
+          onContentSizeChange={() => {
+            if (!scrollToEnd.current) return;
+            scrollToEnd.current = false;
+            scroller.current?.scrollToEnd({ animated: false });
           }}
+          onScroll={e => { offset.current = e.nativeEvent.contentOffset.x; }}
           scrollEventThrottle={16}
         >
-          <View pointerEvents={pan ? 'none' : 'auto'} style={{ width, height: 214 }}>
+          <View pointerEvents={overflow && pan ? 'none' : 'auto'} style={{ width, height: viewport.height }}>
             <WordPaper
               mode={boxes ? 'guided' : 'freehand'}
               ids={ids}
               copy={copy}
               hint={hint}
-              busy={busy || pan}
+              busy={busy || confirm || (overflow && pan)}
               drawing={drawing}
               active={active}
               select={setActive}
@@ -167,63 +210,25 @@ export function Notebook({ target, boxes, onBusyChange }: { target: Target; boxe
           </View>
         </ScrollView>
       </View>
-      <View style={s.row}>
-        <Tool label={copy('← Left', '← Kaliwa')} disabled={disabled} onPress={() => move(-1)} />
-        {!boxes && (
-          <Tool
-            label={copy('More paper', 'Haba pa')}
-            disabled={disabled || width >= 4800}
-            onPress={() => {
-              const next = width + 340;
-              change(0, extend(ink[0] ?? [], width, next));
-              setWidth(next);
-              requestAnimationFrame(() => scroller.current?.scrollToEnd({ animated: false }));
-            }}
-          />
-        )}
-        <Tool label={copy('Right →', 'Kanan →')} disabled={disabled} onPress={() => move(1)} />
-        <Tool
-          label={busy ? copy('Reading…', 'Binabasa…') : copy('Compare', 'Ihambing')}
-          disabled={disabled || !hasInk}
-          onPress={analyze}
-        />
-      </View>
-      {!!notice && (
-        <Text accessibilityLiveRegion="polite" style={s.body}>
-          {notice}
-        </Text>
-      )}
-      {review && (
-        <View style={s.stack}>
-          <Text accessibilityLiveRegion="polite" style={s.heading}>
-            {review.reason === 'correct'
-              ? copy('That matches!', 'Tugma ang sulat!')
-              : message(review.reason, language)}
-          </Text>
-          <Model target={target} />
-          {review.review.some((r) => r.matched) && review.review.some((r) => !r.matched) && (
-            <Tool
-              label={copy('Keep matches and retry', 'Ulitin ang hindi tugma')}
-              disabled={disabled}
-              onPress={() => {
-                setInk(keepMatched(ink, boxes, review));
-                faults.current = [];
-                reset();
-              }}
-            />
-          )}
-        </View>
-      )}
-      <Text style={s.body}>
-        {copy('Writing practice only. No points.', 'Pagsasanay lang sa pagsulat. Walang puntos.')}
-      </Text>
     </View>
   );
 }
 const styles = StyleSheet.create({
-  tools: { gap: 5 },
-  window: { width: '100%', height: 216 },
-  scroll: { flex: 1 },
+  page: { flex: 1, minHeight: 0, width: '100%', maxWidth: 1200, alignSelf: 'center', flexDirection: 'row' },
+  stacked: { flexDirection: 'column' },
+  panel: {
+    width: '30%', maxWidth: 320, minHeight: 0,
+  },
+  top: { width: '100%', maxWidth: '100%', height: '40%' },
+  workspace: { flex: 1, minWidth: 0, width: '100%', maxWidth: '100%' },
+  info: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
+  target: { fontSize: 24, color: Colors.rolePrimary },
+  note: { fontSize: 12, color: Colors.textSecondary, textAlign: 'center' },
+  tools: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
+  sideWorkspace: { flexDirection: 'row-reverse' },
+  sideTools: { flexDirection: 'column', width: 112 },
+  confirm: { flexShrink: 1, paddingHorizontal: 6 },
+  scroll: { flex: 1, minHeight: 0, minWidth: 0 },
   content: { flexGrow: 1, justifyContent: 'center' },
-  baseline: { position: 'absolute', left: 4, right: 4, top: 148, borderTopWidth: 1, borderColor: '#D4BDA6' },
+  baseline: { position: 'absolute', left: 4, right: 4, top: '70%', borderTopWidth: 1, borderColor: '#D4BDA6' },
 });

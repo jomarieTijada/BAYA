@@ -2,9 +2,17 @@ import { vocabulary, order, type Topic, type WordId } from '../../../content/wor
 import { approvedCurriculum } from '../../../content/approvedCurriculum';
 import { getBaybayinTracingGuide } from '../../../content/baybayinTracingGuides';
 import { acceptedSequences } from '../../wordRecognition/language';
-import { parts, units, matches } from '../items';
+import { parts, units, matches, promptRecordings } from '../items';
 import { advance, assessed, current, initial, summary, unlocked, validRun, type Run } from '../session';
 import { extend, capture } from '../writing';
+
+it('only strings together exact recordings for the entire visible word', () => {
+  expect(promptRecordings('SAPA').map(clip => clip.label)).toEqual(['Sa', 'Pa']);
+  expect(promptRecordings('ASO').map(clip => clip.label)).toEqual(['A', 'So']);
+  for (const word of ['KAIBIGAN', 'WATAWAT', 'IBON', 'LAN', 'I', 'U', 'BA · TA']) {
+    expect(promptRecordings(word)).toEqual([]);
+  }
+});
 
 it('uses explicit boundaries from the lesson inventory and keeps Character IDs separate', () => {
   expect(approvedCurriculum.flatMap((m) => m.topics)).toHaveLength(17);

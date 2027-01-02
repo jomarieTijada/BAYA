@@ -52,6 +52,8 @@ describe('Module 2 letter navigation', () => {
     render(<Topic2_1Screen />);
     const vowels = getBaybayinCharacterTopic('topic-2-1')!;
     expect(screen.getByTestId('character-glyph').props.source).toBe(vowels.characters[0].imageAsset);
+    expect(screen.queryByText(/^\d+\s*\/\s*\d+$/)).toBeNull();
+    expect(screen.getByRole('progressbar')).toBeTruthy();
     expect(screen.queryByLabelText("Next topic")).toBeNull();
 
     fireEvent.press(screen.getByLabelText("Next character"));
@@ -111,7 +113,7 @@ describe('Module 2 letter navigation', () => {
 });
 
 it.each([
-  ['topic-kudlit-intro', 'topic-kudlit-upper', 'What is a kudlit?', 'Where does the kudlit go?', 'Your turn!'],
+  ['topic-kudlit-intro', 'topic-kudlit-upper', 'What is a kudlit?', 'Where does the kudlit go?', 'What happens to BA?'],
   ['topic-pangkaltas-intro', 'topic-kudlit-virama', 'What is Pangkaltas?', 'One character, four forms', 'Where do we use it?'],
 ])('navigates all three %s pages and saves only on exit', async (topicId, next, first, second, third) => {
   jest.clearAllMocks();

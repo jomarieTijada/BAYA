@@ -1,5 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { createAudioPlayer } from 'expo-audio';
+import { resolvePronunciation } from '../../../../../content/audio';
 import { WordPaper } from '../../writing/WordPaper';
 import { playCue } from '../../../../../application/audio/effects';
 import { order, type Topic } from '../../../../../content/wordLevel';
@@ -9,6 +11,9 @@ import { WordLevelScreen } from '../WordLevelScreen';
 
 let mockTopic: Topic;
 jest.mock('../../../../../application/audio/effects', () => ({ playCue: jest.fn() }));
+jest.mock('../../../../../application/services/localLearnerService', () => ({
+  localLearnerService: { getActiveLearner: jest.fn().mockResolvedValue(null) },
+}));
 let mockFromLesson: string | undefined;
 const mockRouter = { dismissTo: jest.fn(), replace: jest.fn() };
 jest.mock('expo-router', () => ({
@@ -49,6 +54,39 @@ function measurePage() {
   });
 }
 
+it('plays SAPA in order, stops on a new choice and leaves grading to Check', async () => {
+  open({ ...initial('p1'), cursor: 3, revision: 3 });
+  const play = await screen.findByLabelText('Play pronunciation of SAPA');
+  measurePage();
+  expect(screen.getByTestId('word-cue-SAPA')).toBeTruthy();
+  expect(screen.queryByText('Your turn')).toBeNull();
+  const audio = jest.mocked(createAudioPlayer);
+  const finishLast = () => audio.mock.results.at(-1)!.value.addListener.mock.calls[0][1];
+  fireEvent.press(play);
+  expect(audio).toHaveBeenLastCalledWith(resolvePronunciation('SA').entry!.source, { updateInterval: 100 });
+  const first = finishLast();
+  act(() => first({ didJustFinish: true }));
+  expect(audio).toHaveBeenLastCalledWith(resolvePronunciation('PA').entry!.source, { updateInterval: 100 });
+  expect(screen.getByLabelText('Check')).toBeDisabled();
+  fireEvent.press(play);
+  const interrupted = finishLast();
+  fireEvent.press(screen.getByLabelText('MA'));
+  act(() => interrupted({ didJustFinish: true }));
+  expect(audio).toHaveBeenCalledTimes(4);
+  expect(audio).toHaveBeenLastCalledWith(resolvePronunciation('MA').entry!.source, { updateInterval: 100 });
+  expect(screen.getByLabelText('MA')).toBeSelected();
+  expect(screen.getByLabelText('Check')).toBeEnabled();
+  expect(submitPilot).not.toHaveBeenCalled();
+});
+
+it('keeps the missing-syllable diagram visible without a partial reading', async () => {
+  open({ ...initial('s5'), cursor: 3, revision: 3 });
+  await screen.findByTestId('word-reference');
+  measurePage();
+  expect(screen.getByText('KAIBIGAN')).toBeTruthy();
+  expect(screen.queryByLabelText('Play pronunciation of KAIBIGAN')).toBeNull();
+});
+
 it.each([
   ['p1', 'syllables', 'Recognize syllables'],
   ['s1', 'words', 'Build a word'],
@@ -57,6 +95,10 @@ it.each([
   expect(await screen.findByTestId('story-content')).toBeTruthy();
   expect(screen.getByTestId('activity-header')).toBeTruthy();
   expect(screen.getByText(title)).toBeTruthy();
+  expect(screen.queryByText(/^\d+ \/ \d+$/)).toBeNull();
+  measurePage();
+  fireEvent.press(screen.getByLabelText('Enlarge diagram'));
+  fireEvent.press(screen.getByLabelText('Close'));
   fireEvent.press(screen.getByLabelText('Next'));
   expect(screen.getByLabelText('Start activity')).toBeEnabled();
   expect(screen.queryByTestId('choice-0')).toBeNull();
@@ -68,9 +110,14 @@ it.each([
   expect(await screen.findByTestId('choice-0')).toBeTruthy();
   expect(screen.getByTestId('storybook-page')).toBeTruthy();
   expect(screen.getByTestId('story-navigation')).toBeTruthy();
+  expect(screen.queryByText(/^\d+ \/ \d+$/)).toBeNull();
   expect(screen.getByLabelText('Check')).toBeDisabled();
   measurePage();
   fireEvent.press(screen.getByTestId('choice-0'));
+  if (topic === 's1') {
+    expect(screen.getByLabelText('Check')).toBeDisabled();
+    fireEvent.press(screen.getByTestId('choice-1'));
+  }
   expect(screen.getByLabelText('Check')).toBeEnabled();
   fireEvent.press(screen.getByLabelText('Previous step'));
   expect(screen.getByTestId('story-content')).toBeTruthy();
@@ -154,4 +201,45 @@ it('keeps ink intact when reviewing a previous step in writing practice', async 
   fireEvent.press(screen.getByLabelText('Next'));
   expect(screen.UNSAFE_getByType(WordPaper).props.ink[0]).toEqual(ink);
   expect(submitPilot).not.toHaveBeenCalled();
+});
+
+
+it('keeps the BON build editable and checks only a complete sequence', async () => {
+  open({ ...initial('p4'), cursor: 5, revision: 5 });
+  await screen.findByTestId('answer-line');
+  measurePage();
+  expect(screen.getAllByTestId('answer-slot')).toHaveLength(2);
+  fireEvent.press(screen.getByTestId('choice-0'));
+  expect(screen.getByLabelText('Check')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('choice-1'));
+  expect(screen.getByLabelText('Check')).toBeEnabled();
+  expect(screen.getByTestId('choice-2')).toBeDisabled();
+  fireEvent.press(screen.getByTestId('placed-0'));
+  expect(screen.getByTestId('choice-2')).toBeEnabled();
+  expect(screen.getByLabelText('Check')).toBeDisabled();
+});
+
+it('shows a single reference without printing the answer to guided BA reading', async () => {
+  open({ ...initial('p5'), cursor: 1, revision: 1 });
+  await screen.findByTestId('word-reference');
+  measurePage();
+  expect(screen.getAllByText('BA')).toHaveLength(1);
+});
+
+it('keeps the guide and clear confirmation on the same page as both signs', async () => {
+  open({ ...initial('p5'), cursor: 2, revision: 2 });
+  await screen.findByTestId('word-viewport');
+  expect(screen.getAllByTestId('writing-canvas')).toHaveLength(2);
+  expect(screen.getAllByTestId('writing-trace-guide')).toHaveLength(2);
+  fireEvent.press(screen.getByLabelText('Guide'));
+  expect(screen.queryByTestId('writing-trace-guide')).toBeNull();
+  expect(screen.queryByLabelText('Pan')).toBeNull();
+  act(() => screen.UNSAFE_getByType(WordPaper).props.change(1, [[{ x: 0.3, y: 0.3 }]]));
+  fireEvent.press(screen.getByLabelText('Clear all'));
+  expect(screen.queryByLabelText('Guide')).toBeNull();
+  fireEvent.press(screen.getByLabelText('Keep ink'));
+  expect(screen.getByLabelText('Compare')).toBeEnabled();
+  fireEvent.press(screen.getByLabelText('Clear all'));
+  fireEvent.press(screen.getByLabelText('Erase entire page'));
+  expect(screen.getByLabelText('Compare')).toBeDisabled();
 });

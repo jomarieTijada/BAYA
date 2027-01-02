@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Colors, FontFamily } from '../../../../constants/theme';
+import { StyleSheet, View } from 'react-native';
+import { Colors } from '../../../../constants/theme';
 import { useLayoutMetrics } from '../../../hooks/useLayoutMetrics';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { AppButton } from '../../ui/AppButton';
@@ -14,7 +14,6 @@ export function StoryNavigation({
   nextAccessibilityLabel,
   nextLabel,
   nextDisabled = false,
-  position,
   disabled = false,
   docked = false,
 }: {
@@ -26,12 +25,11 @@ export function StoryNavigation({
   nextAccessibilityLabel?: string;
   nextLabel?: string;
   nextDisabled?: boolean;
-  position?: { current: number; total: number };
   disabled?: boolean;
   docked?: boolean;
 }) {
 
-  const { short, width, scale } = useLayoutMetrics();
+  const { short } = useLayoutMetrics();
   const { language } = useLocalization();
   const forward = nextLabel ?? (isLast ? (language === 'tl' ? 'Tapusin' : 'Finish') : 'Next');
   const buttonStyle = docked ? [styles.action, short && styles.shortAction] : styles.button;
@@ -49,14 +47,12 @@ export function StoryNavigation({
         label={docked ? previousLabel : ''}
         icon="chevronLeft"
         iconPosition="leading"
-        tone="outlinePrimary"
+        tone={docked ? 'muted' : 'outlinePrimary'}
+        borderless={docked}
         onPress={() => onPrevious?.()}
         pill
         style={buttonStyle}
       />
-      {docked && position && width / scale >= 400 && (
-        <Text style={styles.position}>{position.current} / {position.total}</Text>
-      )}
       <AppButton
         accessibilityLabel={nextAccessibilityLabel ?? nextLabel ?? (isLast ? forward : 'Susunod na paksa')}
         compact
@@ -75,13 +71,12 @@ export function StoryNavigation({
 const styles = StyleSheet.create({
   docked: {
     alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', gap: 8,
-    paddingHorizontal: 18, paddingVertical: 10, borderTopWidth: 1, borderTopColor: Colors.border,
+    paddingHorizontal: 18, paddingVertical: 10,
     backgroundColor: Colors.surface,
   },
   shortDock: { paddingHorizontal: 10, paddingVertical: 4 },
   action: { minHeight: 48, flexShrink: 1, paddingHorizontal: 18, borderWidth: 2 },
   shortAction: { minHeight: 44, paddingHorizontal: 14 },
-  position: { color: Colors.textSecondary, fontFamily: FontFamily.rounded, fontWeight: '700', fontSize: 15 },
   navigation: { position: 'absolute', left: 5, right: 5, top: '50%', marginTop: -20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', zIndex: 6 },
   button: { width: 38, height: 40, minHeight: 40, paddingHorizontal: 0, borderWidth: 1 },
 });

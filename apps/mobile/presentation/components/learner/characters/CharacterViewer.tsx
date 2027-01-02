@@ -9,6 +9,7 @@ import { Colors, FontFamily, Radius, Spacing } from '../../../../constants/theme
 import { getBaybayinTracingGuide } from '../../../../content/baybayinTracingGuides';
 import type { BaybayinCharacter, LessonCharacter, ModifiedCharacter } from '../../../../content/baybayinCharactersData';
 import { useResponsiveLayout } from '../../../hooks/useResponsiveLayout';
+import { GlyphCard } from '../story/GlyphCard';
 import { StorybookTopicLayout } from '../story/StorybookTopicLayout';
 import { BayaMascot } from '../../branding/BayaMascot';
 import { StorySpeechBubble } from '../story/StorySpeechBubble';
@@ -17,6 +18,8 @@ import { PronunciationButton } from '../../../audio/PronunciationButton';
 import { StoryGuide } from '../story/StoryGuide';
 import { useCharacterPronunciation } from './useCharacterPronunciation';
 import { KudlitRecordings } from '../../../audio/KudlitRecordings';
+import { WordCue } from '../wordLevel/WordCue';
+import { PicturePractice } from './PicturePractice';
 
 type Props = {
   characters: readonly LessonCharacter[];
@@ -72,7 +75,7 @@ function ModifierExample({ character, large, short, stacked }: {
         : <Text style={styles.exampleCaption}>{language === 'tl' ? 'Wala pang recording.' : 'Recording unavailable.'}</Text>}
     </View>
     <View style={styles.exampleRow}>
-      <StorySpeechBubble takeawayText="" compact effectiveLandscape={short} isDesktop={false} isTablet={false} stackGuide={false}>
+      <StorySpeechBubble takeawayText="" flat compact effectiveLandscape={short} isDesktop={false} isTablet={false} stackGuide={false}>
         <ExampleWord character={character} large={large} short={short || width < 680} />
       </StorySpeechBubble>
       <BayaMascot decorative state="wave" size={mascot} />
@@ -99,7 +102,10 @@ function ExampleWord({ character, large, short }: { character: BaybayinCharacter
         return layout.width;
       }
     })} style={[styles.exampleWord, short && styles.exampleWordShort]} testID="character-example-container">
-      <Text style={[styles.exampleCaption, large && styles.exampleCaptionLarge]}>Halimbawa</Text>
+      <View style={styles.captionRow}>
+        <WordCue target={word} small={!large || short} />
+        <Text style={[styles.exampleCaption, large && styles.exampleCaptionLarge]}>Halimbawa</Text>
+      </View>
       <AccessibilityView accessible accessibilityRole="text" accessibilityLabel={`Baybayin: ${baybayinWord}`}
         style={[styles.exampleGlyphRow, 'form' in character && { minHeight: limit + 3, alignItems: 'center' }]} testID="character-example-baybayin">
         {glyphs.map((id, index) => (
@@ -132,7 +138,8 @@ function ExampleWord({ character, large, short }: { character: BaybayinCharacter
 }
 
 export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCharacter }: Props) {
-  const { text } = useLocalization();
+  const { text, language } = useLocalization();
+  const [practice, setPractice] = useState(false);
   const { isCompactHeight, isDesktop, isPhone, isTablet } = useResponsiveLayout();
   const compact = isCompactHeight || isPhone || isTablet;
   const large = isDesktop && !isCompactHeight;
@@ -175,21 +182,25 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
         compactSpread={compact}
         visualAspectRatio={4 / 3}
         visual={(
-          <View style={[styles.glyphCard, compact && styles.glyphCardCompact]}>
-            <View style={styles.glyphFrame}>
-              <GavinoGlyph accessibilityLabel={text(`Simbolo ng ${label}`)} source={reference} style={modified ? styles.modifiedGlyph : styles.glyphImage} testID="character-glyph" />
-              <View style={[styles.latinBadgeAnchor, large && styles.latinBadgeAnchorLarge, modified && styles.readingAnchor]}>
-                <View style={[styles.latinBadge, compact && styles.latinBadgeCompact, large && styles.latinBadgeLarge]}>
-                  <Text style={[styles.latinBadgeText, large && styles.latinBadgeTextLarge, modified && styles.readingText]} verbatim>{label}</Text>
-                </View>
+          <GlyphCard compact={compact}>
+            <GavinoGlyph accessibilityLabel={text(`Simbolo ng ${label}`)} source={reference} tintColor={Colors.textPrimary} style={modified ? styles.modifiedGlyph : styles.glyphImage} testID="character-glyph" />
+            <View style={[styles.latinBadgeAnchor, large && styles.latinBadgeAnchorLarge, modified && styles.readingAnchor]}>
+              <View style={[styles.latinBadge, compact && styles.latinBadgeCompact, large && styles.latinBadgeLarge]}>
+                <Text style={[styles.latinBadgeText, large && styles.latinBadgeTextLarge, modified && styles.readingText]} verbatim>{label}</Text>
               </View>
             </View>
-          </View>
+          </GlyphCard>
         )}
         content={(isStacked) => (
           <ScrollView style={styles.contentScroll} contentContainerStyle={[styles.content, isStacked && styles.contentStacked, modified && styles.modifiedContent]} showsVerticalScrollIndicator>
             <View style={[styles.selectorSection, large && styles.selectorSectionLarge]}>
-              <Text style={[styles.selectorTitle, large && styles.selectorTitleLarge, modified && styles.modifiedTitle]}>Mga simbolo</Text>
+              <View style={!modified && styles.selectorHeading}>
+                <Text style={[styles.selectorTitle, large && styles.selectorTitleLarge, modified && styles.modifiedTitle]}>Mga simbolo</Text>
+                {!modified && <Pressable accessibilityRole="button" testID="open-picture-practice"
+                  onPress={() => setPractice(true)} style={({ pressed }) => [styles.practice, pressed && styles.pressed]}>
+                  <Text verbatim style={styles.practiceLabel}>{language === 'tl' ? 'Itugma ang larawan' : 'Match pictures'}</Text>
+                </Pressable>}
+              </View>
               <ScrollView horizontal ref={selector} onLayout={event => setSelectorWidth(event.nativeEvent.layout.width)} onContentSizeChange={width => setContentWidth(width)} showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.selectorContent, large && contentWidth <= selectorWidth && styles.selectorContentCentered]} style={styles.selector} testID="character-selector">
                 {characters.map((item, index) => {
                   const selected = index === selectedIndex;
@@ -206,10 +217,10 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
                         onPress={() => onSelectCharacter(index)}
-                        style={({ pressed }) => [styles.chip, modified && styles.modifiedChip, large && styles.chipLarge, compact && styles.chipShort, selected && styles.chipSelected, pressed && styles.pressed]}
+                        style={({ pressed }) => [styles.chip, large && styles.chipLarge, compact && styles.chipShort, selected && styles.chipSelected, pressed && styles.pressed]}
                         testID={`character-chip-${'baseId' in item ? item.baseId : item.id}`}
                       >
-                        <GavinoGlyph source={item.imageAsset} style={[styles.chipGlyph, large && styles.chipGlyphLarge, compact && styles.chipGlyphShort]} />
+                        <GavinoGlyph source={item.imageAsset} tintColor={Colors.textPrimary} style={[styles.chipGlyph, large && styles.chipGlyphLarge, compact && styles.chipGlyphShort]} />
                         <Text style={[styles.chipLabel, large && styles.chipLabelLarge, selected && styles.chipLabelSelected]} verbatim>{item.latinEquivalent}</Text>
                       </Pressable>
                     </Animated.View>
@@ -223,19 +234,17 @@ export function CharacterViewer({ characters, topicId, selectedIndex, onSelectCh
           </ScrollView>
         )}
       />
+      {practice && !modified && <PicturePractice key={topicId} category={character.category} onClose={() => setPractice(false)} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, minHeight: 0, width: '100%' },
-  glyphCard: { backgroundColor: Colors.surface, borderColor: Colors.border, borderRadius: Radius.xl, borderWidth: 1, elevation: 3, flex: 1, minHeight: 0, padding: Spacing.md, shadowColor: '#55422A', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.09, shadowRadius: 12, width: '100%' },
-  glyphCardCompact: { padding: Spacing.sm },
-  glyphFrame: { alignItems: 'center', backgroundColor: '#FFF9EE', borderRadius: Radius.lg, flex: 1, justifyContent: 'center', minHeight: 0, overflow: 'hidden', width: '100%' },
   glyphImage: { height: '85%', width: '85%' },
   latinBadgeAnchor: { bottom: Spacing.sm, left: Spacing.sm, position: 'absolute' },
   latinBadgeAnchorLarge: { alignItems: 'center', bottom: Spacing.md, left: 0, right: 0 },
-  latinBadge: { backgroundColor: '#FFF0E4', borderColor: '#FBC8A9', borderRadius: Radius.full, borderWidth: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
+  latinBadge: { backgroundColor: '#FFF0E4', borderRadius: Radius.full, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
   latinBadgeCompact: { paddingHorizontal: Spacing.sm, paddingVertical: Spacing.xs },
   latinBadgeLarge: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.xs },
   latinBadgeText: { color: Colors.rolePrimary, fontFamily: FontFamily.rounded, fontSize: 17, fontWeight: '900' },
@@ -260,6 +269,7 @@ const styles = StyleSheet.create({
 
   exampleWord: { alignItems: 'center', gap: Spacing.xs, justifyContent: 'center', minHeight: 96, minWidth: 0, width: '100%' },
   exampleWordShort: { gap: 1, minHeight: 68 },
+  captionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   exampleCaption: { color: Colors.textSecondary, fontFamily: FontFamily.body, fontSize: 14, fontWeight: '700' },
   exampleCaptionLarge: { fontSize: 17 },
   exampleGlyphRow: { flexDirection: 'row', justifyContent: 'center' },
@@ -271,21 +281,23 @@ const styles = StyleSheet.create({
   highlightedSyllable: { color: Colors.rolePrimary, textDecorationLine: 'underline' },
   selectorSection: { flexShrink: 0, gap: Spacing.xs, minWidth: 0 },
   selectorSectionLarge: { gap: Spacing.sm },
+  selectorHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 },
+  practice: { borderRadius: Radius.full, backgroundColor: '#FFE8D5', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
+  practiceLabel: { color: '#963909', fontSize: 14, fontWeight: '800', fontFamily: FontFamily.rounded },
   selectorTitle: { color: Colors.textPrimary, fontFamily: FontFamily.rounded, fontSize: 17, fontWeight: '900' },
   selectorTitleLarge: { fontSize: 22, textAlign: 'center' },
   selector: { flexGrow: 0, flexShrink: 0 },
   selectorContent: { gap: Spacing.xs, paddingBottom: 2, paddingHorizontal: 2, paddingTop: 2 },
   selectorContentCentered: { flexGrow: 1, justifyContent: 'center' },
-  chip: { alignItems: 'center', backgroundColor: Colors.surface, borderColor: Colors.border, borderRadius: Radius.lg, borderWidth: 1, gap: 2, justifyContent: 'center', minHeight: 82, minWidth: 74, paddingHorizontal: Spacing.sm },
-  modifiedChip: { borderWidth: 2 },
+  chip: { alignItems: 'center', backgroundColor: '#E5F4FF', borderRadius: Radius.lg, gap: 2, justifyContent: 'center', minHeight: 82, minWidth: 74, paddingHorizontal: Spacing.sm },
   chipLarge: { minHeight: 104, minWidth: 100, paddingHorizontal: Spacing.md },
   chipShort: { minHeight: 66, minWidth: 64, paddingHorizontal: Spacing.xs },
-  chipSelected: { backgroundColor: '#FFF0E4', borderColor: Colors.rolePrimary, borderWidth: 2 },
+  chipSelected: { backgroundColor: '#FFCA73' },
   chipGlyph: { height: 42, width: 48 },
   chipGlyphLarge: { height: 60, width: 68 },
   chipGlyphShort: { height: 30, width: 40 },
   chipLabel: { color: Colors.textSecondary, fontFamily: FontFamily.rounded, fontSize: 12, fontWeight: '800' },
   chipLabelLarge: { fontSize: 15 },
-  chipLabelSelected: { color: Colors.rolePrimary },
+  chipLabelSelected: { color: '#71300D' },
   pressed: { opacity: 0.75 },
 });

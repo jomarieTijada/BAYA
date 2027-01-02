@@ -42,6 +42,7 @@ export const storyGuideStyles = StyleSheet.create({
     zIndex: 1,
 
   },
+  flat: { borderWidth: 0, elevation: 0, shadowOpacity: 0, backgroundColor: '#FFF2DA' },
   bubbleCardDesktop: {
     maxWidth: 500,
     paddingHorizontal: 34,

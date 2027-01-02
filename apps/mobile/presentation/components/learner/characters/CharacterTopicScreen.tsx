@@ -89,7 +89,7 @@ export function CharacterTopicScreen({ topicId, startAtEnd = false }: { topicId:
       totalSteps={totalSteps} onBack={backToLessons}
       subtitle={module.topics[index].title} title={module.title}
       footer={<StoryNavigation
-        docked position={{ current: currentStep, total: totalSteps }} disabled={isAdvancing}
+        docked disabled={isAdvancing}
         onPrevious={previous}
         onNext={completeAndNext} isLast={!checkpoint && isLastTopic && isLastStep}
         previousAccessibilityLabel={currentStep === 1 ? 'Bumalik sa mga paksa' : selectedIndex === 0 ? 'Bumalik sa nakaraang paksa'

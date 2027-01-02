@@ -72,7 +72,8 @@ export function WordPaper({
   const [size, setSize] = useState({ width: 0, height: 0 });
   const { width, height } = size;
   const { step, side, start } = lineLayout(width, height, ids.length);
-  const across = width >= height ? ids.length : Math.ceil(ids.length / 2);
+  // Keep a pair of signs side by side even on tall, narrow paper.
+  const across = Math.max(1, width >= height || ids.length <= 2 ? ids.length : Math.ceil(ids.length / 2));
   const rows = Math.ceil(ids.length / Math.max(1, across));
   const boxSize = Math.max(
     1,
@@ -104,7 +105,7 @@ export function WordPaper({
             return (
               <View key={i} style={{ width: boxSize, gap: 6 }}>
                 <View style={[styles.row, { height: 26, justifyContent: 'center' }]}>
-                  <Text style={[styles.caption, { color }]}>{label}</Text>
+                  <Text style={[styles.caption, { color }]}>{boxSize < 100 ? i + 1 : label}</Text>
                   {(done || marked) && (
                     <AppIcon
                       name={done ? 'circleCheck' : 'help'}
@@ -141,6 +142,7 @@ export function WordPaper({
             compact
             dense
             fillHeight
+            uniformInk
             aspectAwareInput
             disabled={busy}
             label={copy('Baybayin writing area', 'Lugar ng pagsusulat ng Baybayin')}

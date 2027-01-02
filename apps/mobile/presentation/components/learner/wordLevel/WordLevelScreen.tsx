@@ -6,8 +6,9 @@ import React, { useCallback, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { TopicLayout } from '../activity/TopicLayout';
 import { ActivityStart } from '../activity/ActivityStart';
-import { StoryPage } from '../story/StoryPage';
+import { ExamplePage } from './ExamplePage';
 import { StoryNavigation } from '../story/StoryNavigation';
+import { storyTextSegments } from '../story/storyText';
 import { StorybookTopicLayout } from '../story/StorybookTopicLayout';
 import { AppButton } from '../../ui/AppButton';
 import { wordGroup } from './wordModules';
@@ -30,9 +31,12 @@ import { Colors, FontFamily } from '../../../../constants/theme';
 import { useLocalization } from '../../../localization/LocalizationProvider';
 import { BayaMascot } from '../../branding/BayaMascot';
 import { Tool } from '../writing/WordControls';
-import { Face, Model, Pick, s } from './Cards';
+import { Face, Model, Pick, Reference, s } from './Cards';
 import { Notebook } from './Notebook';
-import { WordCue } from './WordCue';
+import { resolvePronunciation } from '../../../../content/audio';
+import { PronunciationButton } from '../../../audio/PronunciationButton';
+import { WordPrompt } from './WordPrompt';
+import { AppIcon } from '../../ui/AppIcon';
 
 function Exercise({
   item,
@@ -52,52 +56,83 @@ function Exercise({
   const { language } = useLocalization();
   const tl = language === 'tl';
   const lang = tl ? 1 : 0;
-  const { short } = useLayoutMetrics();
+  const { compact, short, heading, body, width } = useLayoutMetrics();
   const drop = useRef<View>(null);
   const build = item.kind === 'build';
   const count = item.kind === 'count';
   const n = values[0] ?? 0;
+  const full = build && values.length >= item.answer.length;
   function pick(index: number) {
-    setValues((prev) => (build ? (prev.includes(index) ? prev : [...prev, index]) : [index]));
+    setValues(prev => build
+      ? (prev.includes(index) || prev.length >= item.answer.length ? prev : [...prev, index])
+      : [index]);
   }
-  const show = item.guided;
+  const showModel = item.guided && !item.partial && !item.prompt?.glyphs;
+  const audio = item.guided && item.prompt?.glyphs ? resolvePronunciation(item.target).entry : undefined;
+  const signs = item.prompt?.glyphs?.length ?? item.partial?.reduce((n, t) => n + (t.glyphs?.length ?? 1), 0) ?? 1;
+  const promptSize = Math.min(compact ? 96 : 150, Math.floor((Math.min(width, short ? 540 : 900) * .46 - 40) / signs));
+  const cardSize = compact ? (item.options.length >= 5 ? 30 : 36) : 50;
+  const longBuild = build && item.options.length > 4;
+  const spokenPrompt = !showModel && !item.partial && item.prompt?.text && !item.prompt.cue;
+  const roomy = item.kind === 'choose' && !item.hint && !item.partial && item.options.every(tile => !tile.cue);
+  const soundChoices = roomy && item.options.every(tile => tile.text && tile.text[lang].length <= 3);
+  const questionSize = roomy ? Math.min(29, Math.max(heading, 20, Math.round(width * .025))) : heading;
+  const buildHint = build && !submitted && (
+    <Text style={[s.body, s.caption]}>
+      {values.length
+        ? tl ? 'Pindutin ang napiling simbolo para alisin.' : 'Tap a symbol above to remove it.'
+        : tl ? 'Pindutin o ilipat ang simbolo sa guhit.' : 'Tap or drag a symbol onto the line.'}
+    </Text>
+  );
   const phase = submitted ? (tl ? 'Naisumite na ang sagot' : 'Answer submitted')
     : item.guided ? (tl ? 'May gabay' : 'With a guide')
     : isCheck(run.topic) ? (tl ? 'Pagsasanay' : 'Practice check')
-    : tl ? 'Ikaw naman' : 'Your turn';
+    : null;
   return (
     <StorybookTopicLayout
-      compactSpread={short}
+      compactSpread={compact}
       minimumContentWidth={224}
       visualAspectRatio={4 / 3}
-      visual={
-        <ScrollView style={styles.scroll} contentContainerStyle={[styles.panel, short && styles.thin]}>
-          {!(show || count || item.prompt || item.partial) ? (
-            <BayaMascot decorative state="wave" loop={false} crop="upperBody" size={112} />
-          ) : null}
-          {show && <Model target={item.target} compact={short} />}
-          {count && !show && <WordCue target={item.target} />}
-          {item.prompt && !(show && item.prompt.text?.[0] === item.target) && (
-            <View style={styles.target}>
-              <Face tile={item.prompt} />
+      visual={spokenPrompt ? (
+        <View style={styles.prompt}>
+          <WordPrompt target={item.target} />
+          {longBuild && buildHint}
+        </View>
+      ) : (
+        <Reference>
+          {showModel ? <Model target={item.target} compact={compact} /> : <>
+            {item.partial ? <Text style={styles.partialWord}>{item.target}</Text>
+              : item.prompt && <Face tile={item.prompt} size={promptSize} />}
+            {longBuild && buildHint}
+            {audio && <PronunciationButton iconOnly label={item.target} audioId={audio.id} />}
+            {item.partial && (
+              <View style={s.row}>
+                {item.partial.map((tile, i) => (
+                  <Face key={i} tile={tile} size={Math.min(promptSize, compact ? 64 : 96)} />
+                ))}
+              </View>
+            )}
+          </>}
+        </Reference>
+      )}
+      content={stacked => (
+        <ScrollView style={styles.scroll} contentContainerStyle={[
+          styles.panel, compact && styles.thin, roomy && { gap: short ? 12 : 22 },
+          stacked && roomy && styles.stackedQuestion, longBuild && styles.noInset,
+        ]}>
+          {phase && (
+            <View style={styles.phase}>
+              <AppIcon name="star" size={16} color="achievement" />
+              <Text style={styles.step}>{phase}</Text>
             </View>
           )}
-          {item.partial && (
-            <View style={s.row}>
-              {item.partial.map((tile, i) => (
-                <Face key={i} tile={tile} />
-              ))}
-            </View>
-          )}
-        </ScrollView>
-      }
-      content={() => (
-        <ScrollView style={styles.scroll} contentContainerStyle={[styles.panel, short && styles.thin]}>
-          <Text style={styles.step}>{phase}</Text>
-          <Text style={styles.instruction}>{item.instruction[lang]}</Text>
-          {item.guided && item.hint && <Text style={s.body}>{item.hint[lang]}</Text>}
+          <Text style={[styles.instruction, { fontSize: questionSize, lineHeight: questionSize + 6 }]}>
+            {storyTextSegments(roomy ? item.instruction[lang].replace('. ', '.\n') : item.instruction[lang], ['FIRST', 'LAST', 'UNANG', 'HULING']).map((part, i) =>
+              part.highlighted ? <Text key={i} style={styles.emphasis}>{part.text}</Text> : part.text)}
+          </Text>
+          {item.guided && item.hint && <Text style={[s.body, { fontSize: body, lineHeight: body + 4 }]}>{item.hint[lang]}</Text>}
           {count && !submitted && (
-            <View style={s.stack}>
+            <View style={[s.stack, compact && s.tight]}>
               <Pressable
                 testID="tap-pad"
                 accessibilityRole="button"
@@ -105,11 +140,11 @@ function Exercise({
                 accessibilityState={{ disabled: busy || n >= 8 }}
                 disabled={busy || n >= 8}
                 onPress={() => setValues([n + 1])}
-                style={({ pressed }) => [styles.pad, short && styles.thin, pressed && styles.pressed]}
+                style={({ pressed }) => [styles.pad, compact && styles.smallPad, pressed && styles.pressed]}
               >
-                <Text style={s.heading}>{tl ? 'Pindutin dito' : 'Tap here'}</Text>
+                <Text style={[s.heading, compact && s.smallLabel]}>{tl ? 'Pindutin dito' : 'Tap here'}</Text>
                 <Text accessibilityLiveRegion="polite" style={styles.beats}>
-                  {'● '.repeat(n)} {n}
+                  {'●'.repeat(n)} {n}
                 </Text>
               </Pressable>
               <View style={s.row}>
@@ -122,45 +157,45 @@ function Exercise({
               </View>
             </View>
           )}
-          {count && submitted && n > 0 && <Text style={styles.beats}>{'● '.repeat(n)} {n}</Text>}
+          {count && submitted && n > 0 && <Text style={styles.beats}>{'●'.repeat(n)} {n}</Text>}
           {build && (!submitted || values.length > 0) && (
             <>
-              <View ref={drop} collapsable={false} testID="answer-line" style={[styles.line, s.row, short && styles.shortLine]}>
-                {!values.length && (
-                  <Text style={s.body}>
-                    {tl ? 'Pumili o maglipat ng kard dito.' : 'Tap cards or drag them here.'}
-                  </Text>
-                )}
+              <View ref={drop} collapsable={false} testID="answer-line" style={[styles.line, s.row, compact && styles.shortLine]}>
                 {values.map((v, i) => (
                   <Pick
                     key={v}
-                    compact={short}
+                    compact={compact}
+                    size={cardSize}
                     tile={item.options[v]}
                     id={'placed-' + i}
-                    label={(tl ? 'Alisin ang kard ' : 'Remove card ') + (i + 1)}
+                    label={(tl ? 'Alisin ang simbolo ' : 'Remove symbol ') + (i + 1)}
                     disabled={busy}
                     selected
                     press={() => setValues((prev) => prev.filter((x) => x !== v))}
                   />
                 ))}
+                {item.answer.slice(values.length).map((_, i) => (
+                  <View key={'slot-' + i} testID="answer-slot" style={[styles.slot, !compact && styles.largeSlot]}>
+                    <Text style={styles.step}>{values.length + i + 1}</Text>
+                  </View>
+                ))}
               </View>
-              {!submitted && !!values.length && (
-                <Text style={s.body}>
-                  {tl ? 'Pindutin ang kard sa itaas para alisin.' : 'Tap a placed card to remove it.'}
-                </Text>
-              )}
+              {!longBuild && buildHint}
             </>
           )}
-          <View style={s.row}>
+          {!count && <View style={[s.row, styles.tray, compact && s.tight, soundChoices && { gap: width < 760 ? 8 : 14 }, longBuild && compact && styles.closeTray]}>
             {item.options.map((tile, i) => (
               <Pick
                 key={i}
-                compact={short}
+                compact={compact}
+                size={cardSize}
                 tile={tile}
+                tone={i}
+                large={soundChoices}
                 id={'choice-' + i}
-                label={tile.text?.[lang] ?? (tl ? 'Kard ' : 'Card ') + (i + 1)}
+                label={tile.text?.[lang] ?? (tl ? 'Simbolo ' : 'Symbol ') + (i + 1)}
                 selected={values.includes(i)}
-                disabled={busy || (build && values.includes(i))}
+                disabled={busy || full || (build && values.includes(i))}
                 dropZone={
                   build
                     ? (moveX, moveY) =>
@@ -172,7 +207,7 @@ function Exercise({
                 press={() => pick(i)}
               />
             ))}
-          </View>
+          </View>}
         </ScrollView>
       )}
     />
@@ -185,7 +220,7 @@ export function WordLevelScreen() {
   return <Player key={topic + reload} topic={topic} fromLesson={fromLesson === '1'} retry={() => setReload((x) => x + 1)} />;
 }
 function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolean; retry: () => void }) {
-  const { short } = useLayoutMetrics();
+  const { compact, width, height } = useLayoutMetrics();
   const router = useRouter();
   const { language } = useLocalization();
   const tl = language === 'tl';
@@ -201,7 +236,6 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
   const [response, setResponse] = useState<{ item: Item; correct: boolean }>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const scroll = useRef<ScrollView>(null);
   const generation = useRef(0);
   const saving = useRef(false);
   const section = topic?.startsWith('s') ? 'words' : 'syllables';
@@ -242,7 +276,6 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
   const run = pilot?.runs.find((r) => r.topic === topic);
   const item = run && current(run);
   const result = run && summary(run);
-  const top = () => scroll.current?.scrollTo({ y: 0, animated: false });
   async function send(action: Action) {
     if (!pilot || !run || saving.current) return;
     saving.current = true;
@@ -266,7 +299,6 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
       setValues([]);
       setPreview(undefined);
       setPilot(next);
-      top();
     } catch {
       if (id === generation.current) setError(true);
     } finally {
@@ -306,7 +338,6 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
     if (!run || saving.current || writingBusy) return;
     if (!index) return leaveFirst();
     setReviewIndex(index - 1);
-    top();
   }
   function forward() {
     if (!run || saving.current || writingBusy) return;
@@ -324,29 +355,32 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
     } else {
       void send({ type: 'next', values });
     }
-    top();
   }
+  const missed = quiz ? result?.missed ?? [] : [];
+  const splitResults = missed.length > 0 && width > height;
+  const practiceAgain = tl ? 'Magsanay muli' : 'Practice again';
+  const allTopics = tl ? 'Mga paksa' : 'All topics';
   const reading = page && (page.kind === 'model' || page.kind === 'break' || (review && run && !assessed(run, page)));
   return (
     <TopicLayout
       title={wordGroup(topic)?.[language] ?? ''}
-      subtitle={writing && !review ? item.target : topics[topic]?.[lang] ?? ''}
+      subtitle={topics[topic]?.[lang] ?? ''}
       currentStep={position}
       totalSteps={total}
       onBack={showingStart ? cancelPreview : back}
       footer={run && !error && !showingStart && <StoryNavigation
-        docked position={{ current: position, total }}
+        docked
         disabled={busy || writingBusy} isLast={finished && !nextId}
         previousAccessibilityLabel={index === 0 ? (previousId ? 'Bumalik sa nakaraang paksa' : 'Bumalik sa mga paksa') : 'Nakaraang hakbang'}
         onPrevious={previous}
         nextLabel={finished && endsModule ? (tl ? 'Tapusin' : 'Finish') : finished && !nextId ? 'Topics' : nextLabel}
-        nextDisabled={answering && !values.length}
+        nextDisabled={answering && (item.kind === 'build' ? values.length !== item.answer.length : !values.length)}
         nextAccessibilityLabel={finished && endsModule ? (tl ? 'Tapusin' : 'Finish') : nextLabel ?? (finished ? undefined : 'Next')}
         onNext={forward}
       />}
       testID={'word-topic-screen-' + topic}
     >
-      {quiz && run && !item && !review && !response && !error && <CompletionConfetti />}
+      {quiz && result?.ready && run && !item && !review && !response && !error && <CompletionConfetti />}
       {showingStart && run ? (
         <ActivityStart quiz={quiz} title={topics[topic][lang]} busy={busy} status={preview}
           count={items.filter(i => quiz ? assessed(run, i) : independent(i) || i.kind === 'write').length}
@@ -359,35 +393,31 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
           onBack={cancelPreview}
           onStart={() => preview === 'resume' ? setPreview(undefined) : send({ type: 'next', values: [] })} />
       ) : !error && page && reading ? (
-        <StoryPage
-          key={position}
-          visualAspectRatio={4 / 3}
-          visual={
-            <ScrollView style={styles.scroll} contentContainerStyle={styles.panel}>
-              {page.kind !== 'break'
-                ? <Model target={page.target} compact={short} />
-                : <BayaMascot decorative state="wave" loop={false} crop="upperBody" size={130} />}
-            </ScrollView>
-          }
-          content={{
-            number: position, totalInDeck: total,
-            title: page.kind === 'break' ? (tl ? 'Pahinga' : 'Take a break')
-              : page.kind === 'model' ? (tl ? 'Halimbawa' : 'Watch and learn') : (tl ? 'Balikan' : 'Review'),
-            content: page.kind === 'model' || page.kind === 'break' ? page.instruction[lang] : explanation(page)[lang],
-          }}
-        />
+        <ExamplePage key={position} item={page}
+          title={page.kind === 'break' ? (tl ? 'Pahinga' : 'Take a break') : undefined}
+          message={page.kind === 'model' || page.kind === 'break' ? page.instruction[lang] : explanation(page)[lang]} />
       ) : !error && run && page && independent(page) ? (
         <Exercise key={position} item={page} run={run} values={review ? submitted?.values ?? [] : values}
           setValues={setValues} busy={busy || !!review} submitted={!!review} />
       ) : null}
       {/* Keep the notebook mounted while revisiting earlier steps so ink survives Back. */}
-      {(writing || (!review && (error || !run || response || !item))) && (
+      {writing && run && (
+        <View style={[styles.scroll, !!review && styles.hidden]}>
+          <Notebook key={topic + run.revision} boxes={!!item.guided} target={item.target}
+            instruction={item.instruction[lang]} onBusyChange={setWritingBusy} />
+        </View>
+      )}
+      {!error && !review && response && (
+        <ExamplePage item={response.item}
+          title={response.correct ? (tl ? 'Tama!' : 'Well done!') : (tl ? 'Tingnan natin muli.' : 'Let’s look again.')}
+          message={explanation(response.item)[lang]} />
+      )}
+      {!review && !response && (error || !run || !item) && (
         <ScrollView
-          ref={scroll}
-          style={[styles.scroll, !!review && styles.hidden]}
-          contentContainerStyle={[styles.viewport, short && styles.thin]}
+          style={styles.scroll}
+          contentContainerStyle={[styles.viewport, compact && styles.thin]}
         >
-          <View style={[styles.sheet, short && styles.thin]}>
+          <View style={[styles.sheet, compact && styles.thin, splitResults && styles.splitResults]}>
             {error ? (
               <View style={s.stack}>
                 <Text style={s.body}>
@@ -400,61 +430,48 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
               </View>
             ) : !run ? (
               <Text style={s.body}>{tl ? 'Sandali…' : 'Loading…'}</Text>
-            ) : response ? (
-              <View style={s.stack}>
-                <Text accessibilityLiveRegion="polite" style={s.heading}>
-                  {response.correct
-                    ? tl
-                      ? 'Tama!'
-                      : 'Well done!'
-                    : tl
-                      ? 'Tingnan natin muli.'
-                      : 'Let’s look again.'}
-                </Text>
-                <Text style={s.body}>{explanation(response.item)[lang]}</Text>
-                <Model target={response.item.target} compact={short} />
-              </View>
-            ) : item ? (
-              <View style={s.stack}>
-                {!short && <Text style={styles.step}>{item.instruction[lang]}</Text>}
-                <Notebook key={topic + run.revision} boxes={!!item.guided} target={item.target}
-                  onBusyChange={setWritingBusy} />
-              </View>
             ) : (
-              <View style={s.stack}>
-                <Text style={s.heading}>
-                  {isCheck(topic) && !result?.ready
-                    ? tl
-                      ? 'Magsanay pa tayo'
-                      : 'Let’s practice a little more'
-                    : tl
-                      ? 'Mahusay!'
-                      : 'Well done!'}
-                </Text>
-                {isCheck(topic) && result && (
-                  <>
-                    <Text style={s.heading}>{result.score} / 10</Text>
-                    <Text style={s.body}>
-                      {tl
-                        ? 'Pagbasa at pagbuo lang. Hiwalay ang pagsulat.'
-                        : 'Reading and building only. Writing is separate.'}
-                    </Text>
-                    {result.missed.length > 0 && (
-                      <Text style={s.body}>{tl ? 'Balikan ang mga ito' : 'Review these skills'}</Text>
-                    )}
-                    {result.missed.map((id) => (
-                      <Tool key={id} label={topics[id][lang]} onPress={() => go(id)} />
-                    ))}
-                  </>
+              <>
+                <View style={[s.stack, compact && s.tight, splitResults && styles.resultColumn]}>
+                  <View style={[s.row, { flexWrap: 'nowrap' }]}>
+                    <BayaMascot size={compact ? 60 : 98} state="wave" decorative loop={false} />
+                    <View style={{ flexShrink: 1 }}>
+                      <Text style={s.heading}>{quiz && !result?.ready
+                        ? tl ? 'Magsanay pa tayo' : 'Let’s practice a little more'
+                        : tl ? 'Mahusay!' : 'Well done!'}</Text>
+                      <Text style={[s.body, compact && s.caption]}>{nextId
+                        ? (tl ? 'Susunod · ' : 'Next · ') + topics[nextId][lang]
+                        : topics[topic][lang]}</Text>
+                    </View>
+                  </View>
+                  {isCheck(topic) && result && (
+                    <>
+                      <Text style={s.heading}>{result.score} / 10</Text>
+                      <Text style={[s.body, compact && s.caption]}>
+                        {tl
+                          ? 'Pagbasa at pagbuo lang. Hiwalay ang pagsulat.'
+                          : 'Reading and building only. Writing is separate.'}
+                      </Text>
+                    </>
+                  )}
+                  <View style={s.row}>
+                    <AppButton compact pill fullWidth={false} tone="outlinePrimary" icon="undo" iconPosition="leading"
+                      label={practiceAgain} accessibilityLabel={practiceAgain} disabled={busy} onPress={() => send({ type: 'repeat' })} />
+                    {nextId && <AppButton compact pill fullWidth={false} tone="outlinePrimary" icon="lessons" iconPosition="leading"
+                      label={allTopics} accessibilityLabel={allTopics} onPress={back} />}
+                  </View>
+                </View>
+                {missed.length > 0 && (
+                  <View style={[s.stack, s.tight, splitResults && styles.resultColumn]}>
+                    <Text style={styles.step}>{tl ? 'Balikan ang mga ito' : 'Review these skills'}</Text>
+                    <View style={[s.row, s.tight, styles.reviewGrid]}>
+                      {missed.map(id => (
+                        <Tool key={id} style={styles.skill} label={topics[id][lang]} onPress={() => go(id)} />
+                      ))}
+                    </View>
+                  </View>
                 )}
-                {nextId && <Text style={s.body}>{tl ? 'Susunod' : 'Next'} · {topics[nextId][lang]}</Text>}
-                <Tool
-                  label={tl ? 'Magsanay muli' : 'Practice again'}
-                  disabled={busy}
-                  onPress={() => send({ type: 'repeat' })}
-                />
-                {nextId && <Tool label={tl ? 'Mga paksa' : 'All topics'} onPress={back} />}
-              </View>
+              </>
             )}
           </View>
         </ScrollView>
@@ -465,19 +482,32 @@ function Player({ topic, fromLesson, retry }: { topic: Topic; fromLesson: boolea
 const styles = StyleSheet.create({
   hidden: { display: 'none' },
   panel: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 10 },
-  thin: { padding: 4, gap: 4 },
-  shortLine: { minHeight: 60, padding: 4, gap: 4 },
-  scroll: { flex: 1 },
+  thin: { padding: 3, gap: 3 },
+  stackedQuestion: { justifyContent: 'flex-start', paddingTop: 32 },
+  shortLine: { minHeight: 56, padding: 3, gap: 4 },
+  slot: { width: 44, height: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderColor: '#C59363' },
+  largeSlot: { width: 74, height: 74 },
+  closeTray: { gap: 2 },
+  noInset: { paddingHorizontal: 0 },
+  tray: { width: '100%', maxWidth: 600 },
+  scroll: { flex: 1, minHeight: 0 },
   viewport: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 12 },
-  sheet: { width: '100%', maxWidth: 870, padding: 16, gap: 16 },
+  splitResults: { flexDirection: 'row', alignItems: 'center', maxWidth: 1040 },
+  resultColumn: { flex: 1, minWidth: 0 },
+  reviewGrid: { width: '100%' },
+  skill: { width: '48%', paddingHorizontal: 3 },
+  sheet: { width: '100%', maxWidth: 580, padding: 16, gap: 16 },
+  emphasis: { color: '#A53D0D', fontWeight: '900', textDecorationLine: 'underline' },
   instruction: {
     textAlign: 'center',
-    fontSize: 18,
     color: Colors.textPrimary,
-    fontFamily: FontFamily.body,
-    lineHeight: 25,
+    fontFamily: FontFamily.rounded,
+    fontWeight: '800',
   },
-  target: { borderRadius: 15, backgroundColor: Colors.avatarSurface, padding: 12, maxWidth: '100%' },
+  prompt: { flex: 1, minHeight: 0, alignItems: 'center' },
+  partialWord: { color: Colors.textPrimary, fontFamily: FontFamily.rounded, fontSize: 30, fontWeight: '900' },
+  phase: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    paddingVertical: 4, paddingHorizontal: 13, borderRadius: 22, backgroundColor: '#FFF0C6' },
   pressed: { backgroundColor: Colors.bayaOrange },
   step: {
     textAlign: 'center',
@@ -494,15 +524,11 @@ const styles = StyleSheet.create({
     padding: 22,
     gap: 8,
   },
+  smallPad: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 54, padding: 5 },
   beats: { color: '#235B91', fontSize: 19, fontWeight: '700', textAlign: 'center' },
   line: {
     minHeight: 92,
     width: '100%',
-    backgroundColor: '#FFFBF3',
-    borderRadius: 16,
-    borderColor: '#C59363',
-    borderWidth: 2,
-    borderStyle: 'dashed',
     padding: 10,
   },
 });

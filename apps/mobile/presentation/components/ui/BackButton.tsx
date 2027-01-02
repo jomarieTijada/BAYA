@@ -9,6 +9,7 @@ import { FilipinoLabels } from '../../../constants/filipinoLabels';
 type BackButtonProps = {
   accessibilityLabel?: string;
   compact?: boolean;
+  borderless?: boolean;
   onPress: () => void;
   size?: 'regular' | 'header' | 'compact' | 'landscape';
 };
@@ -17,6 +18,7 @@ type BackButtonProps = {
 export function BackButton({
   accessibilityLabel = FilipinoLabels.back,
   compact = false,
+  borderless = false,
   onPress,
   size,
 }: BackButtonProps) {
@@ -42,7 +44,7 @@ export function BackButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        Shadows.card,
+        !borderless && Shadows.card,
         (() => {
           if (resolvedSize === 'landscape') {
             return styles.landscape;
@@ -60,6 +62,7 @@ export function BackButton({
         })(),
         hovered && styles.hovered,
         pressed && styles.pressed,
+        borderless && styles.borderless,
         focused && styles.focused,
       ]}
     >
@@ -90,6 +93,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     justifyContent: 'center',
   },
+  borderless: { borderWidth: 0 },
   regular: {
     height: 72,
     width: 72,

@@ -772,8 +772,8 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tagabasa ng Baybayin"
     },
     "description": {
-      "en": "Match Baybayin characters to their Latin readings.",
-      "tl": "Itugma ang mga simbolo ng Baybayin sa pagbasa sa Latin."
+      "en": "Match Baybayin characters to their readings in the Latin alphabet.",
+      "tl": "Itugma ang mga simbolo ng Baybayin sa pagbasa ng mga ito sa alpabetong Latin."
     },
     "requirement": {
       "en": `Distinct correct readings · ${achievementPolicy.targets.baybayin_decoder}`,
@@ -800,8 +800,8 @@ export const achievementCatalog: readonly AchievementDefinition[] = [
       "tl": "Tagabuo ng Simbolo"
     },
     "description": {
-      "en": "Match Latin readings to their Baybayin characters.",
-      "tl": "Itugma ang mga pagbasa sa Latin sa simbolo ng Baybayin."
+      "en": "Match readings in the Latin alphabet to their Baybayin characters.",
+      "tl": "Itugma ang mga pagbasa sa alpabetong Latin sa mga simbolo ng Baybayin."
     },
     "requirement": {
       "en": `Distinct correct matches · ${achievementPolicy.targets.symbol_builder}`,

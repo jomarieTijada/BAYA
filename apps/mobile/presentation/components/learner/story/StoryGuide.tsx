@@ -139,6 +139,7 @@ export function StoryGuide({
     >
       {/* Custom Storybook Speech Bubble: Sits to the LEFT of BAYA */}
       <StorySpeechBubble
+        flat={!!bubbleContent}
         takeawayText={takeawayText}
         highlightWords={highlightWords}
         compact={compact}

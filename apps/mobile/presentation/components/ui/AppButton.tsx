@@ -21,6 +21,7 @@ type AppButtonProps = {
   tone?: 'primary' | 'success' | 'achievement' | 'muted' | 'outlinePrimary';
   density?: 'regular' | 'mobile' | 'compact' | 'heroCompact' | 'landscapeCompact';
   pill?: boolean;
+  borderless?: boolean;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
 };
@@ -38,6 +39,7 @@ export function AppButton({
   label,
   onPress,
   pill = false,
+  borderless = false,
   style,
   labelStyle,
   tone = 'primary',
@@ -82,6 +84,7 @@ export function AppButton({
         disabled && !busy && tone !== 'muted' && tone !== 'outlinePrimary' && styles.disabledSolid,
         disabled && !busy && styles.disabled,
         style,
+        borderless && !focused && styles.borderless,
       ]}
     >
       <View style={styles.content}>
@@ -269,6 +272,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.achievementPressed,
     transform: [{ scale: 0.995 }],
   },
+  borderless: { borderColor: 'transparent' },
   muted: {
     backgroundColor: Colors.adventureControl,
     borderColor: Colors.adventure,

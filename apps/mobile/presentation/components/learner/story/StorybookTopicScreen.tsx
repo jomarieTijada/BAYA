@@ -155,7 +155,6 @@ function StorybookTopicSession({ topicId, initialPage }: { topicId: string; init
       footer={(
         <StoryNavigation
           docked
-          position={{ current: index + 1, total: module.topics.length }}
           disabled={isAdvancing}
           onPrevious={!showIntroduction && hasIntroduction ? () => setVideoTopic(null)
             : index > 0 ? () => openTopic(module.topics[index - 1].id) : backToTopics}

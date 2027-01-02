@@ -4,14 +4,16 @@ import { playRecording, pronunciation } from '../../application/audio/playback';
 import type { BayaAudioEntry } from '../../content/audio';
 import { useLocalization } from '../localization/LocalizationProvider';
 
-export function usePronunciation(entry?: BayaAudioEntry) {
+export function usePronunciation(entry?: BayaAudioEntry | BayaAudioEntry[]) {
+  const clips = Array.isArray(entry) ? entry : entry ? [entry] : [];
+  const key = clips.map(clip => clip.id).join(',');
   const [owner] = useState(() => Symbol('pronunciation'));
   const { language } = useLocalization();
   const snapshot = useSyncExternalStore(pronunciation.subscribe, pronunciation.getSnapshot, pronunciation.getSnapshot);
   const stop = useCallback(() => pronunciation.stop(owner), [owner]);
-  const phase = snapshot.owner === owner && snapshot.id === entry?.id ? snapshot.phase : 'ready';
+  const phase = snapshot.owner === owner && clips.some(clip => clip.id === snapshot.id) ? snapshot.phase : 'ready';
 
-  useEffect(() => stop, [entry?.id, language, stop]);
+  useEffect(() => stop, [key, language, stop]);
   const active = phase === 'loading' || phase === 'playing';
   useEffect(() => {
     if (!active) return;
@@ -25,13 +27,20 @@ export function usePronunciation(entry?: BayaAudioEntry) {
     };
   }, [active, stop]);
 
+  // Only a natural finish continues a word. Replays, navigation and other
+  // speakers cancel the current clip through the shared playback controller.
+  function playAt(index: number) {
+    const clip = clips[index];
+    if (clip) playRecording(owner, clip, () => playAt(index + 1));
+  }
+
   return {
     phase,
     speaking: phase === 'playing',
     loading: phase === 'loading',
     error: phase === 'error',
-    available: !!entry,
-    pronounce: () => { if (entry) playRecording(owner, entry); },
+    available: clips.length > 0,
+    pronounce: () => playAt(0),
     stop,
   };
 }

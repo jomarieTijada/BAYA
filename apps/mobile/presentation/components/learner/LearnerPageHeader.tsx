@@ -20,7 +20,6 @@ export type LearnerPageHeaderProps = {
   onBack?: () => void;
   action?: React.ReactNode;
   belowRow?: React.ReactNode;
-  showStepCount?: boolean;
   progressAccessibilityLabel?: string;
   onLayout?: (event: LayoutChangeEvent) => void;
   onOpenSettings?: () => void;
@@ -36,7 +35,6 @@ export function LearnerPageHeader({
   onBack,
   action,
   belowRow,
-  showStepCount,
   progressAccessibilityLabel,
   onLayout,
   onOpenSettings,
@@ -117,6 +115,7 @@ export function LearnerPageHeader({
           ]}
         >
           {onBack && <BackButton
+            borderless
             accessibilityLabel="Back"
             onPress={onBack}
             size={(() => {
@@ -166,7 +165,6 @@ export function LearnerPageHeader({
           </View>
         </View>
 
-        {showStepCount && progress && <Text style={[styles.subtitle, compact && styles.subtitleCompact, landscapeCompact && styles.subtitleLandscapeCompact]}>{progress.current} / {progress.total}</Text>}
         {action}
         {(() => {
           if (onOpenSettings) {
@@ -204,6 +202,7 @@ export function LearnerPageHeader({
         if (percentage != null) {
           return (
         <AccessibilityView
+          accessible
           accessibilityLabel={progressAccessibilityLabel ?? progressLabel}
           accessibilityRole="progressbar"
           accessibilityValue={{ min: 0, max: 100, now: percentage }}
@@ -240,8 +239,6 @@ const styles = StyleSheet.create({
   header: {
     alignSelf: 'stretch',
     backgroundColor: Colors.background,
-    borderBottomColor: Colors.border,
-    borderBottomWidth: 1,
     flexDirection: 'column',
     flexShrink: 0,
     width: '100%',
@@ -275,20 +272,12 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   subtitleCompact: { fontSize: LearnerHeaderMetrics.compact.subtitle, marginTop: 1 },
-  subtitleLandscapeCompact: {
-    fontSize: LearnerHeaderMetrics.landscapeCompact.subtitle,
-    includeFontPadding: false,
-    lineHeight: 14,
-    marginTop: 0,
-  },
   headerRight: { alignItems: 'center', justifyContent: 'center', marginLeft: Spacing.md },
   headerRightCompact: { marginLeft: Spacing.sm },
   settingsButton: {
     alignItems: 'center',
     backgroundColor: Colors.surface,
-    borderColor: Colors.border,
     borderRadius: Radius.full,
-    borderWidth: 2,
     height: LearnerHeaderMetrics.regular.settingsButton,
     justifyContent: 'center',
     width: LearnerHeaderMetrics.regular.settingsButton,
@@ -298,11 +287,10 @@ const styles = StyleSheet.create({
     width: LearnerHeaderMetrics.compact.settingsButton,
   },
   settingsButtonLandscapeCompact: {
-    borderWidth: 1.5,
     height: LearnerHeaderMetrics.landscapeCompact.settingsButton,
     width: LearnerHeaderMetrics.landscapeCompact.settingsButton,
   },
-  settingsButtonActive: { backgroundColor: Colors.roleSecondaryHover, borderColor: Colors.focus },
+  settingsButtonActive: { backgroundColor: Colors.roleSecondaryHover, borderColor: Colors.focus, borderWidth: 2 },
   settingsButtonPressed: { transform: [{ scale: 0.96 }] },
   progressTrack: {
     backgroundColor: '#EAE1D5',

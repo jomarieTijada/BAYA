@@ -12,9 +12,9 @@ const lessons = [
       body: { en: 'Above gives E or I. Below gives O or U. Tap a sound to listen.',
         tl: 'Sa itaas, E o I ang tunog. Sa ibaba, O o U. Pumili ng tunog para makinig.' },
       groups: [['ba', 'be_bi', 'bo_bu']] },
-    { kind: 'try', heading: { en: 'Your turn!', tl: 'Ikaw naman!' },
-      body: { en: 'Choose where to put the kudlit. What happens to BA?',
-        tl: 'Piliin kung saan ilalagay ang kudlit. Ano ang mangyayari sa BA?' },
+    { kind: 'try', heading: { en: 'What happens to BA?', tl: 'Ano ang mangyayari sa BA?' },
+      body: { en: 'Choose where to put the kudlit.',
+        tl: 'Piliin kung saan ilalagay ang kudlit.' },
       groups: [['ba', 'be_bi', 'bo_bu']] },
   ] },
   { ...pangkaltasIntro, pages: [

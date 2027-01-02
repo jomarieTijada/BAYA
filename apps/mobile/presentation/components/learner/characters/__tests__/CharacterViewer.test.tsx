@@ -51,6 +51,15 @@ function ViewerHarness({ topic }: { topic: BaybayinCharacterTopic }) {
 }
 
 describe('CharacterViewer', () => {
+  it('returns from optional picture practice to the same character', () => {
+    render(<ViewerHarness topic={getBaybayinCharacterTopic('topic-2-2')} />);
+    fireEvent.press(screen.getByTestId('character-chip-ha'));
+    fireEvent.press(screen.getByTestId('open-picture-practice'));
+    fireEvent.press(screen.getByLabelText('Start matching'));
+    fireEvent.press(screen.getByLabelText('Close'));
+    expect(screen.getByTestId('character-chip-ha')).toBeSelected();
+    expect(screen.queryByTestId(/pair-picture-/)).toBeNull();
+  });
   it('keeps the overflowing selector free of the animated hand', () => {
     render(<ViewerHarness topic={getBaybayinCharacterTopic('topic-2-2')!} />);
     const row = screen.getByTestId('character-selector');
@@ -67,6 +76,7 @@ describe('CharacterViewer', () => {
     render(<ViewerHarness topic={topic} />);
     fireEvent.press(screen.getByTestId(`character-chip-${id}`));
     const character = topic.characters.find(item => item.id === id)!;
+    expect(screen.getByTestId(`word-cue-${word.toUpperCase()}`)).toBeTruthy();
     expect(screen.getByTestId('character-example-latin').props.accessibilityLabel).toBe(word);
     expect(screen.getByTestId('character-example-syllable').props.children).toBe(syllable);
     expect(StyleSheet.flatten(screen.getByTestId('character-example-syllable').props.style).color).toBe(Colors.rolePrimary);

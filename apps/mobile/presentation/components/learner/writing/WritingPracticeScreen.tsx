@@ -177,7 +177,7 @@ function WritingPracticeSession({ topic, startAtEnd }: { topic: WritingTopic; st
     if (leaving.current || !mounted.current || strokes !== currentStrokes.current || canvasSize !== currentSize.current || targetKey !== activeTarget.current || !exercise || checking.current || busy || needsRedraw.current || session.locked(selectedIndex) || evaluatedVersion.current === drawingVersion.current) return;
     const issue = practiceInputIssue(strokes, canvasSize);
     if (issue) {
-      const check = auditCheck('practice', exercise.characterId, true, strokes, canvasSize, issue);
+      auditCheck('practice', exercise.characterId, true, strokes, canvasSize, issue);
       setRecognition({ status: issue });
       if (__DEV__ && Platform.OS === 'web' && isBayaCaptureEnabled()) {
         try { setCaptureDownload(downloadBayaCapture(exercise.characterId, strokes, canvasSize, [], 0, issue)); }
@@ -336,7 +336,7 @@ function WritingPracticeSession({ topic, startAtEnd }: { topic: WritingTopic; st
     activeRoute="/learner/lessons"
     backgroundColor="#FFFDF7"
     header={<ActivityHeader currentStep={previousCount + selectedIndex + 1} totalSteps={totalExercises} onBack={exit.request}
-      action={<CharacterNavigation index={selectedIndex} total={topic.exercises.length} locked={persisting || advancing.current} hasPreviousTopic={topicIndex > 0}
+      action={<CharacterNavigation index={selectedIndex} locked={persisting || advancing.current} hasPreviousTopic={topicIndex > 0}
         canAdvance={canProceed && !busy} onPrevious={() => move(-1)} onNext={() => void onNext()} />} onOpenSettings={openLearnerSettings} subtitle={topic.title} title={module.title} />}
     showBottomNavigation={false}
 

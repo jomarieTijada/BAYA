@@ -22,6 +22,7 @@ export function StorySpeechBubble({
   isTablet,
   stackGuide,
   floating = false,
+  flat = false,
   centered = false,
   bottomTail = false,
   maxHeight,
@@ -36,6 +37,7 @@ export function StorySpeechBubble({
   isTablet: boolean;
   stackGuide: boolean;
   floating?: boolean;
+  flat?: boolean;
   centered?: boolean;
   bottomTail?: boolean;
   maxHeight?: number;
@@ -61,6 +63,7 @@ export function StorySpeechBubble({
         compact && styles.bubbleCardCompact,
         effectiveLandscape && styles.bubbleCardLandscape,
         stackGuide && styles.bubbleCardPhonePortrait,
+        flat && styles.flat,
         floating && { flex: 0, flexShrink: 1, minHeight: children ? 68 : 44, maxHeight, paddingLeft: 12, paddingRight: onClose ? 44 : 12, paddingVertical: 8, justifyContent: 'center' },
       ]}
       testID="story-speech-bubble"
@@ -86,7 +89,7 @@ export function StorySpeechBubble({
       })()}
 
       {bottomTail && <SpeechBubbleTail position="bottom" size="compact" />}
-      {!floating && !stackGuide && <SpeechBubbleTail position="right" size={(() => {
+      {!flat && !floating && !stackGuide && <SpeechBubbleTail position="right" size={(() => {
         if (effectiveLandscape) {
           return 'landscape';
         } else {

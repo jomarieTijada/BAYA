@@ -22,6 +22,19 @@ describe('live canvas capture guards', () => {
       expect(quiz.d).toBe(topic.d);
     }
   });
+  it('keeps the freehand pen uniform when extending a short writing sheet', () => {
+    const view = render(<WritingCanvas compact dense fillHeight uniformInk
+      strokes={[[{ x: .2, y: .3 }, { x: .7, y: .6 }]]} onChange={onChange} />);
+    const area = screen.getByTestId('writing-canvas');
+    expect(area).toHaveStyle({ minHeight: 0 });
+    for (const width of [490, 830]) {
+      fireEvent(area, 'layout', { nativeEvent: { layout: { width, height: 140 } } });
+      expect(view.UNSAFE_getByType(Path).props).toMatchObject({
+        vectorEffect: 'non-scaling-stroke', strokeWidth: 140 * .02,
+      });
+    }
+  });
+
   function canvas(strokes: any = [], disabled = false) {
     const view = render(<WritingCanvas compact={false} disabled={disabled} hintImage={1} onChange={onChange} strokes={strokes} />);
     fireEvent(screen.getByTestId('writing-canvas'), 'layout', { nativeEvent: { layout: { width: 200, height: 100 } } });
