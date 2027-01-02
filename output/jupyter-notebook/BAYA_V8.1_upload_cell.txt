@@ -1,0 +1,165 @@
+FULL_NAME = 'BAYA_V8_BAYA_V8_Full_01.zip'
+POS_NAMES = ('New_datasets.zip', 'New_datasets(1).zip')
+NEG_NAME = 'BAYA_INCORRECT_DATASETS.zip'
+FULL_SHA = '7a4c84117556376c0befd9f428f347266a4d8f24a89f01a7a2dbad5a020981c0'
+POS_SHA = '105c6cf3c0c5f567a30dd2ca1a7d936d396106838927f3cb76318c1c35f9c5b4'
+NEG_SHA = 'a4ac9a83ed0ac0b8cc5e02513c077e4af51fddbbf942cd3d432a86924174c3af'
+BEST_SHA = 'c54d9cea2ccc10ed4045987747935096fc60643bcd6cbd3739ab123e8b204166'
+SPLIT_SHA = '58fd3e45da2f3440404d60fb8a1ae0a864acf78dedfe056fe0d32604e714c269'
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def filehash(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+def fingerprint(value):
+    return sha(json.dumps(value, sort_keys=True, allow_nan=False).encode())
+
+def read_json(path):
+    return json.loads(Path(path).read_bytes())
+
+def write_json(path, data):
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False,
+                                    default=lambda x: x.item() if isinstance(x, np.generic) else x.tolist()),
+                          encoding='utf-8')
+
+ASK_FOR_RECOLLECTIONS = True
+
+def upload_inputs():
+    from google.colab import files
+    previous = Path.cwd()
+    try:
+        os.chdir(INPUT_DIR)
+        return bool(files.upload())
+    finally:
+        os.chdir(previous)
+
+def missing_inputs():
+    missing = [n for n in (FULL_NAME, NEG_NAME) if not (INPUT_DIR/n).is_file()]
+    if not any((INPUT_DIR/n).is_file() for n in POS_NAMES):
+        missing.append(POS_NAMES[0])
+    if RUN_TRAINING and not (INPUT_DIR/REVIEW_CSV).is_file():
+        missing.append(REVIEW_CSV)
+    return missing
+
+def request_inputs():
+    while missing := missing_inputs():
+        print('Please upload', ', '.join(missing))
+        print('You can select all files together, including BAYA_recollections.zip.')
+        if not upload_inputs():
+            raise RuntimeError('Upload cancelled. Training has not started. Rerun section 03 with ' +
+                               ', '.join(missing_inputs()))
+        if missing_inputs() == missing:
+            print('Waiting for the listed filenames in', INPUT_DIR)
+
+def check_review_upload():
+    path = INPUT_DIR/REVIEW_CSV
+    if not path.is_file():
+        if RUN_TRAINING:
+            raise FileNotFoundError(f'Upload {REVIEW_CSV} and rerun section 03.')
+        return False
+    ids, decisions = set(), Counter()
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        rows = csv.DictReader(f)
+        if not {'id','target','binding','decision'}.issubset(rows.fieldnames or []):
+            raise ValueError(f'{REVIEW_CSV} must contain id, target, binding and decision. Use the review export.')
+        for line,r in enumerate(rows,2):
+            uid = r['id']
+            if (not uid or uid in ids or r['target'] not in TARGET or
+                not re.fullmatch('[0-9a-f]{64}', r['binding'] or '') or
+                r['decision'] not in {'accept','reject','pending'}):
+                raise ValueError(f'Invalid or duplicate review on line {line} of {REVIEW_CSV}.')
+            ids.add(uid)
+            decisions[r['decision']] += 1
+    if RUN_TRAINING and not ids:
+        raise ValueError(f'{REVIEW_CSV} is empty. Upload the completed review export.')
+    print(f'{REVIEW_CSV} loaded · {len(ids):,} unique entries', dict(decisions))
+    print('Section 06 will verify each decision against its source drawing before training.')
+    return any(uid.startswith('new_') for uid in ids)
+
+def checked_inputs():
+    if not INPUT_DIR.is_dir():
+        raise FileNotFoundError(f'Input folder does not exist: {INPUT_DIR}')
+    request_inputs()
+    positives = [INPUT_DIR/n for n in POS_NAMES if (INPUT_DIR/n).is_file()]
+    if len(positives) > 1 and len({filehash(p) for p in positives}) != 1:
+        raise ValueError(f'Conflicting positive archives in {INPUT_DIR}. Keep only the original New_datasets.zip.')
+    paths = (INPUT_DIR/FULL_NAME, positives[0], INPUT_DIR/NEG_NAME)
+    for p, expected in zip(paths, (FULL_SHA, POS_SHA, NEG_SHA)):
+        if filehash(p) != expected:
+            raise ValueError(f'Archive mismatch: {p}. Replace with the original Full_01 input and rerun Section 03.')
+    print('Pinned archives verified. Positive archives found / used', len(positives), 1)
+    return paths
+
+FULL, POSITIVE, NEGATIVE = checked_inputs()
+OUTPUT_PARENT.mkdir(exist_ok=True, parents=True)
+WORK = Path(tempfile.mkdtemp(prefix='BAYA_V8_1_', dir=OUTPUT_PARENT))
+STATE = STATE_ROOT/RUN_ID
+LEDGER = STATE_ROOT/('holdout_'+SPLIT_SHA+'.json')
+if RUN_TRAINING:
+    STATE.mkdir(parents=True,exist_ok=True)
+    if LEDGER.exists():
+        assert RUN_LOCKED_TEST and read_json(LEDGER)['run']==RUN_ID and (STATE/'finished.json').exists(), (
+            'Holdout already reserved. Development closed. Restore the same run with the locked-test flag to recover its results.')
+def atomic_json(path,data):
+    temp = path.with_suffix('.pending')
+    write_json(temp,data)
+    temp.replace(path)
+def extras():
+    candidates = {p for folder in (INPUT_DIR,INPUT_DIR/'recollections') if folder.is_dir()
+                  for p in folder.glob('*.zip') if folder!=INPUT_DIR or
+                  p.name.lower().startswith(('baya_dataset_','baya_recollections'))}
+    for name in EXTRA_ZIPS:
+        assert Path(name).name==name and (INPUT_DIR/name).is_file(),name
+        candidates.add(INPUT_DIR/name)
+    seen = set()
+    for path in sorted(candidates):
+        digest=filehash(path)
+        assert digest not in (FULL_SHA,POS_SHA,NEG_SHA), 'Original archive supplied as recollection'
+        if digest not in seen:
+            seen.add(digest)
+            yield path,digest
+needs_recollections = check_review_upload()
+EXTRAS = list(extras())
+if needs_recollections:
+    while not EXTRAS:
+        print(f'{REVIEW_CSV} includes new drawings. Please upload BAYA_recollections.zip or the matching collector ZIPs.')
+        if not upload_inputs():
+            raise RuntimeError('Review decisions require the corresponding recollection files. Rerun section 03 to upload them.')
+        EXTRAS = list(extras())
+elif ASK_FOR_RECOLLECTIONS and not EXTRAS:
+    print('Upload BAYA_recollections.zip now, or cancel to continue with the originals.')
+    if upload_inputs():
+        EXTRAS = list(extras())
+        if not EXTRAS:
+            raise ValueError('No supplemental ZIP recognized. Check the filename or set EXTRA_ZIPS and rerun section 03.')
+print('Supplemental ZIPs', [p.name for p,h in EXTRAS])
+
+V8 = WORK/'source'/'model'
+REPORT = WORK/'reports'
+REPORT.mkdir()
+def source_csv(name):
+    with zipfile.ZipFile(FULL) as archive:
+        return pd.read_csv(io.BytesIO(archive.read('reports/'+name+'.csv')), dtype=str, keep_default_na=False)
+
+with zipfile.ZipFile(FULL) as archive:
+    assert len(set(archive.namelist())) == len(archive.namelist())
+    for entry in archive.infolist():
+        if entry.is_dir() or not entry.filename.startswith('model/'):
+            continue
+        dest = (WORK/'source'/entry.filename).resolve()
+        assert dest.is_relative_to(V8.resolve())
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(archive.read(entry))
+    (REPORT/'split_manifest.csv').write_bytes(archive.read('reports/split_manifest.csv'))
+for line in (V8/'SHA256SUMS').read_text().splitlines():
+    digest, rel = line.split(maxsplit=1)
+    assert filehash(V8/rel) == digest, rel
+assert filehash(REPORT/'split_manifest.csv') == SPLIT_SHA, 'Cannot establish comparable holdout'
+write_json(REPORT/'configuration.json', CONFIG)
+print(WORK)
